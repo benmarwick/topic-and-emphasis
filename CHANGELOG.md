@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.49.0 (2026-11-29)
+
+- Links that open a lens, a card or the Guide. `#lens-` and the name of a lens in small letters with hyphens opens that lens (`#lens-old-new`, `#lens-length-rhythm`); the name of a card after it opens the lens at that card (`#lens-old-new-link-ladder`), and the name of a view does the same in Meaning views (`#lens-meaning-views-map`). `#guide` opens the Guide, and `#guide-` with the name of a lens opens the Guide at that lens; `#guide-teach` is the page for instructors. A reader who has a draft in the page keeps it. A reader with no draft of their own gets the Guide's example, the short paper on rent caps, so that the card shows what the README's picture of it shows. Such a link does not start the tutorial and does not count as having seen it. The page for instructors lists the new forms.
+- README: the line under each picture in the gallery opens its lens at that card, every lens named in the Feature Reference opens that lens, each view of the meaning model opens that view, and every mention of the Guide opens the Guide: 73 links in all. `tests/readme.test.js` checks that each names a lens that exists and that no mention of the Guide is left bare.
+- README: the animation of the tutorial opens on a title card for 3.5 seconds (“Tutorial · starts here”), so that a reader who arrives in the middle of the loop can tell where it begins.
+- Sources: “Repetition, drawn” is an arc diagram and now credits Wattenberg (2002), and the Topics streamgraph credits Byron & Wattenberg (2008); neither was credited before. The Word Tree reference has its DOI. The list now has 196 sources, 85 with a DOI.
+- None of this changes a note or the receipt.
+
 ## 0.48.0 (2026-11-27)
 
 - Rules, main verb: a base-form verb just before a clause opened by “what”, “how” or “why” was passed over, and the verb inside that clause was taken as the main verb. “Rent caps limit what landlords may charge” was read with “landlords” as subject and “may” as verb; it is now “caps limit”. “Helps explain why” is read as “helps”. On 5,608 sentences (the page's examples, the readability passages, and 5,514 sentences of published academic prose) four readings changed, each to the right verb, and five notes went, each a false one: three “Noun stack” notes that had taken the verb for a noun, and two notes on a wait for the verb that was not there. No note was added. Eight cases join the main-verb probe, which stands at 38 of 38.
