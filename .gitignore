@@ -9,3 +9,6 @@ results*/
 .pytest_cache/
 *.egg-info/
 dist/
+
+# models on trial: downloaded to try, never committed or deployed
+model/trial/

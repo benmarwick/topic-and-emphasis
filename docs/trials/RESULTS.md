@@ -66,7 +66,7 @@ Counts are of the pairs that could be measured. A pair cannot be measured when t
 
 ## Not run here
 
-These need files that could not be downloaded where the trials were run. The harness and the pass marks are ready for them.
+These need files that could not be downloaded where the trials were run. The pass marks are set for all three. The runner tries another entailment model (`--nli-model`) or another embedding model (`--embed-model`) as it stands; LettuceDetect and EmbeddingGemma each need a loader that has not been written. [LOCAL.md](LOCAL.md) says how to run them on a computer that can download the models, and what is still to write.
 
 | Model | For | Pass mark |
 |---|---|---|

@@ -20,7 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ap = argparse.ArgumentParser()
 ap.add_argument('--url', default='http://localhost:8767/index.html')
 ap.add_argument('--pubmed', default='')
-ap.add_argument('--nli-model', default='nli-deberta-v3-xsmall')
+ap.add_argument('--nli-model', default='nli-deberta-v3-xsmall', help='a sequence-classification model in model/NAME, for trials 2 and 3')
+ap.add_argument('--nli-dtype', default='q8', help='which ONNX file of that model to load: q8, q4, fp16, fp32')
+ap.add_argument('--embed-model', default='', help='an embedding model in model/NAME, in place of the one the page ships, for trials 1 and 3. It must work with the feature-extraction pipeline')
+ap.add_argument('--embed-pooling', default='mean', help='mean or cls, as the embedding model was trained')
+ap.add_argument('--embed-dtype', default='q8')
 ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'trials', 'results.json'))
 ap.add_argument('--n', type=int, default=60, help='sentences of each label in trial 3')
 ap.add_argument('--margin', type=float, default=0.19, help='trial 1: how much closer than the opening the part after the verb must be')
@@ -28,14 +32,18 @@ ap.add_argument('--only', default='', help='link, nli or moves: run one trial an
 a = ap.parse_args()
 C = json.load(io.open(os.path.join(ROOT, 'tools', 'trials', 'cases.json'), encoding='utf-8'))
 OUT = json.load(io.open(a.out, encoding='utf-8')) if a.only and os.path.exists(a.out) else {}
-OUT['models'] = {'meaning': 'all-MiniLM-L6-v2 (q8)', 'entailment': a.nli_model + ' (q8)'}
+OUT['models'] = {'meaning': (a.embed_model + ' (' + a.embed_dtype + ', ' + a.embed_pooling + ' pooling)') if a.embed_model else 'all-MiniLM-L6-v2 (q8)', 'entailment': a.nli_model + ' (' + a.nli_dtype + ')'}
 
-NLI_JS = """async ([name, pairs]) => { const T = await meanLib(); window.__nli = window.__nli || {};
-  if (!window.__nli[name]) window.__nli[name] = { tok: await T.AutoTokenizer.from_pretrained(name), model: await T.AutoModelForSequenceClassification.from_pretrained(name, { dtype: 'q8', device: 'wasm' }) };
+NLI_JS = """async ([name, pairs]) => { const NLI_DTYPE = "__DT__"; const T = await meanLib(); window.__nli = window.__nli || {};
+  if (!window.__nli[name]) window.__nli[name] = { tok: await T.AutoTokenizer.from_pretrained(name), model: await T.AutoModelForSequenceClassification.from_pretrained(name, { dtype: NLI_DTYPE, device: 'wasm' }) };
   const { tok, model } = window.__nli[name], lab = model.config.id2label, out = [];
   for (let i = 0; i < pairs.length; i += 4) { const b = pairs.slice(i, i + 4), inp = tok(b.map(p => p[0]), { text_pair: b.map(p => p[1]), padding: true, truncation: true }), o = await model(inp), L = o.logits, n = L.dims[1];
     b.forEach((p, r) => { const row = Array.from(L.data.subarray(r * n, (r + 1) * n)), mx = Math.max(...row), ex = row.map(v => Math.exp(v - mx)), s = ex.reduce((x, y) => x + y, 0), q = {}; ex.forEach((v, k) => { q[String(lab[k]).slice(0, 3).toLowerCase()] = v / s; }); q.tokens = inp.input_ids.dims[1]; out.push(q); }); }
   return out; }"""
+NLI_JS = NLI_JS.replace('__DT__', a.nli_dtype)
+# Another embedding model takes the place of the page's own before the meaning model is switched on. The page then uses it for everything.
+SWAP_JS = """async ([name, pool, dtype]) => { const T = await meanLib(), p = await T.pipeline('feature-extraction', name, { dtype, device: 'wasm' });
+  MEAN.pipe = (t, o) => p(t, Object.assign({}, o, { pooling: pool })); MEAN.vec.clear(); return true; }"""
 EMB_JS = "async (texts) => { await meanEmbed(texts.map(mkey)); return texts.map(t => Array.from(MEAN.vec.get(mkey(t)))); }"
 
 def best(q): return max(('ent', 'con', 'neu'), key=lambda k: q.get(k, 0))
@@ -45,6 +53,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--no-sandbox'])
     pg = b.new_context(viewport={'width': 1320, 'height': 900}).new_page()
     pg.goto(a.url); pg.wait_for_timeout(1200)
+    if a.embed_model: pg.evaluate(SWAP_JS, [a.embed_model, a.embed_pooling, a.embed_dtype])
 
     # ---- 1 the link that arrives after the verb: the pairs the margin was set on, then pairs written afterwards
     order = ['front', 'late', 'none']; linked = lambda d: sum(d.get(k, 0) for k in ('chain', 'same', 'both')); first = True
