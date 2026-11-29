@@ -114,7 +114,8 @@ class Result:
         d = Path(directory)
         d.mkdir(parents=True, exist_ok=True)
         for t in TABLES:
-            (d / f"{t}.csv").write_text(self.to_csv(t), encoding="utf-8", newline="")
+            with open(d / f"{t}.csv", "w", encoding="utf-8", newline="") as fh:  # newline="" keeps line ends as written; Path.write_text takes it only from Python 3.10
+                fh.write(self.to_csv(t))
         pkg = schema(include_text=self.include_text)
         pkg["inputs"] = [{"doc_id": r["doc_id"], "sha256": r["text_sha256"]} for r in self.documents]
         (d / "datapackage.json").write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
