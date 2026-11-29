@@ -18,25 +18,41 @@ class EngineError(RuntimeError):
 
 
 class _Embedded:
-    """V8 inside the Python process. Needs the optional package mini-racer."""
+    """V8 inside the Python process. Needs the optional package mini-racer.
+
+    A new engine is started for each call and closed when the call returns. Recent versions of mini-racer run the
+    engine on a thread of its own, and an engine left open can keep Python from exiting.
+    """
 
     name = "embedded"
+    _WRAP = (
+        "function __te(s){var q=JSON.parse(s);"
+        "return JSON.stringify(q.op==='schema'?{fields:TopicEmphasis.fields,datapackage:TopicEmphasis.datapackage(q.options||{}),version:TopicEmphasis.version}"
+        ":TopicEmphasis.batch(q.docs,q.options||{}));}"
+    )
 
     def __init__(self) -> None:
         try:
             from py_mini_racer import MiniRacer  # type: ignore[import-not-found]
         except ImportError as e:  # pragma: no cover - depends on the environment
             raise EngineError('The embedded engine needs mini-racer: pip install "topic-emphasis[embedded]"') from e
-        self._ctx = MiniRacer()
-        self._ctx.eval(BUNDLE.read_text(encoding="utf-8"))
-        self._ctx.eval(
-            "function __te(s){var q=JSON.parse(s);"
-            "return JSON.stringify(q.op==='schema'?{fields:TopicEmphasis.fields,datapackage:TopicEmphasis.datapackage(q.options||{}),version:TopicEmphasis.version}"
-            ":TopicEmphasis.batch(q.docs,q.options||{}));}"
-        )
+        self._new = MiniRacer
+        self._src = BUNDLE.read_text(encoding="utf-8")
 
     def call(self, request: dict) -> Any:
-        return json.loads(self._ctx.call("__te", json.dumps(request, ensure_ascii=False)))
+        ctx = self._new()
+        try:
+            ctx.eval(self._src)
+            ctx.eval(self._WRAP)
+            return json.loads(ctx.call("__te", json.dumps(request, ensure_ascii=False)))
+        finally:
+            close = getattr(ctx, "close", None)
+            if callable(close):
+                try:
+                    close()
+                except Exception:  # pragma: no cover - closing is best effort
+                    pass
+            del ctx
 
 
 class _Node:
