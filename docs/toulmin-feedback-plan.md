@@ -1,0 +1,70 @@
+# Plan: feedback on a writer's Toulmin diagram
+
+A proposal for discussion. Nothing in it has been built.
+
+## Where the page is now
+
+In the Claim tracer, a writer states a claim, then picks sentences from the draft, or types their own, for four elements: grounds, warrant, backing and rebuttal. The page draws the layout and copies it as text. It asks the question that belongs to each element. It does not say anything about the choices.
+
+## What feedback would help a student
+
+The useful feedback is about relations, because a Toulmin element is a role and not a kind of sentence. The same sentence is grounds for one claim and a claim in need of grounds elsewhere. So the questions a tutor asks are these:
+
+1. Do these grounds bear on this claim, or on a neighbouring one?
+2. Does the warrant join the two? A warrant has to mention what the grounds are about and what the claim is about.
+3. Is the warrant a general rule, or a second piece of evidence?
+4. Does the rebuttal name a condition under which the claim fails, and does the draft answer it?
+5. Is the claim qualified as far as the grounds allow, and no further?
+
+A label of "right" or "wrong" on each sentence would not teach that, and no model available to this page can give one reliably.
+
+## What the candidate models can do
+
+| Candidate | What it is | What is known | Fit |
+|---|---|---|---|
+| PERSUADE corpus (Crossley et al. 2022) | Over 25,000 essays by pupils in grades 6 to 12, annotated for seven elements: lead, position, claim, counterclaim, rebuttal, evidence, concluding statement. The scheme is a simplified Toulmin model. | It has no labels for warrant, backing or qualifier, which are the elements students find hardest. School essays, not research writing. | Training data for claim, evidence, counterclaim and rebuttal only. |
+| ArguLens (Wang et al., arXiv 2608.17356) | An open system (Apache 2.0) trained on PERSUADE 2.0. A 7-billion-parameter model labels each sentence as claim, data, counterclaim or rebuttal; a 14-billion-parameter model writes the feedback. | Accuracy 82.6%, macro-F1 .73. F1 is .81 for claim and .86 for data, and .60 for counterclaim and .64 for rebuttal. Most errors confuse claim with data. No evidence yet that students benefit. | Far too large for a browser. Its weakest classes are the ones a student most needs help with. |
+| Habernal and Gurevych (2017) | A modified Toulmin scheme and 340 annotated web documents (90,000 tokens). | The authors call the task "feasible but challenging". Web discourse, not academic prose. | A scheme to learn from. Too small and too far in register to train on. |
+| SKILL-IR-Discourse (Wolska et al., LREC 2026) | 190 scholarly articles in international relations (about 1.5 million tokens), annotated for argumentation, rhetoric and domain content. From the group at Weimar whose WordGraph the slot graph follows. | A corpus, with no released model that could be found. Its findings matter here: most argument structures are simple premise and conclusion pairs, fewer than half of claims have explicit evidence, and counter-arguments are rare. | The nearest register to student research writing. Useful for testing, if its licence allows. |
+| "SciARK BERT" | Named in the request. | The paper could not be read: arXiv refused the request three times. Not assessed. | Unknown. |
+| Qwen3-1.7B | A small generative model: 1.7 billion parameters, 32,768-token context, Apache 2.0. | The browser build is a 1.14 GB download and needs WebGPU; it has no fallback for devices without it. | Possible on a good laptop, out of reach for many classroom devices. It writes text, which this page has so far never done. |
+| The page's own two models | See [trials/RESULTS.md](trials/RESULTS.md). | With no training, they label the role of a sentence correctly 37% and 42% of the time, against 20% by chance. The entailment model misses support that has to be worked out from figures (1 of 8). | Not usable for labelling. Usable for closeness. |
+
+## Options
+
+**A. Rules only.** For each element, the page reports what it can see in the chosen sentences and asks a question. Grounds: is there a number, a source or an observation in it (the engine already marks these)? Warrant: is it a general statement, in the present tense, with no figure of its own? Does it share a term with the grounds and a term with the claim? Rebuttal: is there a condition or a concession ("unless", "although", "critics")? Qualifier: does the claim carry a hedge, and do the grounds? This needs no download and behaves the same every time. Its limit is that it reads cues, and a good warrant can be written without any of them.
+
+**B. The meaning model, as a second opinion.** With the model the writer has already loaded: is the warrant close in meaning to both the grounds and the claim (a bridge), or to one only? Which sentences that were not chosen are closest to the chosen grounds, and might be grounds too? Is the rebuttal about the claim at all? These are closeness scores, labelled as AI, and they make no note.
+
+**C. The entailment model.** Do the grounds and the warrant together entail the claim? The trial says no: this model cannot weigh multi-sentence support. Not recommended.
+
+**D. A trained role classifier.** Train a small encoder on PERSUADE, mapped to grounds, claim and rebuttal, and ship it as an optional download. This needs a training run, a test on academic prose, and a check of the corpus's terms. It would still say nothing about warrant or backing.
+
+**E. A small generative model in the browser.** Qwen3-1.7B, held to choosing a label and never writing prose. Heavy, and at odds with the page's rule that it does not generate text.
+
+## Recommendation
+
+Build A, then B, and test D on paper before deciding anything about it.
+
+**Stage 1: make the diagram an exercise (rules only).**
+
+- Predict, then compare. The writer assigns each chosen sentence to an element. The page then shows what its cues see, element by element, as counts and questions: "Two of your three grounds name a figure or a source. What would a doubtful reader accept in the third?" Where the writer and the cues differ, the page asks the writer to say why, and takes "I checked this" as an answer, as it does everywhere else.
+- Ask for the missing piece. An empty warrant gets the prompt "Since …?" and the sentence frames the phrase bank already holds for giving reasons. An empty rebuttal gets "Unless …?".
+- Check the joins. Warrant shares no term with the grounds: "What in your grounds does this rule apply to?" Rebuttal is never answered later in the draft: "Where do you answer this?"
+- Keep a record. The copy-as-text layout gains the page's observations, so a tutor can see the student's reasoning and the page's.
+- Test it on constructed diagrams with known faults: a warrant that is really evidence, grounds about the wrong thing, a rebuttal that is a restatement.
+
+**Stage 2: add the meaning model's view (optional, labelled as AI).** The bridge score for the warrant, the unchosen sentences nearest the grounds, and a flag when the rebuttal is far from the claim. Each with a written test on constructed cases, and shipped only if it passes on cases it was not tuned on. Two of three ideas in the last round of trials failed exactly that test.
+
+**Stage 3: decide about a trained classifier with evidence.** Offline, train a small encoder on PERSUADE and measure it twice: on held-out PERSUADE essays, and on 200 hand-labelled sentences from student research writing. Ship it only if macro-F1 is at least .70 on the first and .60 on the second, with counterclaim and rebuttal at .60 or better, in a download of 60 MB or less. If it fails, the page stays with stages 1 and 2.
+
+## Risks
+
+- **Authority.** A student may take a model's label as the answer. Feedback is therefore given as what the page can see, and as a question.
+- **Register.** The only large labelled corpus is of school essays. A classifier trained on it may misread research prose.
+- **Roles are relations.** Any method that labels one sentence at a time will miss that.
+- **Size.** Each added model is a download. The page works without any of them, and that must stay true.
+
+## Decision needed
+
+Whether to build stage 1.

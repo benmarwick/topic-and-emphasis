@@ -1,0 +1,30 @@
+Package: topicemphasis
+Title: Counts and Notes on the Structure of Prose, as Tidy Tables
+Version: 0.50.0
+Authors@R: 
+    person("Ben", "Marwick", email = "benmarwick@hotmail.com", role = c("aut", "cre", "cph"))
+Description: Runs the fixed rules of the 'Topic & Emphasis' web page over any
+    number of texts and returns three data frames: one row for each document,
+    one for each sentence, and one for each note. The rules read for the reader
+    expectations described by Gopen and Swan (1990): where the subject and verb
+    sit, what opens and closes each sentence, and how sentences link. The
+    counts include readability formulas, and rates of passives, nominalizations
+    and stance words made the way Biber's (1988) <doi:10.1017/CBO9780511621024>
+    features are counted. Nothing leaves the computer, no model is involved,
+    and the same text always gives the same rows. The same engine runs as a
+    command-line tool and as a 'Python' package.
+License: MIT + file LICENSE
+URL: https://github.com/benmarwick/topic-and-emphasis,
+    https://benmarwick.github.io/topic-and-emphasis/
+BugReports: https://github.com/benmarwick/topic-and-emphasis/issues
+Encoding: UTF-8
+Depends: 
+    R (>= 4.1.0)
+Imports: 
+    jsonlite,
+    utils,
+    V8 (>= 4.0.0)
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+SystemRequirements: V8 engine (the 'V8' package downloads one where needed)

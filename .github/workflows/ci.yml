@@ -38,6 +38,77 @@ jobs:
             node "$t"
           done
 
+  # The researcher tools: one JavaScript bundle, run from the command line, from R and from Python.
+  # All three are tested against the same expected output (tests/golden). The page is deployed when the job above
+  # passes, so a failure here cannot hold back a fix to the page.
+  cli:
+    name: Command-line tool (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bundle, tables and command line
+        run: node tests/api.test.js
+      - name: The shell example runs as written
+        run: sh docs/examples/analyse.sh
+
+  python:
+    name: Python package (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package with the embedded engine
+        run: |
+          uv venv
+          uv pip install "./python[embedded,test]" pandas
+      - name: Tests, on the embedded engine and on Node.js
+        run: |
+          .venv/bin/python -c "import topic_emphasis as te; print('engines:', te.backends())"
+          .venv/bin/python -m pytest python/tests
+      - name: The Python example runs as written
+        run: .venv/bin/python docs/examples/analyse_corpus.py
+
+  r:
+    name: R package
+    runs-on: ubuntu-latest
+    env:
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: r/topicemphasis
+          extra-packages: any::rcmdcheck, local::.
+          needs: check
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          working-directory: r/topicemphasis
+          error-on: '"error"'
+      - name: The R example runs as written
+        run: Rscript docs/examples/analyse_corpus.R
+
   deploy:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

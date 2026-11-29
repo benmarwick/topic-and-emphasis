@@ -26,6 +26,41 @@ Millar, N., Batalo, B., & Budgell, B. (2022), *JAMA Network Open*, 5(8), e222867
 They are written into `src/engine.js`. They were taken from the article page and have not
 been checked against the supplement's table.
 
+## `norms/ranges.json` — where a count sits in two published tables (built into the page)
+
+Percentiles only (5th, 25th, 50th, 75th, 95th), with the names of the groups. It holds no text of any paper.
+`tools/make_ranges.py` rebuilds it from the sources below; `tests/ranges.test.js` checks its shape.
+
+| What | Source | Licence and terms |
+|---|---|---|
+| Fourteen counts for 828 student papers that earned an A, for all papers, for two levels of study and for 17 disciplines | The table `micusp_biber` in the R package [mda.biber](https://github.com/browndw/mda.biber) (Brown & Reinhart, version 1.0.1), which counts the features of Biber (1988) with [pseudobibeR](https://github.com/browndw/pseudobibeR). Levels and disciplines are from the table `micusp_meta` in [cmu.textstat](https://github.com/browndw/cmu.textstat). | Both packages are MIT. The papers are the Michigan Corpus of Upper-level Student Papers. Cite it as: Michigan Corpus of Upper-level Student Papers. (2009). Ann Arbor, MI: The Regents of the University of Michigan. The Regents hold the copyright in the corpus, which is free for study, research and teaching; commercial use needs their permission. Only summary figures are kept here. If you reuse this file commercially, check those terms yourself. |
+| Flesch reading ease and words in a sentence for the abstracts of 234,978 journal articles, 2006 to 2015 | The abstract-level table published with Plavén-Sigray et al. (2017), [wiheto/readabilityinscience](https://github.com/wiheto/readabilityinscience). | MIT. |
+
+**How the draft is counted.** The table was made with a grammatical tagger, and the page has none. So each count is made by word lists and word endings that follow pseudobibeR's definitions (`rates` in `src/engine.js`), and was run on 170 of the same papers (the texts in cmu.textstat's `micusp_mini`) and compared with the table. A count is drawn only if it passed.
+
+| Count | Correlation with the table | Page's mean as a share of the table's |
+|---|---|---|
+| passive verbs | .99 | .98 |
+| nominalizations | .99 | 1.02 |
+| “be” as the main verb | .98 | .97 |
+| prepositions | .93 | 1.00 |
+| possibility modals | 1.00 | .98 |
+| downtoners | 1.00 | .98 |
+| amplifiers | 1.00 | .98 |
+| “seem” and “appear” | 1.00 | .99 |
+| linking adverbials | 1.00 | .98 |
+| “it” | 1.00 | .98 |
+| “there is”, “there are” | .99 | .97 |
+| first person | .99 | 1.04 |
+| word variety (moving-average type–token ratio, 100 words) | .98 | .98 |
+| letters in a word | .99 | 1.00 |
+
+Not drawn, because they could not be matched without a tagger: adjectives (r = .79), adverbs (.90), “this” and “that” as pronouns (.84), and passives with a “by” phrase (.81). What the table calls hedges is a list of six phrases with a median of zero, so the page shows possibility modals, “seem” and “appear”, and downtoners instead.
+
+The limits drawn as upright marks (20 and 25 words in a sentence, three words in a noun cluster, six sentences in a paragraph) are those of ASD-STE100 Simplified Technical English, Issue 9 (2025). The specification is the copyright of ASD and none of its text or dictionary is in this repository; only the four numbers are used. The five things that the first group of lines counts follow Sword, H. (2016), *The Writer's Diet* (University of Chicago Press); no text or threshold from the book is used.
+
+Three other sources were looked at and not used: the HAP-E feature tables (human and AI parallel corpora; Reinhart et al. 2025, <https://doi.org/10.1073/pnas.2422455122>), which would give a range for published prose but are hosted where the build could not fetch them; the iTELL texts, which are written by a language model and so are no guide to what writers do; and the TAMMI analyses, whose measures of word structure this page does not compute.
+
 ## `norms/` — optional, fetched only when a reader presses “Load word norms”
 
 All four are for **non-commercial use**. The first three may be shared only **unchanged**,

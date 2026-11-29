@@ -1,0 +1,154 @@
+{
+ "link": [
+  [
+   "After the council lifted the rent cap, tenants in the old town began to move far more often.",
+   "This surge in relocation surprised officials who had expected little change.",
+   "Officials who had expected little change were surprised by this surge in relocation.",
+   "Granite forms when magma cools slowly deep below the surface."
+  ],
+  [
+   "The new vaccine cut hospital admissions among people over seventy by half.",
+   "That drop in serious illness among the elderly freed beds for other patients.",
+   "Beds for other patients were freed by that drop in serious illness among the elderly.",
+   "The orchestra tuned for ten minutes before the conductor arrived."
+  ],
+  [
+   "Farmers in the valley switched from wheat to drought-resistant sorghum.",
+   "The hardier crop needs a third of the water that wheat does.",
+   "A third of the water that wheat needs is enough for the hardier crop.",
+   "Medieval scribes copied manuscripts by candlelight."
+  ],
+  [
+   "The bridge was closed after engineers found cracks in two of its steel cables.",
+   "The damaged supports had been corroding for at least a decade.",
+   "Salt and rain had been corroding the damaged supports for at least a decade.",
+   "Honeybees tell each other where flowers are through a dance."
+  ],
+  [
+   "Students who slept less than six hours scored lower on the memory test.",
+   "Poor recall after short nights has been reported in adults as well.",
+   "Adults, too, have been reported to show poor recall after short nights.",
+   "The printing press spread through Europe within fifty years."
+  ],
+  [
+   "The company replaced its call centre with an automated chat system.",
+   "The software now handles most customer questions without human staff.",
+   "Most questions from customers are now handled without human staff by the software.",
+   "Glaciers carve valleys into a U shape as they advance."
+  ],
+  [
+   "Archaeologists dated the charcoal from the lowest layer to forty thousand years ago.",
+   "Such an early age for the burnt wood places people at the site before the last ice age.",
+   "People were at the site before the last ice age, if such an early age for the burnt wood is right.",
+   "A sonnet has fourteen lines and a fixed rhyme scheme."
+  ],
+  [
+   "The city planted ten thousand street trees to cool its hottest districts.",
+   "The added shade lowered summer pavement temperatures by several degrees.",
+   "Summer pavement temperatures fell by several degrees under the added shade.",
+   "Tax law separates income from capital gains."
+  ]
+ ],
+ "nli": [
+  {
+   "claim": "Lifting the rent cap increased how often tenants moved.",
+   "sup": "The council lifted its rent cap in January 2019. In the two years before that, about four in every hundred tenants changed address each year. We followed the same streets afterwards. In the two years after the cap ended, the yearly figure rose to nine in every hundred. Landlords also reported serving more notices to quit.",
+   "con": "The council lifted its rent cap in January 2019. In the two years before that, about four in every hundred tenants changed address each year. We followed the same streets afterwards. In the two years after the cap ended, the yearly figure stayed at four in every hundred. Landlords reported no rise in notices to quit.",
+   "unr": "The council rebuilt the covered market in 2019. Stallholders were moved to a car park while the roof was replaced. Trade fell during the works and recovered within a year. The new roof lets in more light. Most stallholders say that they prefer it."
+  },
+  {
+   "claim": "The vaccine reduced hospital admissions among older adults.",
+   "sup": "The programme began in the northern districts in March. Nurses gave the vaccine to everyone over seventy who agreed. We counted admissions at the three district hospitals. Monthly admissions of people over seventy fell from 120 to 58 after the programme began. Districts with no programme saw no change.",
+   "con": "The programme began in the northern districts in March. Nurses gave the vaccine to everyone over seventy who agreed. We counted admissions at the three district hospitals. Monthly admissions of people over seventy were 120 before the programme and 123 after it. The vaccine made no difference to admissions.",
+   "unr": "The school meals programme began in the northern districts in March. Cooks were hired from the villages. Pupils were given a hot lunch on every school day. Attendance rose in the first term. Teachers asked for the programme to continue."
+  },
+  {
+   "claim": "Sleeping less than six hours lowers scores on a memory test.",
+   "sup": "We recruited 90 students and logged their sleep for a week with wrist monitors. On the eighth day each student learned a list of forty words. They were tested the next morning. Students who had slept under six hours a night recalled eleven words on average, and the others recalled nineteen. The gap held when we allowed for caffeine.",
+   "con": "We recruited 90 students and logged their sleep for a week with wrist monitors. On the eighth day each student learned a list of forty words. They were tested the next morning. Students who had slept under six hours a night recalled just as many words as the others. Short sleep had no effect on recall.",
+   "unr": "We recruited 90 students and logged their travel for a week with phone records. Most walked to campus. A fifth cycled, and a few came by bus. Journeys were longest on Mondays. Rain made little difference to the mode of travel."
+  },
+  {
+   "claim": "Street trees lowered summer temperatures in the city.",
+   "sup": "The city planted ten thousand trees between 2015 and 2018. Sensors were fixed to lamp posts on forty streets. Half of the streets had new trees and half had none. On July afternoons the planted streets were three degrees cooler at pavement level than the bare ones. The difference was largest on the widest roads.",
+   "con": "The city planted ten thousand trees between 2015 and 2018. Sensors were fixed to lamp posts on forty streets. Half of the streets had new trees and half had none. On July afternoons the planted streets were no cooler than the bare ones. The trees were still too small to cast much shade.",
+   "unr": "The city replaced ten thousand street lamps between 2015 and 2018. The new lamps use a third of the electricity. Residents on some streets complained about the colour of the light. The council fitted warmer bulbs there. Complaints then stopped."
+  },
+  {
+   "claim": "The new teaching method improved reading scores.",
+   "sup": "Twelve primary schools took part in the trial. Six taught reading with the new phonics method and six kept their usual lessons. All pupils sat the same test in June. Pupils taught with the new method scored eight points higher than the others. Their teachers also reported more reading at home.",
+   "con": "Twelve primary schools took part in the trial. Six taught reading with the new phonics method and six kept their usual lessons. All pupils sat the same test in June. Pupils taught with the new method scored two points lower than the others. The method did not help them read better.",
+   "unr": "Twelve primary schools took part in the survey. Head teachers were asked about the state of their buildings. Nine reported leaking roofs. Four had closed a classroom in the past year. Repairs were said to be years behind."
+  },
+  {
+   "claim": "The drought-resistant crop needed less water than wheat.",
+   "sup": "Farmers in the valley sowed sorghum on half of each field and wheat on the other half. Both halves were watered from the same canal through metered gates. We read the meters weekly. Over the season the sorghum took 210 millimetres of water and the wheat took 640. Yields per hectare were similar.",
+   "con": "Farmers in the valley sowed sorghum on half of each field and wheat on the other half. Both halves were watered from the same canal through metered gates. We read the meters weekly. Over the season the sorghum took 660 millimetres of water and the wheat took 640. The new crop saved no water at all.",
+   "unr": "Farmers in the valley sold their grain through a new cooperative. The cooperative hired two lorries. Prices paid to farmers rose in the first year. Some farmers still sold to private traders. The cooperative plans to build a store."
+  },
+  {
+   "claim": "Working from home reduced staff turnover at the firm.",
+   "sup": "The firm let half of its call-centre staff work from home from April. Who went home was decided by birthday, odd or even. Managers recorded every resignation for a year. Eight per cent of the home group resigned, against nineteen per cent of the office group. Exit interviews named the commute most often.",
+   "con": "The firm let half of its call-centre staff work from home from April. Who went home was decided by birthday, odd or even. Managers recorded every resignation for a year. Nineteen per cent of the home group resigned, the same share as in the office group. Home working did not keep people in their jobs.",
+   "unr": "The firm moved its call centre to a new building in April. The building has a canteen and a gym. Staff were asked to name the meeting rooms. Most names came from local rivers. The move took a single weekend."
+  },
+  {
+   "claim": "Corrosion caused the bridge cables to crack.",
+   "sup": "The bridge was closed after an inspection in May. Engineers cut samples from two of its steel cables. The samples were examined under a microscope. Rust had eaten through a third of the wires, and the cracks began at the rusted points. No sign of overloading was found.",
+   "con": "The bridge was closed after an inspection in May. Engineers cut samples from two of its steel cables. The samples were examined under a microscope. The wires were free of rust, and the cracks began where lorries had overloaded the deck. Corrosion played no part.",
+   "unr": "The bridge was painted in May. The old paint was stripped with jets of water. Two coats of grey were applied by a crew of twelve. The work took six weeks. Traffic used one lane throughout."
+  }
+ ],
+ "filler": "This section sets out how the study was organised and what the reader will find in the pages that follow. The work was planned over several months with the help of colleagues in two departments, and the plan was revised twice after comments from an advisory group. We describe the setting first, because the setting shaped every later choice. The area is mixed in its housing, its employment and its age structure, and it has been studied before by researchers with different aims from ours. We then describe the people who took part, how they were approached, and what they were told before they agreed. Nobody was paid, and anybody could withdraw at any time without giving a reason. After that we describe the records that were used, who holds them, and the form in which they reached us. Some records were on paper and had to be typed up, and a second person checked a sample of the typing against the originals. We explain how the records were joined to one another, and what was done when a record could not be matched. We also explain the checks that were made on the joined file, and the small number of corrections that followed. The measures are described next, each with its source, its unit and the period that it covers. Where a measure has been used in earlier work we say so, and where we have changed it we say how. A short account of the analysis follows. We kept the analysis simple, because the comparison at the heart of the study is simple, and because a simple analysis is easier for a reader to check. Finally we note the limits of the design. The study was carried out in one place and over a few years, and a different place or a longer period might give a different answer. We return to these limits at the end. With that outline in place, the findings are as follows. ",
+ "note": "Invented texts, written for these trials. Each link case is a first sentence and three second sentences: one that opens on the first sentence's close, one that carries that link after its main verb, and one on another subject. Each entailment case is a claim and three paragraphs: one that supports it, one that contradicts it, one on another subject. The filler is put before a paragraph to push its deciding sentence past the first 512 tokens. The second set of link cases (link_heldout) was written after the first set had been used to choose the margin, and before the rule was run on it.",
+ "link_heldout": [
+  [
+   "The museum moved its Roman coins into a climate-controlled vault.",
+   "The sealed store keeps the metal from tarnishing.",
+   "Tarnishing of the metal is prevented by the sealed store.",
+   "Kangaroos carry their young in a pouch."
+  ],
+  [
+   "Heavy rain flooded the lower fields before the harvest.",
+   "The waterlogged ground ruined most of the potato crop.",
+   "Most of the potato crop was ruined by the waterlogged ground.",
+   "Chess openings are named after players and places."
+  ],
+  [
+   "The airline cut its fares on routes to the islands.",
+   "Cheaper tickets brought a wave of weekend visitors.",
+   "A wave of weekend visitors arrived on the cheaper tickets.",
+   "Copper conducts electricity better than iron."
+  ],
+  [
+   "Researchers taught a group of crows to pull a string for food.",
+   "The birds solved the puzzle faster on each attempt.",
+   "Each attempt at the puzzle went faster for the birds.",
+   "The treaty was signed in a railway carriage."
+  ],
+  [
+   "The hospital introduced a checklist for surgical teams.",
+   "This simple list of steps halved infections after operations.",
+   "Infections after operations halved once teams followed this simple list of steps.",
+   "Volcanic soil is rich in minerals."
+  ],
+  [
+   "The town replaced its diesel buses with electric ones.",
+   "The battery-powered fleet runs almost silently through the centre.",
+   "The centre is now almost silent as the battery-powered fleet runs through it.",
+   "Shakespeare wrote thirty-seven plays."
+  ],
+  [
+   "A long drought emptied the reservoir above the town.",
+   "The shortage of stored water forced the council to ration supplies.",
+   "The council was forced to ration supplies by the shortage of stored water.",
+   "Jazz grew out of ragtime and the blues."
+  ],
+  [
+   "The lab switched from glass slides to digital scans.",
+   "The scanned images can be shared with colleagues in seconds.",
+   "Colleagues can be sent the scanned images in seconds.",
+   "The Nile floods every summer."
+  ]
+ ]
+}

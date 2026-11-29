@@ -51,7 +51,16 @@ def fragment():
               'Bundled and minified; see lib/README.md. */\n' +
               read(os.path.join('vendor', 'confetti.min.js')).strip() + '\n</script>')
     return (head + body + vendor + '\n<script>\n/*ENGINE-START*/' + lists + engine +
-            '/*ENGINE-END*/\nconst VALID=' + valid + ';\nconst APP=' + app_meta() + ';\nconst GSHOTS=' + guide_shots() + ';\n' + ui + '</script>\n')
+            '/*ENGINE-END*/\nconst VALID=' + valid + ';\nconst APP=' + app_meta() + ';\nconst GSHOTS=' + guide_shots() + ';\nconst RANGES=' + ranges() + ';\n' + ui + '</script>\n')
+
+
+def ranges():
+    """Where a count sits in two published tables (tools/make_ranges.py): percentiles only, no text."""
+    p = os.path.join(ROOT, 'data', 'norms', 'ranges.json')
+    if not os.path.exists(p):
+        return 'null'
+    with io.open(p, encoding='utf-8') as f:
+        return json.dumps(json.load(f), ensure_ascii=False, separators=(',', ':'))
 
 
 def guide_shots():

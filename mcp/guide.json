@@ -301,6 +301,11 @@
      "url": "https://doi.org/10.1016/j.jeap.2010.01.001"
     },
     {
+     "citation": "Sword, H. (2016). The writer’s diet: A guide to fit prose. University of Chicago Press.",
+     "doi": null,
+     "url": "https://writersdiet.com/"
+    },
+    {
      "citation": "Barba, L. A. sciwrite [agent skill for reviewing manuscripts, based on K. Sainani’s course Writing in the Sciences]. GitHub. CC BY 4.0.",
      "doi": null,
      "url": "https://github.com/labarba/sciwrite"
@@ -1027,6 +1032,11 @@
      "url": "https://doi.org/10.1016/j.jeap.2010.01.001"
     },
     {
+     "citation": "Sword, H. (2016). The writer’s diet: A guide to fit prose. University of Chicago Press.",
+     "doi": null,
+     "url": "https://writersdiet.com/"
+    },
+    {
      "citation": "Kyle, K., & Crossley, S. A. (2018). Measuring syntactic complexity in L2 writing using fine-grained clausal and phrasal indices. The Modern Language Journal, 102(2), 333–349.",
      "doi": "10.1111/modl.12468",
      "url": "https://doi.org/10.1111/modl.12468"
@@ -1151,6 +1161,11 @@
      "citation": "Sword, H. (2012). Stylish academic writing. Harvard University Press.",
      "doi": "10.4159/harvard.9780674065093",
      "url": "https://doi.org/10.4159/harvard.9780674065093"
+    },
+    {
+     "citation": "Sword, H. (2016). The writer’s diet: A guide to fit prose. University of Chicago Press.",
+     "doi": null,
+     "url": "https://writersdiet.com/"
     },
     {
      "citation": "Wormer, T. (2014–2022). hedges, weasels, fillers and buzzwords [word lists compiled from style guides, blogs and Wikipedia]. GitHub, words organisation. MIT licence. Included in this page.",
@@ -1462,6 +1477,21 @@
      "citation": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA’s statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133.",
      "doi": "10.1080/00031305.2016.1154108",
      "url": "https://doi.org/10.1080/00031305.2016.1154108"
+    },
+    {
+     "citation": "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates.",
+     "doi": null,
+     "url": "https://www.routledge.com/Statistical-Power-Analysisfor-the-Behavioral-Sciences/Cohen/p/book/9780805802832"
+    },
+    {
+     "citation": "Funder, D. C., & Ozer, D. J. (2019). Evaluating effect size in psychological research: Sense and nonsense. Advances in Methods and Practices in Psychological Science, 2(2), 156–168.",
+     "doi": "10.1177/2515245919847202",
+     "url": "https://doi.org/10.1177/2515245919847202"
+    },
+    {
+     "citation": "Haber, N., Smith, E. R., Moscoe, E., et al. (2018). Causal language and strength of inference in academic and media articles shared in social media (CLAIMS): A systematic review. PLoS ONE, 13(5), e0196346.",
+     "doi": "10.1371/journal.pone.0196346",
+     "url": "https://doi.org/10.1371/journal.pone.0196346"
     },
     {
      "citation": "Barba, L. A. sciwrite [agent skill for reviewing manuscripts, based on K. Sainani’s course Writing in the Sciences]. GitHub. CC BY 4.0.",

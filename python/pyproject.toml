@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "topic-emphasis"
+dynamic = ["version"]
+description = "Counts and notes on the structure of prose, as tidy tables: the Topic & Emphasis rule engine for corpus research."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ben Marwick" }]
+keywords = ["writing", "corpus linguistics", "readability", "text analysis", "academic writing", "reproducible research"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# An embedded JavaScript engine, so that Node.js is not needed.
+embedded = ["mini-racer>=0.12"]
+pandas = ["pandas>=1.5"]
+polars = ["polars>=0.20"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://benmarwick.github.io/topic-and-emphasis/"
+Repository = "https://github.com/benmarwick/topic-and-emphasis"
+Documentation = "https://github.com/benmarwick/topic-and-emphasis/blob/main/docs/researchers.md"
+Changelog = "https://github.com/benmarwick/topic-and-emphasis/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/topic_emphasis/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/topic_emphasis"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"

@@ -1,0 +1,59 @@
+---
+title: "A corpus through Topic & Emphasis"
+format: html
+execute:
+  echo: true
+---
+
+This notebook reads a folder of texts, runs the fixed rules of
+[Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) over them, and reports what it finds.
+Render it from the top of the repository with `quarto render docs/examples/analyse_corpus.qmd`.
+The same text always gives the same tables, so the notebook is reproducible as it stands.
+
+```{r}
+#| label: setup
+# remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis")
+library(topicemphasis)
+files <- list.files(here::here("docs/examples/corpus"), pattern = "\\.txt$", full.names = TRUE)
+corpus <- data.frame(
+  doc_id = tools::file_path_sans_ext(basename(files)),
+  text = vapply(files, function(f) paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = "\n"), ""),
+  stringsAsFactors = FALSE
+)
+res <- te_analyse(corpus)
+```
+
+The corpus holds `r nrow(res$documents)` documents, `r nrow(res$sentences)` sentences and
+`r sum(res$documents$n_words)` words. The rules raised `r nrow(res$notes)` notes
+(engine version `r res$engine_version`).
+
+## Documents
+
+```{r}
+#| label: documents
+knitr::kable(res$documents[, c("doc_id", "n_words", "words_per_sentence", "flesch_reading_ease",
+                               "passive_per_1000", "nominalization_per_1000", "notes_total")])
+```
+
+## Notes by lens
+
+```{r}
+#| label: notes
+knitr::kable(as.data.frame(sort(table(lens = res$notes$lens_name), decreasing = TRUE)))
+```
+
+## Words before the main verb
+
+```{r}
+#| label: wait
+#| fig-height: 3
+boxplot(words_before_main_verb ~ doc_id, data = res$sentences, horizontal = TRUE, las = 1,
+        xlab = "Words before the main verb", ylab = "")
+```
+
+## What was analysed
+
+```{r}
+#| label: provenance
+knitr::kable(res$documents[, c("doc_id", "engine_version", "text_sha256")])
+```

@@ -17,7 +17,7 @@ assert.ok(ui.includes("const step=!state.hintAll&&!f.dis&&!f.ok;"), 'the note no
 assert.ok(/const HINTWAIT=20000,HINTTRIES=2;/.test(ui), 'the working values for hints have changed: update the Guide and the changelog');
 
 // the last hint may draw on lists the writer has loaded, and on nothing else
-const hl = grab('function hintLists(f,st)', '\nfunction hintSteps');
+const hl = grab('function hintLists(f,st)', '\n/* ---------- the slot graph (hint 3)');   // the slot graph that follows reads a note's own shorter word, and is checked in wording.test.js
 assert.ok(hl.includes("OPT.plain.st==='ready'") && hl.includes("OPT.shell.st==='ready'") && hl.includes('From the lists you have loaded'), 'the last hint uses a list that is not loaded');
 assert.ok(!/findings|dismissed|\.fix\b/.test(hl), 'the lists change a note');
 

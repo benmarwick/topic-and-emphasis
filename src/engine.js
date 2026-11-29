@@ -94,6 +94,25 @@ const FORMULA={ref:'in terms of|in the context of|in the case of|on the basis of
  stance:'it is possible that|it is likely that|it is important to|it is necessary to|it is clear that|it should be noted|it is difficult to|it is not clear|appears to be|is likely to be|are likely to|can be seen|it may be|we argue that|it is possible to|it can be argued|to the extent that|it has been suggested|there is no evidence'.split('|'),
  org:'on the other hand|as a result of|in addition to the|in this paper we|in the present study|as shown in|as can be seen|in other words|in contrast to|as a consequence|in order to|due to the fact|the purpose of this|the aim of this|in the next section|as discussed above|as noted above|in conclusion|with the exception of|first of all|as opposed to'.split('|')};
 const HEDGE=S('may might could possibly perhaps probably likely apparently seemingly presumably potentially potential arguably somewhat relatively fairly rather roughly appear appears appeared seem seems seemed suggest suggests suggested tend tends tended possible plausible conceivably putative putatively');
+/* A word of the hedge list in a use that hedges nothing: the month of May, “appears in Table 2”, “rather than”, “as soon as possible”. Rules of position only. */
+const MONTHPRE=S('in of by until since from during on before after early late mid last next each every this between and to through'),DEGADJ=S('much many far long large small great little few hard often well good bad big high low strong weak brief slight careful carefully');
+/* “In the first study, …” and “The first study recruited …” count one study among several. “This is the first study to …” claims priority. */
+const SIZEREL='(?:(?:and\\s+)?(?:positive(?:ly)?|negative(?:ly)?|inverse(?:ly)?|significant(?:ly)?|linear(?:ly)?|direct(?:ly)?)\\s+)*(?:correlat\\w+|associat\\w+|relat\\w+|link(?:ed|s)?|effects?|predict\\w+|influenc\\w+|impact\\w*)\\b';
+const SIZEBIG=new RegExp('\\b(strong(?:ly)?|large(?:ly)?|substantial(?:ly)?|considerabl[ey]|powerful(?:ly)?|robust(?:ly)?|marked(?:ly)?|pronounced|dramatic(?:ally)?|huge|massive(?:ly)?|striking(?:ly)?|high(?:ly)?|close(?:ly)?|tight(?:ly)?)\\s+'+SIZEREL,'i'),SIZESMALL=new RegExp('\\b(weak(?:ly)?|small|modest(?:ly)?|slight(?:ly)?|negligibl[ey]|trivial(?:ly)?|minor)\\s+'+SIZEREL,'i');
+const CAUSEV=/\b(?:caus(?:e[ds]?|ing)|le(?:ads?|d) to|results? in|resulted in|due to|because of|produc(?:e[ds]?|ing)|dr(?:ives?|ove)|brings? about|brought about|gives? rise to|gave rise to)\b/i,CAUSEGUARD=/\b(?:may|might|could|whether|if|not|cannot|no evidence|unclear|possibl[ey]|suggests?|suggested|consistent with|rather than|experiment\w*|random\w*|manipulat\w*|assigned)\b|n[’']t\b/i;
+const PTRSTOP=S('out up down off over away back nowhere somewhere everywhere anywhere longer larger smaller higher lower greater better worse earlier later older younger newer further more less most least again once ever never here there now then today yesterday tomorrow ago soon already still yet else enough much many few several other others another same own such one ones')
+      ,PTR1=S('this that these those it they such'),PLIRR=S('people children men women data criteria media phenomena police staff feet teeth mice');
+function plural(l){return PLIRR.has(l)||(/s$/.test(l)&&!/(ss|us|is|ics)$/.test(l));}
+function ordinalFirst(text,a,b){const before=text.slice(0,a).toLowerCase(),after=text.slice(b);
+  if(/\b(?:in|from|of|during|after|by|with|since|following|across|between|unlike|like|than|as in|and|or)\s+(?:the|our|their|his|her|my|a)\s+$/.test(before))return true;
+  if(/(?:^|[,;:(]\s*)(?:the|our)\s+$/.test(before)){const m=/^\s+([a-z’']+)/i.exec(after),w=m?m[1].toLowerCase():'',f=FORMS.get(w);if(BE.has(w)||/^(?:has|had|have|did|does|will|would|also|then)$/.test(w)||(f&&(f.k==='past'||f.k==='pastx'||f.k==='s'))||(!f&&w.length>4&&/ed$/.test(w)))return true;}
+  return /^\s*(?:,|and|or|\()/.test(after)&&/\b(?:second|third|study 2|experiment 2|next|later|follow-up)\b/i.test(text);}
+function notHedge(T,i,first){const l=T[i].l,nw=k=>{let j=i+k;return T[j]&&T[j].w?T[j].l:'';},pw=()=>{let j=i-1;return j>=0&&T[j].w?T[j].l:'';};
+  if(l==='may')return T[i].t==='May'&&(i!==first?(MONTHPRE.has(pw())||/^\d/.test(nw(1))||!T[i+1]||!T[i+1].w):/^\d/.test(nw(1)));
+  if(l==='appear'||l==='appears'||l==='appeared')return /^(in|on|at)$/.test(nw(1));
+  if(l==='rather')return nw(1)==='than';
+  if(l==='possible')return pw()==='as';
+  return false;}
 const HEDGEP=/\bto (some|a certain) extent\b|\bmore or less\b|\bin some cases\b/gi;
 const CHAINP=S('of in for on with by at from between among through during under over within into across against toward towards to');
 const ABBR=S('e.g i.e al fig figs eq eqs ref refs vs cf approx ca dr prof mr mrs ms st viz resp sp spp var no');
@@ -731,7 +750,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
             else if(n1==='because'){if(hasV(i+2,N))J(i,i+2,'. This is because ',false,'at “, because”');}}
           lastC=i;}}}
     if(st.nW>35){const nj=st.joints.length;add({lens:'rhythm',s:st.i,a:null,sev:st.nW>50?3:2,title:st.nW+' words in one sentence',
-      detail:'Research articles average about 25 to 27 words a sentence, and Flesch (1948) rated prose that averages 29 or more as very difficult. At '+st.nW+' words, this sentence offers several candidates for emphasis and only one stress position to put them in.'+(nj?' It has '+nj+(nj===1?' joint':' joints')+', underlined with dots, where a complete statement ends.':''),
+      detail:'Research articles average about 25 to 27 words a sentence, and Flesch (1948) rated prose that averages 29 or more as very difficult. At '+st.nW+' words, this sentence offers several candidates for emphasis and only one stress position to put them in.'+(st.preV==null?'':st.preV>=12?' '+st.preV+' of its words come before the main verb, which is where length is hardest to carry.':st.preV<=6?' Its main verb arrives '+(st.preV===0?'at once':st.preV===1?'after one word':'after '+st.preV+' words')+', so nearly all of the length follows the verb, where a reader can take it a piece at a time (Gibson 1998). That makes it easier to read than its count suggests.':'')+(nj?' It has '+nj+(nj===1?' joint':' joints')+', underlined with dots, where a complete statement ends.':''),
       tip:nj?'Split it at a joint, so that each part ends on something worth stressing. A split below gives you a rough draft to repair.':'Find where one idea ends and the next begins, and end the sentence there. A colon or semicolon also gives you a second stress position.',splits:st.joints});}
     if(st.preV!=null&&st.preV>=12){const lastB=words[st.preV-1];
       add({lens:'rhythm',s:st.i,a:null,sev:2,title:st.preV+' words before the main verb',
@@ -744,6 +763,8 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
       if(pv){const front=[],back=[],at=q=>pv.stress&&q.i>=pv.stress[0]?'close':pv.topic&&q.i<=pv.topic[1]?'opening':'middle';
         st.cw.forEach(c=>{const q=pv.cw.find(x=>near(x.k,c.k));if(q)(c.side==='L'?front:back).push({i:c.i,w:T[c.i].t,from:pv.i,pw:pv.T[q.i].t,at:at(q)});});
         let ptr=false;for(let i=ta;i<=tb;i++)if(T[i].w&&POINT.has(T[i].l))ptr=true;
+        {const l0=T[first].l;if(PTR1.has(l0)){let j=first+1;while(j<N&&!T[j].w)j++;const nx=j<N?T[j]:null,named=!!nx&&l0!=='it'&&l0!=='they'&&!VK[j]&&!BE.has(nx.l)&&!isFunc(nx.l)&&!MODAL.has(nx.l)&&!isAdv(nx.l),pl=l0==='these'||l0==='those'||l0==='they',any=l0==='such';
+          const seen=new Set(),c=(pv.nh||[]).filter(h=>(any||h.pl===pl)&&!seen.has(h.w.toLowerCase())&&seen.add(h.w.toLowerCase()));st.ptr={w:T[first].t,named,noun:named?nx.t:'',pl,c:c.map(h=>h.w),all:(pv.nh||[]).length};}}
         const trans=INTRO.has(T[first].l)||TRANS.test(text);
         if(front.length){K.type='fluid';K.via=front;}
         else if(ptr||trans){K.type='fluid';K.weak=st.shell?'named':ptr?'pointer':'transition';K.via=back;}
@@ -758,7 +779,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
         tip:c.r?'Use “'+c.r+'”.':c.r===''?'Delete it and begin with the point.':'',fix});
       L('clutter').push({a,b,cls:'hl hb-olive',f:id});}});
     /* hedging */
-    const hs=[];T.forEach((t,i)=>{if(t.w&&HEDGE.has(t.l)){hs.push(i);mk('hedge',i,i,'hl hb-olive');}});
+    const hs=[];T.forEach((t,i)=>{if(t.w&&HEDGE.has(t.l)&&!notHedge(T,i,first)){hs.push(i);mk('hedge',i,i,'hl hb-olive');}});
     let hp=0,hx;HEDGEP.lastIndex=0;while((hx=HEDGEP.exec(text))){hp++;L('hedge').push({a:hx.index,b:hx.index+hx[0].length,cls:'hl hb-olive'});}
     st.hedgeN=hs.length+hp;
     const adj=hs.some((h,q)=>q>0&&h-hs[q-1]<=2);
@@ -768,7 +789,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
     /* dense phrases */
     const nounLike=i=>{const tk=T[i];if(!tk.w||!/\p{L}/u.test(tk.t))return false;const l=tk.l;
       if(isFunc(l)||(l.length<3&&!/^[A-Z]{2,}$/.test(tk.t))||isAdv(l)||adjLike(l)||VK[i]||/[^e]ed$/.test(l))return false;const f=FORMS.get(l);return!(f&&(f.k==='pp'||f.k==='pastx'));};
-    for(let i=0;i<N;){if(!nounLike(i)){i++;continue;}let j=i;while(j+1<N&&nounLike(j+1))j++;
+    for(let i=0;i<N;){if(!nounLike(i)){i++;continue;}let j=i;while(j+1<N&&nounLike(j+1))j++;if(j-i+1>(st.nnMax||0))st.nnMax=j-i+1;{let q=j-1;while(q>=0&&!T[q].w)q--;if(!(i===j&&q>=0&&(MODAL.has(T[q].l)||T[q].l==='to'))&&!RG_PP.has(T[j].l)&&!PTRSTOP.has(T[j].l)&&!/(?:ous|ful|less|able|ible|ish)$/.test(T[j].l))(st.nh=st.nh||[]).push({i:j,w:T[j].t,pl:plural(T[j].l)});}
       if(j-i+1>=4){const id=add({lens:'dense',s:st.i,a:T[i].s,b:T[j].e,sev:2,title:'Noun stack',
           detail:(j-i+1)+' nouns in a row: “'+tx(i,j)+'”. The reader has to work out how each one relates to the next.',tip:'Unpack it with a preposition or a verb, so the phrase says what acts on what.'});
         mk('dense',i,j,'hl hb-olive',{f:id});}
@@ -807,6 +828,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
     if(here.size>=4)add({lens:'acr',s:st.i,a:null,sev:2,title:'Acronym-heavy sentence',detail:here.size+' different abbreviations in one sentence: '+[...here].join(', ')+'.',tip:'Spell out the ones your reader meets least often.'});
     /* claim strength */
     CLAIMS.forEach(c=>{c.re.lastIndex=0;let x;while((x=c.re.exec(text))){const a=x.index,b=a+x[0].length,w=x[0].replace(/\s+/g,' ');
+      if(c.cat==='novel'&&/^first (?:report|evidence|demonstration|description|study)$/i.test(w)&&ordinalFirst(text,a,b))continue;
       const key='claims|'+c.cat+'|'+text.slice(0,240)+'|'+w+'|'+a,val=(opts.tags||{})[key],row=EVID[c.cat].find(r=>r[0]===val);let ok=null,why='';
       if(row){ok=row[2];why=row[3];if(ok===null){ok=CITE.test(text);why=ok?'The earlier work is cited in this sentence.':'You rely on earlier work, but this sentence cites none.';}}
       const o={lens:'claims',s:st.i,a,b,sev:2,ok:!!(row&&ok),claim:{key,cat:c.cat,val:val||''},q:CATQ[c.cat],
@@ -837,6 +859,17 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
       if((x=text.match(MARGINAL))){const id=add({lens:'stats',s:st.i,a:x.index,b:x.index+x[0].length,sev:2,title:'“'+x[0]+'”',q:'Did the result pass your threshold, or not?',detail:'This wording describes a result that missed the threshold as if it nearly counted.',tip:'Report the exact p, the effect size and its confidence interval, and let the reader judge the evidence.'});LS.push({a:x.index,b:x.index+x[0].length,cls:'hl hb-violet',f:id});}
       else if(ps.length&&(x=text.match(/\bsignifican(?:t|tly|ce)\b/i))){const neg=NEGSIG.test(text),allNon=ps.every(p=>p.c==='>'||(p.c==='='&&p.v>=0.05)),allSig=ps.every(p=>p.c!=='>'&&(p.c==='<'?p.v<=0.05:p.v<0.05));
         if((!neg&&allNon)||(neg&&allSig&&!/\b(?:but|whereas|while|although)\b/i.test(text))){const id=add({lens:'stats',s:st.i,a:x.index,b:x.index+x[0].length,sev:3,title:(neg?'Called not significant':'Called significant')+' with '+ps[0].s.replace(/\s+/g,' '),q:'Do the words and the number agree?',detail:'The sentence describes the result as '+(neg?'not ':'')+'significant, but the p value it reports is '+(neg?'below':'at or above')+' .05.',tip:'Correct whichever is wrong, or state the threshold you used if it is not .05.'});LS.push({a:x.index,b:x.index+x[0].length,cls:'hl hb-violet',f:id});}}
+      /* the words against the size of the effect in the same sentence (the conventions of Cohen 1988, which are rough: Funder & Ozer 2019) */
+      {const rm=/\br\s*(?:\(\s*\d+\s*\))?\s*=\s*([-−–]?\s*0?\.\d+)/i.exec(text),dm=rm?null:/\b(?:Cohen[’']s\s+)?d\s*=\s*([-−–]?\s*\d*\.\d+)/.exec(text),m0=rm||dm;
+        if(m0){const isR=!!rm,v=Math.abs(parseFloat(m0[1].replace(/[−–]/,'-').replace(/\s/g,''))),lo=isR?.1:.2,med=isR?.3:.5,hi=isR?.5:.8,what=(isR?'r':'d')+' = '+m0[1].replace(/\s/g,''),many=(text.match(isR?/\br\s*(?:\(\s*\d+\s*\))?\s*=/gi:/\bd\s*=/g)||[]).length>1,
+            f1=q=>String(q).replace(/^0/,''),kind=isR?'a correlation':'a standardized difference',scale='By the conventions most often quoted (Cohen 1988), '+kind+' of '+f1(lo)+' is small, '+f1(med)+' medium and '+f1(hi)+' large. ';
+          if(!many&&isFinite(v)){let y;
+            if(v<med&&(y=SIZEBIG.exec(text))&&!/\b(?:not|no|never|less|without|hardly|n[’']t)\s+(?:\w+\s+){0,2}$/i.test(text.slice(0,y.index))){const a=y.index,b=a+y[1].length,id=add({lens:'stats',s:st.i,a,b,sev:2,title:'“'+y[1]+'” beside '+what,q:'Would your reader call an effect of this size '+y[1].toLowerCase().replace(/ly$/,'')+'?',
+              detail:scale+'This one falls '+(v<lo?'below small':'between small and medium')+', and the sentence describes it as “'+y[1]+'”. The conventions are rough and fields differ (Funder & Ozer 2019), so the word may suit your field. The reader will still set it against the number.',tip:'Let the number carry the size, or say what the effect is large beside: other effects in this literature, or what it would change in practice.'});LS.push({a,b,cls:'hl hb-violet',f:id});}
+            else if(v>=hi&&v<=(isR?1:99)&&(y=SIZESMALL.exec(text))){const a=y.index,b=a+y[1].length,id=add({lens:'stats',s:st.i,a,b,sev:2,title:'“'+y[1]+'” beside '+what,q:'Is the effect as small as the word says?',
+              detail:scale+'This one counts as large, and the sentence describes it as “'+y[1]+'”. The conventions are rough and fields differ (Funder & Ozer 2019). If the word is right for your field, say what you are comparing with.',tip:'Check the number against your output. If it is right, let it carry the size, or say what the effect is small beside.'});LS.push({a,b,cls:'hl hb-violet',f:id});}}}
+        let y;if((rm||/\bcorrelat(?:ed|es|e)\s+(?:\w+\s+)?with\b/i.test(text))&&(y=CAUSEV.exec(text))&&!CAUSEGUARD.test(text)){const a=y.index,b=a+y[0].length,id=add({lens:'stats',s:st.i,a,b,sev:2,title:'“'+y[0]+'” beside a correlation',q:'Does the design let you say which produced which?',
+          detail:'The sentence reports a correlation and uses “'+y[0]+'”. A correlation shows that two things move together. It does not show which produced which, or whether something else produced both.',tip:'If the design was an experiment, say so in this sentence and keep the verb. If not, use “was associated with” or “went with”, or name the other explanations you can rule out.'});LS.push({a,b,cls:'hl hb-violet',f:id});}}
       PCT.forEach(([re,ia,ib,ic])=>{re.lastIndex=0;while((x=re.exec(text))){const n=+x[ia].replace(/,/g,''),d=+x[ib].replace(/,/g,''),z=+x[ic],dc=(x[ic].split('.')[1]||'').length;if(!d||n>d)continue;const real=100*n/d,a=x.index,b=a+x[0].length;
           if(Math.abs(real-z)<=0.5*Math.pow(10,-dc)+1e-9){LS.push({a,b,cls:'dot hu-violet'});continue;}
           const id=add({lens:'stats',s:st.i,a,b,sev:2,title:n+' of '+d+' is '+real.toFixed(dc)+'%, not '+x[ic]+'%',q:'Which is right: the count or the percentage?',detail:'The count and the percentage in this sentence do not agree.',tip:'Check both against your data. If the percentage uses a different denominator, say which.'});LS.push({a,b,cls:'hl hb-violet',f:id});}});
@@ -1127,7 +1160,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
     R.over={lp,lh,gp,gh,pp:pairs.length,ph:pairs.filter(c=>c.n).length};
     /* connectives by type */
     const CONN={add:/\b(?:also|moreover|furthermore|in addition|additionally|besides|similarly|likewise|as well as|for example|for instance|in particular|in other words|that is(?=,)|namely)\b/gi,
-      con:/\b(?:but|however|although|though|whereas|nevertheless|nonetheless|in contrast|by contrast|on the other hand|conversely|instead|despite|in spite of|rather than|on the contrary|alternatively|unlike|(?<=^|[,;] )yet)\b/gi,
+      con:/\b(?:but|however(?! (?:much|many|far|long|large|small|great|little|few|hard|often|well|good|bad|big|high|low|strong|weak|brief|slight|carefully?)\b)|although|though|whereas|nevertheless|nonetheless|in contrast|by contrast|on the other hand|conversely|instead|despite|in spite of|rather than|on the contrary|alternatively|unlike|(?<=^|[,;] )yet)\b/gi,
       cau:/\b(?:because|therefore|thus|hence|consequently|as a result|as a consequence|so that|due to|owing to|thereby|accordingly|for this reason|given that|it follows that|(?<=, )so(?! far| much| many|-))\b/gi,
       tem:/\b(?:then|after|before|when|once|until|while|meanwhile|subsequently|previously|afterwards?|later|earlier|finally|eventually|at the same time|at first|first(?=,)|second(?=,)|third(?=,)|next(?=,))\b/gi};
     const cby={add:0,con:0,cau:0,tem:0};let cn=0;
@@ -1457,5 +1490,48 @@ function docx(blocks,comments,meta){meta=meta||{};comments=comments||[];
     {name:'_rels/.rels',data:HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="word/document.xml"/></Relationships>'},
     {name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/comments.xml',data:cm},
     {name:'word/_rels/document.xml.rels',data:HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/styles" Target="styles.xml"/><Relationship Id="rId2" Type="'+R+'/comments" Target="comments.xml"/></Relationships>'}]);}
-return{analyze,parse,stem,isFunc,lemmas,revKind,parseNorms,norms,parsePos,pos,wordTier,isNom,verbBase:w=>{const f=FORMS.get(String(w||'').toLowerCase());return f?f.b:String(w||'').toLowerCase();},syl,sylGuess,docx,crc32,parseWordList,parseFormulas,HYPE,EVID,JOBS,PB,JOBPB,MOVES};
+
+/* ---------- counts made the way a published table makes them ----------
+   A typical range is only fair if the draft is counted the way the reference was. These thirteen counts follow the definitions of pseudobibeR
+   (Brown 2024, MIT; after Biber 1988) as far as fixed rules can without a parser, and were checked against pseudobibeR's own figures for the
+   170 papers of MICUSP whose text is public (tools/validate_ranges.js): r from 0.93 to 1.00, and means within 4%. Rates are in every 1,000 words,
+   punctuation not counted, which is how the reference table turns out to be normalised. The three word lists are pseudobibeR's. */
+const RG_AMP=S('absolutely altogether completely definitely drastically enormously entirely extremely fully greatly highly intensely perfectly strongly thoroughly totally utterly very'),RG_DOWN=S('almost barely hardly merely mildly nearly only partially partly practically scarcely slightly somewhat'),RG_CONJ='alternatively|consequently|conversely|e.g.|furthermore|hence|however|i.e.|instead|likewise|moreover|namely|nevertheless|nonetheless|notwithstanding|otherwise|similarly|therefore|thus|viz.|in comparison|in contrast|in particular|in addition|in conclusion|in consequence|in sum|in summary|for example|for instance|instead of|by contrast|by comparison|in any event|in any case|in other words|as a result|as a consequence|on the contrary|on the other hand|_punct_ else|_punct_ altogether|_punct_ rather'.split('|').map(x=>x.split(' ')),RG_NSTOP=S('apartment apartments attention business businesses capacities capacity cities city comment comments condition conditions document documents edition editions element elements environment environments experiment experiments fiction fictions function functions humanity identities identity mention mentions moment moments motion motions nation nations notion notions pity position positions qualities quality section sections solution solutions station stations tradition traditions universities university witness witnesses');
+const RG_PREP=S('about above across after against along alongside amid among amongst around at before behind below beneath beside besides between beyond by concerning despite during except for from in inside into near of on onto over regarding since through throughout toward towards under underneath unlike until upon via with within without');
+const RG_ADV=S('not never also often always only just still already even ever then now thus therefore however generally usually typically largely mostly primarily partly fully well so very more most less least much further rather quite');
+const RG_FP=S('i me us my we our myself ourselves'),RG_MOD=S('can ca may might could'),RG_THERE=/^(has|have|had|will|would|may|might|can|could|should|must|seems?|seemed|exists?|existed|remains?|remained|appears?)$/;
+/* irregular participles that the rule engine's own verb list does not hold; used for this count only, so no note changes */
+const RG_PP=S('frozen caught eaten forgotten hidden ridden stolen sworn torn worn woven beaten bitten thrown blown flown read shut struck stuck sung sunk swept borne born bred dealt hung hurt lit shot slept sprung swum forbidden forgiven mistaken proven shaken upheld withheld cast hit let quit rid shed gotten dug fled ground wound wrung strung swung slid spun spat bent burnt dreamt learnt leapt knelt smelt spelt spilt spoilt outdone overseen overtaken rewritten redone rebuilt resold retold unbound overthrown foreseen awoken striven sewn sown mown hewn shorn swollen trodden');
+function rgTokens(text){const out=[],re=/e\.g\.|i\.e\.|\p{L}+(?:[’']\p{L}+)?|\d+(?:[.,]\d+)*|[^\s\p{L}0-9]/gu;let m;
+  while((m=re.exec(text))){const t=m[0];
+    if(/^(e\.g\.|i\.e\.)$/i.test(t)){out.push({w:t.toLowerCase()});continue;}
+    if(/^cannot$/i.test(t)){out.push({w:'can',L:1},{w:'not',L:1});continue;}
+    if(/^\p{L}/u.test(t)){const q=t.toLowerCase().replace(/’/g,"'"),k=q.indexOf("'");
+      if(k<0)out.push({w:q,L:1});else if(/n't$/.test(q))out.push({w:q.slice(0,-3)||q},{w:"n't"});else out.push({w:q.slice(0,k)},{w:q.slice(k)});}
+    else if(/^\d/.test(t))out.push({w:t,num:1});
+    else if(!/[-‐‑%&+=<>\/\\*#@^~|$§°]/.test(t)&&!/\p{Extended_Pictographic}|\p{M}/u.test(t))out.push({w:'_punct_',p:1});}
+  return out;}
+function rates(text){const T=rgTokens(String(text||'')),W=T.filter(t=>!t.p),N=W.length,c={nominal:0,passive:0,bemain:0,prep:0,modal:0,down:0,amp:0,conj:0,seem:0,it:0,there:0,fp:0};let len=0,nl=0;
+  const kind=w=>{if(RG_PP.has(w))return'pp';const f=FORMS.get(w);return f?f.k:(w.length>4&&/[^e]ed$/.test(w)?'past':'');};
+  for(let i=0;i<T.length;i++){const t=T[i],w=t.w;
+    for(const q of RG_CONJ){let ok=true;for(let k=0;k<q.length;k++)if(!T[i+k]||T[i+k].w!==q[k]){ok=false;break;}if(ok){c.conj++;break;}}
+    if(t.p||t.num)continue;
+    if(t.L){len+=w.length;nl++;}
+    if(/(tion|tions|ment|ments|ness|nesses|ity|ities)$/.test(w)&&!RG_NSTOP.has(w))c.nominal++;
+    if(BE.has(w)){let j=i+1,k=0;while(T[j]&&!T[j].p&&(RG_ADV.has(T[j].w)||/ly$/.test(T[j].w)||T[j].w==="n't")&&k<3){j++;k++;}
+      const nx=T[j]&&!T[j].p?T[j].w:'',kd=nx?kind(nx):'',pp=kd==='past'||kd==='pp';
+      if(pp&&!BE.has(nx))c.passive++;                                              /* "be" and a participle, states included, as a tagger's auxpass is */
+      if(!(pp||kd==='ing'||(/ing$/.test(nx)&&nx.length>5)||nx==='going'))c.bemain++;}
+    if(RG_PREP.has(w))c.prep++;
+    else if(w==='to'){const nx=T[i+1]&&!T[i+1].p?T[i+1].w:'';if(!(nx&&(VSET.has(nx)||(FORMS.get(nx)||{}).k==='base'||RG_ADV.has(nx)||BE.has(nx)||nx==='have'||nx==='do')))c.prep++;}
+    if(RG_MOD.has(w))c.modal++;if(RG_DOWN.has(w))c.down++;if(RG_AMP.has(w))c.amp++;
+    if(w==='it'||w==='its'||w==='itself')c.it++;if(RG_FP.has(w))c.fp++;
+    if(/^(seem|seems|seeming|seemed|appear|appears|appearing|appeared)$/.test(w))c.seem++;
+    if(w==='there'){const a=T[i+1]&&T[i+1].w,b=T[i+2]&&T[i+2].w;if(BE.has(a)||BE.has(b)||RG_THERE.test(a||''))c.there++;}}
+  const v={};Object.keys(c).forEach(k=>{v[k]=N?1000*c[k]/N:null;});
+  /* moving-average type-token ratio over a window of 100 words (Covington & McFall 2010) */
+  {const WL=W.map(t=>t.w),Wn=100;v.mattr=null;if(N>=Wn){const m=new Map();let types=0,sum=0,k=0;for(let i=0;i<N;i++){const w=WL[i];m.set(w,(m.get(w)||0)+1);if(m.get(w)===1)types++;if(i>=Wn){const o=WL[i-Wn];m.set(o,m.get(o)-1);if(m.get(o)===0)types--;}if(i>=Wn-1){sum+=types/Wn;k++;}}v.mattr=sum/k;}}
+  v.wlen=nl?len/nl:null;
+  return{n:N,counts:c,v};}
+return{rates,analyze,parse,stem,isFunc,lemmas,revKind,parseNorms,norms,parsePos,pos,wordTier,isNom,verbBase:w=>{const f=FORMS.get(String(w||'').toLowerCase());return f?f.b:String(w||'').toLowerCase();},syl,sylGuess,docx,crc32,parseWordList,parseFormulas,HYPE,EVID,JOBS,PB,JOBPB,MOVES};
 })();

@@ -20,7 +20,7 @@ Every mark and note comes from a **fixed rule**. The same text always gets the s
 
 If you use Topic & Emphasis in teaching or research, please cite it:
 
-> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.49.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
+> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.50.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
 
 In text: (Marwick 2026).
 
@@ -29,7 +29,7 @@ In text: (Marwick 2026).
   author  = {Marwick, Ben},
   title   = {Topic \& Emphasis: A revision workbench for research writing},
   year    = {2026},
-  version = {0.49.0},
+  version = {0.50.0},
   url     = {https://github.com/benmarwick/topic-and-emphasis}
 }
 ```
@@ -55,7 +55,7 @@ python3 build.py        # writes index.html
 for t in tests/*.js; do node "$t" || break; done   # optional: the test files
 ```
 
-Requires Python 3. The tests need Node.js 18 or later and no packages. `tests/smoke.js` checks the rule engine and `tests/mcp.test.js` the MCP server; the others each cover one feature (readability figures, citations, the main-verb probe, document blocks, the point of a paragraph, the noun unpacker, Word export, the pictures' data, the phrase bank, pasted lists, the two published lists, move order, the nine reviser's checks, the built-in keyword and style lists, and the part-of-speech lexicon).
+Requires Python 3. The tests need Node.js 18 or later and no packages. `tests/smoke.js` checks the rule engine and `tests/mcp.test.js` the MCP server; the others each cover one feature (readability figures, citations, the main-verb probe, document blocks, the point of a paragraph, the noun unpacker, Word export, the pictures' data, the phrase bank, pasted lists, the two published lists, move order, the nine reviser's checks, the built-in keyword and style lists, the part-of-speech lexicon, the counts set beside other writing, list words read by position, and the researcher tools). The R and Python packages have their own tests, in `r/topicemphasis/tests` and `python/tests`, against the same expected output.
 
 ---
 
@@ -121,8 +121,8 @@ The page has **33 lenses** in eight groups. A lens reads the draft for one thing
 
 | Lens | What it shows | Drawn from |
 |---|---|---|
-| [Overview](https://benmarwick.github.io/topic-and-emphasis/#lens-overview) | Every open note from every lens, and where to start. Above the text: *The draft at a glance*, the *Research profile*, *Four portraits of the draft*, *Your own model* (the paragraph of your draft with the fewest open notes for its length) and *What is already working* | [Gopen & Swan](https://www.americanscientist.org/node/924); Tufte (1983, 2006) |
-| [Load map](https://benmarwick.github.io/topic-and-emphasis/#lens-load-map) | The whole draft by measure, to find the sentences that carry too much. *Where the load falls*: a strip for each measure and a bar for each sentence. *Structure and vocabulary*: every sentence as a dot, by its length against a measure you choose (lexical density, long words, the wait for the verb; with optional data, word age, part-of-speech density, or concreteness against arousal). *Facets by paragraph*, *Paragraph by paragraph*, and the *Abstraction heatmap* (optional data). *In the text*: fingerprints beside each sentence, and a typographic view that sets the words themselves by a measure. Raises no notes | Tufte (1983, 2006); [Graesser et al. 2011](https://doi.org/10.3102/0013189X11413260); [Oelke et al. (2012)](https://doi.org/10.1109/TVCG.2011.266); [Keim & Oelke (2007)](https://doi.org/10.1109/VAST.2007.4389004); Brath (2020); [Brath & Banissi (2016)](https://doi.org/10.1016/j.sheji.2016.05.003) |
+| [Overview](https://benmarwick.github.io/topic-and-emphasis/#lens-overview) | Every open note from every lens, and where to start. Above the text: *The draft at a glance*, the *Research profile*, *Four portraits of the draft*, *Your own model* (the paragraph of your draft with the fewest open notes for its length), *What is already working*, and *Beside other writing*: fourteen counts of the draft, each a dot on a line drawn from 828 student papers that earned an A, by level or by discipline, with words in a sentence and reading ease beside journal abstracts and the limits of Simplified Technical English as upright marks. A line is what those writers did, and is not a target | [Gopen & Swan](https://www.americanscientist.org/node/924); Tufte (1983, 2006); MICUSP (2009); [Biber (1988)](https://doi.org/10.1017/CBO9780511621024); [Brown & Reinhart](https://github.com/browndw/pseudobibeR); Sword (2016), *The Writer’s Diet*; [ASD-STE100](https://www.asd-ste100.org/) |
+| [Load map](https://benmarwick.github.io/topic-and-emphasis/#lens-load-map) | The whole draft by measure, to find the sentences that carry too much. *Where the load falls*: a strip for each measure and a bar for each sentence. *Structure and vocabulary*: every sentence as a dot, by its length against a measure you choose (lexical density, long words, the wait for the verb; with optional data, word age, part-of-speech density, or concreteness against arousal). *Where the length sits*: every sentence as a line set on its main verb, with the words a reader must hold before the verb to the left and the rest to the right, so that a long sentence that is easy to follow can be told from one that is not. *Facets by paragraph*, *Paragraph by paragraph*, and the *Abstraction heatmap* (optional data). *In the text*: fingerprints beside each sentence, and a typographic view that sets the words themselves by a measure. Raises no notes | Tufte (1983, 2006); [Graesser et al. 2011](https://doi.org/10.3102/0013189X11413260); [Oelke et al. (2012)](https://doi.org/10.1109/TVCG.2011.266); [Keim & Oelke (2007)](https://doi.org/10.1109/VAST.2007.4389004); Brath (2020); [Brath & Banissi (2016)](https://doi.org/10.1016/j.sheji.2016.05.003) |
 | [Guide](https://benmarwick.github.io/topic-and-emphasis/#guide) | Every lens on one searchable page: what it reads, what its marks mean, what the research says and where its limits are. Also a page for instructors, a list of where the pictures are, and where to find wording | — |
 
 ### Gopen & Swan's principles
@@ -132,7 +132,7 @@ The page has **33 lenses** in eight groups. A lens reads the draft for one thing
 | [Subject → verb](https://benmarwick.github.io/topic-and-emphasis/#lens-subject-verb) | Words that stand between a subject and its verb | Words before the main verb, sentence by sentence · *Trunk view*: subject and verb marked, openers and asides set lighter · parts of speech, and a second reading of the main verb by another parser (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principle 1; [Gibson (1998)](https://doi.org/10.1016/S0010-0277%2898%2900034-1); [Gu et al. (2024)](https://arxiv.org/abs/2401.10873) |
 | [Topic position](https://benmarwick.github.io/topic-and-emphasis/#lens-topic-position) | What opens each sentence, and whether it names the topic | *How your sentences open*: the openings lined up, the most used first · *Whose story the draft tells*: every grammatical subject, by kind | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 3, 4; [Williams (1990)](https://catalog.hathitrust.org/Record/002224980); [Brath & Banissi (2016)](https://doi.org/10.1016/j.sheji.2016.05.003); Brath (2020) |
 | [Stress position](https://benmarwick.github.io/topic-and-emphasis/#lens-stress-position) | What closes each sentence, where readers place the emphasis | — | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 2, 7 |
-| [Old → new](https://benmarwick.github.io/topic-and-emphasis/#lens-old-new) | Whether each sentence starts from what the reader already holds | The share of content words already used, and sentences that point back with “this” and a noun · *Link ladder*: each sentence as a line, joined where it repeats a word of the sentence before · nouns that point back (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 4, 6; [Haviland & Clark (1974)](https://doi.org/10.1016/S0022-5371%2874%2980003-4); Tufte (1983) |
+| [Old → new](https://benmarwick.github.io/topic-and-emphasis/#lens-old-new) | Whether each sentence starts from what the reader already holds | The share of content words already used, and sentences that point back with “this” and a noun · *Link ladder*: each sentence as a line, joined where it repeats a word of the sentence before · *Pointer ledger*: each sentence that opens with “this”, “it” or “they”, and the nouns in the sentence before that it could stand for · nouns that point back (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 4, 6; [Haviland & Clark (1974)](https://doi.org/10.1016/S0022-5371%2874%2980003-4); Tufte (1983) |
 | [Action in verbs](https://benmarwick.github.io/topic-and-emphasis/#lens-action-in-verbs) | Actions hidden in nouns while the verb says little; the sentences that rest on "be", "have" or a light verb, listed | Nouns made from verbs in every 100 words · *What your sentences do*: every main verb, by kind · verbs hidden in phrases (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principle 5; [Biber & Gray (2010)](https://doi.org/10.1016/j.jeap.2010.01.001); [Hohmann et al. (2025)](https://doi.org/10.1007/s11192-025-05353-8) |
 
 ### Is the argument clear?
@@ -144,7 +144,7 @@ The page has **33 lenses** in eight groups. A lens reads the draft for one thing
 | [Section context](https://benmarwick.github.io/topic-and-emphasis/#lens-section-context) | The section each paragraph falls in, read from your headings. Counts by section, and a line on the notes whose advice depends on the section. Raises no notes | The sections found · what each section is doing · the notes that carry a line about their section · whether the literature review joins its sources or lists them | [Swales (1990)](https://search.worldcat.org/title/23079178); [Millar et al. (2013)](https://doi.org/10.1093/applin/ams059); Leong (2014) |
 | [Claim tracer](https://benmarwick.github.io/topic-and-emphasis/#lens-claim-tracer) | Where the words of your central claim and your title appear | *Argument board* · *Toulmin layout*, drawn from the sentences you put in its six parts · the terms of the claim and how often the draft uses them · the sentences the draft is built around | [Toulmin (2003)](https://doi.org/10.1017/CBO9780511840005); [Mihalcea & Tarau (2004)](https://aclanthology.org/W04-3252/); [Reed & Rowe 2005](https://doi.org/10.1007/s10503-005-4416-9) |
 | [Claim strength](https://benmarwick.github.io/topic-and-emphasis/#lens-claim-strength) | Causal, certain and absolute wording, against the evidence you name | *Wording against evidence* · promotional adjectives in eight groups · charged words, by ratings of valence and arousal (optional data) | [Toulmin (2003)](https://doi.org/10.1017/CBO9780511840005); [Haber et al. (2018)](https://doi.org/10.1371/journal.pone.0196346); [Millar, Batalo & Budgell 2022](https://doi.org/10.1001/jamanetworkopen.2022.28676); [Warriner et al. 2013](https://doi.org/10.3758/s13428-012-0314-x) |
-| [Hedging](https://benmarwick.github.io/topic-and-emphasis/#lens-hedging) | Hedges, and several in a row | *Hedges against boosters*, by section, paragraph or run of sentences · boosters and reader engagement · a second, wider list of hedges · metadiscourse by kind (optional data) | [Hyland (1996)](http://hdl.handle.net/10722/130132); [Hyland 2005](https://doi.org/10.1177/1461445605050365) |
+| [Hedging](https://benmarwick.github.io/topic-and-emphasis/#lens-hedging) | Hedges, and several in a row. A list word in a use that hedges nothing is passed over: the month of May, “appears in Table 2”, “rather than” | *Hedges against boosters*, by section, paragraph or run of sentences · boosters and reader engagement · a second, wider list of hedges · metadiscourse by kind (optional data), with the uses that guide the reader counted apart from the uses that are content (“First, we …” against “the first study”) · four counts beside other writing | [Hyland (1996)](http://hdl.handle.net/10722/130132); [Hyland 2005](https://doi.org/10.1177/1461445605050365) |
 
 ### Does it flow?
 
@@ -178,7 +178,7 @@ The page has **33 lenses** in eight groups. A lens reads the draft for one thing
 
 | Lens | What it reads | Counts and pictures above the text | Drawn from |
 |---|---|---|---|
-| [Statistics reporting](https://benmarwick.github.io/topic-and-emphasis/#lens-statistics-reporting) | Reported test results, rechecked by arithmetic; a count of the figures in each sentence | GRIM: a question on any mean that cannot come from whole-number scores for its sample size · *Where the numbers are* | [Nuijten et al. (2016)](https://doi.org/10.3758/s13428-015-0664-2); [Appelbaum et al. (2018)](https://doi.org/10.1037/amp0000191); [Hohmann et al. (2025)](https://doi.org/10.1007/s11192-025-05353-8); [Brown & Heathers 2017](https://doi.org/10.1177/1948550616673876) |
+| [Statistics reporting](https://benmarwick.github.io/topic-and-emphasis/#lens-statistics-reporting) | Reported test results, rechecked by arithmetic; wording set against the size of the effect in the same sentence (“strongly related” beside r = .21); a causal verb beside a correlation; a count of the figures in each sentence | GRIM: a question on any mean that cannot come from whole-number scores for its sample size · *Where the numbers are* | [Nuijten et al. (2016)](https://doi.org/10.3758/s13428-015-0664-2); [Appelbaum et al. (2018)](https://doi.org/10.1037/amp0000191); [Hohmann et al. (2025)](https://doi.org/10.1007/s11192-025-05353-8); [Brown & Heathers 2017](https://doi.org/10.1177/1948550616673876); Cohen (1988); [Funder & Ozer (2019)](https://doi.org/10.1177/2515245919847202) |
 | [Mechanical checks](https://benmarwick.github.io/topic-and-emphasis/#lens-mechanical-checks) | Figure and table order, missing citations, tense | Tense kept from one sentence to the next · *Where each source is cited* · the reference list against the citations in the text | [McNamara et al. (2014)](https://doi.org/10.1017/CBO9780511894664) |
 | [Typing slips](https://benmarwick.github.io/topic-and-emphasis/#lens-typing-slips) | Doubled words, stray spaces, "a" for "an", look-alike words | A second check of grammar and spelling by Harper (optional) | [Crossley, Bradfield & Bustamante (2019)](https://doi.org/10.17239/jowr-2019.11.02.01) |
 | [Source overlap](https://benmarwick.github.io/topic-and-emphasis/#lens-source-overlap) | Runs of words shared with a source you paste | *Overlap with a source* | [Crossley, Kyle, Davenport & McNamara (2016)](https://asu.elsevierpure.com/en/publications/automatic-assessment-of-constructed-response-data-in-a-chemistry-) |
@@ -256,7 +256,7 @@ An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co
 | Tutorial | A tour of the page, then four notes on the built-in example cleared one at a time, each step with a *Show me* button. A link ending in `#tutorial` starts it |
 | Open a file | Word (.docx), Markdown, Quarto, R Markdown, LaTeX or plain text, opened or dragged onto the page and unpacked in the browser. Code, equations, block quotations, settings blocks and the reference list are set aside, greyed and labelled, and no lens reads them |
 | Workbench | Rewrite a sentence in place; marks from every open note show inside the box |
-| Hints | A note gives its advice only when asked, in up to three hints: where to look, what kind of change, and one way to do it. The last hint can draw on a list you have loaded. “Show all the advice at once” restores the full notes |
+| Hints | A note gives its advice only when asked, in up to three hints: where to look, what kind of change, and one way to do it. The last hint can draw on a list you have loaded, and for three kinds of note it draws a *slot graph*: your own words on either side, and between them the words that could fill one place (nouns for a bare “this”, shorter words for a stock phrase, connectives of the same kind), after the WordGraph of [Riehmann et al. (2011)](https://doi.org/10.1109/PACIFICVIS.2011.5742381). The page shows candidates and writes nothing. “Show all the advice at once” restores the full notes |
 | What is already working | Where a sentence keeps its verb beside its subject, opens on a known word or closes on something new, the page says so: in the workbench, in the text and on the Overview |
 | Previews | See which notes a suggested change would clear, and any it would bring in, before accepting it |
 | Rearrange | Drag the labelled parts of a sentence into a new order; a table shows what the move did to the opening, the subject-to-verb distance and the close |
@@ -273,7 +273,32 @@ An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co
 | Reading comfort | Text size, spacing and colour settings, and “Still pictures”, which stops the pictures drawing themselves in |
 | For instructors | [A one-page section of the Guide](https://benmarwick.github.io/topic-and-emphasis/#guide-teach) on using the page in a class, with the links that open a set step, a lens, a card or the [Guide](https://benmarwick.github.io/topic-and-emphasis/#guide) itself |
 
-Each citation above links to its DOI or to the full text where one could be confirmed. Books, and articles whose DOI could not be confirmed, are named without a link. All 196 sources are listed at the foot of the application, 85 of them with a DOI and 78 more with a link to the full text or the publisher's page.
+Each citation above links to its DOI or to the full text where one could be confirmed. Books, and articles whose DOI could not be confirmed, are named without a link. All 205 sources are listed at the foot of the application, 88 of them with a DOI and 84 more with a link to the full text or the publisher's page.
+
+---
+
+## 🔬 For researchers: command line, R and Python
+
+The same fixed rules run over any number of texts, with no browser and no network, and give back three tidy tables: one row for each document, one for each sentence, one for each note. The same text always gives the same rows in all three languages, and each document row carries the engine version and a SHA-256 of its text.
+
+```sh
+node cli/topic-emphasis.js analyse essays/ --out results/      # documents.csv, sentences.csv, notes.csv, datapackage.json
+```
+
+```r
+remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis")
+res <- topicemphasis::te_analyse(c(a = "The data were collected in 2019. This shows a decline."))
+res$documents; res$sentences; res$notes
+```
+
+```python
+# pip install "topic-emphasis[embedded] @ git+https://github.com/benmarwick/topic-and-emphasis#subdirectory=python"
+import topic_emphasis as te
+res = te.analyse({"a": "The data were collected in 2019. This shows a decline."})
+res.to_pandas()["notes"]
+```
+
+Inputs are files, folders, CSV, JSON Lines or standard input, and in R and Python a vector or a data frame with `doc_id` and `text` (the rOpenSci Text Interchange Formats). Outputs are CSV or JSON Lines with a Frictionless `datapackage.json`, and the notes as SARIF 2.1.0. `--no-text` leaves the words of the corpus out. The guide, with every column explained, runnable examples and the limits of the counts, is in [docs/researchers.md](docs/researchers.md). The optional AI layers are not part of these tools.
 
 ---
 

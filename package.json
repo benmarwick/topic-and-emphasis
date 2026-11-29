@@ -1,0 +1,19 @@
+{
+  "name": "topic-and-emphasis",
+  "version": "0.50.0",
+  "description": "Counts and notes on the structure of prose, as tidy tables: the Topic & Emphasis rule engine on the command line.",
+  "license": "MIT",
+  "author": "Ben Marwick",
+  "homepage": "https://benmarwick.github.io/topic-and-emphasis/",
+  "repository": { "type": "git", "url": "git+https://github.com/benmarwick/topic-and-emphasis.git" },
+  "bugs": { "url": "https://github.com/benmarwick/topic-and-emphasis/issues" },
+  "keywords": ["writing", "corpus-linguistics", "readability", "text-analysis", "academic-writing", "reproducible-research", "sarif"],
+  "main": "api/topic-emphasis.bundle.js",
+  "bin": { "topic-emphasis": "cli/topic-emphasis.js" },
+  "files": ["api/topic-emphasis.bundle.js", "cli/", "LICENSE", "README.md", "CITATION.cff"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "python3 tools/build_api.py",
+    "test": "node tests/api.test.js"
+  }
+}
