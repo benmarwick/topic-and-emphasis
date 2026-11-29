@@ -39,6 +39,15 @@ for (const t of ['documents', 'sentences', 'notes']) { const cols = TE.columns(t
   assert.deepStrictEqual(JSON.parse(vm.runInContext('JSON.stringify(TopicEmphasis.batch(' + JSON.stringify(DOCS) + '))', ctx)), WANT);
   assert.ok(!/\brequire\(|\bprocess\.|\bwindow\.|\blocalStorage\b|\bfetch\(|\bDate\b|Math\.random/.test(read('api/core.js').replace(/\/\*[\s\S]*?\*\//g, '')), 'api/core.js reaches outside the language, or reads the clock'); }
 
+// 4b R's V8 has no Unicode property tables, so the bundle writes \p{L} and its like out as ranges. The result must be what the page's own engine gives.
+{ assert.ok(!/\\[pP]\{/.test(read('api/topic-emphasis.bundle.js')), 'a Unicode property escape is left in the bundle');
+  const U = JSON.parse(read('api/unicode-ranges.json')); assert.deepStrictEqual(Object.keys(U.ranges).sort(), ['Extended_Pictographic', 'L', 'Lu', 'M', 'N']);
+  const one = f => JSON.stringify(read('src/' + f).split(/\s+/).join(' ')), raw = f => JSON.stringify(read('src/' + f).trim());
+  const lists = 'const NGSL_RAW=' + one('ngsl.txt') + ';const NAWL_RAW=' + one('nawl.txt') + ';const DALE_RAW=' + one('dalechall.txt') + ';const EXCESS_RAW=' + one('excess.txt') + ';const SYL_RAW=' + raw('syllables.txt') + ';const JARGON_RAW=' + one('jargon.txt') + ';const AKL_RAW=' + raw('akl.txt') + ';const WLISTS_RAW=' + raw('wordlists.txt') + ';';
+  const E = new Function(lists + read('src/engine.js') + ';return E;')(), native = require(path.join(ROOT, 'api', 'core.js'))(E, { version: TE.version, lenses: TE.lenses, noteLenses: TE.columns('documents').filter(c => /^notes_(?!total)/.test(c)).map(c => c.slice(6)) });
+  const hard = [{ doc_id: 'u', text: 'Müller (2021) and Ångström’s naïve café model — Ωmega, Привет мир, 日本語のテキスト, and e\u0301tude with a combining mark. It’s 90 % right 🌍🚀. Señor Peña’s Zoë said “no”. The Łódź data [@müller2021; @李2020] were re-used.' }, { doc_id: 'r', text: read('CHANGELOG.md').slice(0, 12000) }];
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(TE.batch(DOCS.concat(hard)))), JSON.parse(JSON.stringify(native.batch(DOCS.concat(hard)))), 'the bundle and the page’s engine disagree'); }
+
 // 5 the command-line tool
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'te-'));
 try {

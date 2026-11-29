@@ -77,9 +77,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install the package with the embedded engine
-        run: |
-          uv venv
-          uv pip install "./python[embedded,test]" pandas
+        # setup-uv has already made and activated .venv for the Python version asked for
+        run: uv pip install "./python[embedded,test]" pandas
       - name: Tests, on the embedded engine and on Node.js
         run: |
           .venv/bin/python -c "import topic_emphasis as te; print('engines:', te.backends())"

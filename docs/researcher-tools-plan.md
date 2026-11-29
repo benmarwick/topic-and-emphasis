@@ -29,6 +29,7 @@ Not goals: the optional AI layers (meaning model, entailment model), the picture
 | What makes a run checkable? | `engine_version` and `text_sha256` in every document row; no dates, no random numbers. SHA-256 is computed inside the bundle. | The hash is then the same in all three languages, with no extra dependency. |
 | What about texts that cannot be shared? | `--no-text` and `include_text = FALSE` drop every word of the corpus from the output. | Student writing is often under ethics restrictions. |
 | How is it distributed? | From the GitHub repository: `git clone` for the command line, `remotes::install_github(subdir=)` for R, `pip install git+...#subdirectory=python` for Python. | No registry accounts are needed to start, and a tag pins a version. Publishing to npm, CRAN or PyPI can follow without changing the code. |
+| What if an embedded engine lacks something? | The first run in continuous integration showed that the V8 inside R has no Unicode property tables, so `\p{L}` is a syntax error there. The build now writes those classes out as code point ranges from a file kept in the repository (`api/unicode-ranges.json`). | The bundle then needs only the core of the language. On 5,905 sentences the bundle and the page's own engine gave the same output. |
 | How are versions kept in step? | `CITATION.cff` is the source. The build stamps `package.json`, `DESCRIPTION` and `_version.py`. | One number to change at a release. |
 
 ## Testing, efficiently

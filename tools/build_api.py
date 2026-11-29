@@ -15,6 +15,46 @@ COPIES = [('r', 'topicemphasis', 'inst', 'js'), ('python', 'src', 'topic_emphasi
 GOLDEN = [('r', 'topicemphasis', 'tests', 'testthat', 'golden'), ('python', 'tests', 'golden')]
 
 
+def expand_properties(js):
+    """Write \\p{L}, \\p{N}, \\p{Lu}, \\p{M} and \\p{Extended_Pictographic} out as code point ranges.
+
+    The V8 engine inside R's V8 package is built without the Unicode property tables, and refuses such a pattern.
+    The ranges are in api/unicode-ranges.json, so the bundle does not depend on the Unicode version of whatever builds it.
+    A pattern inside a string (new RegExp("...")) has its backslashes doubled, and keeps them doubled.
+    Inside a character class the ranges go in bare; elsewhere they get brackets of their own.
+    """
+    R = json.loads(read('api', 'unicode-ranges.json'))['ranges']
+
+    def ranges(prop, bs):
+        cp = lambda c: bs + ('u%04X' % c if c <= 0xFFFF else 'u{%X}' % c)
+        return ''.join(cp(a) if a == b else cp(a) + '-' + cp(b) for a, b in R[prop])
+
+    def in_class(i):
+        # the nearest unescaped bracket before i, on the same line: "[" means we are inside a class
+        j, start = i - 1, js.rfind('\n', 0, i)
+        while j > start:
+            c = js[j]
+            if c in '[]':
+                k, n = j - 1, 0
+                while k >= 0 and js[k] == '\\':
+                    n += 1; k -= 1
+                if n % 2 == 0 or (n % 4 == 0):      # not escaped (a doubled backslash in a string is one in the pattern)
+                    return c == '['
+                if n % 4 == 2:                       # "\\[" in a string: an escaped bracket in the pattern
+                    j = k; continue
+            j -= 1
+        return False
+
+    out, last = [], 0
+    for m in re.finditer(r'(\\\\|\\)p\{(L|Lu|N|M|Extended_Pictographic)\}', js):
+        bs = m.group(1); body = ranges(m.group(2), bs)
+        out.append(js[last:m.start()]); out.append(body if in_class(m.start()) else '[' + body + ']'); last = m.end()
+    out.append(js[last:])
+    res = ''.join(out)
+    assert not re.search(r'\\[pP]\{', res), 'a Unicode property escape is left in the bundle'
+    return res
+
+
 def bundle():
     one = lambda f: json.dumps(' '.join(read('src', f).split()), ensure_ascii=False)
     raw = lambda f: json.dumps(read('src', f).strip(), ensure_ascii=False)
@@ -27,7 +67,7 @@ def bundle():
     head = ('/*! Topic & Emphasis %s: the rule engine and the tables for researchers, in one file. MIT licence, (c) 2026 Ben Marwick.\n'
             '   Built by tools/build_api.py from src/engine.js and api/core.js. Do not edit; edit those and rebuild.\n'
             '   The word lists keep their own licences: see data/README.md in https://github.com/benmarwick/topic-and-emphasis */\n' % version)
-    return (head + 'var TopicEmphasis=(function(){\n' + lists + '\n' + read('src', 'engine.js') + '\n' + read('api', 'core.js').replace(
+    return (head + 'var TopicEmphasis=(function(){\n' + lists + '\n' + expand_properties(read('src', 'engine.js')) + '\n' + read('api', 'core.js').replace(
         "if (typeof module !== 'undefined' && module.exports) module.exports = makeCore;", '') +
         '\nreturn makeCore(E,' + json.dumps(meta, ensure_ascii=False, separators=(',', ':')) + ');\n})();\n'
         "if(typeof module!=='undefined'&&module.exports)module.exports=TopicEmphasis;\n")
