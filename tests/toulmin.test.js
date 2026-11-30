@@ -240,4 +240,62 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.ok(readyHtml.includes('data-tlphuse="wt"'), 'each reason frame should have a Put in warrant button');
 }
 
-console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, and tutor text record passed.');
+// 14. Guidance for the two common problems, a draft with no objection and an objection with no answer. It goes by what the writer placed and typed,
+//     so it is no cue, and none of it is in the cue code that trial 12 tested.
+{
+  const cueBlk = ui.slice(ui.indexOf('/*TOULMIN-START*/'), ui.indexOf('/*TOULMIN-END*/'));
+  assert.ok(!/toulFrames|toulAnsOpts|toulConCand|argObjObs|TLFR/.test(cueBlk), 'the guidance must stay outside the cue code');
+  const fnBlk = ui.slice(ui.indexOf('function toulReasonFrames(){'), ui.indexOf('const toulS='));
+  const tplBlk = ui.slice(ui.indexOf('function phrTpl('), ui.indexOf('function phrList('));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const tipA = s => ' data-tip="' + esc(s) + '"', cutT = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+  const PHR = {st: 'off', D: null, T: null, err: ''}, state = {tlPhrOpen: true}, store = {get: () => ''};
+  const G = new Function('PHR', 'state', 'store', 'UEURL', 'UEFAP', 'tipA', 'esc', 'phrLoad', 'cutT', tplBlk + '\n' + fnBlk + '\nreturn {toulFrames,toulAnsOpts,toulConCand,TLFR,UEVAL};')(PHR, state, store, 'https://www.uefap.org/', {}, tipA, esc, () => {}, cutT);
+  const tipped = h => (h.match(/<(?:button|a|summary)\b[^>]*>/g) || []).every(t => / data-tip="[^"]+"/.test(t));
+
+  // sentence frames for the Rebuttal box, as the Warrant box has
+  const off = G.toulFrames('r');
+  assert.ok(off.includes('Sentence frames for admitting a limitation:') && off.includes('data-tlphr="r"') && !off.includes('ph-row'), 'before loading, the rebuttal helper offers the load button and no frames');
+  assert.ok(off.includes('href="https://www.uefap.org/writing-functions-12-evaluating/"') && off.includes('UEFAP: Evaluating other points of view'), 'the rebuttal helper links to UEFAP’s page that has wording for another reader’s view');
+  PHR.D = JSON.parse(read('data/phrases/academic-phrases.json')); PHR.st = 'ready';
+  const title = n => PHR.D.cats.find(c => c.n === n).title;
+  assert.deepStrictEqual([41, 48, 43].map(title), ['Admitting limitations', 'Highlighting limitations (Conclusions section)', 'Minimizing undesired or unexpected results'], 'the phrase bank no longer has these three categories under these numbers');
+  const r = G.toulFrames('r');
+  assert.ok(r.includes('Sentence frames for admitting a limitation (22)') && (r.match(/data-tlphuse="rt"/g) || []).length === 22, 'the 22 frames of categories 41 and 48, each with a Put in rebuttal button');
+  assert.ok(r.includes('For an objection in another reader’s voice:') && r.includes('writing-functions-12-evaluating'), 'the link for another reader’s voice stays once the frames are shown');
+  const a = G.toulFrames('a');
+  assert.ok(a.includes('Sentence frames for conceding a point and answering it (14)') && (a.match(/data-tlphcopy="1"/g) || []).length === 14, 'the 14 frames of category 43, each with a Copy button');
+  assert.ok(!a.includes('data-tlphuse') && !a.includes('uefap'), 'a frame for the answer is copied and not placed, because the answer is a sentence of the draft');
+  assert.ok(tipped(off) && tipped(r) && tipped(a), 'every control of the frame lists has a tooltip');
+  // each list keeps its own open state: the warrant list being open does not open these two
+  assert.ok(!/<details class="tl-phr" data-tlphk="[ra]" open/.test(r + a), 'a list opens only when the writer opens it');
+  state.tlPhrOpenR = true; assert.ok(/data-tlphk="r" open/.test(G.toulFrames('r')) && !/data-tlphk="a" open/.test(G.toulFrames('a')));
+  assert.ok(ui.includes("toulFrames('r')") && ui.includes("toulFrames('a')") && ui.includes("c('[data-tlphcopy]')") && ui.includes("[e.target.dataset.tlphk]||'tlPhrOpen'"), 'the frame lists are wired into the Rebuttal box, the click handler and the toggle listener');
+
+  // the answer picker: the sentence after the rebuttal first, then every sentence
+  const o3 = G.toulAnsOpts(A.sents, 3), groups = o3.split('<optgroup ');
+  assert.ok(o3.startsWith('<option value="">Where does the draft answer it?…</option><optgroup label="The sentence after the rebuttal"><option value="4">5. '), 'the sentence after the rebuttal is the first one offered: ' + o3.slice(0, 160));
+  assert.strictEqual(groups.length, 3); assert.strictEqual((groups[1].match(/<option /g) || []).length, 1); assert.ok(groups[2].startsWith('label="Every sentence">') && (groups[2].match(/<option /g) || []).length === A.sents.length);
+  assert.ok(!o3.includes('value="3"></optgroup>') && groups[1].indexOf('value="3"') < 0, 'the rebuttal’s own sentence is not offered first');
+  for (const ri of [null, A.sents.length - 1]) { const o = G.toulAnsOpts(A.sents, ri); assert.ok(!o.includes('<optgroup') && (o.match(/<option /g) || []).length === A.sents.length + 1, 'with no sentence after it, or a rebuttal in the writer’s words, the list is the plain one'); }
+  assert.ok(ui.includes('toulAnsOpts(S,ri)'), 'the answer picker uses the ordered list');
+
+  // the empty Rebuttal box points at a paragraph the writer placed on the Argument board as answering an objection
+  const B = E.analyze('Rent caps keep tenants in place. Forced moves doubled after the cap was lifted.\n\nCritics reply that caps shrink supply. Permits stayed level in capped districts. The objection does not fit these records.', {}), bs = B.sents;
+  const paras = B.paras.filter(p => p.ord != null && p.sents.length); assert.strictEqual(paras.length, 2);
+  const c1 = G.toulConCand(B.paras, {[paras[1].ord]: 'con'}, bs, new Set());
+  assert.deepStrictEqual(c1.map(x => [x.ord, x.sents.map(s2 => s2.i)]), [[paras[1].ord, paras[1].sents]], 'the sentences of the paragraph placed as answering an objection');
+  assert.deepStrictEqual(G.toulConCand(B.paras, {[paras[1].ord]: 'con'}, bs, new Set([bs[paras[1].sents[0]].text.trim()]))[0].sents.map(s2 => s2.i), paras[1].sents.slice(1), 'a sentence already in the layout is not offered again');
+  assert.deepStrictEqual(G.toulConCand(B.paras, {[paras[0].ord]: 'sup'}, bs, new Set()), [], 'no paragraph placed as answering an objection, nothing offered');
+  assert.ok(ui.includes("(k==='r'&&!has?conC.slice(0,2)") && ui.includes('which you placed as answering an objection:'), 'the offer is made only while the Rebuttal box is empty');
+
+  // the Argument board asks about objections once every paragraph is placed and none answers one
+  const argObjObs = new Function(ui.slice(ui.indexOf('function argObjObs('), ui.indexOf('(RESB2.tracer=RESB2.tracer||[]).push((A,R)=>{const S=A.sents,ps=')) + '\nreturn argObjObs;')();
+  const Q = ' What would a doubtful reader say, and where do you meet it?';
+  assert.strictEqual(argObjObs({sup: 2, qual: 0, con: 0, bg: 1, none: 0}), 'No paragraph qualifies the claim or answers an objection.' + Q);
+  assert.strictEqual(argObjObs({sup: 2, qual: 1, con: 0, bg: 0, none: 0}), 'No paragraph answers an objection.' + Q, 'a paragraph that qualifies the claim no longer hides the question');
+  assert.strictEqual(argObjObs({sup: 2, qual: 0, con: 1, bg: 0, none: 0}), ''); assert.strictEqual(argObjObs({sup: 1, qual: 0, con: 0, bg: 0, none: 2}), '', 'not asked while a paragraph is still unplaced');
+  assert.ok(ui.includes('{const o=argObjObs(cnt);if(o)obs.push(o);}'), 'the board uses the question');
+}
+
+console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, tutor text record, and the guidance for a missing objection and a missing answer passed.');
