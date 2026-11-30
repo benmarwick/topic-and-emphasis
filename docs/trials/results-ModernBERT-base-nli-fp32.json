@@ -1,0 +1,35 @@
+{
+ "models": {
+  "meaning": "all-MiniLM-L6-v2 (q8)",
+  "entailment": "trial/ModernBERT-base-nli (fp32)"
+ },
+ "nli": {
+  "model": "trial/ModernBERT-base-nli",
+  "claims": 8,
+  "correct_of_8": {
+   "whole_paragraph": {
+    "sup": 5,
+    "con": 6,
+    "unr": 8
+   },
+   "sentence_by_sentence": {
+    "sup": 1,
+    "con": 6,
+    "unr": 5
+   },
+   "long_section_whole": {
+    "sup": 6,
+    "con": 2,
+    "unr": 8
+   },
+   "long_section_sentence_by_sentence": {
+    "sup": 1,
+    "con": 6,
+    "unr": 5
+   }
+  },
+  "tokens_whole_paragraph_max": 87,
+  "tokens_long_section": 819,
+  "words_long_section": 714
+ }
+}

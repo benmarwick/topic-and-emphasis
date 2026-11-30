@@ -1,6 +1,6 @@
 # Running the model trials on your own computer
 
-The trials in [RESULTS.md](RESULTS.md) were run where Hugging Face could not be reached, so three kinds of model were never tried: a long-window entailment model, LettuceDetect, and a larger embedding model. This page is the handover for trying them on a computer that can download them.
+The trials in [RESULTS.md](RESULTS.md) were run where Hugging Face could not be reached, so three kinds of model were never tried: a long-window entailment model, LettuceDetect, and a larger embedding model. This page is the handover for trying them on a computer that can download them. The first has since been run: ModernBERT-base-nli failed its pass marks (trial 4 in RESULTS.md).
 
 ## What you need
 
