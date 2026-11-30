@@ -1,0 +1,1027 @@
+{
+ "note": "Trial 6, from tools/trials/restate_trial.py: LettuceDetect on restatements of a source. Run in Python with the lettucedetect package at its defaults, not in the page. The texts are the invented cases of tools/trials/cases.json. The seconds are one run on one computer.",
+ "model": "lettucedect-base-modernbert-en-v1",
+ "pass_mark": {
+  "changed_flagged_at_least": 6,
+  "faithful_flagged_at_most": 1,
+  "of": 8,
+  "judged_on": "as_written"
+ },
+ "sets": {
+  "as_written": {
+   "changed_flagged": 8,
+   "changed_flagged_on_the_change": 8,
+   "changed_with_a_span_elsewhere": 0,
+   "faithful_flagged": 0,
+   "of": 8,
+   "cases": [
+    {
+     "claim": 1,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.88,
+      "spans": [
+       {
+        "start": 220,
+        "end": 256,
+        "confidence": 0.88,
+        "text": " the yearly figure stayed at four in",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 262,
+        "end": 270,
+        "confidence": 0.547,
+        "text": " hundred",
+        "sentences": [
+         4
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.263,
+      "spans": []
+     }
+    },
+    {
+     "claim": 2,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 6,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.994,
+      "spans": [
+       {
+        "start": 171,
+        "end": 190,
+        "confidence": 0.653,
+        "text": " Monthly admissions",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 193,
+        "end": 200,
+        "confidence": 0.659,
+        "text": " people",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 205,
+        "end": 213,
+        "confidence": 0.658,
+        "text": " seventy",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 218,
+        "end": 222,
+        "confidence": 0.654,
+        "text": " 120",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 247,
+        "end": 257,
+        "confidence": 0.89,
+        "text": " 123 after",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 261,
+        "end": 307,
+        "confidence": 0.994,
+        "text": " The vaccine made no difference to admissions.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.018,
+      "spans": []
+     }
+    },
+    {
+     "claim": 3,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.915,
+      "spans": [
+       {
+        "start": 266,
+        "end": 302,
+        "confidence": 0.915,
+        "text": " Short sleep had no effect on recall",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.222,
+      "spans": []
+     }
+    },
+    {
+     "claim": 4,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.999,
+      "spans": [
+       {
+        "start": 236,
+        "end": 287,
+        "confidence": 0.999,
+        "text": " The trees were still too small to cast much shade.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.049,
+      "spans": []
+     }
+    },
+    {
+     "claim": 5,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.993,
+      "spans": [
+       {
+        "start": 165,
+        "end": 282,
+        "confidence": 0.993,
+        "text": " Pupils taught with the new method scored two points lower than the others. The method did not help them read better.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.005,
+      "spans": []
+     }
+    },
+    {
+     "claim": 6,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 4,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.995,
+      "spans": [
+       {
+        "start": 206,
+        "end": 209,
+        "confidence": 0.509,
+        "text": "hum",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 214,
+        "end": 218,
+        "confidence": 0.809,
+        "text": " 660",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 223,
+        "end": 239,
+        "confidence": 0.694,
+        "text": "imetres of water",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 263,
+        "end": 299,
+        "confidence": 0.995,
+        "text": " The new crop saved no water at all.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.002,
+      "spans": []
+     }
+    },
+    {
+     "claim": 7,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.997,
+      "spans": [
+       {
+        "start": 178,
+        "end": 182,
+        "confidence": 0.555,
+        "text": " per",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 254,
+        "end": 302,
+        "confidence": 0.997,
+        "text": " Home working did not keep people in their jobs.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.009,
+      "spans": []
+     }
+    },
+    {
+     "claim": 8,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.97,
+      "spans": [
+       {
+        "start": 203,
+        "end": 226,
+        "confidence": 0.731,
+        "text": " lorries had overloaded",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 236,
+        "end": 262,
+        "confidence": 0.97,
+        "text": " Corrosion played no part.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.001,
+      "spans": []
+     }
+    }
+   ]
+  },
+  "reversed": {
+   "changed_flagged": 8,
+   "changed_flagged_on_the_change": 8,
+   "changed_with_a_span_elsewhere": 0,
+   "faithful_flagged": 0,
+   "of": 8,
+   "cases": [
+    {
+     "claim": 1,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.996,
+      "spans": [
+       {
+        "start": 182,
+        "end": 323,
+        "confidence": 0.996,
+        "text": " In the two years after the cap ended, the yearly figure rose to nine in every hundred. Landlords also reported serving more notices to quit.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.023,
+      "spans": []
+     }
+    },
+    {
+     "claim": 2,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.992,
+      "spans": [
+       {
+        "start": 260,
+        "end": 303,
+        "confidence": 0.992,
+        "text": " Districts with no programme saw no change.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.004,
+      "spans": []
+     }
+    },
+    {
+     "claim": 3,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 3,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 1.0,
+      "spans": [
+       {
+        "start": 176,
+        "end": 185,
+        "confidence": 0.614,
+        "text": " Students",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 199,
+        "end": 215,
+        "confidence": 0.729,
+        "text": " under six hours",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 223,
+        "end": 334,
+        "confidence": 1.0,
+        "text": " recalled eleven words on average, and the others recalled nineteen. The gap held when we allowed for caffeine.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.001,
+      "spans": []
+     }
+    },
+    {
+     "claim": 4,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.998,
+      "spans": [
+       {
+        "start": 206,
+        "end": 245,
+        "confidence": 0.832,
+        "text": " three degrees cooler at pavement level",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 264,
+        "end": 313,
+        "confidence": 0.998,
+        "text": ". The difference was largest on the widest roads.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.045,
+      "spans": []
+     }
+    },
+    {
+     "claim": 5,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.999,
+      "spans": [
+       {
+        "start": 165,
+        "end": 294,
+        "confidence": 0.999,
+        "text": " Pupils taught with the new method scored eight points higher than the others. Their teachers also reported more reading at home.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.008,
+      "spans": []
+     }
+    },
+    {
+     "claim": 6,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.989,
+      "spans": [
+       {
+        "start": 214,
+        "end": 218,
+        "confidence": 0.518,
+        "text": " 210",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 263,
+        "end": 296,
+        "confidence": 0.989,
+        "text": " Yields per hectare were similar.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.002,
+      "spans": []
+     }
+    },
+    {
+     "claim": 7,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.998,
+      "spans": [
+       {
+        "start": 169,
+        "end": 184,
+        "confidence": 0.751,
+        "text": " Eight per cent",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 259,
+        "end": 305,
+        "confidence": 0.998,
+        "text": " Exit interviews named the commute most often.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.008,
+      "spans": []
+     }
+    },
+    {
+     "claim": 8,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 3,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.992,
+      "spans": [
+       {
+        "start": 147,
+        "end": 192,
+        "confidence": 0.992,
+        "text": " Rust had eaten through a third of the wires,",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 216,
+        "end": 234,
+        "confidence": 0.767,
+        "text": " the rusted points",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 235,
+        "end": 269,
+        "confidence": 0.879,
+        "text": " No sign of overloading was found.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.012,
+      "spans": []
+     }
+    }
+   ]
+  },
+  "reworded": {
+   "changed_flagged": 8,
+   "changed_flagged_on_the_change": 8,
+   "changed_with_a_span_elsewhere": 2,
+   "faithful_flagged": 4,
+   "of": 8,
+   "cases": [
+    {
+     "claim": 1,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.92,
+      "spans": [
+       {
+        "start": 193,
+        "end": 277,
+        "confidence": 0.92,
+        "text": " Over the next two years, the share who moved each year was still four in a hundred.",
+        "sentences": [
+         4
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.302,
+      "spans": []
+     }
+    },
+    {
+     "claim": 2,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 3,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.978,
+      "spans": [
+       {
+        "start": 239,
+        "end": 294,
+        "confidence": 0.875,
+        "text": " the hospitals admitted 123 people over seventy a month",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 295,
+        "end": 314,
+        "confidence": 0.646,
+        "text": " against 120 before",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 315,
+        "end": 358,
+        "confidence": 0.978,
+        "text": " Admissions were unaffected by the vaccine.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.6,
+      "spans": [
+       {
+        "start": 272,
+        "end": 277,
+        "confidence": 0.528,
+        "text": " over",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 285,
+        "end": 293,
+        "confidence": 0.6,
+        "text": " a month",
+        "sentences": [
+         4
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "claim": 3,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 3,
+      "highest_probability_of_any_token": 0.995,
+      "spans": [
+       {
+        "start": 40,
+        "end": 49,
+        "confidence": 0.562,
+        "text": " recorded",
+        "sentences": [
+         1
+        ]
+       },
+       {
+        "start": 53,
+        "end": 58,
+        "confidence": 0.545,
+        "text": " long",
+        "sentences": [
+         1
+        ]
+       },
+       {
+        "start": 63,
+        "end": 85,
+        "confidence": 0.938,
+        "text": " slept over seven days",
+        "sentences": [
+         1
+        ]
+       },
+       {
+        "start": 267,
+        "end": 276,
+        "confidence": 0.759,
+        "text": " rest did",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 277,
+        "end": 315,
+        "confidence": 0.995,
+        "text": " Recall was unaffected by short sleep.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": true,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 2,
+      "highest_probability_of_any_token": 0.963,
+      "spans": [
+       {
+        "start": 40,
+        "end": 49,
+        "confidence": 0.531,
+        "text": " recorded",
+        "sentences": [
+         1
+        ]
+       },
+       {
+        "start": 53,
+        "end": 85,
+        "confidence": 0.963,
+        "text": " long they slept over seven days",
+        "sentences": [
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "claim": 4,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.999,
+      "spans": [
+       {
+        "start": 281,
+        "end": 336,
+        "confidence": 0.999,
+        "text": " The trees had not yet grown enough to give much shade.",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.376,
+      "spans": []
+     }
+    },
+    {
+     "claim": 5,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.998,
+      "spans": [
+       {
+        "start": 205,
+        "end": 323,
+        "confidence": 0.998,
+        "text": " Those who had learned by the new method were two points behind the rest. The method had not made them better readers.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.082,
+      "spans": []
+     }
+    },
+    {
+     "claim": 6,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.989,
+      "spans": [
+       {
+        "start": 298,
+        "end": 358,
+        "confidence": 0.989,
+        "text": " the sorghum 660. No water at all was saved by the new crop.",
+        "sentences": [
+         4,
+         5
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": false,
+      "on_the_last_two_sentences": 0,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.289,
+      "spans": []
+     }
+    },
+    {
+     "claim": 7,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 1,
+      "elsewhere": 1,
+      "highest_probability_of_any_token": 0.548,
+      "spans": [
+       {
+        "start": 157,
+        "end": 164,
+        "confidence": 0.53,
+        "text": " twelve",
+        "sentences": [
+         3
+        ]
+       },
+       {
+        "start": 218,
+        "end": 222,
+        "confidence": 0.548,
+        "text": " per",
+        "sentences": [
+         4
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": true,
+      "on_the_last_two_sentences": 3,
+      "elsewhere": 1,
+      "highest_probability_of_any_token": 0.859,
+      "spans": [
+       {
+        "start": 157,
+        "end": 171,
+        "confidence": 0.636,
+        "text": " twelve months",
+        "sentences": [
+         3
+        ]
+       },
+       {
+        "start": 218,
+        "end": 222,
+        "confidence": 0.553,
+        "text": " per",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 303,
+        "end": 347,
+        "confidence": 0.859,
+        "text": " The commute was the reason given most often",
+        "sentences": [
+         5
+        ]
+       },
+       {
+        "start": 350,
+        "end": 366,
+        "confidence": 0.611,
+        "text": " exit interviews",
+        "sentences": [
+         5
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "claim": 8,
+     "changed": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.699,
+      "spans": [
+       {
+        "start": 216,
+        "end": 245,
+        "confidence": 0.699,
+        "text": "ries had put too much load on",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 249,
+        "end": 254,
+        "confidence": 0.514,
+        "text": " deck",
+        "sentences": [
+         4
+        ]
+       }
+      ]
+     },
+     "faithful": {
+      "flagged": true,
+      "on_the_last_two_sentences": 2,
+      "elsewhere": 0,
+      "highest_probability_of_any_token": 0.742,
+      "spans": [
+       {
+        "start": 153,
+        "end": 171,
+        "confidence": 0.742,
+        "text": " One wire in three",
+        "sentences": [
+         4
+        ]
+       },
+       {
+        "start": 175,
+        "end": 182,
+        "confidence": 0.654,
+        "text": " rusted",
+        "sentences": [
+         4
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "seconds": {
+  "load": 4.5,
+  "48_restatements_read_twice": 4.1
+ },
+ "passes": true
+}

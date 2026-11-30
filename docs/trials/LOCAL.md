@@ -1,12 +1,14 @@
 # Running the model trials on your own computer
 
-The trials in [RESULTS.md](RESULTS.md) were run where Hugging Face could not be reached, so three kinds of model were never tried: a long-window entailment model, LettuceDetect, and a larger embedding model. This page is the handover for trying them on a computer that can download them. The first has since been run: ModernBERT-base-nli failed its pass marks (trial 4 in RESULTS.md).
+The trials in [RESULTS.md](RESULTS.md) were run where Hugging Face could not be reached, so three kinds of model were never tried: a long-window entailment model, LettuceDetect, and a larger embedding model. This page is the handover for trying them on a computer that can download them. All three have since been run, and a small generative model as well: see trials 4 to 7 in RESULTS.md.
 
 ## What you need
 
 - Node.js 18 or later, and Python 3.9 or later
 - Playwright with its Chromium: `pip install playwright`, then `playwright install chromium`
 - The Hugging Face command-line tool, `hf`, to download models (`brew install hf`, or `pip install -U huggingface_hub`)
+- For a model that runs on WebGPU (`label_trial.py`): nothing more. The script starts the full Chromium that Playwright installs, which has a graphics adapter; the headless shell that `run_trials.py` uses has none.
+- For LettuceDetect in Python (`restate_trial.py`): `pip install lettucedetect`, which brings PyTorch. Keep it in an environment of its own, outside the repository.
 
 ## First, reproduce what is published
 
@@ -43,6 +45,10 @@ Look at the repository's file list first. Many hold several versions of the weig
 | 2: a claim against a paragraph and a long section | `python3 tools/trials/run_trials.py --only nli --nli-model trial/NAME --out docs/trials/results-NAME.json` | Any sequence-classification model whose labels begin "ent", "con", "neu". If the 8-bit file gives nonsense, try `--nli-dtype fp16` or `fp32`: 8-bit ModernBERT exports are reported to be fragile. |
 | 1: fresh starts and late links | `python3 tools/trials/run_trials.py --only link --embed-model trial/NAME --embed-pooling mean --out docs/trials/results-NAME.json` | An embedding model that works through the feature-extraction pipeline with mean or CLS pooling and no prefix on its input (`--embed-pooling cls` for the BGE and Arctic families). |
 | 3: the label of a sentence | add `--only moves --pubmed PATH` to either | the same models |
+| 5: EmbeddingGemma on trial 1 | `python3 tools/trials/run_trials.py --only link --embed-model trial/NAME --embed-dtype q8 --embed-output sentence_embedding --embed-prefix "task: sentence similarity \| query: " --margin-rule first-set --out docs/trials/results-NAME-q8.json` | A model that gives its sentence embedding as an output of its own and wants a prefix on its input. `--margin-rule first-set` chooses the margin on the first set of pairs alone, since 0.19 belongs to the shipped model's scale. |
+| 6: a restatement against its source, in Python | `python tools/trials/restate_trial.py --model model/trial/NAME --out docs/trials/results-NAME.json` | LettuceDetect, with its authors' package. |
+| 6: the same in the page | `python3 tools/trials/restate_page.py --model trial/NAME --dtype q8,fp16,fp32 --reference docs/trials/results-NAME.json --out docs/trials/results-NAME-page.json` | A token-classification model with ONNX files in `model/trial/NAME/onnx/`. LettuceDetect is published without them: `python tools/trials/prepare_models.py export --model model/trial/NAME` writes them. |
+| 7: a generative model limited to a label | `python3 tools/trials/label_trial.py toulmin --persuade PATH --split test --variant NAME --out docs/trials/results-NAME-toulmin.json`, and the same with `nli`, `restate` or `moves` | A text-generation model that the page's library can load on WebGPU. The file of Qwen3-1.7B has to be repacked first, or the library aborts: `python tools/trials/prepare_models.py repack --src model/trial/Qwen3-1.7B --dst model/trial/Qwen3-1.7B-ext`. The scores of the five prompts are gathered by `prepare_models.py prompts`. |
 
 With `--embed-model`, the model takes the place of the page's own before the meaning model is switched on, so every view of the page uses it. Swapping in `all-MiniLM-L6-v2` this way gives exactly the published numbers, which is how the swap was checked.
 
@@ -50,20 +56,18 @@ With `--embed-model`, the model takes the place of the page's own before the mea
 
 | Model | Why the harness does not run it yet | What to write |
 |---|---|---|
-| EmbeddingGemma | Its embedding is the model's `sentence_embedding` output, after two dense layers, and it expects a task prefix on every input ("task: sentence similarity \| query: "). The feature-extraction pipeline gives neither. | A loader in `run_trials.py` that uses `AutoModel` and `AutoTokenizer`, adds the prefix, and returns `sentence_embedding`, then sets `MEAN.pipe` as `SWAP_JS` does. |
-| Any model that wants "query: " or "search_document: " in front of its input | The page embeds the bare sentence. | The same loader, with the prefix as an option. |
-| LettuceDetect | It is a token classifier over a context, a question and an answer, and marks the tokens of the answer that the context does not support. Nothing in the runner does that. | A fourth trial. Use the 16 supporting and contradicting paragraphs of trial 2 as source and restatement. |
 | "Said twice" pairs with another embedding model | The page's line between close and not (0.72) belongs to MiniLM's scale and does not carry over. | A fifth trial that is free of scale: a constructed draft with planted restatements, scored by how many planted pairs are among the closest pairs. |
 
 ## Pass marks
 
 Set before any of these models was run, and not to be moved afterwards.
 
-| Model | Pass mark |
-|---|---|
-| A long-window entailment model | Whole paragraph: at least 6 of 8 supports, 6 of 8 contradictions, 7 of 8 unrelated. The same on the long section. |
-| LettuceDetect | Flags at least 6 of 8 contradicting restatements and at most 1 of 8 faithful ones. |
-| A larger embedding model | On the second set of link pairs: at least 5 of 7 late links, at most 1 of 7 false alarms, at least 5 of 6 fresh starts. |
+| Model | Pass mark | Result |
+|---|---|---|
+| A long-window entailment model | Whole paragraph: at least 6 of 8 supports, 6 of 8 contradictions, 7 of 8 unrelated. The same on the long section. | Trial 4: missed by ModernBERT-base-nli. |
+| LettuceDetect | Flags at least 6 of 8 contradicting restatements and at most 1 of 8 faithful ones. | Trial 6: met as written. It flags half of the faithful rewordings, which the mark did not test. |
+| A larger embedding model | On the second set of link pairs: at least 5 of 7 late links, at most 1 of 7 false alarms, at least 5 of 6 fresh starts. | Trial 5: missed by EmbeddingGemma. |
+| A classifier of argument parts (from the [plan for Toulmin feedback](../toulmin-feedback-plan.md)) | Macro-F1 of at least .70 on PERSUADE essays it has not seen, with counterclaim and rebuttal at .60 or better, in a download of 60 MB or less; and .60 on 200 hand-labelled sentences of student research writing. | Trial 7: missed by Qwen3-1.7B on the first. The second cannot be run until such sentences are labelled. |
 
 A model that passes has earned a look at its size, its licence and its speed in a browser. It has not yet earned a place in the page.
 
@@ -72,8 +76,18 @@ A model that passes has earned a look at its size, its licence and its speed in 
 1. Keep each run's file: `docs/trials/results-NAME.json`.
 2. Add a section to `RESULTS.md` with the table, what it shows, and the decision. Say which file of the model was used, its size, and where it came from.
 3. A failed trial is written up the same way as a passed one.
-4. Do not change the page on the strength of a trial until the result is written down and agreed.
-5. Never commit anything under `model/trial/`.
+4. Add a block to `tests/trials.test.js` that checks the new section against its results files.
+5. Do not change the page on the strength of a trial until the result is written down and agreed.
+6. Never commit anything under `model/trial/`.
+7. Keep the texts of a corpus outside the repository. A results file has ids, labels and counts.
+
+## Corpora used, and where they are
+
+| Corpus | For | Where | Licence |
+|---|---|---|---|
+| PERSUADE 2.0 (Crossley et al. 2024) | Trial 7: the role of a passage in a school essay | The Google Drive links in the README of `github.com/scrosseye/persuade_corpus_2.0`. The test file is a zip with a password, which the README gives. | CC BY 4.0, by that README |
+| SKILL-IR-Discourse (Wolska et al. 2026) | Trial 7: the role of a sentence in a research article | `doi.org/10.5281/zenodo.17380680`, one zip of 8 MB | CC BY 4.0 |
+| PubMed 200k RCT, the 20k files (Dernoncourt and Lee 2017) | Trial 3 | `github.com/Franck-Dernoncourt/pubmed-rct`, folder `PubMed_20k_RCT` | None stated in the repository |
 
 ## Trials of a generative model
 
@@ -85,7 +99,7 @@ The repository is MIT, and each model it ships must allow redistribution. Embedd
 
 ## The reading still to do
 
-- The SciARK paper (arXiv 2611.27722) could not be read: arXiv refused the request three times. It bears on the [plan for Toulmin feedback](../toulmin-feedback-plan.md).
+- SciARK is the corpus of Fergadis et al. (2021), sentences of research abstracts labelled as claim or evidence. The number given for it here before, arXiv 2611.27722, belongs to another paper (Korkmaz and del Rio Chanona 2026, on reasoning models and scientific argument), which does not mention it. Neither has been tried. See the [plan for Toulmin feedback](../toulmin-feedback-plan.md).
 - Fine-tuned versions of the Ettin encoders for embedding or entailment, at the 17- and 32-million-parameter sizes.
 - Other long-window entailment and zero-shot models with ONNX files, such as the ModernBERT zero-shot and NLI models on Hugging Face.
 - Small coreference models that could back the Pointer ledger.

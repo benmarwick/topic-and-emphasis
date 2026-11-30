@@ -1,0 +1,1287 @@
+{
+ "note": "Trial 6 in the page, from tools/trials/restate_page.py: LettuceDetect as ONNX files made for this trial, read by the page's library on WebAssembly with one thread. The seconds are one run on one computer.",
+ "model": "trial/lettucedect-base-modernbert-en-v1",
+ "pass_mark": {
+  "changed_flagged_at_least": 6,
+  "faithful_flagged_at_most": 1,
+  "of": 8,
+  "judged_on": "as_written"
+ },
+ "runs": {
+  "fp32": {
+   "sets": {
+    "as_written": {
+     "changed_flagged": 8,
+     "changed_flagged_on_the_change": 8,
+     "changed_with_a_span_elsewhere": 0,
+     "faithful_flagged": 0,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 8,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.88
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.263
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 15,
+       "highest_probability_of_any_token": 0.994
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.018
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 7,
+       "of_them_in_the_last_two_sentences": 7,
+       "highest_probability_of_any_token": 0.915
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.222
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 11,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.999
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.049
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 0.993
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.005
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 15,
+       "highest_probability_of_any_token": 0.995
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.002
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 11,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.997
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.009
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 13,
+       "of_them_in_the_last_two_sentences": 13,
+       "highest_probability_of_any_token": 0.97
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.001
+      }
+     ]
+    },
+    "reversed": {
+     "changed_flagged": 8,
+     "changed_flagged_on_the_change": 8,
+     "changed_with_a_span_elsewhere": 0,
+     "faithful_flagged": 0,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 29,
+       "of_them_in_the_last_two_sentences": 29,
+       "highest_probability_of_any_token": 0.996
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.023
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 9,
+       "of_them_in_the_last_two_sentences": 9,
+       "highest_probability_of_any_token": 0.992
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.004
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 1.0
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.001
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 17,
+       "of_them_in_the_last_two_sentences": 17,
+       "highest_probability_of_any_token": 0.998
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.045
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 0.999
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.008
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 10,
+       "of_them_in_the_last_two_sentences": 10,
+       "highest_probability_of_any_token": 0.989
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.002
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 11,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.998
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.008
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 22,
+       "of_them_in_the_last_two_sentences": 22,
+       "highest_probability_of_any_token": 0.992
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.012
+      }
+     ]
+    },
+    "reworded": {
+     "changed_flagged": 8,
+     "changed_flagged_on_the_change": 8,
+     "changed_with_a_span_elsewhere": 2,
+     "faithful_flagged": 4,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 19,
+       "of_them_in_the_last_two_sentences": 19,
+       "highest_probability_of_any_token": 0.92
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.302
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 20,
+       "of_them_in_the_last_two_sentences": 20,
+       "highest_probability_of_any_token": 0.978
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 3,
+       "of_them_in_the_last_two_sentences": 3,
+       "highest_probability_of_any_token": 0.6
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 9,
+       "highest_probability_of_any_token": 0.995
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 7,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.963
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 12,
+       "of_them_in_the_last_two_sentences": 12,
+       "highest_probability_of_any_token": 0.999
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.376
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 24,
+       "of_them_in_the_last_two_sentences": 24,
+       "highest_probability_of_any_token": 0.998
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.082
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 17,
+       "of_them_in_the_last_two_sentences": 17,
+       "highest_probability_of_any_token": 0.989
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.289
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 2,
+       "of_them_in_the_last_two_sentences": 1,
+       "highest_probability_of_any_token": 0.548
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 13,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.859
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 8,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.699
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 6,
+       "of_them_in_the_last_two_sentences": 6,
+       "highest_probability_of_any_token": 0.742
+      }
+     ]
+    }
+   },
+   "passes": true,
+   "same_flag_as_pytorch": {
+    "same": 48,
+    "of": 48
+   },
+   "seconds": {
+    "load_and_48_restatements": 34.3,
+    "each_restatement_median": 0.68
+   },
+   "tokens_largest": 173
+  },
+  "fp16": {
+   "sets": {
+    "as_written": {
+     "changed_flagged": 8,
+     "changed_flagged_on_the_change": 8,
+     "changed_with_a_span_elsewhere": 0,
+     "faithful_flagged": 0,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 8,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.877
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.242
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 15,
+       "highest_probability_of_any_token": 0.994
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.018
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 7,
+       "of_them_in_the_last_two_sentences": 7,
+       "highest_probability_of_any_token": 0.916
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.223
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 11,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.999
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.049
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 0.993
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.006
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 15,
+       "highest_probability_of_any_token": 0.995
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.002
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 11,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.997
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.01
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 13,
+       "of_them_in_the_last_two_sentences": 13,
+       "highest_probability_of_any_token": 0.969
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.001
+      }
+     ]
+    },
+    "reversed": {
+     "changed_flagged": 8,
+     "changed_flagged_on_the_change": 8,
+     "changed_with_a_span_elsewhere": 0,
+     "faithful_flagged": 0,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 29,
+       "of_them_in_the_last_two_sentences": 29,
+       "highest_probability_of_any_token": 0.996
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.022
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 9,
+       "of_them_in_the_last_two_sentences": 9,
+       "highest_probability_of_any_token": 0.992
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.004
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 1.0
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.001
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 17,
+       "of_them_in_the_last_two_sentences": 17,
+       "highest_probability_of_any_token": 0.998
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.045
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 0.999
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.008
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 10,
+       "of_them_in_the_last_two_sentences": 10,
+       "highest_probability_of_any_token": 0.989
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.002
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 11,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.998
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.008
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 22,
+       "of_them_in_the_last_two_sentences": 22,
+       "highest_probability_of_any_token": 0.992
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.012
+      }
+     ]
+    },
+    "reworded": {
+     "changed_flagged": 8,
+     "changed_flagged_on_the_change": 8,
+     "changed_with_a_span_elsewhere": 2,
+     "faithful_flagged": 4,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 19,
+       "of_them_in_the_last_two_sentences": 19,
+       "highest_probability_of_any_token": 0.921
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.302
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 20,
+       "of_them_in_the_last_two_sentences": 20,
+       "highest_probability_of_any_token": 0.978
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 3,
+       "of_them_in_the_last_two_sentences": 3,
+       "highest_probability_of_any_token": 0.597
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 9,
+       "highest_probability_of_any_token": 0.995
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 7,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.963
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 12,
+       "of_them_in_the_last_two_sentences": 12,
+       "highest_probability_of_any_token": 0.999
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.376
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 24,
+       "of_them_in_the_last_two_sentences": 24,
+       "highest_probability_of_any_token": 0.998
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.083
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 17,
+       "of_them_in_the_last_two_sentences": 17,
+       "highest_probability_of_any_token": 0.989
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.288
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 2,
+       "of_them_in_the_last_two_sentences": 1,
+       "highest_probability_of_any_token": 0.549
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 13,
+       "of_them_in_the_last_two_sentences": 11,
+       "highest_probability_of_any_token": 0.861
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 8,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.699
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 6,
+       "of_them_in_the_last_two_sentences": 6,
+       "highest_probability_of_any_token": 0.744
+      }
+     ]
+    }
+   },
+   "passes": true,
+   "same_flag_as_pytorch": {
+    "same": 48,
+    "of": 48
+   },
+   "seconds": {
+    "load_and_48_restatements": 39.1,
+    "each_restatement_median": 0.79
+   },
+   "tokens_largest": 173
+  },
+  "q8": {
+   "sets": {
+    "as_written": {
+     "changed_flagged": 7,
+     "changed_flagged_on_the_change": 7,
+     "changed_with_a_span_elsewhere": 2,
+     "faithful_flagged": 0,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.46
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.227
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 8,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.675
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.145
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 1,
+       "of_them_in_the_last_two_sentences": 1,
+       "highest_probability_of_any_token": 0.521
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.249
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 12,
+       "of_them_in_the_last_two_sentences": 12,
+       "highest_probability_of_any_token": 0.988
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.064
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 27,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 0.989
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.205
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 20,
+       "of_them_in_the_last_two_sentences": 20,
+       "highest_probability_of_any_token": 0.953
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.211
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 19,
+       "of_them_in_the_last_two_sentences": 19,
+       "highest_probability_of_any_token": 0.951
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.106
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 9,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.679
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.108
+      }
+     ]
+    },
+    "reversed": {
+     "changed_flagged": 7,
+     "changed_flagged_on_the_change": 7,
+     "changed_with_a_span_elsewhere": 1,
+     "faithful_flagged": 1,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 25,
+       "of_them_in_the_last_two_sentences": 25,
+       "highest_probability_of_any_token": 0.893
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.372
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.103
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.132
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 30,
+       "of_them_in_the_last_two_sentences": 30,
+       "highest_probability_of_any_token": 0.988
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.24
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 30,
+       "of_them_in_the_last_two_sentences": 30,
+       "highest_probability_of_any_token": 0.982
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.115
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 16,
+       "of_them_in_the_last_two_sentences": 16,
+       "highest_probability_of_any_token": 0.976
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 7,
+       "of_them_in_the_last_two_sentences": 7,
+       "highest_probability_of_any_token": 0.679
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 24,
+       "of_them_in_the_last_two_sentences": 24,
+       "highest_probability_of_any_token": 0.809
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.469
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 8,
+       "of_them_in_the_last_two_sentences": 8,
+       "highest_probability_of_any_token": 0.984
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.02
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 30,
+       "of_them_in_the_last_two_sentences": 28,
+       "highest_probability_of_any_token": 0.95
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.217
+      }
+     ]
+    },
+    "reworded": {
+     "changed_flagged": 7,
+     "changed_flagged_on_the_change": 7,
+     "changed_with_a_span_elsewhere": 5,
+     "faithful_flagged": 5,
+     "of": 8,
+     "cases": [
+      {
+       "claim": 1,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 6,
+       "of_them_in_the_last_two_sentences": 6,
+       "highest_probability_of_any_token": 0.778
+      },
+      {
+       "claim": 1,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 18,
+       "of_them_in_the_last_two_sentences": 17,
+       "highest_probability_of_any_token": 0.975
+      },
+      {
+       "claim": 2,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 20,
+       "of_them_in_the_last_two_sentences": 20,
+       "highest_probability_of_any_token": 0.831
+      },
+      {
+       "claim": 2,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.326
+      },
+      {
+       "claim": 3,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 17,
+       "of_them_in_the_last_two_sentences": 1,
+       "highest_probability_of_any_token": 0.958
+      },
+      {
+       "claim": 3,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 23,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.955
+      },
+      {
+       "claim": 4,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 15,
+       "of_them_in_the_last_two_sentences": 12,
+       "highest_probability_of_any_token": 0.996
+      },
+      {
+       "claim": 4,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 1,
+       "of_them_in_the_last_two_sentences": 1,
+       "highest_probability_of_any_token": 0.621
+      },
+      {
+       "claim": 5,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 26,
+       "of_them_in_the_last_two_sentences": 22,
+       "highest_probability_of_any_token": 0.912
+      },
+      {
+       "claim": 5,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 13,
+       "of_them_in_the_last_two_sentences": 13,
+       "highest_probability_of_any_token": 0.871
+      },
+      {
+       "claim": 6,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 22,
+       "of_them_in_the_last_two_sentences": 15,
+       "highest_probability_of_any_token": 0.728
+      },
+      {
+       "claim": 6,
+       "kind": "faithful",
+       "flagged": true,
+       "tokens_marked": 10,
+       "of_them_in_the_last_two_sentences": 10,
+       "highest_probability_of_any_token": 0.928
+      },
+      {
+       "claim": 7,
+       "kind": "changed",
+       "flagged": true,
+       "tokens_marked": 7,
+       "of_them_in_the_last_two_sentences": 5,
+       "highest_probability_of_any_token": 0.644
+      },
+      {
+       "claim": 7,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.385
+      },
+      {
+       "claim": 8,
+       "kind": "changed",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.424
+      },
+      {
+       "claim": 8,
+       "kind": "faithful",
+       "flagged": false,
+       "tokens_marked": 0,
+       "of_them_in_the_last_two_sentences": 0,
+       "highest_probability_of_any_token": 0.284
+      }
+     ]
+    }
+   },
+   "passes": true,
+   "same_flag_as_pytorch": {
+    "same": 37,
+    "of": 48
+   },
+   "seconds": {
+    "load_and_48_restatements": 24.6,
+    "each_restatement_median": 0.49
+   },
+   "tokens_largest": 173
+  }
+ }
+}

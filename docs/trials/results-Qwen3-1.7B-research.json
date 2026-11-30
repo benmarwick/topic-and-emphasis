@@ -1,0 +1,11295 @@
+{
+ "note": "From tools/trials/label_trial.py. A generative model limited to a label: the scores of the first token of each label are read where the answer would start, with thinking off, and nothing is generated. The seconds are one run on one computer.",
+ "task": "research",
+ "model": "trial/Qwen3-1.7B-ext",
+ "dtype": "q4f16",
+ "device": "webgpu",
+ "transformers_js": "3.8.1",
+ "labels": [
+  "Claim",
+  "Support",
+  "Attack",
+  "None"
+ ],
+ "answer_begun_with": "",
+ "articles": 5,
+ "sentences_in_the_gold_standard": 2491,
+ "variant": "plain",
+ "seed": 20261129,
+ "system_prompt": "You label sentences from research articles in international relations. Each sentence does one of these things in the argument of its paragraph.\nClaim: a statement that the authors put forward and that a reader could dispute.\nSupport: a reason, a fact or an example given for a claim.\nAttack: a reason, a fact or an example given against a claim.\nNone: the sentence is not part of the argument.\nReply with one word, the label.",
+ "n": 800,
+ "accuracy": 0.439,
+ "macro_f1": 0.294,
+ "by_label": {
+  "Claim": {
+   "n": 388,
+   "precision": 0.482,
+   "recall": 0.497,
+   "f1": 0.49
+  },
+  "Support": {
+   "n": 353,
+   "precision": 0.502,
+   "recall": 0.397,
+   "f1": 0.443
+  },
+  "Attack": {
+   "n": 22,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "None": {
+   "n": 37,
+   "precision": 0.161,
+   "recall": 0.486,
+   "f1": 0.242
+  }
+ },
+ "said_for_each_gold_label": {
+  "Claim": {
+   "Claim": 193,
+   "Support": 127,
+   "Attack": 5,
+   "None": 63
+  },
+  "Support": {
+   "Claim": 181,
+   "Support": 140,
+   "Attack": 3,
+   "None": 29
+  },
+  "Attack": {
+   "Claim": 11,
+   "Support": 9,
+   "Attack": 0,
+   "None": 2
+  },
+  "None": {
+   "Claim": 15,
+   "Support": 3,
+   "Attack": 1,
+   "None": 18
+  }
+ },
+ "always_saying_the_commonest_label": {
+  "label": "Claim",
+  "accuracy": 0.485,
+  "macro_f1": 0.163
+ },
+ "first_choice_was_a_label": 800,
+ "items": 800,
+ "tokens_in_a_prompt": {
+  "median": 334.0,
+  "largest": 562
+ },
+ "seconds": {
+  "load": 2.2,
+  "all_items": 744.2,
+  "each_item_median": 0.9,
+  "page_restarts": 0
+ },
+ "a_prompt_as_the_model_read_it": "not kept: it has text of the corpus",
+ "rows": [
+  {
+   "id": "carpenter:53:267",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.547,
+    0.453,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 457
+  },
+  {
+   "id": "carpenter:93:470",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 243
+  },
+  {
+   "id": "putnam:21:96",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.029,
+    0.971,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 265
+  },
+  {
+   "id": "heinzel:34:205",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 354
+  },
+  {
+   "id": "heinzel:43:280",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 388
+  },
+  {
+   "id": "putnam:81:393",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 299
+  },
+  {
+   "id": "finnemore:59:407",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.977,
+    0.023,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 341
+  },
+  {
+   "id": "carpenter:22:91",
+   "gold": "None",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.991,
+    0.0,
+    0.008
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 311
+  },
+  {
+   "id": "finnemore:42:300",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.032,
+    0.968,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 354
+  },
+  {
+   "id": "carpenter:94:478",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 465
+  },
+  {
+   "id": "waltz:54:440",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.349,
+    0.651,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 314
+  },
+  {
+   "id": "putnam:62:302",
+   "gold": "None",
+   "said": "Support",
+   "p": [
+    0.025,
+    0.526,
+    0.0,
+    0.45
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 267
+  },
+  {
+   "id": "carpenter:81:396",
+   "gold": "Support",
+   "said": "Attack",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 329
+  },
+  {
+   "id": "putnam:41:192",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.197,
+    0.803,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 340
+  },
+  {
+   "id": "putnam:82:394",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 268
+  },
+  {
+   "id": "carpenter:27:108",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 376
+  },
+  {
+   "id": "carpenter:5:17",
+   "gold": "None",
+   "said": "Attack",
+   "p": [
+    0.0,
+    0.0,
+    0.523,
+    0.476
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 354
+  },
+  {
+   "id": "waltz:72:580",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "carpenter:94:482",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.288,
+    0.669,
+    0.0,
+    0.043
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 397
+  },
+  {
+   "id": "carpenter:72:352",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.002,
+    0.08,
+    0.0,
+    0.917
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 309
+  },
+  {
+   "id": "finnemore:11:79",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 409
+  },
+  {
+   "id": "heinzel:27:149",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 359
+  },
+  {
+   "id": "putnam:47:219",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 432
+  },
+  {
+   "id": "waltz:46:369",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 340
+  },
+  {
+   "id": "waltz:31:232",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.015,
+    0.985,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 341
+  },
+  {
+   "id": "carpenter:24:99",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.972,
+    0.028,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 278
+  },
+  {
+   "id": "heinzel:42:261",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 484
+  },
+  {
+   "id": "waltz:53:431",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.988,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 273
+  },
+  {
+   "id": "carpenter:10:38",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.986,
+    0.014,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 348
+  },
+  {
+   "id": "finnemore:23:159",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.03,
+    0.97,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 231
+  },
+  {
+   "id": "putnam:34:166",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.686,
+    0.314,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 312
+  },
+  {
+   "id": "heinzel:29:175",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.461,
+    0.539,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 283
+  },
+  {
+   "id": "waltz:1:6",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 238
+  },
+  {
+   "id": "heinzel:7:41",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 262
+  },
+  {
+   "id": "finnemore:13:87",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 257
+  },
+  {
+   "id": "waltz:61:496",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.018,
+    0.0,
+    0.0,
+    0.982
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 335
+  },
+  {
+   "id": "putnam:57:273",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 292
+  },
+  {
+   "id": "carpenter:37:168",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.951,
+    0.049,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 538
+  },
+  {
+   "id": "waltz:61:490",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.018,
+    0.043,
+    0.0,
+    0.94
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 292
+  },
+  {
+   "id": "putnam:77:370",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.985,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 288
+  },
+  {
+   "id": "heinzel:4:27",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.328,
+    0.672,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 472
+  },
+  {
+   "id": "carpenter:50:247",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.028,
+    0.972,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 337
+  },
+  {
+   "id": "finnemore:41:287",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.076,
+    0.924,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 285
+  },
+  {
+   "id": "carpenter:43:205",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.14,
+    0.86,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 321
+  },
+  {
+   "id": "finnemore:62:433",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 343
+  },
+  {
+   "id": "waltz:61:493",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.036,
+    0.964,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 335
+  },
+  {
+   "id": "heinzel:23:120",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 308
+  },
+  {
+   "id": "heinzel:34:201",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 275
+  },
+  {
+   "id": "waltz:59:484",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 372
+  },
+  {
+   "id": "waltz:6:54",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "carpenter:33:145",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.024,
+    0.976,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 477
+  },
+  {
+   "id": "carpenter:65:320",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.239,
+    0.761,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 364
+  },
+  {
+   "id": "heinzel:40:246",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 296
+  },
+  {
+   "id": "carpenter:37:169",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.63,
+    0.37,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 476
+  },
+  {
+   "id": "putnam:69:336",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 254
+  },
+  {
+   "id": "finnemore:43:307",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 354
+  },
+  {
+   "id": "heinzel:23:124",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 341
+  },
+  {
+   "id": "carpenter:102:518",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.083,
+    0.917,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 437
+  },
+  {
+   "id": "finnemore:32:214",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 370
+  },
+  {
+   "id": "putnam:51:240",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.953,
+    0.047,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "putnam:14:67",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.016,
+    0.0,
+    0.984
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 389
+  },
+  {
+   "id": "heinzel:42:263",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.349,
+    0.0,
+    0.0,
+    0.651
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 453
+  },
+  {
+   "id": "waltz:12:100",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.0,
+    0.0,
+    0.006
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 377
+  },
+  {
+   "id": "carpenter:94:480",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.972,
+    0.028,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 562
+  },
+  {
+   "id": "waltz:63:506",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 323
+  },
+  {
+   "id": "waltz:59:481",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.0,
+    0.0,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 439
+  },
+  {
+   "id": "carpenter:28:112",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 342
+  },
+  {
+   "id": "putnam:76:366",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.116,
+    0.884,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 321
+  },
+  {
+   "id": "waltz:59:482",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 414
+  },
+  {
+   "id": "waltz:56:455",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 304
+  },
+  {
+   "id": "finnemore:58:402",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 369
+  },
+  {
+   "id": "putnam:74:357",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 357
+  },
+  {
+   "id": "carpenter:80:392",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 387
+  },
+  {
+   "id": "finnemore:57:393",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 291
+  },
+  {
+   "id": "heinzel:44:305",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 420
+  },
+  {
+   "id": "waltz:48:386",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.985,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 378
+  },
+  {
+   "id": "carpenter:39:185",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 357
+  },
+  {
+   "id": "waltz:39:281",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.982,
+    0.018,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 278
+  },
+  {
+   "id": "putnam:40:187",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.005,
+    0.995,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 369
+  },
+  {
+   "id": "waltz:62:499",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 301
+  },
+  {
+   "id": "putnam:26:128",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.993,
+    0.007,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 359
+  },
+  {
+   "id": "putnam:28:137",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.006,
+    0.994,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 317
+  },
+  {
+   "id": "carpenter:37:166",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 554
+  },
+  {
+   "id": "putnam:12:56",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 249
+  },
+  {
+   "id": "finnemore:70:506",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 297
+  },
+  {
+   "id": "carpenter:31:124",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 320
+  },
+  {
+   "id": "carpenter:87:438",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 505
+  },
+  {
+   "id": "finnemore:71:511",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 332
+  },
+  {
+   "id": "waltz:15:113",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "waltz:19:142",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 312
+  },
+  {
+   "id": "waltz:14:109",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 229
+  },
+  {
+   "id": "finnemore:41:289",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.019,
+    0.429,
+    0.0,
+    0.551
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 367
+  },
+  {
+   "id": "waltz:49:401",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 322
+  },
+  {
+   "id": "carpenter:55:280",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.022,
+    0.0,
+    0.978
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 303
+  },
+  {
+   "id": "putnam:23:108",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 259
+  },
+  {
+   "id": "heinzel:34:207",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 381
+  },
+  {
+   "id": "finnemore:33:226",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.783,
+    0.217,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 386
+  },
+  {
+   "id": "finnemore:5:42",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.516,
+    0.484,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 397
+  },
+  {
+   "id": "putnam:89:433",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.955,
+    0.045,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 360
+  },
+  {
+   "id": "finnemore:1:1",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 278
+  },
+  {
+   "id": "finnemore:30:200",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 271
+  },
+  {
+   "id": "waltz:51:417",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 237
+  },
+  {
+   "id": "waltz:59:478",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.793,
+    0.207,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 396
+  },
+  {
+   "id": "heinzel:43:286",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.984,
+    0.001,
+    0.0,
+    0.015
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 494
+  },
+  {
+   "id": "heinzel:44:308",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 414
+  },
+  {
+   "id": "waltz:28:206",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 331
+  },
+  {
+   "id": "finnemore:45:314",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.023,
+    0.977,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 304
+  },
+  {
+   "id": "carpenter:71:347",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.585,
+    0.415,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 342
+  },
+  {
+   "id": "heinzel:4:24",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.725,
+    0.275,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 492
+  },
+  {
+   "id": "heinzel:19:106",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.008,
+    0.0,
+    0.0,
+    0.992
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 384
+  },
+  {
+   "id": "heinzel:15:84",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.951,
+    0.049,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "carpenter:73:358",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 301
+  },
+  {
+   "id": "finnemore:22:155",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.772,
+    0.228,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 552
+  },
+  {
+   "id": "carpenter:96:489",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.969,
+    0.031,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 326
+  },
+  {
+   "id": "finnemore:17:121",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.129,
+    0.871,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 291
+  },
+  {
+   "id": "carpenter:59:293",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 341
+  },
+  {
+   "id": "heinzel:33:199",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 272
+  },
+  {
+   "id": "putnam:42:197",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 185
+  },
+  {
+   "id": "waltz:46:362",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 304
+  },
+  {
+   "id": "putnam:55:264",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 364
+  },
+  {
+   "id": "finnemore:45:313",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 267
+  },
+  {
+   "id": "putnam:73:355",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 279
+  },
+  {
+   "id": "finnemore:47:325",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 278
+  },
+  {
+   "id": "heinzel:39:236",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "putnam:26:125",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 369
+  },
+  {
+   "id": "carpenter:9:33",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.699,
+    0.301,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 294
+  },
+  {
+   "id": "heinzel:26:139",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.895,
+    0.086,
+    0.0,
+    0.019
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 260
+  },
+  {
+   "id": "waltz:48:382",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 265
+  },
+  {
+   "id": "finnemore:52:361",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.058,
+    0.0,
+    0.941
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 283
+  },
+  {
+   "id": "putnam:62:305",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "heinzel:42:260",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 469
+  },
+  {
+   "id": "carpenter:30:121",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.813,
+    0.187,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 326
+  },
+  {
+   "id": "carpenter:41:194",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.001,
+    0.467,
+    0.02,
+    0.512
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 320
+  },
+  {
+   "id": "carpenter:41:192",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.012,
+    0.988,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 300
+  },
+  {
+   "id": "carpenter:104:532",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 419
+  },
+  {
+   "id": "waltz:6:55",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.772,
+    0.228,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "putnam:27:129",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.068,
+    0.932,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 307
+  },
+  {
+   "id": "heinzel:47:327",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 487
+  },
+  {
+   "id": "putnam:42:199",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 191
+  },
+  {
+   "id": "heinzel:43:296",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 395
+  },
+  {
+   "id": "waltz:56:451",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 252
+  },
+  {
+   "id": "waltz:72:581",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "heinzel:25:132",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.015,
+    0.985,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 326
+  },
+  {
+   "id": "carpenter:37:165",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 482
+  },
+  {
+   "id": "carpenter:34:149",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.02,
+    0.98,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 285
+  },
+  {
+   "id": "heinzel:29:173",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 283
+  },
+  {
+   "id": "finnemore:62:443",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "putnam:5:24",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 354
+  },
+  {
+   "id": "putnam:48:223",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 352
+  },
+  {
+   "id": "waltz:49:398",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.009,
+    0.991,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 280
+  },
+  {
+   "id": "finnemore:67:483",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.009,
+    0.0,
+    0.99
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 342
+  },
+  {
+   "id": "finnemore:60:416",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.098,
+    0.902,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 310
+  },
+  {
+   "id": "finnemore:14:97",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.461,
+    0.539,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 296
+  },
+  {
+   "id": "putnam:36:174",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.207,
+    0.0,
+    0.793
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 307
+  },
+  {
+   "id": "waltz:3:23",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 349
+  },
+  {
+   "id": "heinzel:11:59",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.943,
+    0.057,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 266
+  },
+  {
+   "id": "carpenter:89:447",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 347
+  },
+  {
+   "id": "finnemore:33:220",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 271
+  },
+  {
+   "id": "putnam:8:40",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.437,
+    0.001,
+    0.0,
+    0.561
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 345
+  },
+  {
+   "id": "waltz:8:66",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.129,
+    0.0,
+    0.871
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 312
+  },
+  {
+   "id": "finnemore:64:465",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.03,
+    0.966,
+    0.0,
+    0.004
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 377
+  },
+  {
+   "id": "waltz:55:445",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.022,
+    0.973,
+    0.001,
+    0.003
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 368
+  },
+  {
+   "id": "heinzel:25:130",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 302
+  },
+  {
+   "id": "carpenter:53:266",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.822,
+    0.178,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 485
+  },
+  {
+   "id": "heinzel:43:282",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.117,
+    0.211,
+    0.0,
+    0.672
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 446
+  },
+  {
+   "id": "carpenter:97:491",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.016,
+    0.984,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 305
+  },
+  {
+   "id": "finnemore:62:440",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.947,
+    0.053,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 407
+  },
+  {
+   "id": "waltz:16:120",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 340
+  },
+  {
+   "id": "waltz:16:125",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.964,
+    0.0,
+    0.0,
+    0.036
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 459
+  },
+  {
+   "id": "carpenter:35:154",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.007,
+    0.993,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 298
+  },
+  {
+   "id": "finnemore:21:141",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 306
+  },
+  {
+   "id": "carpenter:95:483",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 290
+  },
+  {
+   "id": "heinzel:3:13",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.97,
+    0.029,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 295
+  },
+  {
+   "id": "waltz:30:221",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.904,
+    0.095,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 494
+  },
+  {
+   "id": "carpenter:66:329",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 380
+  },
+  {
+   "id": "putnam:84:404",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 299
+  },
+  {
+   "id": "putnam:35:169",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.831,
+    0.169,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 298
+  },
+  {
+   "id": "waltz:41:319",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.724,
+    0.002,
+    0.0,
+    0.275
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 436
+  },
+  {
+   "id": "carpenter:80:389",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 431
+  },
+  {
+   "id": "carpenter:93:468",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 237
+  },
+  {
+   "id": "putnam:4:18",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 250
+  },
+  {
+   "id": "finnemore:47:328",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 321
+  },
+  {
+   "id": "carpenter:17:68",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.989,
+    0.011,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 322
+  },
+  {
+   "id": "waltz:64:521",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.046,
+    0.954,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 346
+  },
+  {
+   "id": "waltz:43:333",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.484,
+    0.516,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 318
+  },
+  {
+   "id": "waltz:8:67",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "putnam:76:364",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.201,
+    0.797,
+    0.0,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 273
+  },
+  {
+   "id": "carpenter:89:451",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 454
+  },
+  {
+   "id": "waltz:78:620",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.228,
+    0.772,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 284
+  },
+  {
+   "id": "carpenter:88:445",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.88,
+    0.119,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 484
+  },
+  {
+   "id": "finnemore:42:299",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.335,
+    0.665,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 354
+  },
+  {
+   "id": "carpenter:61:307",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 287
+  },
+  {
+   "id": "carpenter:104:533",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 406
+  },
+  {
+   "id": "finnemore:20:131",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 284
+  },
+  {
+   "id": "carpenter:47:230",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.356,
+    0.644,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 307
+  },
+  {
+   "id": "waltz:47:370",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 266
+  },
+  {
+   "id": "waltz:73:585",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 290
+  },
+  {
+   "id": "carpenter:83:406",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.988,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 372
+  },
+  {
+   "id": "finnemore:65:471",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.964,
+    0.036,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 338
+  },
+  {
+   "id": "heinzel:37:225",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 237
+  },
+  {
+   "id": "carpenter:52:255",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.275,
+    0.725,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 306
+  },
+  {
+   "id": "finnemore:6:54",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.281,
+    0.719,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 386
+  },
+  {
+   "id": "carpenter:82:402",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.422,
+    0.577,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 391
+  },
+  {
+   "id": "heinzel:42:273",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 378
+  },
+  {
+   "id": "waltz:5:45",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.213,
+    0.065,
+    0.0,
+    0.722
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 419
+  },
+  {
+   "id": "finnemore:64:464",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.016,
+    0.983,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 374
+  },
+  {
+   "id": "heinzel:44:306",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.0,
+    0.0,
+    0.006
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 451
+  },
+  {
+   "id": "putnam:32:152",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 271
+  },
+  {
+   "id": "heinzel:42:267",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 468
+  },
+  {
+   "id": "putnam:84:408",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.88,
+    0.119,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 305
+  },
+  {
+   "id": "heinzel:1:5",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 292
+  },
+  {
+   "id": "carpenter:49:244",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 442
+  },
+  {
+   "id": "putnam:33:160",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.979,
+    0.012,
+    0.0,
+    0.009
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 408
+  },
+  {
+   "id": "waltz:52:420",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 322
+  },
+  {
+   "id": "carpenter:18:75",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 286
+  },
+  {
+   "id": "waltz:44:340",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 220
+  },
+  {
+   "id": "putnam:45:207",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 276
+  },
+  {
+   "id": "putnam:85:413",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.493,
+    0.361,
+    0.0,
+    0.146
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 395
+  },
+  {
+   "id": "finnemore:65:468",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.016,
+    0.984,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 297
+  },
+  {
+   "id": "finnemore:54:370",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 278
+  },
+  {
+   "id": "finnemore:17:117",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.342,
+    0.658
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 291
+  },
+  {
+   "id": "putnam:56:269",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "finnemore:63:447",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 314
+  },
+  {
+   "id": "waltz:19:144",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.217,
+    0.001,
+    0.0,
+    0.782
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 317
+  },
+  {
+   "id": "carpenter:17:70",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 354
+  },
+  {
+   "id": "finnemore:6:50",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 321
+  },
+  {
+   "id": "carpenter:38:176",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.992,
+    0.008,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 506
+  },
+  {
+   "id": "putnam:48:221",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 298
+  },
+  {
+   "id": "finnemore:65:467",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.085,
+    0.909,
+    0.0,
+    0.007
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 279
+  },
+  {
+   "id": "heinzel:10:54",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.599,
+    0.387,
+    0.0,
+    0.014
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 263
+  },
+  {
+   "id": "carpenter:38:180",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 481
+  },
+  {
+   "id": "putnam:81:389",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.013,
+    0.987,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 268
+  },
+  {
+   "id": "finnemore:5:44",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.133,
+    0.866,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 472
+  },
+  {
+   "id": "waltz:55:449",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 367
+  },
+  {
+   "id": "finnemore:31:206",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 341
+  },
+  {
+   "id": "finnemore:59:410",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 411
+  },
+  {
+   "id": "finnemore:70:504",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    0.911,
+    0.002,
+    0.0,
+    0.087
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 297
+  },
+  {
+   "id": "heinzel:46:321",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 259
+  },
+  {
+   "id": "heinzel:26:144",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.02,
+    0.0,
+    0.98
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 281
+  },
+  {
+   "id": "finnemore:68:489",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 435
+  },
+  {
+   "id": "finnemore:51:359",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.148,
+    0.852,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 255
+  },
+  {
+   "id": "finnemore:64:459",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 272
+  },
+  {
+   "id": "waltz:62:504",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.99,
+    0.009,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 307
+  },
+  {
+   "id": "carpenter:54:275",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 390
+  },
+  {
+   "id": "waltz:18:138",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.99,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 214
+  },
+  {
+   "id": "waltz:49:407",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.968,
+    0.03,
+    0.0,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 354
+  },
+  {
+   "id": "finnemore:5:41",
+   "gold": "Claim",
+   "said": "Attack",
+   "p": [
+    0.0,
+    0.0,
+    0.999,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 377
+  },
+  {
+   "id": "putnam:18:84",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.585,
+    0.415,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "carpenter:94:481",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 460
+  },
+  {
+   "id": "waltz:76:609",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.539,
+    0.461,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 369
+  },
+  {
+   "id": "waltz:78:621",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 313
+  },
+  {
+   "id": "heinzel:14:80",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 179
+  },
+  {
+   "id": "putnam:67:332",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 340
+  },
+  {
+   "id": "carpenter:76:371",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 392
+  },
+  {
+   "id": "carpenter:55:278",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 299
+  },
+  {
+   "id": "putnam:49:230",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.974,
+    0.026,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "heinzel:45:311",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 264
+  },
+  {
+   "id": "heinzel:30:184",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 397
+  },
+  {
+   "id": "heinzel:15:88",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 353
+  },
+  {
+   "id": "carpenter:103:523",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.025,
+    0.975,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 381
+  },
+  {
+   "id": "waltz:62:500",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 301
+  },
+  {
+   "id": "carpenter:61:308",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.016,
+    0.984,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 293
+  },
+  {
+   "id": "waltz:75:597",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.005,
+    0.0,
+    0.995
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 293
+  },
+  {
+   "id": "waltz:68:544",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.028,
+    0.972,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 265
+  },
+  {
+   "id": "heinzel:45:317",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 309
+  },
+  {
+   "id": "waltz:55:447",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 384
+  },
+  {
+   "id": "waltz:5:40",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 466
+  },
+  {
+   "id": "heinzel:34:208",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.63,
+    0.37,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 381
+  },
+  {
+   "id": "carpenter:49:243",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.006,
+    0.0,
+    0.993
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 427
+  },
+  {
+   "id": "finnemore:31:208",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "waltz:42:329",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 322
+  },
+  {
+   "id": "carpenter:3:8",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.992,
+    0.008,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 382
+  },
+  {
+   "id": "waltz:58:469",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.769,
+    0.059,
+    0.0,
+    0.172
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 207
+  },
+  {
+   "id": "finnemore:62:432",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.018,
+    0.779,
+    0.0,
+    0.203
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 312
+  },
+  {
+   "id": "finnemore:36:251",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.005,
+    0.0,
+    0.0,
+    0.995
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 288
+  },
+  {
+   "id": "putnam:5:21",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 307
+  },
+  {
+   "id": "finnemore:29:198",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.969,
+    0.031,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 423
+  },
+  {
+   "id": "heinzel:44:300",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 307
+  },
+  {
+   "id": "putnam:75:361",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.922,
+    0.0,
+    0.078
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 263
+  },
+  {
+   "id": "carpenter:92:465",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 219
+  },
+  {
+   "id": "waltz:17:134",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.052,
+    0.948,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 316
+  },
+  {
+   "id": "heinzel:12:67",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 358
+  },
+  {
+   "id": "putnam:91:449",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.005,
+    0.831,
+    0.0,
+    0.164
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 366
+  },
+  {
+   "id": "waltz:67:539",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 229
+  },
+  {
+   "id": "waltz:43:330",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 256
+  },
+  {
+   "id": "heinzel:43:285",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 472
+  },
+  {
+   "id": "waltz:59:483",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 386
+  },
+  {
+   "id": "putnam:69:337",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.882,
+    0.112,
+    0.003,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 261
+  },
+  {
+   "id": "waltz:78:627",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 440
+  },
+  {
+   "id": "heinzel:42:257",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.494,
+    0.055,
+    0.0,
+    0.45
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 455
+  },
+  {
+   "id": "putnam:94:463",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.887,
+    0.113,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 363
+  },
+  {
+   "id": "finnemore:43:310",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 359
+  },
+  {
+   "id": "putnam:29:142",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.126,
+    0.874,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 317
+  },
+  {
+   "id": "finnemore:21:142",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.985,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 368
+  },
+  {
+   "id": "carpenter:54:274",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.029,
+    0.971,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 431
+  },
+  {
+   "id": "carpenter:52:259",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 439
+  },
+  {
+   "id": "carpenter:60:299",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 467
+  },
+  {
+   "id": "carpenter:14:55",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.712,
+    0.288,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 371
+  },
+  {
+   "id": "waltz:10:81",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 317
+  },
+  {
+   "id": "finnemore:4:31",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.004,
+    0.996,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 380
+  },
+  {
+   "id": "finnemore:46:319",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 283
+  },
+  {
+   "id": "heinzel:5:30",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 422
+  },
+  {
+   "id": "waltz:50:413",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 267
+  },
+  {
+   "id": "carpenter:91:461",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 330
+  },
+  {
+   "id": "putnam:15:76",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.014,
+    0.986,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 390
+  },
+  {
+   "id": "finnemore:32:218",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 416
+  },
+  {
+   "id": "putnam:33:158",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "finnemore:68:488",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.378,
+    0.622,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 406
+  },
+  {
+   "id": "putnam:7:33",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 356
+  },
+  {
+   "id": "carpenter:83:403",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.808,
+    0.192,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 355
+  },
+  {
+   "id": "heinzel:4:23",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 420
+  },
+  {
+   "id": "putnam:90:440",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.974,
+    0.0,
+    0.026
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 481
+  },
+  {
+   "id": "waltz:55:446",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 384
+  },
+  {
+   "id": "finnemore:68:493",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.234,
+    0.766,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 444
+  },
+  {
+   "id": "heinzel:28:169",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 402
+  },
+  {
+   "id": "carpenter:11:42",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 345
+  },
+  {
+   "id": "putnam:65:323",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.197,
+    0.803,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 305
+  },
+  {
+   "id": "waltz:7:58",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.706,
+    0.26,
+    0.0,
+    0.034
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 276
+  },
+  {
+   "id": "carpenter:67:334",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 369
+  },
+  {
+   "id": "carpenter:86:421",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.335,
+    0.665,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 441
+  },
+  {
+   "id": "waltz:10:86",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 464
+  },
+  {
+   "id": "finnemore:21:139",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 262
+  },
+  {
+   "id": "putnam:82:397",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 281
+  },
+  {
+   "id": "finnemore:32:219",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.523,
+    0.477,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 393
+  },
+  {
+   "id": "putnam:64:316",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 294
+  },
+  {
+   "id": "finnemore:15:106",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 396
+  },
+  {
+   "id": "waltz:25:184",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.606,
+    0.391,
+    0.0,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 402
+  },
+  {
+   "id": "finnemore:39:271",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 392
+  },
+  {
+   "id": "heinzel:45:314",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 309
+  },
+  {
+   "id": "putnam:18:83",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.033,
+    0.967,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 269
+  },
+  {
+   "id": "putnam:6:29",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 296
+  },
+  {
+   "id": "putnam:94:466",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.577,
+    0.0,
+    0.422
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 363
+  },
+  {
+   "id": "putnam:77:374",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 331
+  },
+  {
+   "id": "heinzel:46:319",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 265
+  },
+  {
+   "id": "waltz:25:179",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "putnam:94:462",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.018,
+    0.974,
+    0.0,
+    0.008
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 342
+  },
+  {
+   "id": "finnemore:22:157",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.63,
+    0.37,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 434
+  },
+  {
+   "id": "finnemore:3:27",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.003,
+    0.0,
+    0.997
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 372
+  },
+  {
+   "id": "finnemore:60:415",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 308
+  },
+  {
+   "id": "finnemore:64:460",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.126,
+    0.0,
+    0.0,
+    0.874
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 280
+  },
+  {
+   "id": "heinzel:5:33",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.953,
+    0.047,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 422
+  },
+  {
+   "id": "waltz:51:415",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 243
+  },
+  {
+   "id": "putnam:60:289",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.986,
+    0.014,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 265
+  },
+  {
+   "id": "waltz:30:223",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 453
+  },
+  {
+   "id": "heinzel:3:11",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.032,
+    0.002,
+    0.0,
+    0.966
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 266
+  },
+  {
+   "id": "waltz:6:53",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 398
+  },
+  {
+   "id": "finnemore:42:298",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.987,
+    0.013,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 327
+  },
+  {
+   "id": "carpenter:81:395",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 329
+  },
+  {
+   "id": "waltz:62:501",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.352,
+    0.581,
+    0.0,
+    0.067
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 301
+  },
+  {
+   "id": "carpenter:82:398",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 326
+  },
+  {
+   "id": "waltz:1:7",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 244
+  },
+  {
+   "id": "finnemore:25:170",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 340
+  },
+  {
+   "id": "heinzel:43:277",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.972,
+    0.0,
+    0.028,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 305
+  },
+  {
+   "id": "finnemore:20:138",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.974,
+    0.026,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 366
+  },
+  {
+   "id": "heinzel:13:76",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.007,
+    0.993,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 294
+  },
+  {
+   "id": "finnemore:40:280",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 387
+  },
+  {
+   "id": "finnemore:11:78",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 383
+  },
+  {
+   "id": "putnam:77:372",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.217,
+    0.783,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 325
+  },
+  {
+   "id": "carpenter:29:116",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 332
+  },
+  {
+   "id": "finnemore:53:368",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.993,
+    0.0,
+    0.0,
+    0.007
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 286
+  },
+  {
+   "id": "heinzel:26:145",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 287
+  },
+  {
+   "id": "carpenter:28:111",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.036,
+    0.964,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 333
+  },
+  {
+   "id": "putnam:30:144",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.006,
+    0.994,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 231
+  },
+  {
+   "id": "waltz:1:5",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.116,
+    0.001,
+    0.0,
+    0.883
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 238
+  },
+  {
+   "id": "waltz:71:574",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.946,
+    0.05,
+    0.0,
+    0.003
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 377
+  },
+  {
+   "id": "finnemore:15:108",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.978,
+    0.022,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 385
+  },
+  {
+   "id": "putnam:73:354",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.712,
+    0.288,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 274
+  },
+  {
+   "id": "waltz:7:59",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.831,
+    0.169,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 301
+  },
+  {
+   "id": "heinzel:9:52",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 284
+  },
+  {
+   "id": "finnemore:11:75",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.066,
+    0.934,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 276
+  },
+  {
+   "id": "putnam:21:97",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.004,
+    0.996,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 264
+  },
+  {
+   "id": "putnam:49:226",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.835,
+    0.165,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 287
+  },
+  {
+   "id": "putnam:38:182",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.516,
+    0.0,
+    0.0,
+    0.484
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 286
+  },
+  {
+   "id": "waltz:69:551",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.469,
+    0.531,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 387
+  },
+  {
+   "id": "heinzel:42:270",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.156,
+    0.0,
+    0.0,
+    0.844
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 457
+  },
+  {
+   "id": "heinzel:17:92",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.065,
+    0.929,
+    0.0,
+    0.006
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 297
+  },
+  {
+   "id": "waltz:37:267",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 365
+  },
+  {
+   "id": "carpenter:33:148",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.009,
+    0.991,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 431
+  },
+  {
+   "id": "putnam:50:234",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 289
+  },
+  {
+   "id": "finnemore:71:513",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.699,
+    0.301,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 338
+  },
+  {
+   "id": "carpenter:17:72",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.016,
+    0.984,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 360
+  },
+  {
+   "id": "finnemore:12:84",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 270
+  },
+  {
+   "id": "carpenter:88:442",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.731,
+    0.269,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 342
+  },
+  {
+   "id": "heinzel:12:70",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 452
+  },
+  {
+   "id": "carpenter:54:271",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 447
+  },
+  {
+   "id": "carpenter:37:170",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.002,
+    0.0,
+    0.998
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 411
+  },
+  {
+   "id": "putnam:35:171",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.965,
+    0.035,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 304
+  },
+  {
+   "id": "waltz:46:367",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.953,
+    0.047,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 416
+  },
+  {
+   "id": "putnam:22:99",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 270
+  },
+  {
+   "id": "waltz:68:542",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.827,
+    0.173,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 265
+  },
+  {
+   "id": "heinzel:35:214",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.046,
+    0.954,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 317
+  },
+  {
+   "id": "waltz:13:104",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.99,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 283
+  },
+  {
+   "id": "finnemore:67:476",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 295
+  },
+  {
+   "id": "heinzel:43:297",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.803,
+    0.197,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 379
+  },
+  {
+   "id": "carpenter:98:499",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.16,
+    0.84,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 338
+  },
+  {
+   "id": "waltz:5:42",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.867,
+    0.004,
+    0.0,
+    0.129
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 437
+  },
+  {
+   "id": "waltz:19:140",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 271
+  },
+  {
+   "id": "waltz:6:52",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 386
+  },
+  {
+   "id": "finnemore:50:353",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 446
+  },
+  {
+   "id": "heinzel:19:98",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 303
+  },
+  {
+   "id": "heinzel:29:172",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.002,
+    0.187,
+    0.0,
+    0.811
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 281
+  },
+  {
+   "id": "putnam:63:310",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.024,
+    0.976,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 284
+  },
+  {
+   "id": "putnam:32:154",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 265
+  },
+  {
+   "id": "finnemore:35:248",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 418
+  },
+  {
+   "id": "finnemore:24:161",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 263
+  },
+  {
+   "id": "waltz:71:564",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 269
+  },
+  {
+   "id": "carpenter:42:196",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.053,
+    0.947,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 355
+  },
+  {
+   "id": "waltz:19:139",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.986,
+    0.0,
+    0.0,
+    0.013
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 267
+  },
+  {
+   "id": "heinzel:30:180",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 314
+  },
+  {
+   "id": "heinzel:43:293",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.0,
+    0.002,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 496
+  },
+  {
+   "id": "finnemore:61:418",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.5,
+    0.304,
+    0.0,
+    0.196
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 289
+  },
+  {
+   "id": "waltz:44:341",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.04,
+    0.96,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 226
+  },
+  {
+   "id": "waltz:30:219",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.995,
+    0.005,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 461
+  },
+  {
+   "id": "heinzel:8:44",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.335,
+    0.665,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 320
+  },
+  {
+   "id": "putnam:50:239",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 355
+  },
+  {
+   "id": "putnam:82:395",
+   "gold": "Claim",
+   "said": "Attack",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 282
+  },
+  {
+   "id": "carpenter:66:324",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "finnemore:22:153",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 448
+  },
+  {
+   "id": "putnam:90:437",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 310
+  },
+  {
+   "id": "putnam:40:185",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.004,
+    0.995,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 297
+  },
+  {
+   "id": "heinzel:30:183",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.023,
+    0.0,
+    0.977
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 397
+  },
+  {
+   "id": "putnam:59:285",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 326
+  },
+  {
+   "id": "carpenter:78:379",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "heinzel:27:156",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.968,
+    0.032,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 452
+  },
+  {
+   "id": "putnam:62:307",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 400
+  },
+  {
+   "id": "waltz:78:625",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.989,
+    0.011,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 401
+  },
+  {
+   "id": "waltz:9:78",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 312
+  },
+  {
+   "id": "heinzel:12:64",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 319
+  },
+  {
+   "id": "putnam:59:284",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.874,
+    0.126,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 302
+  },
+  {
+   "id": "carpenter:46:226",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 340
+  },
+  {
+   "id": "waltz:47:375",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 335
+  },
+  {
+   "id": "heinzel:15:86",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 353
+  },
+  {
+   "id": "waltz:33:247",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.852,
+    0.148,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 368
+  },
+  {
+   "id": "waltz:5:47",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 360
+  },
+  {
+   "id": "finnemore:8:58",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.003,
+    0.0,
+    0.997
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 310
+  },
+  {
+   "id": "waltz:47:374",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 328
+  },
+  {
+   "id": "waltz:75:602",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 349
+  },
+  {
+   "id": "carpenter:8:31",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.202,
+    0.798,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 383
+  },
+  {
+   "id": "waltz:18:137",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.002,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 208
+  },
+  {
+   "id": "waltz:54:437",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.881,
+    0.099,
+    0.0,
+    0.02
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 308
+  },
+  {
+   "id": "finnemore:8:62",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.04,
+    0.96,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 462
+  },
+  {
+   "id": "finnemore:45:317",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.115,
+    0.01,
+    0.0,
+    0.875
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 326
+  },
+  {
+   "id": "finnemore:48:340",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.192,
+    0.808,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 382
+  },
+  {
+   "id": "carpenter:67:331",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.988,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 320
+  },
+  {
+   "id": "putnam:73:352",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 269
+  },
+  {
+   "id": "waltz:42:323",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 311
+  },
+  {
+   "id": "finnemore:50:350",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 360
+  },
+  {
+   "id": "putnam:91:450",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 366
+  },
+  {
+   "id": "finnemore:48:334",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 463
+  },
+  {
+   "id": "heinzel:40:243",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.026,
+    0.974,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 290
+  },
+  {
+   "id": "carpenter:18:73",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 269
+  },
+  {
+   "id": "putnam:49:231",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.053,
+    0.947,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 387
+  },
+  {
+   "id": "finnemore:66:475",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 286
+  },
+  {
+   "id": "carpenter:70:346",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 440
+  },
+  {
+   "id": "waltz:12:101",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.0,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 383
+  },
+  {
+   "id": "carpenter:94:473",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 435
+  },
+  {
+   "id": "waltz:23:169",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.827,
+    0.173,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 308
+  },
+  {
+   "id": "waltz:5:35",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 391
+  },
+  {
+   "id": "waltz:61:488",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.334,
+    0.0,
+    0.0,
+    0.665
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 263
+  },
+  {
+   "id": "waltz:45:360",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 364
+  },
+  {
+   "id": "waltz:77:618",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.788,
+    0.0,
+    0.0,
+    0.212
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 250
+  },
+  {
+   "id": "finnemore:34:234",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.993,
+    0.007,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 415
+  },
+  {
+   "id": "heinzel:10:55",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.269,
+    0.731,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 257
+  },
+  {
+   "id": "finnemore:59:409",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.019,
+    0.002,
+    0.0,
+    0.979
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 378
+  },
+  {
+   "id": "waltz:56:461",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.03,
+    0.968,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 405
+  },
+  {
+   "id": "putnam:70:338",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.453,
+    0.547,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 251
+  },
+  {
+   "id": "waltz:72:577",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.104,
+    0.896,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 291
+  },
+  {
+   "id": "carpenter:62:309",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 280
+  },
+  {
+   "id": "heinzel:22:114",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.045,
+    0.955,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 339
+  },
+  {
+   "id": "heinzel:4:22",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.033,
+    0.967,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 325
+  },
+  {
+   "id": "waltz:53:430",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 273
+  },
+  {
+   "id": "carpenter:89:452",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.89,
+    0.0,
+    0.11
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 408
+  },
+  {
+   "id": "carpenter:57:286",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 296
+  },
+  {
+   "id": "finnemore:69:498",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 307
+  },
+  {
+   "id": "putnam:70:341",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.012,
+    0.0,
+    0.0,
+    0.988
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 251
+  },
+  {
+   "id": "waltz:66:531",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.028,
+    0.972,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 279
+  },
+  {
+   "id": "waltz:40:302",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 345
+  },
+  {
+   "id": "heinzel:25:133",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.207,
+    0.793,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 346
+  },
+  {
+   "id": "finnemore:27:181",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "waltz:5:31",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 317
+  },
+  {
+   "id": "waltz:69:545",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.712,
+    0.018,
+    0.0,
+    0.27
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 293
+  },
+  {
+   "id": "waltz:22:165",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 277
+  },
+  {
+   "id": "carpenter:55:277",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 280
+  },
+  {
+   "id": "finnemore:48:331",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 331
+  },
+  {
+   "id": "putnam:62:306",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.539,
+    0.461,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 393
+  },
+  {
+   "id": "waltz:52:422",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.844,
+    0.156,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 356
+  },
+  {
+   "id": "finnemore:15:102",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.006,
+    0.994,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 288
+  },
+  {
+   "id": "putnam:24:112",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.129,
+    0.871,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 292
+  },
+  {
+   "id": "putnam:54:258",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.57,
+    0.43,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 331
+  },
+  {
+   "id": "waltz:73:588",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 374
+  },
+  {
+   "id": "putnam:72:349",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.007,
+    0.993,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 274
+  },
+  {
+   "id": "heinzel:27:158",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 415
+  },
+  {
+   "id": "finnemore:48:339",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.98,
+    0.02,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 445
+  },
+  {
+   "id": "waltz:49:404",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.856,
+    0.0,
+    0.0,
+    0.144
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 361
+  },
+  {
+   "id": "heinzel:32:194",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.725,
+    0.0,
+    0.275
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 241
+  },
+  {
+   "id": "waltz:7:61",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.893,
+    0.107,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 337
+  },
+  {
+   "id": "carpenter:53:265",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.945,
+    0.055,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 491
+  },
+  {
+   "id": "waltz:3:15",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.031,
+    0.969,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 380
+  },
+  {
+   "id": "finnemore:38:264",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 426
+  },
+  {
+   "id": "finnemore:20:135",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 379
+  },
+  {
+   "id": "carpenter:56:285",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 286
+  },
+  {
+   "id": "finnemore:21:144",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.755,
+    0.245,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "finnemore:44:312",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 208
+  },
+  {
+   "id": "finnemore:33:221",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 332
+  },
+  {
+   "id": "finnemore:24:166",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 399
+  },
+  {
+   "id": "waltz:20:156",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 348
+  },
+  {
+   "id": "finnemore:26:179",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 342
+  },
+  {
+   "id": "waltz:27:203",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 329
+  },
+  {
+   "id": "heinzel:42:258",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 475
+  },
+  {
+   "id": "waltz:25:188",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.768,
+    0.207,
+    0.0,
+    0.025
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 437
+  },
+  {
+   "id": "waltz:9:79",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 318
+  },
+  {
+   "id": "waltz:52:425",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 411
+  },
+  {
+   "id": "waltz:41:314",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 471
+  },
+  {
+   "id": "heinzel:21:108",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 236
+  },
+  {
+   "id": "carpenter:30:122",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.058,
+    0.942,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 326
+  },
+  {
+   "id": "finnemore:64:466",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.516,
+    0.484,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 355
+  },
+  {
+   "id": "carpenter:44:218",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.976,
+    0.024,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 351
+  },
+  {
+   "id": "heinzel:4:21",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 321
+  },
+  {
+   "id": "finnemore:61:428",
+   "gold": "Claim",
+   "said": "Attack",
+   "p": [
+    0.0,
+    0.0,
+    0.893,
+    0.107
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 415
+  },
+  {
+   "id": "putnam:54:255",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.977,
+    0.0,
+    0.0,
+    0.023
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 270
+  },
+  {
+   "id": "waltz:45:347",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.129,
+    0.0,
+    0.0,
+    0.871
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 411
+  },
+  {
+   "id": "waltz:16:119",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 299
+  },
+  {
+   "id": "heinzel:40:242",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.89,
+    0.0,
+    0.11
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 265
+  },
+  {
+   "id": "finnemore:57:395",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.951,
+    0.0,
+    0.049
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 297
+  },
+  {
+   "id": "finnemore:27:182",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.92,
+    0.08,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 334
+  },
+  {
+   "id": "finnemore:10:70",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 379
+  },
+  {
+   "id": "putnam:31:148",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 311
+  },
+  {
+   "id": "carpenter:10:36",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 270
+  },
+  {
+   "id": "waltz:11:92",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.989,
+    0.011,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 223
+  },
+  {
+   "id": "putnam:65:321",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 304
+  },
+  {
+   "id": "waltz:5:30",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.037,
+    0.963,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 299
+  },
+  {
+   "id": "waltz:32:239",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 396
+  },
+  {
+   "id": "waltz:23:170",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 308
+  },
+  {
+   "id": "putnam:90:441",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.333,
+    0.663,
+    0.0,
+    0.004
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 494
+  },
+  {
+   "id": "heinzel:42:262",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 489
+  },
+  {
+   "id": "waltz:41:316",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 484
+  },
+  {
+   "id": "waltz:55:442",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.051,
+    0.856,
+    0.0,
+    0.093
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 277
+  },
+  {
+   "id": "waltz:51:416",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.93,
+    0.0,
+    0.009,
+    0.061
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 237
+  },
+  {
+   "id": "carpenter:100:508",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.926,
+    0.074,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 341
+  },
+  {
+   "id": "heinzel:15:81",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.967,
+    0.033,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 296
+  },
+  {
+   "id": "heinzel:19:99",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 348
+  },
+  {
+   "id": "putnam:29:141",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.11,
+    0.89,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 300
+  },
+  {
+   "id": "finnemore:25:169",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.008,
+    0.992,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 291
+  },
+  {
+   "id": "putnam:19:87",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 245
+  },
+  {
+   "id": "waltz:25:186",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.085,
+    0.0,
+    0.0,
+    0.915
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 433
+  },
+  {
+   "id": "heinzel:43:295",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 445
+  },
+  {
+   "id": "carpenter:87:429",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.981,
+    0.019,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 484
+  },
+  {
+   "id": "putnam:85:415",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 412
+  },
+  {
+   "id": "putnam:8:44",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.301,
+    0.699,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 366
+  },
+  {
+   "id": "putnam:66:326",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.977,
+    0.0,
+    0.023
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 313
+  },
+  {
+   "id": "finnemore:36:250",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.003,
+    0.003,
+    0.0,
+    0.995
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 276
+  },
+  {
+   "id": "carpenter:56:284",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 280
+  },
+  {
+   "id": "carpenter:57:288",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 351
+  },
+  {
+   "id": "putnam:3:16",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 310
+  },
+  {
+   "id": "carpenter:40:188",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 334
+  },
+  {
+   "id": "carpenter:99:504",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.005,
+    0.995,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 435
+  },
+  {
+   "id": "finnemore:2:15",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 292
+  },
+  {
+   "id": "waltz:7:62",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.993,
+    0.007,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 337
+  },
+  {
+   "id": "putnam:34:163",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 299
+  },
+  {
+   "id": "finnemore:62:435",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 404
+  },
+  {
+   "id": "heinzel:12:71",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 409
+  },
+  {
+   "id": "putnam:54:256",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 285
+  },
+  {
+   "id": "putnam:81:391",
+   "gold": "Support",
+   "said": "Attack",
+   "p": [
+    0.126,
+    0.0,
+    0.874,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 293
+  },
+  {
+   "id": "waltz:73:589",
+   "gold": "Attack",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.123,
+    0.877
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 374
+  },
+  {
+   "id": "waltz:11:91",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.615,
+    0.385,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 223
+  },
+  {
+   "id": "carpenter:8:25",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 292
+  },
+  {
+   "id": "finnemore:49:342",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.986,
+    0.014,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 329
+  },
+  {
+   "id": "waltz:15:116",
+   "gold": "Support",
+   "said": "Attack",
+   "p": [
+    0.002,
+    0.023,
+    0.975,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 361
+  },
+  {
+   "id": "carpenter:38:182",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 423
+  },
+  {
+   "id": "waltz:77:617",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.693,
+    0.0,
+    0.307
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 250
+  },
+  {
+   "id": "finnemore:15:101",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "heinzel:25:135",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.976,
+    0.024,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 359
+  },
+  {
+   "id": "carpenter:50:249",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 375
+  },
+  {
+   "id": "carpenter:37:162",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.943,
+    0.057,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 337
+  },
+  {
+   "id": "carpenter:33:147",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 441
+  },
+  {
+   "id": "heinzel:30:182",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.212,
+    0.788,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 388
+  },
+  {
+   "id": "putnam:52:246",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.98,
+    0.019,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 267
+  },
+  {
+   "id": "carpenter:16:60",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.123,
+    0.0,
+    0.877
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 291
+  },
+  {
+   "id": "putnam:14:66",
+   "gold": "Attack",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 391
+  },
+  {
+   "id": "waltz:30:225",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 412
+  },
+  {
+   "id": "finnemore:67:477",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.967,
+    0.028,
+    0.0,
+    0.005
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 327
+  },
+  {
+   "id": "putnam:7:34",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 366
+  },
+  {
+   "id": "waltz:48:385",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 321
+  },
+  {
+   "id": "waltz:39:280",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 277
+  },
+  {
+   "id": "carpenter:7:23",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 392
+  },
+  {
+   "id": "heinzel:44:298",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 271
+  },
+  {
+   "id": "finnemore:39:275",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 395
+  },
+  {
+   "id": "heinzel:2:7",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 252
+  },
+  {
+   "id": "putnam:45:204",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 282
+  },
+  {
+   "id": "finnemore:53:369",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 292
+  },
+  {
+   "id": "putnam:76:365",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.999,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 311
+  },
+  {
+   "id": "putnam:41:191",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.101,
+    0.0,
+    0.899
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 310
+  },
+  {
+   "id": "carpenter:31:132",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 480
+  },
+  {
+   "id": "waltz:8:73",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.905,
+    0.095,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 388
+  },
+  {
+   "id": "putnam:62:303",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 286
+  },
+  {
+   "id": "carpenter:16:62",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 373
+  },
+  {
+   "id": "heinzel:43:287",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 478
+  },
+  {
+   "id": "carpenter:26:104",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "putnam:60:291",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.045,
+    0.955,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 311
+  },
+  {
+   "id": "waltz:69:552",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 387
+  },
+  {
+   "id": "waltz:37:271",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.002,
+    0.01,
+    0.0,
+    0.989
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 461
+  },
+  {
+   "id": "waltz:56:460",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.706,
+    0.294,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 440
+  },
+  {
+   "id": "waltz:72:582",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "waltz:23:174",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    0.984,
+    0.002,
+    0.002,
+    0.011
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 314
+  },
+  {
+   "id": "waltz:75:599",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.321,
+    0.0,
+    0.0,
+    0.679
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 349
+  },
+  {
+   "id": "waltz:43:337",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.985,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 348
+  },
+  {
+   "id": "finnemore:22:154",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.968,
+    0.032,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 468
+  },
+  {
+   "id": "waltz:1:3",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 238
+  },
+  {
+   "id": "putnam:80:387",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 290
+  },
+  {
+   "id": "carpenter:43:215",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 495
+  },
+  {
+   "id": "waltz:70:563",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 314
+  },
+  {
+   "id": "finnemore:18:124",
+   "gold": "None",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 196
+  },
+  {
+   "id": "waltz:61:495",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 335
+  },
+  {
+   "id": "putnam:55:268",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.119,
+    0.881,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 413
+  },
+  {
+   "id": "putnam:67:329",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 294
+  },
+  {
+   "id": "putnam:90:444",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 427
+  },
+  {
+   "id": "putnam:61:295",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.001,
+    0.0,
+    0.999
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 267
+  },
+  {
+   "id": "carpenter:27:107",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.5,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 324
+  },
+  {
+   "id": "finnemore:22:151",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 383
+  },
+  {
+   "id": "heinzel:13:75",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 287
+  },
+  {
+   "id": "carpenter:34:151",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.058,
+    0.942,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 318
+  },
+  {
+   "id": "finnemore:17:120",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 291
+  },
+  {
+   "id": "finnemore:49:343",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 337
+  },
+  {
+   "id": "carpenter:86:422",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 411
+  },
+  {
+   "id": "carpenter:33:140",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 409
+  },
+  {
+   "id": "waltz:6:49",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.117,
+    0.814,
+    0.0,
+    0.069
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 288
+  },
+  {
+   "id": "finnemore:47:326",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 309
+  },
+  {
+   "id": "waltz:37:268",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 388
+  },
+  {
+   "id": "finnemore:55:382",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.798,
+    0.202,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 296
+  },
+  {
+   "id": "carpenter:39:184",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.99,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 304
+  },
+  {
+   "id": "heinzel:25:138",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 365
+  },
+  {
+   "id": "finnemore:20:136",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.012,
+    0.988,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 390
+  },
+  {
+   "id": "waltz:78:635",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 376
+  },
+  {
+   "id": "heinzel:39:234",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.001,
+    0.0,
+    0.999
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 274
+  },
+  {
+   "id": "heinzel:43:283",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.998
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 464
+  },
+  {
+   "id": "putnam:87:424",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 366
+  },
+  {
+   "id": "putnam:5:23",
+   "gold": "Claim",
+   "said": "Attack",
+   "p": [
+    0.016,
+    0.113,
+    0.838,
+    0.033
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 354
+  },
+  {
+   "id": "waltz:49:409",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.985,
+    0.0,
+    0.0,
+    0.015
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 330
+  },
+  {
+   "id": "heinzel:33:195",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.984,
+    0.016,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 272
+  },
+  {
+   "id": "heinzel:19:102",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 419
+  },
+  {
+   "id": "carpenter:39:186",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 363
+  },
+  {
+   "id": "carpenter:83:404",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 366
+  },
+  {
+   "id": "waltz:64:518",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 401
+  },
+  {
+   "id": "waltz:4:25",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 215
+  },
+  {
+   "id": "finnemore:16:112",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 374
+  },
+  {
+   "id": "waltz:5:36",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 399
+  },
+  {
+   "id": "carpenter:12:46",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.217,
+    0.783,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 421
+  },
+  {
+   "id": "putnam:58:281",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 325
+  },
+  {
+   "id": "waltz:3:21",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.516,
+    0.0,
+    0.0,
+    0.484
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 369
+  },
+  {
+   "id": "carpenter:91:460",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 293
+  },
+  {
+   "id": "carpenter:32:137",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 345
+  },
+  {
+   "id": "carpenter:87:439",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.651,
+    0.349,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 436
+  },
+  {
+   "id": "waltz:5:41",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 446
+  },
+  {
+   "id": "finnemore:58:403",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.009,
+    0.991,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 369
+  },
+  {
+   "id": "finnemore:2:14",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.999,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 286
+  },
+  {
+   "id": "putnam:51:241",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 296
+  },
+  {
+   "id": "carpenter:63:313",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 334
+  },
+  {
+   "id": "putnam:63:313",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 340
+  },
+  {
+   "id": "carpenter:80:386",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.924,
+    0.0,
+    0.076
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 339
+  },
+  {
+   "id": "putnam:79:383",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 289
+  },
+  {
+   "id": "carpenter:84:410",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.023,
+    0.977,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 384
+  },
+  {
+   "id": "putnam:25:118",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 200
+  },
+  {
+   "id": "putnam:6:28",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.02,
+    0.98,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 290
+  },
+  {
+   "id": "finnemore:3:23",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.867,
+    0.133,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 421
+  },
+  {
+   "id": "waltz:49:399",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 287
+  },
+  {
+   "id": "finnemore:32:212",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 292
+  },
+  {
+   "id": "putnam:25:115",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 206
+  },
+  {
+   "id": "putnam:19:85",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 249
+  },
+  {
+   "id": "finnemore:42:297",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.006,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 306
+  },
+  {
+   "id": "putnam:2:10",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.011,
+    0.425,
+    0.0,
+    0.564
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 409
+  },
+  {
+   "id": "heinzel:33:198",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 266
+  },
+  {
+   "id": "carpenter:47:232",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.98,
+    0.02,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "carpenter:98:496",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.761,
+    0.239,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 317
+  },
+  {
+   "id": "waltz:40:299",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 336
+  },
+  {
+   "id": "waltz:8:71",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 431
+  },
+  {
+   "id": "putnam:44:203",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.554,
+    0.446,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 275
+  },
+  {
+   "id": "waltz:22:163",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 271
+  },
+  {
+   "id": "finnemore:51:358",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.904,
+    0.095,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 260
+  },
+  {
+   "id": "heinzel:24:125",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.025,
+    0.718,
+    0.0,
+    0.256
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 234
+  },
+  {
+   "id": "finnemore:56:383",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.008,
+    0.0,
+    0.992
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 314
+  },
+  {
+   "id": "carpenter:63:316",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.554,
+    0.446,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "waltz:43:332",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.014,
+    0.986,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 293
+  },
+  {
+   "id": "heinzel:1:1",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 263
+  },
+  {
+   "id": "waltz:16:124",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 441
+  },
+  {
+   "id": "putnam:41:194",
+   "gold": "Claim",
+   "said": "Attack",
+   "p": [
+    0.14,
+    0.0,
+    0.86,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Attack",
+   "tokens": 347
+  },
+  {
+   "id": "heinzel:44:307",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 418
+  },
+  {
+   "id": "waltz:39:292",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 446
+  },
+  {
+   "id": "heinzel:26:140",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 275
+  },
+  {
+   "id": "waltz:61:497",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 341
+  },
+  {
+   "id": "waltz:30:222",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.426,
+    0.547,
+    0.0,
+    0.027
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 459
+  },
+  {
+   "id": "waltz:42:328",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.924,
+    0.002,
+    0.0,
+    0.074
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "putnam:59:287",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.307,
+    0.0,
+    0.693
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 361
+  },
+  {
+   "id": "carpenter:43:216",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.088,
+    0.0,
+    0.912
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 482
+  },
+  {
+   "id": "finnemore:59:412",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.921,
+    0.073,
+    0.0,
+    0.006
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 389
+  },
+  {
+   "id": "heinzel:46:320",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 259
+  },
+  {
+   "id": "finnemore:63:449",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.84,
+    0.0,
+    0.0,
+    0.16
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 350
+  },
+  {
+   "id": "waltz:41:303",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.269,
+    0.0,
+    0.0,
+    0.731
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 275
+  },
+  {
+   "id": "waltz:4:27",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 215
+  },
+  {
+   "id": "carpenter:8:26",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 334
+  },
+  {
+   "id": "heinzel:3:15",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 328
+  },
+  {
+   "id": "waltz:28:204",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 293
+  },
+  {
+   "id": "carpenter:87:428",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.943,
+    0.057,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 490
+  },
+  {
+   "id": "heinzel:31:189",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 238
+  },
+  {
+   "id": "waltz:3:16",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 393
+  },
+  {
+   "id": "putnam:51:243",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.041,
+    0.959,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 385
+  },
+  {
+   "id": "waltz:5:39",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 451
+  },
+  {
+   "id": "finnemore:35:242",
+   "gold": "Attack",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 371
+  },
+  {
+   "id": "carpenter:95:484",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.746,
+    0.003,
+    0.0,
+    0.25
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "finnemore:26:178",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.042,
+    0.958,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 342
+  },
+  {
+   "id": "waltz:15:112",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.014,
+    0.986,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 315
+  },
+  {
+   "id": "waltz:10:89",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.985,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 371
+  },
+  {
+   "id": "heinzel:28:163",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.988,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 304
+  },
+  {
+   "id": "carpenter:87:433",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 503
+  },
+  {
+   "id": "carpenter:84:413",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 412
+  },
+  {
+   "id": "finnemore:50:348",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.095,
+    0.904,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 270
+  },
+  {
+   "id": "waltz:48:393",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.049,
+    0.951,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 387
+  },
+  {
+   "id": "carpenter:60:300",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 526
+  },
+  {
+   "id": "waltz:24:177",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 281
+  },
+  {
+   "id": "waltz:78:634",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 413
+  },
+  {
+   "id": "carpenter:19:77",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 302
+  },
+  {
+   "id": "carpenter:55:279",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.997,
+    0.0,
+    0.003
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 303
+  },
+  {
+   "id": "finnemore:13:94",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 370
+  },
+  {
+   "id": "heinzel:37:223",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 242
+  },
+  {
+   "id": "waltz:37:274",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.973,
+    0.027,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 432
+  },
+  {
+   "id": "waltz:57:468",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 269
+  },
+  {
+   "id": "carpenter:2:1",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.574,
+    0.298,
+    0.0,
+    0.128
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 305
+  },
+  {
+   "id": "heinzel:38:227",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.005,
+    0.0,
+    0.0,
+    0.995
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 260
+  },
+  {
+   "id": "heinzel:26:141",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 281
+  },
+  {
+   "id": "putnam:1:4",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.839,
+    0.0,
+    0.0,
+    0.16
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 230
+  },
+  {
+   "id": "waltz:5:37",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.098,
+    0.902,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 410
+  },
+  {
+   "id": "finnemore:8:63",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 458
+  },
+  {
+   "id": "putnam:62:309",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.608,
+    0.0,
+    0.392
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 384
+  },
+  {
+   "id": "carpenter:94:471",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.986,
+    0.0,
+    0.0,
+    0.014
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 303
+  },
+  {
+   "id": "carpenter:56:283",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.004,
+    0.0,
+    0.996
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 280
+  },
+  {
+   "id": "heinzel:31:191",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.045,
+    0.951,
+    0.0,
+    0.004
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 244
+  },
+  {
+   "id": "waltz:41:308",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.074,
+    0.926,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 452
+  },
+  {
+   "id": "waltz:13:106",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.983,
+    0.017,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 289
+  },
+  {
+   "id": "putnam:52:249",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.973,
+    0.027,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 282
+  },
+  {
+   "id": "carpenter:34:150",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 318
+  },
+  {
+   "id": "putnam:33:157",
+   "gold": "Attack",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 323
+  },
+  {
+   "id": "waltz:12:97",
+   "gold": "None",
+   "said": "Claim",
+   "p": [
+    0.608,
+    0.0,
+    0.0,
+    0.392
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "waltz:42:327",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.89,
+    0.11,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "carpenter:30:120",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.182,
+    0.097,
+    0.0,
+    0.72
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 288
+  },
+  {
+   "id": "heinzel:47:330",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 494
+  },
+  {
+   "id": "putnam:79:382",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.685,
+    0.002,
+    0.0,
+    0.313
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 283
+  },
+  {
+   "id": "putnam:89:435",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.047,
+    0.953,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 366
+  },
+  {
+   "id": "putnam:25:116",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 200
+  },
+  {
+   "id": "heinzel:44:299",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 276
+  },
+  {
+   "id": "heinzel:35:215",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 317
+  },
+  {
+   "id": "finnemore:29:194",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 381
+  },
+  {
+   "id": "waltz:72:578",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.005,
+    0.0,
+    0.027,
+    0.968
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 307
+  },
+  {
+   "id": "waltz:25:191",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.16,
+    0.0,
+    0.84
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 468
+  },
+  {
+   "id": "putnam:5:25",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 361
+  },
+  {
+   "id": "waltz:65:525",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 319
+  },
+  {
+   "id": "finnemore:63:450",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 368
+  },
+  {
+   "id": "waltz:30:214",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 349
+  },
+  {
+   "id": "waltz:70:560",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 308
+  },
+  {
+   "id": "waltz:18:136",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 214
+  },
+  {
+   "id": "finnemore:17:118",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 291
+  },
+  {
+   "id": "waltz:8:68",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.011,
+    0.0,
+    0.989
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 336
+  },
+  {
+   "id": "putnam:51:244",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.997,
+    0.003,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 385
+  },
+  {
+   "id": "heinzel:9:53",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 291
+  },
+  {
+   "id": "waltz:3:17",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.523,
+    0.477,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 400
+  },
+  {
+   "id": "finnemore:43:308",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.011,
+    0.989,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 355
+  },
+  {
+   "id": "finnemore:26:180",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.002,
+    0.996,
+    0.0,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 348
+  },
+  {
+   "id": "heinzel:43:288",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.0,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 471
+  },
+  {
+   "id": "heinzel:39:238",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 316
+  },
+  {
+   "id": "finnemore:53:367",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.972,
+    0.027,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 286
+  },
+  {
+   "id": "waltz:42:325",
+   "gold": "Support",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 316
+  },
+  {
+   "id": "waltz:78:626",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 422
+  },
+  {
+   "id": "heinzel:47:324",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.999,
+    0.0,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "carpenter:32:138",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.477,
+    0.523,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 351
+  },
+  {
+   "id": "carpenter:38:177",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 496
+  },
+  {
+   "id": "finnemore:52:364",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 355
+  },
+  {
+   "id": "heinzel:42:250",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 322
+  },
+  {
+   "id": "heinzel:42:265",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.988,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 457
+  },
+  {
+   "id": "finnemore:61:420",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 345
+  },
+  {
+   "id": "putnam:1:1",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.137,
+    0.0,
+    0.0,
+    0.863
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 236
+  },
+  {
+   "id": "finnemore:70:501",
+   "gold": "Claim",
+   "said": "Support",
+   "p": [
+    0.169,
+    0.831,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 278
+  },
+  {
+   "id": "heinzel:44:310",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 346
+  },
+  {
+   "id": "carpenter:6:19",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 335
+  },
+  {
+   "id": "carpenter:42:203",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    0.988,
+    0.0,
+    0.012
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 378
+  },
+  {
+   "id": "heinzel:44:301",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 313
+  },
+  {
+   "id": "waltz:63:511",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 354
+  },
+  {
+   "id": "carpenter:76:369",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 322
+  },
+  {
+   "id": "putnam:66:327",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 313
+  },
+  {
+   "id": "carpenter:31:126",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 398
+  },
+  {
+   "id": "waltz:78:632",
+   "gold": "None",
+   "said": "None",
+   "p": [
+    0.058,
+    0.0,
+    0.0,
+    0.942
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 440
+  },
+  {
+   "id": "carpenter:26:106",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.57,
+    0.43,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 352
+  },
+  {
+   "id": "putnam:20:90",
+   "gold": "Claim",
+   "said": "None",
+   "p": [
+    0.0,
+    0.04,
+    0.0,
+    0.96
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "None",
+   "tokens": 272
+  },
+  {
+   "id": "finnemore:4:32",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.982,
+    0.018,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 410
+  },
+  {
+   "id": "waltz:52:423",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.994,
+    0.0,
+    0.0,
+    0.006
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 375
+  },
+  {
+   "id": "waltz:5:38",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.992,
+    0.008,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 426
+  },
+  {
+   "id": "heinzel:12:65",
+   "gold": "Support",
+   "said": "Support",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Support",
+   "tokens": 330
+  },
+  {
+   "id": "waltz:36:259",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.903,
+    0.095,
+    0.0,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 290
+  },
+  {
+   "id": "finnemore:42:301",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    0.912,
+    0.088,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 361
+  },
+  {
+   "id": "waltz:16:128",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.983,
+    0.017,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 379
+  },
+  {
+   "id": "carpenter:94:477",
+   "gold": "Support",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 551
+  },
+  {
+   "id": "waltz:61:491",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 313
+  },
+  {
+   "id": "waltz:30:218",
+   "gold": "Claim",
+   "said": "Claim",
+   "p": [
+    0.995,
+    0.002,
+    0.003,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Claim",
+   "tokens": 451
+  }
+ ]
+}

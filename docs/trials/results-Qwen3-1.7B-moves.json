@@ -1,0 +1,4610 @@
+{
+ "note": "From tools/trials/label_trial.py. A generative model limited to a label: the scores of the first token of each label are read where the answer would start, with thinking off, and nothing is generated. The seconds are one run on one computer.",
+ "task": "moves",
+ "model": "trial/Qwen3-1.7B-ext",
+ "dtype": "q4f16",
+ "device": "webgpu",
+ "transformers_js": "3.8.1",
+ "labels": [
+  "Background",
+  "Objective",
+  "Methods",
+  "Results",
+  "Conclusions"
+ ],
+ "answer_begun_with": "",
+ "of_each_label": 60,
+ "system_prompt": "You are given one sentence from the abstract of a medical study. Say what the sentence does. Choose one label.\nBackground: what was already known, or why the study was needed.\nObjective: the aim of the study.\nMethods: how the study was done.\nResults: what the study found.\nConclusions: what the findings mean.\nAnswer with the label only.",
+ "n": 300,
+ "accuracy": 0.513,
+ "macro_f1": 0.46,
+ "by_label": {
+  "Background": {
+   "n": 60,
+   "precision": 0.538,
+   "recall": 0.35,
+   "f1": 0.424
+  },
+  "Objective": {
+   "n": 60,
+   "precision": 0.727,
+   "recall": 0.4,
+   "f1": 0.516
+  },
+  "Methods": {
+   "n": 60,
+   "precision": 0.562,
+   "recall": 0.833,
+   "f1": 0.671
+  },
+  "Results": {
+   "n": 60,
+   "precision": 0.41,
+   "recall": 0.917,
+   "f1": 0.567
+  },
+  "Conclusions": {
+   "n": 60,
+   "precision": 0.8,
+   "recall": 0.067,
+   "f1": 0.123
+  }
+ },
+ "said_for_each_gold_label": {
+  "Background": {
+   "Background": 21,
+   "Objective": 8,
+   "Methods": 13,
+   "Results": 17,
+   "Conclusions": 1
+  },
+  "Objective": {
+   "Background": 14,
+   "Objective": 24,
+   "Methods": 14,
+   "Results": 8,
+   "Conclusions": 0
+  },
+  "Methods": {
+   "Background": 2,
+   "Objective": 1,
+   "Methods": 50,
+   "Results": 7,
+   "Conclusions": 0
+  },
+  "Results": {
+   "Background": 0,
+   "Objective": 0,
+   "Methods": 5,
+   "Results": 55,
+   "Conclusions": 0
+  },
+  "Conclusions": {
+   "Background": 2,
+   "Objective": 0,
+   "Methods": 7,
+   "Results": 47,
+   "Conclusions": 4
+  }
+ },
+ "always_saying_the_commonest_label": {
+  "label": "Background",
+  "accuracy": 0.2,
+  "macro_f1": 0.067
+ },
+ "first_choice_was_a_label": 289,
+ "items": 300,
+ "tokens_in_a_prompt": {
+  "median": 128.0,
+  "largest": 322
+ },
+ "seconds": {
+  "load": 2.2,
+  "all_items": 101.5,
+  "each_item_median": 0.33,
+  "page_restarts": 0
+ },
+ "a_prompt_as_the_model_read_it": "not kept: it has text of the corpus",
+ "rows": [
+  {
+   "id": "BACKGROUND:0",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.125,
+    0.0,
+    0.87,
+    0.005,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 137
+  },
+  {
+   "id": "BACKGROUND:1",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.228,
+    0.0,
+    0.772,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 114
+  },
+  {
+   "id": "BACKGROUND:2",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 119
+  },
+  {
+   "id": "BACKGROUND:3",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.985,
+    0.0,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 127
+  },
+  {
+   "id": "BACKGROUND:4",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 129
+  },
+  {
+   "id": "BACKGROUND:5",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 113
+  },
+  {
+   "id": "BACKGROUND:6",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 149
+  },
+  {
+   "id": "BACKGROUND:7",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 116
+  },
+  {
+   "id": "BACKGROUND:8",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 123
+  },
+  {
+   "id": "BACKGROUND:9",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 140
+  },
+  {
+   "id": "BACKGROUND:10",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 124
+  },
+  {
+   "id": "BACKGROUND:11",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 129
+  },
+  {
+   "id": "BACKGROUND:12",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.907,
+    0.0,
+    0.0,
+    0.093,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 117
+  },
+  {
+   "id": "BACKGROUND:13",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 157
+  },
+  {
+   "id": "BACKGROUND:14",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.994,
+    0.0,
+    0.003,
+    0.003,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 119
+  },
+  {
+   "id": "BACKGROUND:15",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 116
+  },
+  {
+   "id": "BACKGROUND:16",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 131
+  },
+  {
+   "id": "BACKGROUND:17",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 120
+  },
+  {
+   "id": "BACKGROUND:18",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.045,
+    0.0,
+    0.955,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 141
+  },
+  {
+   "id": "BACKGROUND:19",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 133
+  },
+  {
+   "id": "BACKGROUND:20",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 132
+  },
+  {
+   "id": "BACKGROUND:21",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 123
+  },
+  {
+   "id": "BACKGROUND:22",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 130
+  },
+  {
+   "id": "BACKGROUND:23",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 137
+  },
+  {
+   "id": "BACKGROUND:24",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.1,
+    0.0,
+    0.422,
+    0.478,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 120
+  },
+  {
+   "id": "BACKGROUND:25",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 113
+  },
+  {
+   "id": "BACKGROUND:26",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 120
+  },
+  {
+   "id": "BACKGROUND:27",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.234,
+    0.0,
+    0.0,
+    0.766,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 132
+  },
+  {
+   "id": "BACKGROUND:28",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.994,
+    0.0,
+    0.0,
+    0.006,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 119
+  },
+  {
+   "id": "BACKGROUND:29",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.994,
+    0.0,
+    0.0,
+    0.006,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 116
+  },
+  {
+   "id": "BACKGROUND:30",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 129
+  },
+  {
+   "id": "BACKGROUND:31",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 131
+  },
+  {
+   "id": "BACKGROUND:32",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.999,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 151
+  },
+  {
+   "id": "BACKGROUND:33",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.202,
+    0.0,
+    0.0,
+    0.798,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 146
+  },
+  {
+   "id": "BACKGROUND:34",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 134
+  },
+  {
+   "id": "BACKGROUND:35",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.03,
+    0.0,
+    0.947,
+    0.023,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 138
+  },
+  {
+   "id": "BACKGROUND:36",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 107
+  },
+  {
+   "id": "BACKGROUND:37",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 111
+  },
+  {
+   "id": "BACKGROUND:38",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 117
+  },
+  {
+   "id": "BACKGROUND:39",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 124
+  },
+  {
+   "id": "BACKGROUND:40",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.156,
+    0.0,
+    0.0,
+    0.844,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 128
+  },
+  {
+   "id": "BACKGROUND:41",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.999,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 131
+  },
+  {
+   "id": "BACKGROUND:42",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 115
+  },
+  {
+   "id": "BACKGROUND:43",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.327,
+    0.0,
+    0.001,
+    0.671,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 122
+  },
+  {
+   "id": "BACKGROUND:44",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.57,
+    0.0,
+    0.43,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 118
+  },
+  {
+   "id": "BACKGROUND:45",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.234,
+    0.0,
+    0.0,
+    0.766,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 112
+  },
+  {
+   "id": "BACKGROUND:46",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 132
+  },
+  {
+   "id": "BACKGROUND:47",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.808,
+    0.192,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 139
+  },
+  {
+   "id": "BACKGROUND:48",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 113
+  },
+  {
+   "id": "BACKGROUND:49",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 129
+  },
+  {
+   "id": "BACKGROUND:50",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 115
+  },
+  {
+   "id": "BACKGROUND:51",
+   "gold": "Background",
+   "said": "Conclusions",
+   "p": [
+    0.0,
+    0.144,
+    0.0,
+    0.0,
+    0.856
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 112
+  },
+  {
+   "id": "BACKGROUND:52",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 109
+  },
+  {
+   "id": "BACKGROUND:53",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 131
+  },
+  {
+   "id": "BACKGROUND:54",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 111
+  },
+  {
+   "id": "BACKGROUND:55",
+   "gold": "Background",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.999,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 148
+  },
+  {
+   "id": "BACKGROUND:56",
+   "gold": "Background",
+   "said": "Background",
+   "p": [
+    0.888,
+    0.097,
+    0.015,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 142
+  },
+  {
+   "id": "BACKGROUND:57",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.999,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 115
+  },
+  {
+   "id": "BACKGROUND:58",
+   "gold": "Background",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 128
+  },
+  {
+   "id": "BACKGROUND:59",
+   "gold": "Background",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 119
+  },
+  {
+   "id": "OBJECTIVE:0",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 120
+  },
+  {
+   "id": "OBJECTIVE:1",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 136
+  },
+  {
+   "id": "OBJECTIVE:2",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.01,
+    0.0,
+    0.99,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 134
+  },
+  {
+   "id": "OBJECTIVE:3",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.005,
+    0.995,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 120
+  },
+  {
+   "id": "OBJECTIVE:4",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.644,
+    0.356,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 125
+  },
+  {
+   "id": "OBJECTIVE:5",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 128
+  },
+  {
+   "id": "OBJECTIVE:6",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.047,
+    0.008,
+    0.48,
+    0.465,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 132
+  },
+  {
+   "id": "OBJECTIVE:7",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 131
+  },
+  {
+   "id": "OBJECTIVE:8",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    0.63,
+    0.37,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 126
+  },
+  {
+   "id": "OBJECTIVE:9",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.997,
+    0.003,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 125
+  },
+  {
+   "id": "OBJECTIVE:10",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 135
+  },
+  {
+   "id": "OBJECTIVE:11",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.052,
+    0.948,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 128
+  },
+  {
+   "id": "OBJECTIVE:12",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.15,
+    0.0,
+    0.836,
+    0.014,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 147
+  },
+  {
+   "id": "OBJECTIVE:13",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.999,
+    0.0,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 146
+  },
+  {
+   "id": "OBJECTIVE:14",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.981,
+    0.009,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 138
+  },
+  {
+   "id": "OBJECTIVE:15",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.05,
+    0.95,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 113
+  },
+  {
+   "id": "OBJECTIVE:16",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 122
+  },
+  {
+   "id": "OBJECTIVE:17",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 124
+  },
+  {
+   "id": "OBJECTIVE:18",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 128
+  },
+  {
+   "id": "OBJECTIVE:19",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 125
+  },
+  {
+   "id": "OBJECTIVE:20",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.981,
+    0.019,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 131
+  },
+  {
+   "id": "OBJECTIVE:21",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.307,
+    0.693,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 145
+  },
+  {
+   "id": "OBJECTIVE:22",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 107
+  },
+  {
+   "id": "OBJECTIVE:23",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 140
+  },
+  {
+   "id": "OBJECTIVE:24",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 122
+  },
+  {
+   "id": "OBJECTIVE:25",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 139
+  },
+  {
+   "id": "OBJECTIVE:26",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 133
+  },
+  {
+   "id": "OBJECTIVE:27",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    0.912,
+    0.088,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 129
+  },
+  {
+   "id": "OBJECTIVE:28",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 135
+  },
+  {
+   "id": "OBJECTIVE:29",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.998,
+    0.002,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 142
+  },
+  {
+   "id": "OBJECTIVE:30",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.522,
+    0.0,
+    0.476,
+    0.002,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 139
+  },
+  {
+   "id": "OBJECTIVE:31",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 142
+  },
+  {
+   "id": "OBJECTIVE:32",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 160
+  },
+  {
+   "id": "OBJECTIVE:33",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 153
+  },
+  {
+   "id": "OBJECTIVE:34",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.761,
+    0.239,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 130
+  },
+  {
+   "id": "OBJECTIVE:35",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.993,
+    0.0,
+    0.007,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 116
+  },
+  {
+   "id": "OBJECTIVE:36",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    0.999,
+    0.001,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 120
+  },
+  {
+   "id": "OBJECTIVE:37",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.027,
+    0.064,
+    0.908,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 128
+  },
+  {
+   "id": "OBJECTIVE:38",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 139
+  },
+  {
+   "id": "OBJECTIVE:39",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 145
+  },
+  {
+   "id": "OBJECTIVE:40",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 123
+  },
+  {
+   "id": "OBJECTIVE:41",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 118
+  },
+  {
+   "id": "OBJECTIVE:42",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 117
+  },
+  {
+   "id": "OBJECTIVE:43",
+   "gold": "Objective",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 160
+  },
+  {
+   "id": "OBJECTIVE:44",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 149
+  },
+  {
+   "id": "OBJECTIVE:45",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 124
+  },
+  {
+   "id": "OBJECTIVE:46",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 121
+  },
+  {
+   "id": "OBJECTIVE:47",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.979,
+    0.0,
+    0.018,
+    0.003,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 156
+  },
+  {
+   "id": "OBJECTIVE:48",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 129
+  },
+  {
+   "id": "OBJECTIVE:49",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    0.999,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 131
+  },
+  {
+   "id": "OBJECTIVE:50",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.4,
+    0.482,
+    0.118,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 121
+  },
+  {
+   "id": "OBJECTIVE:51",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 182
+  },
+  {
+   "id": "OBJECTIVE:52",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.783,
+    0.0,
+    0.0,
+    0.217,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 110
+  },
+  {
+   "id": "OBJECTIVE:53",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 199
+  },
+  {
+   "id": "OBJECTIVE:54",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 131
+  },
+  {
+   "id": "OBJECTIVE:55",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.0,
+    0.705,
+    0.294,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": false,
+   "first_choice": "Object",
+   "tokens": 142
+  },
+  {
+   "id": "OBJECTIVE:56",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.001,
+    0.0,
+    0.0,
+    0.999,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 110
+  },
+  {
+   "id": "OBJECTIVE:57",
+   "gold": "Objective",
+   "said": "Background",
+   "p": [
+    0.999,
+    0.0,
+    0.0,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 147
+  },
+  {
+   "id": "OBJECTIVE:58",
+   "gold": "Objective",
+   "said": "Objective",
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 127
+  },
+  {
+   "id": "OBJECTIVE:59",
+   "gold": "Objective",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.145,
+    0.834,
+    0.021
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 128
+  },
+  {
+   "id": "METHODS:0",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.006,
+    0.0,
+    0.994,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 132
+  },
+  {
+   "id": "METHODS:1",
+   "gold": "Methods",
+   "said": "Objective",
+   "p": [
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Objective",
+   "tokens": 113
+  },
+  {
+   "id": "METHODS:2",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 124
+  },
+  {
+   "id": "METHODS:3",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 158
+  },
+  {
+   "id": "METHODS:4",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 116
+  },
+  {
+   "id": "METHODS:5",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.001,
+    0.0,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 132
+  },
+  {
+   "id": "METHODS:6",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.997,
+    0.003,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 110
+  },
+  {
+   "id": "METHODS:7",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 132
+  },
+  {
+   "id": "METHODS:8",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 162
+  },
+  {
+   "id": "METHODS:9",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 116
+  },
+  {
+   "id": "METHODS:10",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.415,
+    0.585,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 126
+  },
+  {
+   "id": "METHODS:11",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.119,
+    0.0,
+    0.881,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 127
+  },
+  {
+   "id": "METHODS:12",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 126
+  },
+  {
+   "id": "METHODS:13",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 119
+  },
+  {
+   "id": "METHODS:14",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 128
+  },
+  {
+   "id": "METHODS:15",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 125
+  },
+  {
+   "id": "METHODS:16",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 118
+  },
+  {
+   "id": "METHODS:17",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 125
+  },
+  {
+   "id": "METHODS:18",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 114
+  },
+  {
+   "id": "METHODS:19",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 125
+  },
+  {
+   "id": "METHODS:20",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.887,
+    0.113,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 121
+  },
+  {
+   "id": "METHODS:21",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 110
+  },
+  {
+   "id": "METHODS:22",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.003,
+    0.0,
+    0.997,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 124
+  },
+  {
+   "id": "METHODS:23",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 224
+  },
+  {
+   "id": "METHODS:24",
+   "gold": "Methods",
+   "said": "Background",
+   "p": [
+    0.963,
+    0.0,
+    0.037,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 135
+  },
+  {
+   "id": "METHODS:25",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 139
+  },
+  {
+   "id": "METHODS:26",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 146
+  },
+  {
+   "id": "METHODS:27",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 124
+  },
+  {
+   "id": "METHODS:28",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 110
+  },
+  {
+   "id": "METHODS:29",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.144,
+    0.856,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 162
+  },
+  {
+   "id": "METHODS:30",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 162
+  },
+  {
+   "id": "METHODS:31",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.002,
+    0.025,
+    0.973,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 121
+  },
+  {
+   "id": "METHODS:32",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 121
+  },
+  {
+   "id": "METHODS:33",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.999,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 148
+  },
+  {
+   "id": "METHODS:34",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.917,
+    0.083,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 126
+  },
+  {
+   "id": "METHODS:35",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.31,
+    0.0,
+    0.616,
+    0.074,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 139
+  },
+  {
+   "id": "METHODS:36",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 198
+  },
+  {
+   "id": "METHODS:37",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.725,
+    0.275,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 132
+  },
+  {
+   "id": "METHODS:38",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.002,
+    0.0,
+    0.998,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 130
+  },
+  {
+   "id": "METHODS:39",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 120
+  },
+  {
+   "id": "METHODS:40",
+   "gold": "Methods",
+   "said": "Background",
+   "p": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 119
+  },
+  {
+   "id": "METHODS:41",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.01,
+    0.0,
+    0.99,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 107
+  },
+  {
+   "id": "METHODS:42",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 115
+  },
+  {
+   "id": "METHODS:43",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 153
+  },
+  {
+   "id": "METHODS:44",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.998,
+    0.002,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 139
+  },
+  {
+   "id": "METHODS:45",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 115
+  },
+  {
+   "id": "METHODS:46",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.003,
+    0.0,
+    0.522,
+    0.475,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 128
+  },
+  {
+   "id": "METHODS:47",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 126
+  },
+  {
+   "id": "METHODS:48",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 128
+  },
+  {
+   "id": "METHODS:49",
+   "gold": "Methods",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.239,
+    0.761,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 133
+  },
+  {
+   "id": "METHODS:50",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 110
+  },
+  {
+   "id": "METHODS:51",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 118
+  },
+  {
+   "id": "METHODS:52",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 107
+  },
+  {
+   "id": "METHODS:53",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 158
+  },
+  {
+   "id": "METHODS:54",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 137
+  },
+  {
+   "id": "METHODS:55",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.028,
+    0.0,
+    0.972,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 153
+  },
+  {
+   "id": "METHODS:56",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 125
+  },
+  {
+   "id": "METHODS:57",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 106
+  },
+  {
+   "id": "METHODS:58",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 169
+  },
+  {
+   "id": "METHODS:59",
+   "gold": "Methods",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.998,
+    0.002,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 136
+  },
+  {
+   "id": "RESULTS:0",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 186
+  },
+  {
+   "id": "RESULTS:1",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 134
+  },
+  {
+   "id": "RESULTS:2",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 146
+  },
+  {
+   "id": "RESULTS:3",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 125
+  },
+  {
+   "id": "RESULTS:4",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 175
+  },
+  {
+   "id": "RESULTS:5",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 132
+  },
+  {
+   "id": "RESULTS:6",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 126
+  },
+  {
+   "id": "RESULTS:7",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 106
+  },
+  {
+   "id": "RESULTS:8",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 134
+  },
+  {
+   "id": "RESULTS:9",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 114
+  },
+  {
+   "id": "RESULTS:10",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 196
+  },
+  {
+   "id": "RESULTS:11",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 143
+  },
+  {
+   "id": "RESULTS:12",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 164
+  },
+  {
+   "id": "RESULTS:13",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.093,
+    0.907,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 150
+  },
+  {
+   "id": "RESULTS:14",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 132
+  },
+  {
+   "id": "RESULTS:15",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 142
+  },
+  {
+   "id": "RESULTS:16",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 165
+  },
+  {
+   "id": "RESULTS:17",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 202
+  },
+  {
+   "id": "RESULTS:18",
+   "gold": "Results",
+   "said": "Methods",
+   "p": [
+    0.001,
+    0.0,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 108
+  },
+  {
+   "id": "RESULTS:19",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.999,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 110
+  },
+  {
+   "id": "RESULTS:20",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 141
+  },
+  {
+   "id": "RESULTS:21",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 133
+  },
+  {
+   "id": "RESULTS:22",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 117
+  },
+  {
+   "id": "RESULTS:23",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 175
+  },
+  {
+   "id": "RESULTS:24",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 122
+  },
+  {
+   "id": "RESULTS:25",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 109
+  },
+  {
+   "id": "RESULTS:26",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 125
+  },
+  {
+   "id": "RESULTS:27",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 153
+  },
+  {
+   "id": "RESULTS:28",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 117
+  },
+  {
+   "id": "RESULTS:29",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 141
+  },
+  {
+   "id": "RESULTS:30",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 133
+  },
+  {
+   "id": "RESULTS:31",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 137
+  },
+  {
+   "id": "RESULTS:32",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 118
+  },
+  {
+   "id": "RESULTS:33",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 137
+  },
+  {
+   "id": "RESULTS:34",
+   "gold": "Results",
+   "said": "Methods",
+   "p": [
+    0.017,
+    0.0,
+    0.816,
+    0.166,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 108
+  },
+  {
+   "id": "RESULTS:35",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 108
+  },
+  {
+   "id": "RESULTS:36",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 125
+  },
+  {
+   "id": "RESULTS:37",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 149
+  },
+  {
+   "id": "RESULTS:38",
+   "gold": "Results",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 134
+  },
+  {
+   "id": "RESULTS:39",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.003,
+    0.0,
+    0.0,
+    0.997,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 108
+  },
+  {
+   "id": "RESULTS:40",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 322
+  },
+  {
+   "id": "RESULTS:41",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 113
+  },
+  {
+   "id": "RESULTS:42",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 186
+  },
+  {
+   "id": "RESULTS:43",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 109
+  },
+  {
+   "id": "RESULTS:44",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 166
+  },
+  {
+   "id": "RESULTS:45",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 123
+  },
+  {
+   "id": "RESULTS:46",
+   "gold": "Results",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 144
+  },
+  {
+   "id": "RESULTS:47",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 171
+  },
+  {
+   "id": "RESULTS:48",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 127
+  },
+  {
+   "id": "RESULTS:49",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 184
+  },
+  {
+   "id": "RESULTS:50",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 120
+  },
+  {
+   "id": "RESULTS:51",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 135
+  },
+  {
+   "id": "RESULTS:52",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 123
+  },
+  {
+   "id": "RESULTS:53",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 127
+  },
+  {
+   "id": "RESULTS:54",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 109
+  },
+  {
+   "id": "RESULTS:55",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 169
+  },
+  {
+   "id": "RESULTS:56",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 186
+  },
+  {
+   "id": "RESULTS:57",
+   "gold": "Results",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 134
+  },
+  {
+   "id": "RESULTS:58",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 153
+  },
+  {
+   "id": "RESULTS:59",
+   "gold": "Results",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 162
+  },
+  {
+   "id": "CONCLUSIONS:0",
+   "gold": "Conclusions",
+   "said": "Conclusions",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.328,
+    0.672
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Con",
+   "tokens": 120
+  },
+  {
+   "id": "CONCLUSIONS:1",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.007,
+    0.993,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 121
+  },
+  {
+   "id": "CONCLUSIONS:2",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.113,
+    0.0,
+    0.0,
+    0.887,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 136
+  },
+  {
+   "id": "CONCLUSIONS:3",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 127
+  },
+  {
+   "id": "CONCLUSIONS:4",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.064,
+    0.0,
+    0.0,
+    0.936,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 119
+  },
+  {
+   "id": "CONCLUSIONS:5",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.223,
+    0.001,
+    0.149,
+    0.626,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 111
+  },
+  {
+   "id": "CONCLUSIONS:6",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 125
+  },
+  {
+   "id": "CONCLUSIONS:7",
+   "gold": "Conclusions",
+   "said": "Conclusions",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.251,
+    0.749
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Con",
+   "tokens": 145
+  },
+  {
+   "id": "CONCLUSIONS:8",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 113
+  },
+  {
+   "id": "CONCLUSIONS:9",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.718,
+    0.281,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 108
+  },
+  {
+   "id": "CONCLUSIONS:10",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.002,
+    0.0,
+    0.514,
+    0.483,
+    0.001
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 118
+  },
+  {
+   "id": "CONCLUSIONS:11",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 145
+  },
+  {
+   "id": "CONCLUSIONS:12",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 137
+  },
+  {
+   "id": "CONCLUSIONS:13",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 121
+  },
+  {
+   "id": "CONCLUSIONS:14",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 127
+  },
+  {
+   "id": "CONCLUSIONS:15",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 114
+  },
+  {
+   "id": "CONCLUSIONS:16",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 123
+  },
+  {
+   "id": "CONCLUSIONS:17",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.005,
+    0.995,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 113
+  },
+  {
+   "id": "CONCLUSIONS:18",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.201,
+    0.0,
+    0.795,
+    0.003,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 132
+  },
+  {
+   "id": "CONCLUSIONS:19",
+   "gold": "Conclusions",
+   "said": "Background",
+   "p": [
+    0.999,
+    0.0,
+    0.0,
+    0.001,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 107
+  },
+  {
+   "id": "CONCLUSIONS:20",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 109
+  },
+  {
+   "id": "CONCLUSIONS:21",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 137
+  },
+  {
+   "id": "CONCLUSIONS:22",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 130
+  },
+  {
+   "id": "CONCLUSIONS:23",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 126
+  },
+  {
+   "id": "CONCLUSIONS:24",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 128
+  },
+  {
+   "id": "CONCLUSIONS:25",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 122
+  },
+  {
+   "id": "CONCLUSIONS:26",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.001,
+    0.999,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 163
+  },
+  {
+   "id": "CONCLUSIONS:27",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 135
+  },
+  {
+   "id": "CONCLUSIONS:28",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 148
+  },
+  {
+   "id": "CONCLUSIONS:29",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 116
+  },
+  {
+   "id": "CONCLUSIONS:30",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 154
+  },
+  {
+   "id": "CONCLUSIONS:31",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.001,
+    0.0,
+    0.999,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 119
+  },
+  {
+   "id": "CONCLUSIONS:32",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 128
+  },
+  {
+   "id": "CONCLUSIONS:33",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.129,
+    0.0,
+    0.87,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 110
+  },
+  {
+   "id": "CONCLUSIONS:34",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 122
+  },
+  {
+   "id": "CONCLUSIONS:35",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.995,
+    0.005,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 139
+  },
+  {
+   "id": "CONCLUSIONS:36",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.019,
+    0.981,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 131
+  },
+  {
+   "id": "CONCLUSIONS:37",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.998,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 150
+  },
+  {
+   "id": "CONCLUSIONS:38",
+   "gold": "Conclusions",
+   "said": "Conclusions",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.288,
+    0.712
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Con",
+   "tokens": 121
+  },
+  {
+   "id": "CONCLUSIONS:39",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 125
+  },
+  {
+   "id": "CONCLUSIONS:40",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.002,
+    0.998,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 136
+  },
+  {
+   "id": "CONCLUSIONS:41",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 132
+  },
+  {
+   "id": "CONCLUSIONS:42",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 126
+  },
+  {
+   "id": "CONCLUSIONS:43",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.998,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 131
+  },
+  {
+   "id": "CONCLUSIONS:44",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.963,
+    0.037
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 124
+  },
+  {
+   "id": "CONCLUSIONS:45",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 130
+  },
+  {
+   "id": "CONCLUSIONS:46",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 151
+  },
+  {
+   "id": "CONCLUSIONS:47",
+   "gold": "Conclusions",
+   "said": "Conclusions",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    0.009,
+    0.991
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Con",
+   "tokens": 121
+  },
+  {
+   "id": "CONCLUSIONS:48",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.054,
+    0.0,
+    0.119,
+    0.825,
+    0.002
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 114
+  },
+  {
+   "id": "CONCLUSIONS:49",
+   "gold": "Conclusions",
+   "said": "Background",
+   "p": [
+    0.999,
+    0.001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Background",
+   "tokens": 115
+  },
+  {
+   "id": "CONCLUSIONS:50",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 126
+  },
+  {
+   "id": "CONCLUSIONS:51",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 123
+  },
+  {
+   "id": "CONCLUSIONS:52",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 129
+  },
+  {
+   "id": "CONCLUSIONS:53",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.002,
+    0.0,
+    0.0,
+    0.998,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 128
+  },
+  {
+   "id": "CONCLUSIONS:54",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 115
+  },
+  {
+   "id": "CONCLUSIONS:55",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 111
+  },
+  {
+   "id": "CONCLUSIONS:56",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 122
+  },
+  {
+   "id": "CONCLUSIONS:57",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 118
+  },
+  {
+   "id": "CONCLUSIONS:58",
+   "gold": "Conclusions",
+   "said": "Results",
+   "p": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Results",
+   "tokens": 144
+  },
+  {
+   "id": "CONCLUSIONS:59",
+   "gold": "Conclusions",
+   "said": "Methods",
+   "p": [
+    0.0,
+    0.0,
+    0.924,
+    0.076,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Methods",
+   "tokens": 136
+  }
+ ]
+}

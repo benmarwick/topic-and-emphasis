@@ -1,0 +1,84 @@
+{
+ "models": {
+  "meaning": "all-MiniLM-L6-v2 (q8, mean pooling)",
+  "entailment": "nli-deberta-v3-xsmall (q8)"
+ },
+ "link": {
+  "pairs_of_each_kind": 8,
+  "margin": 0.15,
+  "fresh_start_below": 0.129,
+  "late_link_at_or_above": 0.226,
+  "marks_by_kind": {
+   "front": {
+    "chain": 4,
+    "na": 2,
+    "both": 1,
+    "late": 1
+   },
+   "late": {
+    "late": 5,
+    "na": 2,
+    "chain": 1
+   },
+   "none": {
+    "same": 4,
+    "na": 3,
+    "cold": 1
+   }
+  },
+  "could_be_measured": {
+   "front": 6,
+   "late": 6,
+   "none": 5
+  },
+  "late_marked_late": 5,
+  "front_marked_late": 1,
+  "unrelated_marked_late": 0,
+  "front_marked_as_opening_on_the_last_sentence": 5,
+  "unrelated_marked_as_a_fresh_start": 1,
+  "unrelated_marked_as_linked": 4,
+  "margin_rule": "chosen on the first set alone: late links caught less false alarms, the middle of the widest run of margins that tie",
+  "margins_that_tie": [
+   0.15,
+   0.15
+  ],
+  "late_caught_less_false_alarms_on_first_set": 4
+ },
+ "link_heldout": {
+  "pairs_of_each_kind": 8,
+  "margin": 0.15,
+  "fresh_start_below": 0.16,
+  "late_link_at_or_above": 0.282,
+  "marks_by_kind": {
+   "front": {
+    "same": 2,
+    "chain": 4,
+    "na": 1,
+    "late": 1
+   },
+   "late": {
+    "both": 2,
+    "late": 3,
+    "na": 1,
+    "same": 2
+   },
+   "none": {
+    "same": 3,
+    "cold": 3,
+    "na": 2
+   }
+  },
+  "could_be_measured": {
+   "front": 7,
+   "late": 7,
+   "none": 6
+  },
+  "late_marked_late": 3,
+  "front_marked_late": 1,
+  "unrelated_marked_late": 0,
+  "front_marked_as_opening_on_the_last_sentence": 6,
+  "unrelated_marked_as_a_fresh_start": 3,
+  "unrelated_marked_as_linked": 3,
+  "margin_rule": "chosen on the first set alone: late links caught less false alarms, the middle of the widest run of margins that tie"
+ }
+}

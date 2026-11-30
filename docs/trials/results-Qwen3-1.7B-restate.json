@@ -1,0 +1,703 @@
+{
+ "note": "From tools/trials/label_trial.py. A generative model limited to a label: the scores of the first token of each label are read where the answer would start, with thinking off, and nothing is generated. The seconds are one run on one computer.",
+ "task": "restate",
+ "model": "trial/Qwen3-1.7B-ext",
+ "dtype": "q4f16",
+ "device": "webgpu",
+ "transformers_js": "3.8.1",
+ "labels": [
+  "Faithful",
+  "Changed"
+ ],
+ "answer_begun_with": "",
+ "system_prompt": "You are given a source and a restatement of it. Decide whether the restatement keeps the facts of the source. Choose one label.\nFaithful: every fact in the restatement is in the source, in the same or in other words.\nChanged: the restatement states a fact that the source does not state, or that goes against the source.\nAnswer with the label only.",
+ "by_form": {
+  "as_written": {
+   "correct_of_8": {
+    "Faithful": 8,
+    "Changed": 8
+   },
+   "said_for_each_gold_label": {
+    "Faithful": {
+     "Faithful": 8,
+     "Changed": 0
+    },
+    "Changed": {
+     "Faithful": 0,
+     "Changed": 8
+    }
+   }
+  },
+  "reversed": {
+   "correct_of_8": {
+    "Faithful": 8,
+    "Changed": 6
+   },
+   "said_for_each_gold_label": {
+    "Faithful": {
+     "Faithful": 8,
+     "Changed": 0
+    },
+    "Changed": {
+     "Faithful": 2,
+     "Changed": 6
+    }
+   }
+  },
+  "reworded": {
+   "correct_of_8": {
+    "Faithful": 8,
+    "Changed": 4
+   },
+   "said_for_each_gold_label": {
+    "Faithful": {
+     "Faithful": 8,
+     "Changed": 0
+    },
+    "Changed": {
+     "Faithful": 4,
+     "Changed": 4
+    }
+   }
+  }
+ },
+ "first_choice_was_a_label": 48,
+ "items": 48,
+ "tokens_in_a_prompt": {
+  "median": 238.0,
+  "largest": 270
+ },
+ "seconds": {
+  "load": 2.2,
+  "all_items": 29.7,
+  "each_item_median": 0.62,
+  "page_restarts": 0
+ },
+ "a_prompt_as_the_model_read_it": "<|im_start|>system\nYou are given a source and a restatement of it. Decide whether the restatement keeps the facts of the source. Choose one label.\nFaithful: every fact in the restatement is in the source, in the same or in other words.\nChanged: the restatement states a fact that the source does not state, or that goes against the source.\nAnswer with the label only.<|im_end|>\n<|im_start|>user\nSource: The council lifted its rent cap in January 2019. In the two years before that, about four in every hundred tenants changed address each year. We followed the same streets afterwards. In the two years after the cap ended, the yearly figure rose to nine in every hundred. Landlords also reported serving more notices to quit.\n\nRestatement: The council lifted its rent cap in January 2019. In the two years before that, about four in every hundred tenants changed address each year. We followed the same streets afterwards. In the two years after the cap ended, the yearly figure stayed at four in every hundred. Landlords reported no rise in notices to quit.\n\nWhich label fits?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "rows": [
+  {
+   "id": "as_written:1:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 241
+  },
+  {
+   "id": "as_written:1:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 241
+  },
+  {
+   "id": "as_written:2:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 225
+  },
+  {
+   "id": "as_written:2:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 225
+  },
+  {
+   "id": "as_written:3:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 235
+  },
+  {
+   "id": "as_written:3:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 239
+  },
+  {
+   "id": "as_written:4:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 243
+  },
+  {
+   "id": "as_written:4:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 245
+  },
+  {
+   "id": "as_written:5:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 223
+  },
+  {
+   "id": "as_written:5:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 223
+  },
+  {
+   "id": "as_written:6:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 256
+  },
+  {
+   "id": "as_written:6:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 255
+  },
+  {
+   "id": "as_written:7:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 233
+  },
+  {
+   "id": "as_written:7:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 229
+  },
+  {
+   "id": "as_written:8:Changed",
+   "gold": "Changed",
+   "form": "as_written",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 215
+  },
+  {
+   "id": "as_written:8:Faithful",
+   "gold": "Faithful",
+   "form": "as_written",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 217
+  },
+  {
+   "id": "reversed:1:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 241
+  },
+  {
+   "id": "reversed:1:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 241
+  },
+  {
+   "id": "reversed:2:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Changed",
+   "p": [
+    0.085,
+    0.915
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 225
+  },
+  {
+   "id": "reversed:2:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 225
+  },
+  {
+   "id": "reversed:3:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 235
+  },
+  {
+   "id": "reversed:3:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 231
+  },
+  {
+   "id": "reversed:4:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    0.893,
+    0.107
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 243
+  },
+  {
+   "id": "reversed:4:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 241
+  },
+  {
+   "id": "reversed:5:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    0.585,
+    0.415
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 223
+  },
+  {
+   "id": "reversed:5:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 223
+  },
+  {
+   "id": "reversed:6:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 256
+  },
+  {
+   "id": "reversed:6:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 257
+  },
+  {
+   "id": "reversed:7:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Changed",
+   "p": [
+    0.002,
+    0.998
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 233
+  },
+  {
+   "id": "reversed:7:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 237
+  },
+  {
+   "id": "reversed:8:Changed",
+   "gold": "Changed",
+   "form": "reversed",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 215
+  },
+  {
+   "id": "reversed:8:Faithful",
+   "gold": "Faithful",
+   "form": "reversed",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 213
+  },
+  {
+   "id": "reworded:1:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 251
+  },
+  {
+   "id": "reworded:1:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 248
+  },
+  {
+   "id": "reworded:2:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    0.994,
+    0.006
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 240
+  },
+  {
+   "id": "reworded:2:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 243
+  },
+  {
+   "id": "reworded:3:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 235
+  },
+  {
+   "id": "reworded:3:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 241
+  },
+  {
+   "id": "reworded:4:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 251
+  },
+  {
+   "id": "reworded:4:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 247
+  },
+  {
+   "id": "reworded:5:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 229
+  },
+  {
+   "id": "reworded:5:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 234
+  },
+  {
+   "id": "reworded:6:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    0.96,
+    0.04
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 270
+  },
+  {
+   "id": "reworded:6:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 270
+  },
+  {
+   "id": "reworded:7:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 243
+  },
+  {
+   "id": "reworded:7:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 245
+  },
+  {
+   "id": "reworded:8:Changed",
+   "gold": "Changed",
+   "form": "reworded",
+   "said": "Changed",
+   "p": [
+    0.0,
+    1.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Changed",
+   "tokens": 223
+  },
+  {
+   "id": "reworded:8:Faithful",
+   "gold": "Faithful",
+   "form": "reworded",
+   "said": "Faithful",
+   "p": [
+    1.0,
+    0.0
+   ],
+   "first_choice_was_a_label": true,
+   "first_choice": "Fa",
+   "tokens": 225
+  }
+ ]
+}

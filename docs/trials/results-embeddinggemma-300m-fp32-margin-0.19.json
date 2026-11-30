@@ -1,0 +1,75 @@
+{
+ "models": {
+  "meaning": "trial/embeddinggemma-300m (fp32, sentence_embedding, prefix \"task: sentence similarity | query: \")",
+  "entailment": "nli-deberta-v3-xsmall (q8)"
+ },
+ "link": {
+  "pairs_of_each_kind": 8,
+  "margin": 0.19,
+  "fresh_start_below": 0.442,
+  "late_link_at_or_above": 0.504,
+  "marks_by_kind": {
+   "front": {
+    "chain": 3,
+    "na": 2,
+    "both": 3
+   },
+   "late": {
+    "same": 4,
+    "na": 2,
+    "late": 1,
+    "both": 1
+   },
+   "none": {
+    "same": 4,
+    "na": 3,
+    "cold": 1
+   }
+  },
+  "could_be_measured": {
+   "front": 6,
+   "late": 6,
+   "none": 5
+  },
+  "late_marked_late": 1,
+  "front_marked_late": 0,
+  "unrelated_marked_late": 0,
+  "front_marked_as_opening_on_the_last_sentence": 6,
+  "unrelated_marked_as_a_fresh_start": 1,
+  "unrelated_marked_as_linked": 4
+ },
+ "link_heldout": {
+  "pairs_of_each_kind": 8,
+  "margin": 0.19,
+  "fresh_start_below": 0.458,
+  "late_link_at_or_above": 0.526,
+  "marks_by_kind": {
+   "front": {
+    "same": 2,
+    "both": 1,
+    "na": 1,
+    "chain": 4
+   },
+   "late": {
+    "same": 4,
+    "both": 3,
+    "na": 1
+   },
+   "none": {
+    "same": 6,
+    "na": 2
+   }
+  },
+  "could_be_measured": {
+   "front": 7,
+   "late": 7,
+   "none": 6
+  },
+  "late_marked_late": 0,
+  "front_marked_late": 0,
+  "unrelated_marked_late": 0,
+  "front_marked_as_opening_on_the_last_sentence": 7,
+  "unrelated_marked_as_a_fresh_start": 0,
+  "unrelated_marked_as_linked": 6
+ }
+}

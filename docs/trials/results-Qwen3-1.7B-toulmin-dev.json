@@ -1,0 +1,336 @@
+{
+ "note": "Choosing a prompt for trial 7, from tools/trials/label_trial.py toulmin --split dev, gathered by tools/trials/prepare_models.py prompts. Five variants were scored on the same 159 passages, 40 of each label where the essays had them, from 49 of the first 150 essays of the PERSUADE 2.0 training file in a seeded order. The variant with the highest macro-F1 was then run once on the test essays. Guessing gives .25.",
+ "variants": {
+  "local": {
+   "items": 159,
+   "essays": 49,
+   "accuracy": 0.308,
+   "macro_f1": 0.278,
+   "by_label": {
+    "Claim": {
+     "n": 40,
+     "precision": 0.36,
+     "recall": 0.225,
+     "f1": 0.277
+    },
+    "Evidence": {
+     "n": 40,
+     "precision": 0.287,
+     "recall": 0.675,
+     "f1": 0.403
+    },
+    "Counterclaim": {
+     "n": 40,
+     "precision": 0.348,
+     "recall": 0.2,
+     "f1": 0.254
+    },
+    "Rebuttal": {
+     "n": 39,
+     "precision": 0.294,
+     "recall": 0.128,
+     "f1": 0.179
+    }
+   },
+   "said_for_each_gold_label": {
+    "Claim": {
+     "Claim": 9,
+     "Evidence": 23,
+     "Counterclaim": 3,
+     "Rebuttal": 5
+    },
+    "Evidence": {
+     "Claim": 1,
+     "Evidence": 27,
+     "Counterclaim": 9,
+     "Rebuttal": 3
+    },
+    "Counterclaim": {
+     "Claim": 6,
+     "Evidence": 22,
+     "Counterclaim": 8,
+     "Rebuttal": 4
+    },
+    "Rebuttal": {
+     "Claim": 9,
+     "Evidence": 22,
+     "Counterclaim": 3,
+     "Rebuttal": 5
+    }
+   },
+   "first_choice_was_a_label": 121,
+   "tokens_in_a_prompt": {
+    "median": 418,
+    "largest": 587
+   },
+   "system_prompt": "You are reading a persuasive essay written by a school student. One passage of the essay is marked with [[ and ]]. Say what the marked passage does in the argument. Choose one label.\nClaim: a statement that supports the writer's position.\nEvidence: ideas, examples or facts that support a claim, a counterclaim or a rebuttal.\nCounterclaim: a statement that goes against the writer's position, or gives an opposing reason.\nRebuttal: a statement that answers a counterclaim and argues against it.\nAnswer with the label only.",
+   "answer_begun_with": "",
+   "seconds_each_item_median": 1.93
+  },
+  "essay": {
+   "items": 159,
+   "essays": 49,
+   "accuracy": 0.302,
+   "macro_f1": 0.236,
+   "by_label": {
+    "Claim": {
+     "n": 40,
+     "precision": 0.254,
+     "recall": 0.4,
+     "f1": 0.311
+    },
+    "Evidence": {
+     "n": 40,
+     "precision": 0.365,
+     "recall": 0.675,
+     "f1": 0.474
+    },
+    "Counterclaim": {
+     "n": 40,
+     "precision": 0.227,
+     "recall": 0.125,
+     "f1": 0.161
+    },
+    "Rebuttal": {
+     "n": 39,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "said_for_each_gold_label": {
+    "Claim": {
+     "Claim": 16,
+     "Evidence": 21,
+     "Counterclaim": 3,
+     "Rebuttal": 0
+    },
+    "Evidence": {
+     "Claim": 8,
+     "Evidence": 27,
+     "Counterclaim": 5,
+     "Rebuttal": 0
+    },
+    "Counterclaim": {
+     "Claim": 22,
+     "Evidence": 13,
+     "Counterclaim": 5,
+     "Rebuttal": 0
+    },
+    "Rebuttal": {
+     "Claim": 17,
+     "Evidence": 13,
+     "Counterclaim": 9,
+     "Rebuttal": 0
+    }
+   },
+   "first_choice_was_a_label": 106,
+   "tokens_in_a_prompt": {
+    "median": 732,
+    "largest": 1197
+   },
+   "system_prompt": "You are reading a persuasive essay written by a school student. One passage of the essay is marked with [[ and ]]. Say what the marked passage does in the argument. Choose one label.\nClaim: a statement that supports the writer's position.\nEvidence: ideas, examples or facts that support a claim, a counterclaim or a rebuttal.\nCounterclaim: a statement that goes against the writer's position, or gives an opposing reason.\nRebuttal: a statement that answers a counterclaim and argues against it.\nAnswer with the label only.",
+   "answer_begun_with": "",
+   "seconds_each_item_median": 2.28
+  },
+  "examples": {
+   "items": 159,
+   "essays": 49,
+   "accuracy": 0.283,
+   "macro_f1": 0.201,
+   "by_label": {
+    "Claim": {
+     "n": 40,
+     "precision": 0.265,
+     "recall": 0.875,
+     "f1": 0.407
+    },
+    "Evidence": {
+     "n": 40,
+     "precision": 0.312,
+     "recall": 0.125,
+     "f1": 0.179
+    },
+    "Counterclaim": {
+     "n": 40,
+     "precision": 0.333,
+     "recall": 0.025,
+     "f1": 0.047
+    },
+    "Rebuttal": {
+     "n": 39,
+     "precision": 0.5,
+     "recall": 0.103,
+     "f1": 0.17
+    }
+   },
+   "said_for_each_gold_label": {
+    "Claim": {
+     "Claim": 35,
+     "Evidence": 3,
+     "Counterclaim": 1,
+     "Rebuttal": 1
+    },
+    "Evidence": {
+     "Claim": 32,
+     "Evidence": 5,
+     "Counterclaim": 0,
+     "Rebuttal": 3
+    },
+    "Counterclaim": {
+     "Claim": 36,
+     "Evidence": 3,
+     "Counterclaim": 1,
+     "Rebuttal": 0
+    },
+    "Rebuttal": {
+     "Claim": 29,
+     "Evidence": 5,
+     "Counterclaim": 1,
+     "Rebuttal": 4
+    }
+   },
+   "first_choice_was_a_label": 23,
+   "tokens_in_a_prompt": {
+    "median": 944,
+    "largest": 1409
+   },
+   "system_prompt": "You are reading a persuasive essay written by a school student. One passage of the essay is marked with [[ and ]]. Say what the marked passage does in the argument. Choose one label.\nClaim: a statement that supports the writer's position.\nEvidence: ideas, examples or facts that support a claim, a counterclaim or a rebuttal.\nCounterclaim: a statement that goes against the writer's position, or gives an opposing reason.\nRebuttal: a statement that answers a counterclaim and argues against it.\nAnswer with the label only.",
+   "answer_begun_with": "",
+   "seconds_each_item_median": 3.01
+  },
+  "asked": {
+   "items": 159,
+   "essays": 49,
+   "accuracy": 0.302,
+   "macro_f1": 0.272,
+   "by_label": {
+    "Claim": {
+     "n": 40,
+     "precision": 0.288,
+     "recall": 0.525,
+     "f1": 0.372
+    },
+    "Evidence": {
+     "n": 40,
+     "precision": 0.291,
+     "recall": 0.4,
+     "f1": 0.337
+    },
+    "Counterclaim": {
+     "n": 40,
+     "precision": 0.75,
+     "recall": 0.075,
+     "f1": 0.136
+    },
+    "Rebuttal": {
+     "n": 39,
+     "precision": 0.296,
+     "recall": 0.205,
+     "f1": 0.242
+    }
+   },
+   "said_for_each_gold_label": {
+    "Claim": {
+     "Claim": 21,
+     "Evidence": 11,
+     "Counterclaim": 1,
+     "Rebuttal": 7
+    },
+    "Evidence": {
+     "Claim": 16,
+     "Evidence": 16,
+     "Counterclaim": 0,
+     "Rebuttal": 8
+    },
+    "Counterclaim": {
+     "Claim": 21,
+     "Evidence": 12,
+     "Counterclaim": 3,
+     "Rebuttal": 4
+    },
+    "Rebuttal": {
+     "Claim": 15,
+     "Evidence": 16,
+     "Counterclaim": 0,
+     "Rebuttal": 8
+    }
+   },
+   "first_choice_was_a_label": 159,
+   "tokens_in_a_prompt": {
+    "median": 424,
+    "largest": 593
+   },
+   "system_prompt": "You label passages from persuasive essays written by school students. Each passage does one of these things in the argument.\nClaim: a statement that supports the writer's position.\nEvidence: ideas, examples or facts that support a claim, a counterclaim or a rebuttal.\nCounterclaim: a statement that goes against the writer's position, or gives an opposing reason.\nRebuttal: a statement that answers a counterclaim and argues against it.\nReply with one word, the label.",
+   "answer_begun_with": "",
+   "seconds_each_item_median": 1.18
+  },
+  "begun": {
+   "items": 159,
+   "essays": 49,
+   "accuracy": 0.327,
+   "macro_f1": 0.282,
+   "by_label": {
+    "Claim": {
+     "n": 40,
+     "precision": 0.281,
+     "recall": 0.625,
+     "f1": 0.388
+    },
+    "Evidence": {
+     "n": 40,
+     "precision": 0.373,
+     "recall": 0.475,
+     "f1": 0.418
+    },
+    "Counterclaim": {
+     "n": 40,
+     "precision": 0.5,
+     "recall": 0.075,
+     "f1": 0.13
+    },
+    "Rebuttal": {
+     "n": 39,
+     "precision": 0.385,
+     "recall": 0.128,
+     "f1": 0.192
+    }
+   },
+   "said_for_each_gold_label": {
+    "Claim": {
+     "Claim": 25,
+     "Evidence": 10,
+     "Counterclaim": 2,
+     "Rebuttal": 3
+    },
+    "Evidence": {
+     "Claim": 19,
+     "Evidence": 19,
+     "Counterclaim": 1,
+     "Rebuttal": 1
+    },
+    "Counterclaim": {
+     "Claim": 24,
+     "Evidence": 9,
+     "Counterclaim": 3,
+     "Rebuttal": 4
+    },
+    "Rebuttal": {
+     "Claim": 21,
+     "Evidence": 13,
+     "Counterclaim": 0,
+     "Rebuttal": 5
+    }
+   },
+   "first_choice_was_a_label": 14,
+   "tokens_in_a_prompt": {
+    "median": 426,
+    "largest": 595
+   },
+   "system_prompt": "You label passages from persuasive essays written by school students. Each passage does one of these things in the argument.\nClaim: a statement that supports the writer's position.\nEvidence: ideas, examples or facts that support a claim, a counterclaim or a rebuttal.\nCounterclaim: a statement that goes against the writer's position, or gives an opposing reason.\nRebuttal: a statement that answers a counterclaim and argues against it.\nReply with one word, the label.",
+   "answer_begun_with": "Label:",
+   "seconds_each_item_median": 1.19
+  }
+ },
+ "chosen": "begun"
+}

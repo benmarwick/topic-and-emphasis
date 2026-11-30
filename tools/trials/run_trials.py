@@ -25,14 +25,17 @@ ap.add_argument('--nli-dtype', default='q8', help='which ONNX file of that model
 ap.add_argument('--embed-model', default='', help='an embedding model in model/NAME, in place of the one the page ships, for trials 1 and 3. It must work with the feature-extraction pipeline')
 ap.add_argument('--embed-pooling', default='mean', help='mean or cls, as the embedding model was trained')
 ap.add_argument('--embed-dtype', default='q8')
+ap.add_argument('--embed-output', default='', help='sentence_embedding: take that output of the model itself (AutoModel) in place of pooling its token vectors, as EmbeddingGemma needs')
+ap.add_argument('--embed-prefix', default='', help='text put in front of every input to the embedding model, such as "task: sentence similarity | query: "')
 ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'trials', 'results.json'))
 ap.add_argument('--n', type=int, default=60, help='sentences of each label in trial 3')
 ap.add_argument('--margin', type=float, default=0.19, help='trial 1: how much closer than the opening the part after the verb must be')
+ap.add_argument('--margin-rule', default='', help='first-set: trial 1 chooses the margin on the first set of pairs alone, before the second set is read, and --margin is not used. 0.19 was chosen for all-MiniLM-L6-v2 and belongs to its scale')
 ap.add_argument('--only', default='', help='link, nli or moves: run one trial and keep the other results in --out as they are')
 a = ap.parse_args()
 C = json.load(io.open(os.path.join(ROOT, 'tools', 'trials', 'cases.json'), encoding='utf-8'))
 OUT = json.load(io.open(a.out, encoding='utf-8')) if a.only and os.path.exists(a.out) else {}
-OUT['models'] = {'meaning': (a.embed_model + ' (' + a.embed_dtype + ', ' + a.embed_pooling + ' pooling)') if a.embed_model else 'all-MiniLM-L6-v2 (q8)', 'entailment': a.nli_model + ' (' + a.nli_dtype + ')'}
+OUT['models'] = {'meaning': (a.embed_model + ' (' + a.embed_dtype + ', ' + (a.embed_output or a.embed_pooling + ' pooling') + (', prefix "' + a.embed_prefix + '"' if a.embed_prefix else '') + ')') if a.embed_model else 'all-MiniLM-L6-v2 (q8)', 'entailment': a.nli_model + ' (' + a.nli_dtype + ')'}
 
 NLI_JS = """async ([name, pairs]) => { const NLI_DTYPE = "__DT__"; const T = await meanLib(); window.__nli = window.__nli || {};
   if (!window.__nli[name]) window.__nli[name] = { tok: await T.AutoTokenizer.from_pretrained(name), model: await T.AutoModelForSequenceClassification.from_pretrained(name, { dtype: NLI_DTYPE, device: 'wasm' }) };
@@ -42,8 +45,12 @@ NLI_JS = """async ([name, pairs]) => { const NLI_DTYPE = "__DT__"; const T = awa
   return out; }"""
 NLI_JS = NLI_JS.replace('__DT__', a.nli_dtype)
 # Another embedding model takes the place of the page's own before the meaning model is switched on. The page then uses it for everything.
-SWAP_JS = """async ([name, pool, dtype]) => { const T = await meanLib(), p = await T.pipeline('feature-extraction', name, { dtype, device: 'wasm' });
-  MEAN.pipe = (t, o) => p(t, Object.assign({}, o, { pooling: pool })); MEAN.vec.clear(); return true; }"""
+# A model such as EmbeddingGemma gives its sentence embedding as an output of its own, after two dense layers, and wants a task prefix on every input.
+SWAP_JS = """async ([name, pool, dtype, prefix, output]) => { const T = await meanLib(), pre = t => Array.isArray(t) ? t.map(x => prefix + x) : prefix + t;
+  if (output) { const tok = await T.AutoTokenizer.from_pretrained(name), model = await T.AutoModel.from_pretrained(name, { dtype, device: 'wasm' });
+    MEAN.pipe = async (t, o) => (await model(tok(pre(Array.isArray(t) ? t : [t]), { padding: true, truncation: true })))[output].normalize(2, -1); }
+  else { const p = await T.pipeline('feature-extraction', name, { dtype, device: 'wasm' }); MEAN.pipe = (t, o) => p(pre(t), Object.assign({}, o, { pooling: pool })); }
+  MEAN.vec.clear(); return true; }"""
 EMB_JS = "async (texts) => { await meanEmbed(texts.map(mkey)); return texts.map(t => Array.from(MEAN.vec.get(mkey(t)))); }"
 
 def best(q): return max(('ent', 'con', 'neu'), key=lambda k: q.get(k, 0))
@@ -53,10 +60,10 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--no-sandbox'])
     pg = b.new_context(viewport={'width': 1320, 'height': 900}).new_page()
     pg.goto(a.url); pg.wait_for_timeout(1200)
-    if a.embed_model: pg.evaluate(SWAP_JS, [a.embed_model, a.embed_pooling, a.embed_dtype])
+    if a.embed_model: pg.evaluate(SWAP_JS, [a.embed_model, a.embed_pooling, a.embed_dtype, a.embed_prefix, a.embed_output])
 
     # ---- 1 the link that arrives after the verb: the pairs the margin was set on, then pairs written afterwards
-    order = ['front', 'late', 'none']; linked = lambda d: sum(d.get(k, 0) for k in ('chain', 'same', 'both')); first = True
+    order = ['front', 'late', 'none']; linked = lambda d: sum(d.get(k, 0) for k in ('chain', 'same', 'both')); first = True; margin = a.margin; how = {}
     for name in (['link', 'link_heldout'] if a.only in ('', 'link') else []):
         paras, want = [], []
         for k, kind in enumerate(order):
@@ -67,17 +74,32 @@ with sync_playwright() as p:
             pg.wait_for_timeout(1000)
             if pg.evaluate("MEAN.st==='ready'&&!!MEAN.M&&MEAN.M.V.length===state.A.sents.length"): break
         got = pg.evaluate("(()=>{const G=MEAN.M.gn;return {q:G.q,q2:G.q2,kinds:state.A.paras.filter(p=>p.ord!=null).map(p=>{const x=G.s[p.sents[1]];return x?{kind:x.kind,ts:x.ts,tt:x.tt,ls:x.ls}:null})}})()")
+        # what follows the verb is close to the sentence before (at or above the line), and by how much it is closer than the opening
+        gap = [g['ls'] - max(g['ts'], g['tt']) if g and g.get('ls') is not None and g['kind'] not in ('na', 'point') and g['ls'] >= got['q2'] else None for g in got['kinds']]
+        if a.margin_rule == 'first-set' and name == 'link':
+            # the margin that catches the most late links, less the front links and unrelated sentences it marks by mistake; where a run of margins ties, the middle of the widest run
+            grid = [round(.01 * k, 2) for k in range(1, 61)]; net = [sum((1 if w == 'late' else -1) for w, d in zip(want, gap) if d is not None and d >= m) for m in grid]
+            top = max(net); runs = []; k = 0
+            while k < len(grid):
+                if net[k] == top:
+                    j = k
+                    while j + 1 < len(grid) and net[j + 1] == top: j += 1
+                    runs.append((k, j)); k = j + 1
+                else: k += 1
+            lo, hi = max(runs, key=lambda r: (r[1] - r[0], -r[0])); margin = grid[(lo + hi) // 2]
+            how = {'margin_rule': 'chosen on the first set alone: late links caught less false alarms, the middle of the widest run of margins that tie', 'margins_that_tie': [grid[lo], grid[hi]], 'late_caught_less_false_alarms_on_first_set': top}
         tab = {k: {} for k in order}
-        for w, g in zip(want, got['kinds']):
+        for w, g, d in zip(want, got['kinds'], gap):
             kind = g['kind'] if g else 'none found'
             # the rule on trial: what follows the verb is close to the sentence before, and closer than the opening by the margin
-            if g and g.get('ls') is not None and kind not in ('na', 'point') and g['ls'] >= got['q2'] and g['ls'] - max(g['ts'], g['tt']) >= a.margin: kind = 'late'
+            if d is not None and d >= margin: kind = 'late'
             tab[w][kind] = tab[w].get(kind, 0) + 1
         meas = lambda d: sum(v for k, v in d.items() if k not in ('na', 'point', 'none found'))
-        OUT[name] = {'pairs_of_each_kind': len(C[name]), 'margin': a.margin, 'fresh_start_below': round(got['q'], 3), 'late_link_at_or_above': round(got['q2'], 3), 'marks_by_kind': tab,
+        OUT[name] = {'pairs_of_each_kind': len(C[name]), 'margin': margin, 'fresh_start_below': round(got['q'], 3), 'late_link_at_or_above': round(got['q2'], 3), 'marks_by_kind': tab,
                      'could_be_measured': {k: meas(tab[k]) for k in order},
                      'late_marked_late': tab['late'].get('late', 0), 'front_marked_late': tab['front'].get('late', 0), 'unrelated_marked_late': tab['none'].get('late', 0),
                      'front_marked_as_opening_on_the_last_sentence': linked(tab['front']), 'unrelated_marked_as_a_fresh_start': tab['none'].get('cold', 0), 'unrelated_marked_as_linked': linked(tab['none'])}
+        if how: OUT[name].update(how if name == 'link' else {'margin_rule': how['margin_rule']})
         print('1', name, json.dumps(OUT[name]))
 
     # ---- 2 a claim against a paragraph
@@ -126,6 +148,11 @@ with sync_playwright() as p:
         Q = pg.evaluate(NLI_JS, [a.nli_model, [[t, HYP[l]] for _, t in test for l in LAB]])
         zs = sum(1 for n, (l, _) in enumerate(test) if LAB[max(range(5), key=lambda k: Q[5 * n + k]['ent'])] == l)
         # (c) the meaning model with 20 examples of each label: the nearest mean vector
+        if not pg.evaluate("typeof MEAN.pipe==='function'"):               # trial 1 switches the meaning model on; when trial 3 runs alone it has to be switched on here
+            pg.evaluate("meanToggle()")
+            for _ in range(180):
+                pg.wait_for_timeout(1000)
+                if pg.evaluate("MEAN.st==='ready'&&typeof MEAN.pipe==='function'"): break
         V = pg.evaluate(EMB_JS, [t for _, t in shots] + [t for _, t in test]); VS, VT = V[:len(shots)], V[len(shots):]
         cen = {l: [sum(c) / 20 for c in zip(*[v for (sl, _), v in zip(shots, VS) if sl == l])] for l in LAB}
         fs = sum(1 for (l, _), v in zip(test, VT) if max(LAB, key=lambda k: cos(v, cen[k])) == l)

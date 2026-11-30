@@ -100,7 +100,7 @@
   }
  ],
  "filler": "This section sets out how the study was organised and what the reader will find in the pages that follow. The work was planned over several months with the help of colleagues in two departments, and the plan was revised twice after comments from an advisory group. We describe the setting first, because the setting shaped every later choice. The area is mixed in its housing, its employment and its age structure, and it has been studied before by researchers with different aims from ours. We then describe the people who took part, how they were approached, and what they were told before they agreed. Nobody was paid, and anybody could withdraw at any time without giving a reason. After that we describe the records that were used, who holds them, and the form in which they reached us. Some records were on paper and had to be typed up, and a second person checked a sample of the typing against the originals. We explain how the records were joined to one another, and what was done when a record could not be matched. We also explain the checks that were made on the joined file, and the small number of corrections that followed. The measures are described next, each with its source, its unit and the period that it covers. Where a measure has been used in earlier work we say so, and where we have changed it we say how. A short account of the analysis follows. We kept the analysis simple, because the comparison at the heart of the study is simple, and because a simple analysis is easier for a reader to check. Finally we note the limits of the design. The study was carried out in one place and over a few years, and a different place or a longer period might give a different answer. We return to these limits at the end. With that outline in place, the findings are as follows. ",
- "note": "Invented texts, written for these trials. Each link case is a first sentence and three second sentences: one that opens on the first sentence's close, one that carries that link after its main verb, and one on another subject. Each entailment case is a claim and three paragraphs: one that supports it, one that contradicts it, one on another subject. The filler is put before a paragraph to push its deciding sentence past the first 512 tokens. The second set of link cases (link_heldout) was written after the first set had been used to choose the margin, and before the rule was run on it.",
+ "note": "Invented texts, written for these trials. Each link case is a first sentence and three second sentences: one that opens on the first sentence's close, one that carries that link after its main verb, and one on another subject. Each entailment case is a claim and three paragraphs: one that supports it, one that contradicts it, one on another subject. The filler is put before a paragraph to push its deciding sentence past the first 512 tokens. The second set of link cases (link_heldout) was written after the first set had been used to choose the margin, and before the rule was run on it. Each restatement case (restate) is two rewordings of the supporting paragraph of the entailment case with the same number: one that keeps every fact, and one that changes the facts that the contradicting paragraph changes, in its last two sentences. They were written before any model was run on them.",
  "link_heldout": [
   [
    "The museum moved its Roman coins into a climate-controlled vault.",
@@ -150,5 +150,39 @@
    "Colleagues can be sent the scanned images in seconds.",
    "The Nile floods every summer."
   ]
+ ],
+ "restate": [
+  {
+   "faithful": "In January 2019 the council ended its cap on rents. Roughly four tenants in a hundred had moved house each year during the two years before. Our study kept to the same streets after the change. Over the next two years, nine tenants in a hundred moved each year. More notices to quit were served as well, by the landlords' own account.",
+   "changed": "In January 2019 the council ended its cap on rents. Roughly four tenants in a hundred had moved house each year during the two years before. Our study kept to the same streets after the change. Over the next two years, the share who moved each year was still four in a hundred. The landlords said that they had served no more notices to quit than before."
+  },
+  {
+   "faithful": "March saw the start of the programme in the districts of the north. Anyone older than seventy who consented was vaccinated by a nurse. Admissions were counted by us at all three hospitals in those districts. Once vaccination was under way, the hospitals admitted 58 people over seventy a month, down from 120. Where there was no programme, admissions stayed as they were.",
+   "changed": "March saw the start of the programme in the districts of the north. Anyone older than seventy who consented was vaccinated by a nurse. Admissions were counted by us at all three hospitals in those districts. Once vaccination was under way, the hospitals admitted 123 people over seventy a month, against 120 before. Admissions were unaffected by the vaccine."
+  },
+  {
+   "faithful": "Ninety students wore wrist monitors that recorded how long they slept over seven days. Each of them was given forty words to learn on day eight. The test came on the following morning. Those sleeping fewer than six hours a night remembered eleven of the words on average, while the rest remembered nineteen. Allowing for caffeine did not remove the difference.",
+   "changed": "Ninety students wore wrist monitors that recorded how long they slept over seven days. Each of them was given forty words to learn on day eight. The test came on the following morning. Those sleeping fewer than six hours a night remembered as many of the words as the rest did. Recall was unaffected by short sleep."
+  },
+  {
+   "faithful": "Between 2015 and 2018 ten thousand trees went into the city's streets. Forty streets had sensors attached to their lamp posts. Half of those streets had been planted and half had not. At pavement level on afternoons in July, streets with trees measured three degrees below streets without. The widest roads showed the biggest gap.",
+   "changed": "Between 2015 and 2018 ten thousand trees went into the city's streets. Forty streets had sensors attached to their lamp posts. Half of those streets had been planted and half had not. At pavement level on afternoons in July, streets with trees measured the same as streets without. The trees had not yet grown enough to give much shade."
+  },
+  {
+   "faithful": "The trial involved twelve primary schools. Reading was taught by the new phonics method in six of them, while the other six carried on with their ordinary lessons. In June every pupil took one common test. Those who had learned by the new method were eight points ahead of the rest. More reading at home was reported, too, by their teachers.",
+   "changed": "The trial involved twelve primary schools. Reading was taught by the new phonics method in six of them, while the other six carried on with their ordinary lessons. In June every pupil took one common test. Those who had learned by the new method were two points behind the rest. The method had not made them better readers."
+  },
+  {
+   "faithful": "In the valley, each field was split by its farmer, with sorghum in one half and wheat in the other. Water for the two halves came from one canal, through gates fitted with meters. Every week we took the meter readings. By the end of the season the wheat had drawn 640 millimetres from the canal and the sorghum 210. The two crops yielded about the same per hectare.",
+   "changed": "In the valley, each field was split by its farmer, with sorghum in one half and wheat in the other. Water for the two halves came from one canal, through gates fitted with meters. Every week we took the meter readings. By the end of the season the wheat had drawn 640 millimetres from the canal and the sorghum 660. No water at all was saved by the new crop."
+  },
+  {
+   "faithful": "From April, half of the people in the firm's call centre were allowed to work at home. Whether a birthday fell on an odd or an even day settled who went. For twelve months the managers logged each resignation. Nineteen per cent of those in the office left, compared with eight per cent of those at home. The commute was the reason given most often in exit interviews.",
+   "changed": "From April, half of the people in the firm's call centre were allowed to work at home. Whether a birthday fell on an odd or an even day settled who went. For twelve months the managers logged each resignation. Nineteen per cent of those at home left, which was also the share among those in the office. Working at home had not kept people from leaving."
+  },
+  {
+   "faithful": "An inspection in May led to the closing of the bridge. Samples were taken by engineers from two of the steel cables. A microscope was used to study them. One wire in three was rusted through, and it was at the rusted places that the cracks had started. The engineers found nothing to suggest overloading.",
+   "changed": "An inspection in May led to the closing of the bridge. Samples were taken by engineers from two of the steel cables. A microscope was used to study them. The wires showed no rust, and the cracks had started where lorries had put too much load on the deck. Corrosion was not involved."
+  }
  ]
 }
