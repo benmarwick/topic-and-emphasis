@@ -132,6 +132,8 @@ Read in November 2026. ModernBERT-base-nli has since been run (trial 4); the oth
 | Qwen3-1.7B | A small generative model with a 32,768-token window; the browser build is 1.14 GB and needs WebGPU. | Could label or comment on anything, in principle. | Not recommended. It writes text, which this page does not do, and many classroom devices cannot run it. |
 | Fine-tuned 7-billion-parameter classifiers for argument roles (ArguLens, 2026) | Macro-F1 of .73 on school essays; weakest on counterclaim and rebuttal. | Feedback on a Toulmin diagram. | Too large for a browser. See [the plan](../toulmin-feedback-plan.md). |
 
+A later plan asks what a generative model could add if the device could carry it and the model were held to picking and labelling, and sets the trial it would have to pass: [local-llm-plan.md](../local-llm-plan.md). Nothing in it has been run.
+
 The best-paper and outstanding-paper lists of ACL 2026 were read for anything that bears on this page. They are about large language models, agents, speech and benchmarks. None offers a small model for discourse, argument, coreference or readability that could run in a browser.
 
 ## What the trials say about models for this page

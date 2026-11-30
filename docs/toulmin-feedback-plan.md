@@ -40,7 +40,7 @@ A label of "right" or "wrong" on each sentence would not teach that, and no mode
 
 **D. A trained role classifier.** Train a small encoder on PERSUADE, mapped to grounds, claim and rebuttal, and ship it as an optional download. This needs a training run, a test on academic prose, and a check of the corpus's terms. It would still say nothing about warrant or backing.
 
-**E. A small generative model in the browser.** Qwen3-1.7B, held to choosing a label and never writing prose. Heavy, and at odds with the page's rule that it does not generate text.
+**E. A small generative model in the browser.** Qwen3-1.7B, held to choosing a label and never writing prose. Heavy, and at odds with the page's rule that it does not generate text. What such a model could do if the weight were no obstacle, and the trial it would have to pass, are in [local-llm-plan.md](local-llm-plan.md).
 
 ## Recommendation
 

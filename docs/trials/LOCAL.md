@@ -75,6 +75,10 @@ A model that passes has earned a look at its size, its licence and its speed in 
 4. Do not change the page on the strength of a trial until the result is written down and agreed.
 5. Never commit anything under `model/trial/`.
 
+## Trials of a generative model
+
+A separate plan asks what a language model run in the browser could add if it were held to picking and labelling, ranks eight jobs for it, and sets the cases, the gates and the pass marks: [local-llm-plan.md](../local-llm-plan.md). Its runner, `tools/trials/run_llm_trials.py`, is not written yet. It would talk to a model served on this computer, so the same setup as above applies, with a local model server in place of the files under `model/trial/`.
+
 ## Licences to check before anything is bundled
 
 The repository is MIT, and each model it ships must allow redistribution. EmbeddingGemma is under Google's Gemma terms, which are not an open-source licence. Read a model's licence on its Hugging Face page before proposing to ship it, and record it in the write-up.
