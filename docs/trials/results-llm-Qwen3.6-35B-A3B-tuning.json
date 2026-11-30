@@ -1,0 +1,1190 @@
+{
+ "note": "The trial of docs/local-llm-plan.md, from tools/trials/run_llm_trials.py. Constructed cases only: they can fail a job and cannot pass one. The seconds are one run on one computer.",
+ "set": "tuning",
+ "prompt_version": "1",
+ "arms": [
+  "A",
+  "B"
+ ],
+ "judged_arm": "A",
+ "server": "http://127.0.0.1:1234/v1",
+ "temperature": {
+  "A": 0,
+  "B": 0,
+  "D": 0.7
+ },
+ "answer_held_to_a_schema_by_the_server": false,
+ "prompts_sha256": {
+  "system": "c21017a2d14efc52",
+  "news": "c3959fc9dfa13078",
+  "links": "b4bd46d1b6ebc0ff",
+  "point": "fac131bb4b2af522"
+ },
+ "jobs": {
+  "news": {
+   "items": 12,
+   "by_arm": {
+    "A": {
+     "last": 5,
+     "early": 5,
+     "of": 6,
+     "passes": true,
+     "passed_the_checks": 12,
+     "could_not_be_read": 0,
+     "seconds_each_median": 19.1,
+     "thinking_tokens_median": 1876
+    },
+    "B": {
+     "last": 5,
+     "early": 6,
+     "of": 6,
+     "passes": true,
+     "passed_the_checks": 8,
+     "could_not_be_read": 0,
+     "seconds_each_median": 30.9,
+     "thinking_tokens_median": 3004
+    }
+   },
+   "baselines": {
+    "the last third of the sentence": {
+     "last": 6,
+     "early": 0,
+     "of": 6
+    },
+    "the content words not used before": {
+     "last": 4,
+     "early": 4,
+     "of": 6
+    }
+   },
+   "rows": [
+    {
+     "id": "news_tuning:1:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"the shift was cut to eight\"}",
+      "seconds": 35.0,
+      "thinking_tokens": 3410,
+      "ok": true,
+      "pick": "the shift was cut to eight",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"year's was cut to eight hours\"}",
+      "seconds": 42.7,
+      "thinking_tokens": 4198,
+      "ok": false,
+      "pick": "year's was cut to eight hours",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:1:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"cut to eight hours\"}",
+      "seconds": 19.6,
+      "thinking_tokens": 1945,
+      "ok": true,
+      "pick": "cut to eight hours",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"cut to eight hours\"}",
+      "seconds": 30.3,
+      "thinking_tokens": 2954,
+      "ok": true,
+      "pick": "cut to eight hours",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:2:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"tripled within a fortnight\"}",
+      "seconds": 21.8,
+      "thinking_tokens": 2135,
+      "ok": true,
+      "pick": "tripled within a fortnight",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"tripled within a fortnight\"}",
+      "seconds": 17.1,
+      "thinking_tokens": 1646,
+      "ok": true,
+      "pick": "tripled within a fortnight",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:2:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"tripled within a fortnight\"}",
+      "seconds": 30.7,
+      "thinking_tokens": 2981,
+      "ok": true,
+      "pick": "tripled within a fortnight",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"level tripled within a fortnight\"}",
+      "seconds": 27.8,
+      "thinking_tokens": 2720,
+      "ok": true,
+      "pick": "level tripled within a fortnight",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:3:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"found mould on eleven\"}",
+      "seconds": 16.7,
+      "thinking_tokens": 1651,
+      "ok": true,
+      "pick": "found mould on eleven",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"found mould on eleven\"}",
+      "seconds": 41.8,
+      "thinking_tokens": 4120,
+      "ok": true,
+      "pick": "found mould on eleven",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:3:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"found mould on eleven\"}",
+      "seconds": 15.5,
+      "thinking_tokens": 1509,
+      "ok": true,
+      "pick": "found mould on eleven",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"found mould on eleven\"}",
+      "seconds": 30.9,
+      "thinking_tokens": 3004,
+      "ok": true,
+      "pick": "found mould on eleven",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:4:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"by nine points\"}",
+      "seconds": 17.6,
+      "thinking_tokens": 1717,
+      "ok": true,
+      "pick": "by nine points",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"this year's intake, the average\"}",
+      "seconds": 39.1,
+      "thinking_tokens": 3822,
+      "ok": true,
+      "pick": "this year's intake, the average",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "news_tuning:4:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"fell by nine points\"}",
+      "seconds": 18.3,
+      "thinking_tokens": 1769,
+      "ok": true,
+      "pick": "fell by nine points",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"fell by nine points\"}",
+      "seconds": 57.6,
+      "thinking_tokens": 5540,
+      "ok": true,
+      "pick": "fell by nine points",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:5:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"found a crack near the spillway\"}",
+      "seconds": 13.7,
+      "thinking_tokens": 1365,
+      "ok": true,
+      "pick": "found a crack near the spillway",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"spring's found crack spillway\"}",
+      "seconds": 16.8,
+      "thinking_tokens": 1648,
+      "ok": false,
+      "pick": "spring's found crack spillway",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:5:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"found a crack near the spillway\"}",
+      "seconds": 15.4,
+      "thinking_tokens": 1513,
+      "ok": true,
+      "pick": "found a crack near the spillway",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"found a crack near the spillway\"}",
+      "seconds": 20.4,
+      "thinking_tokens": 1989,
+      "ok": true,
+      "pick": "found a crack near the spillway",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:6:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"to four in five.\"}",
+      "seconds": 24.8,
+      "thinking_tokens": 2450,
+      "ok": true,
+      "pick": "to four in five",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"take-up has risen to four in five\"}",
+      "seconds": 32.4,
+      "thinking_tokens": 3210,
+      "ok": false,
+      "pick": "take-up has risen to four in five",
+      "copied": true
+     },
+     "right": {
+      "A": false,
+      "B": true
+     }
+    },
+    {
+     "id": "news_tuning:6:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"four in five\"}",
+      "seconds": 19.1,
+      "thinking_tokens": 1876,
+      "ok": true,
+      "pick": "four in five",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"take-up has risen to four in five\"}",
+      "seconds": 28.2,
+      "thinking_tokens": 2737,
+      "ok": false,
+      "pick": "take-up has risen to four in five",
+      "copied": true
+     },
+     "right": {
+      "A": false,
+      "B": true
+     }
+    }
+   ]
+  },
+  "links": {
+   "items": 24,
+   "by_arm": {
+    "A": {
+     "link": {
+      "late_placed_after_the_verb": 6,
+      "front_called_late": 0,
+      "unrelated_called_none": 5,
+      "front_placed_before_the_verb": 6,
+      "could_be_measured": {
+       "front": 6,
+       "late": 6,
+       "none": 5
+      },
+      "needs": {
+       "late_at_least": 5,
+       "front_called_late_at_most": 0,
+       "none_at_least": 5
+      },
+      "passes": true
+     },
+     "passes": true,
+     "passed_the_checks": 24,
+     "could_not_be_read": 0,
+     "seconds_each_median": 13.4,
+     "thinking_tokens_median": 1315
+    },
+    "B": {
+     "link": {
+      "late_placed_after_the_verb": 5,
+      "front_called_late": 0,
+      "unrelated_called_none": 5,
+      "front_placed_before_the_verb": 5,
+      "could_be_measured": {
+       "front": 6,
+       "late": 6,
+       "none": 5
+      },
+      "needs": {
+       "late_at_least": 5,
+       "front_called_late_at_most": 0,
+       "none_at_least": 5
+      },
+      "passes": true
+     },
+     "passes": true,
+     "passed_the_checks": 24,
+     "could_not_be_read": 0,
+     "seconds_each_median": 13.6,
+     "thinking_tokens_median": 1324
+    }
+   },
+   "rows": [
+    {
+     "id": "link:1:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"This surge in relocation\"}",
+      "seconds": 13.8,
+      "thinking_tokens": 1341,
+      "ok": true,
+      "pick": "This surge in relocation",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"This surge in relocation\"}",
+      "seconds": 13.6,
+      "thinking_tokens": 1345,
+      "ok": true,
+      "pick": "This surge in relocation",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:2:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"That drop in serious illness among the elderly\"}",
+      "seconds": 13.4,
+      "thinking_tokens": 1330,
+      "ok": true,
+      "pick": "That drop in serious illness among the elderly",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"That drop in serious illness among the elderly\"}",
+      "seconds": 12.9,
+      "thinking_tokens": 1283,
+      "ok": true,
+      "pick": "That drop in serious illness among the elderly",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:3:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The hardier crop\"}",
+      "seconds": 12.6,
+      "thinking_tokens": 1246,
+      "ok": true,
+      "pick": "The hardier crop",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The hardier crop\"}",
+      "seconds": 13.8,
+      "thinking_tokens": 1364,
+      "ok": true,
+      "pick": "The hardier crop",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:4:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The damaged supports\"}",
+      "seconds": 13.3,
+      "thinking_tokens": 1295,
+      "ok": true,
+      "pick": "The damaged supports",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 14.3,
+      "thinking_tokens": 1409,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "link:5:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"Poor recall after short nights\"}",
+      "seconds": 11.4,
+      "thinking_tokens": 1121,
+      "ok": true,
+      "pick": "Poor recall after short nights",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"Poor recall after short nights\"}",
+      "seconds": 10.9,
+      "thinking_tokens": 1067,
+      "ok": true,
+      "pick": "Poor recall after short nights",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:6:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The software\"}",
+      "seconds": 22.8,
+      "thinking_tokens": 2261,
+      "ok": true,
+      "pick": "The software",
+      "copied": true,
+      "placed": null
+     },
+     "B": {
+      "said": "{\"link\": \"The software\"}",
+      "seconds": 22.7,
+      "thinking_tokens": 2261,
+      "ok": true,
+      "pick": "The software",
+      "copied": true,
+      "placed": null
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "link:7:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"Such an early age for the burnt wood\"}",
+      "seconds": 11.3,
+      "thinking_tokens": 1109,
+      "ok": true,
+      "pick": "Such an early age for the burnt wood",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"Such an early age for the burnt wood\"}",
+      "seconds": 12.5,
+      "thinking_tokens": 1172,
+      "ok": true,
+      "pick": "Such an early age for the burnt wood",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:8:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The added shade\"}",
+      "seconds": 14.5,
+      "thinking_tokens": 1419,
+      "ok": true,
+      "pick": "The added shade",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The added shade\"}",
+      "seconds": 13.4,
+      "thinking_tokens": 1306,
+      "ok": true,
+      "pick": "The added shade",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:1:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"this surge in relocation\"}",
+      "seconds": 14.2,
+      "thinking_tokens": 1413,
+      "ok": true,
+      "pick": "this surge in relocation",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"surge in relocation\"}",
+      "seconds": 18.3,
+      "thinking_tokens": 1789,
+      "ok": true,
+      "pick": "surge in relocation",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:2:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"that drop in serious illness among the elderly\"}",
+      "seconds": 16.2,
+      "thinking_tokens": 1583,
+      "ok": true,
+      "pick": "that drop in serious illness among the elderly",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"that drop in serious illness among the elderly\"}",
+      "seconds": 18.8,
+      "thinking_tokens": 1816,
+      "ok": true,
+      "pick": "that drop in serious illness among the elderly",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:3:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the hardier crop\"}",
+      "seconds": 20.1,
+      "thinking_tokens": 1964,
+      "ok": true,
+      "pick": "the hardier crop",
+      "copied": true,
+      "placed": null
+     },
+     "B": {
+      "said": "{\"link\": \"the hardier crop\"}",
+      "seconds": 20.4,
+      "thinking_tokens": 1964,
+      "ok": true,
+      "pick": "the hardier crop",
+      "copied": true,
+      "placed": null
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "link:4:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"damaged supports\"}",
+      "seconds": 13.9,
+      "thinking_tokens": 1315,
+      "ok": true,
+      "pick": "damaged supports",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"damaged supports\"}",
+      "seconds": 13.8,
+      "thinking_tokens": 1324,
+      "ok": true,
+      "pick": "damaged supports",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:5:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"poor recall after short nights\"}",
+      "seconds": 21.5,
+      "thinking_tokens": 2134,
+      "ok": true,
+      "pick": "poor recall after short nights",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"Adults, too,\"}",
+      "seconds": 25.2,
+      "thinking_tokens": 2502,
+      "ok": true,
+      "pick": "Adults, too,",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "link:6:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"by the software\"}",
+      "seconds": 14.9,
+      "thinking_tokens": 1485,
+      "ok": true,
+      "pick": "by the software",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the software\"}",
+      "seconds": 14.6,
+      "thinking_tokens": 1453,
+      "ok": true,
+      "pick": "the software",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:7:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"such an early age for the burnt wood\"}",
+      "seconds": 18.2,
+      "thinking_tokens": 1807,
+      "ok": true,
+      "pick": "such an early age for the burnt wood",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"such an early age for the burnt wood\"}",
+      "seconds": 17.0,
+      "thinking_tokens": 1690,
+      "ok": true,
+      "pick": "such an early age for the burnt wood",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:8:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the added shade\"}",
+      "seconds": 20.8,
+      "thinking_tokens": 2083,
+      "ok": true,
+      "pick": "the added shade",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"under the added shade\"}",
+      "seconds": 26.1,
+      "thinking_tokens": 2602,
+      "ok": true,
+      "pick": "under the added shade",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:1:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.0,
+      "thinking_tokens": 487,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.4,
+      "thinking_tokens": 523,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:2:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.0,
+      "thinking_tokens": 486,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 9.5,
+      "thinking_tokens": 939,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:3:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.0,
+      "thinking_tokens": 692,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.0,
+      "thinking_tokens": 684,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:4:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.0,
+      "thinking_tokens": 586,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.7,
+      "thinking_tokens": 555,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:5:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.7,
+      "thinking_tokens": 560,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.8,
+      "thinking_tokens": 560,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:6:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.5,
+      "thinking_tokens": 637,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 9.7,
+      "thinking_tokens": 960,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:7:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 4.8,
+      "thinking_tokens": 464,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.4,
+      "thinking_tokens": 627,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link:8:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.8,
+      "thinking_tokens": 662,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.6,
+      "thinking_tokens": 654,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  },
+  "point": {
+   "items": 6,
+   "by_arm": {
+    "A": {
+     "first": 2,
+     "middle": 2,
+     "last": 2,
+     "right": 6,
+     "of": 6,
+     "passes": true,
+     "passed_the_checks": 6,
+     "could_not_be_read": 0,
+     "seconds_each_median": 7.7,
+     "thinking_tokens_median": 763
+    },
+    "B": {
+     "first": 2,
+     "middle": 2,
+     "last": 2,
+     "right": 6,
+     "of": 6,
+     "passes": true,
+     "passed_the_checks": 6,
+     "could_not_be_read": 0,
+     "seconds_each_median": 5.8,
+     "thinking_tokens_median": 569
+    }
+   },
+   "baselines": {
+    "the first sentence": 2,
+    "the last sentence": 2,
+    "the sentence the rules find set apart by its length": 0,
+    "of": 6
+   },
+   "rows": [
+    {
+     "id": "point_tuning:1",
+     "kind": "first",
+     "A": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 6.3,
+      "thinking_tokens": 614,
+      "ok": true,
+      "pick": 1
+     },
+     "B": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 5.7,
+      "thinking_tokens": 546,
+      "ok": true,
+      "pick": 1
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point_tuning:2",
+     "kind": "middle",
+     "A": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 8.7,
+      "thinking_tokens": 858,
+      "ok": true,
+      "pick": 3
+     },
+     "B": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 4.7,
+      "thinking_tokens": 454,
+      "ok": true,
+      "pick": 3
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point_tuning:3",
+     "kind": "last",
+     "A": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 5.4,
+      "thinking_tokens": 528,
+      "ok": true,
+      "pick": 5
+     },
+     "B": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 9.1,
+      "thinking_tokens": 906,
+      "ok": true,
+      "pick": 5
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point_tuning:4",
+     "kind": "first",
+     "A": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 7.7,
+      "thinking_tokens": 763,
+      "ok": true,
+      "pick": 1
+     },
+     "B": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 6.2,
+      "thinking_tokens": 613,
+      "ok": true,
+      "pick": 1
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point_tuning:5",
+     "kind": "middle",
+     "A": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 5.9,
+      "thinking_tokens": 574,
+      "ok": true,
+      "pick": 3
+     },
+     "B": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 5.8,
+      "thinking_tokens": 569,
+      "ok": true,
+      "pick": 3
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point_tuning:6",
+     "kind": "last",
+     "A": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 8.0,
+      "thinking_tokens": 791,
+      "ok": true,
+      "pick": 5
+     },
+     "B": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 5.3,
+      "thinking_tokens": 519,
+      "ok": true,
+      "pick": 5
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  }
+ },
+ "model": {
+  "name": "Qwen3.6-35B-A3B",
+  "served_as": "qwen3.6-35b-a3b",
+  "source": "",
+  "licence": ""
+ },
+ "seconds": 1336
+}

@@ -1,0 +1,355 @@
+{
+ "note": "Invented texts for the experiment in docs/embedding-model-plan.md, written before any model was run on them, the shipped one included. They were written by a language model (Claude). Each draft is 40 sentences in 20 pairs: 8 pairs that restate one another in other words (restate), 8 pairs on one small subject that make different points (near), and 4 pairs of a statement and its denial (denial). The runner sets the first sentence of every pair in the first half of the draft and the second in the other half, so that no pair is of neighbours. terms: 10 pairs of terms that name one thing (same) and 10 pairs that are near and name different things (near). twice_tuning is for choosing a setting of a model. twice holds the two drafts that are read once.",
+ "twice_tuning": {
+  "restate": [
+   [
+    "Staff who worked from home resigned less often than those in the office.",
+    "People based at home were less likely to quit than their office colleagues."
+   ],
+   [
+    "The company saved a fifth of its rent by closing two floors.",
+    "Giving up two storeys cut the firm's property bill by twenty per cent."
+   ],
+   [
+    "New recruits took longer to learn the job without colleagues nearby.",
+    "Beginners needed more time to get up to speed when nobody sat beside them."
+   ],
+   [
+    "Managers found it harder to judge who was overloaded.",
+    "It became more difficult for supervisors to tell which employees had too much work."
+   ],
+   [
+    "Video meetings ran shorter than meetings held in person.",
+    "Calls on screen finished sooner than face-to-face gatherings."
+   ],
+   [
+    "Most employees wanted to keep at least two days a week at home.",
+    "The majority of the workforce hoped to stay away from the office for two days or more each week."
+   ],
+   [
+    "Commuting costs fell sharply for staff who lived outside the city.",
+    "Workers from the suburbs and beyond spent far less on travel."
+   ],
+   [
+    "Informal conversations between departments almost disappeared.",
+    "Chance chats across teams all but vanished."
+   ]
+  ],
+  "near": [
+   [
+    "The survey was sent to every employee in March.",
+    "Two thirds of employees answered the survey."
+   ],
+   [
+    "The firm bought laptops for all of its call-centre staff.",
+    "Call-centre staff complained that their home broadband was slow."
+   ],
+   [
+    "The office reopened in September with half of its desks removed.",
+    "Desks in the office must now be booked a day ahead."
+   ],
+   [
+    "Sick leave fell during the first year of home working.",
+    "Requests for parental leave rose during the first year of home working."
+   ],
+   [
+    "The finance team returned to the office full time.",
+    "The design team chose to stay remote."
+   ],
+   [
+    "Training courses moved online in the spring.",
+    "Attendance at training courses was recorded by the personnel office."
+   ],
+   [
+    "Home workers started their day earlier.",
+    "Home workers took longer breaks at midday."
+   ],
+   [
+    "The union asked for a payment toward heating bills.",
+    "The union asked for the right to switch off after six in the evening."
+   ]
+  ],
+  "denial": [
+   [
+    "Productivity rose after the move to home working.",
+    "Productivity did not rise after the move to home working."
+   ],
+   [
+    "Customers noticed a change in the quality of service.",
+    "Customers noticed no change in the quality of service."
+   ],
+   [
+    "Home workers were promoted as often as office workers.",
+    "Home workers were not promoted as often as office workers."
+   ],
+   [
+    "The new policy reduced the firm's emissions.",
+    "The new policy failed to reduce the firm's emissions."
+   ]
+  ]
+ },
+ "twice": [
+  {
+   "restate": [
+    [
+     "Streets lined with trees were cooler on summer afternoons.",
+     "On hot days after noon, avenues with a leafy canopy stayed at a lower temperature."
+    ],
+    [
+     "Young trees died at a high rate in their first three years.",
+     "Many saplings failed to survive beyond their third season."
+    ],
+    [
+     "Residents of poorer districts had the fewest trees near their homes.",
+     "Low-income neighbourhoods were the least well supplied with greenery close to housing."
+    ],
+    [
+     "Roots lifted paving stones and made pavements uneven.",
+     "Footpaths buckled where growth below ground pushed the slabs up."
+    ],
+    [
+     "The council underestimated what watering would cost.",
+     "The city's budget for irrigation proved too small."
+    ],
+    [
+     "Shade from mature trees lowered the electricity used for air conditioning.",
+     "Buildings sheltered by full-grown canopies needed less power for cooling."
+    ],
+    [
+     "Volunteers planted a third of the new trees.",
+     "One in three of the saplings was put in the ground by unpaid helpers."
+    ],
+    [
+     "Native species attracted more birds than imported ones.",
+     "Trees that belong to the region drew a greater number of birds than foreign varieties."
+    ]
+   ],
+   "near": [
+    [
+     "The planting programme began in 2015.",
+     "The planting programme was paid for by a levy on parking."
+    ],
+    [
+     "Plane trees tolerate polluted air.",
+     "Plane trees shed bark that blocks the drains."
+    ],
+    [
+     "Sensors recorded air temperature on forty streets.",
+     "Sensors recorded soil moisture beside each new tree."
+    ],
+    [
+     "Shopkeepers objected that trees hid their signs.",
+     "Shopkeepers asked for trees outside their doors to draw customers."
+    ],
+    [
+     "The city mapped its canopy from aerial photographs.",
+     "The city mapped its flood risk from river records."
+    ],
+    [
+     "Pruning is done in winter.",
+     "Pruning costs the council more each year."
+    ],
+    [
+     "Cherry trees flower for two weeks in April.",
+     "Cherry trees live for about forty years."
+    ],
+    [
+     "The parks department employs twelve arborists.",
+     "The parks department trains volunteers on Saturdays."
+    ]
+   ],
+   "denial": [
+    [
+     "The trees lowered the temperature of the streets.",
+     "The trees did not lower the temperature of the streets."
+    ],
+    [
+     "Property prices rose on the streets that were planted.",
+     "Property prices did not rise on the streets that were planted."
+    ],
+    [
+     "Air quality improved after the planting.",
+     "Air quality showed no improvement after the planting."
+    ],
+    [
+     "Residents supported the removal of parking spaces for trees.",
+     "Residents opposed the removal of parking spaces for trees."
+    ]
+   ]
+  },
+  {
+   "restate": [
+    [
+     "Pupils who read aloud every day gained the most.",
+     "The largest improvement came among children who practised reading out loud daily."
+    ],
+    [
+     "Teachers lacked the time to hear each child read.",
+     "Staff could not find enough minutes to listen to every pupil individually."
+    ],
+    [
+     "The effect faded a year after the programme ended.",
+     "Twelve months on from the end of the scheme, the benefit had worn off."
+    ],
+    [
+     "Books sent home were often lost.",
+     "Volumes lent to families frequently went missing."
+    ],
+    [
+     "Parents with little schooling were less likely to take part.",
+     "Mothers and fathers who had left education early joined in less often."
+    ],
+    [
+     "Boys fell further behind girls during the summer break.",
+     "Over the long holiday the gap between male and female pupils widened."
+    ],
+    [
+     "Small groups worked better than whole-class teaching.",
+     "Instruction for a handful of children at a time beat lessons given to everyone at once."
+    ],
+    [
+     "The programme cost less than hiring extra teachers.",
+     "Recruiting additional staff would have been more expensive than the scheme."
+    ]
+   ],
+   "near": [
+    [
+     "The reading test was given in September.",
+     "The reading test was marked by an outside agency."
+    ],
+    [
+     "Twelve schools joined the trial.",
+     "Schools in the trial were all in the north of the county."
+    ],
+    [
+     "The library opened at lunchtime.",
+     "The library held four thousand books."
+    ],
+    [
+     "Tutors were trained for two days.",
+     "Tutors were paid by the hour."
+    ],
+    [
+     "Younger pupils chose picture books.",
+     "Older pupils chose books about sport."
+    ],
+    [
+     "The scheme was funded by a charity.",
+     "The charity also funds a breakfast club."
+    ],
+    [
+     "Attendance was recorded each morning.",
+     "Attendance was lowest on Fridays."
+    ],
+    [
+     "Each child kept a reading diary.",
+     "Each child was given a bookmark and a bag."
+    ]
+   ],
+   "denial": [
+    [
+     "The programme raised reading scores.",
+     "The programme did not raise reading scores."
+    ],
+    [
+     "Children enjoyed the daily sessions.",
+     "Children did not enjoy the daily sessions."
+    ],
+    [
+     "The gains lasted into secondary school.",
+     "The gains did not last into secondary school."
+    ],
+    [
+     "Head teachers wanted the scheme to continue.",
+     "Head teachers did not want the scheme to continue."
+    ]
+   ]
+  }
+ ],
+ "terms": {
+  "same": [
+   [
+    "pupils",
+    "schoolchildren"
+   ],
+   [
+    "staff turnover",
+    "resignation rate"
+   ],
+   [
+    "greenhouse gases",
+    "heat-trapping emissions"
+   ],
+   [
+    "questionnaire",
+    "survey form"
+   ],
+   [
+    "physicians",
+    "doctors"
+   ],
+   [
+    "income",
+    "earnings"
+   ],
+   [
+    "rainfall",
+    "precipitation"
+   ],
+   [
+    "city dwellers",
+    "urban residents"
+   ],
+   [
+    "lawyers",
+    "attorneys"
+   ],
+   [
+    "automobiles",
+    "cars"
+   ]
+  ],
+  "near": [
+   [
+    "mortgages",
+    "pensions"
+   ],
+   [
+    "bishops",
+    "deacons"
+   ],
+   [
+    "comets",
+    "asteroids"
+   ],
+   [
+    "exports",
+    "imports"
+   ],
+   [
+    "nitrogen",
+    "phosphorus"
+   ],
+   [
+    "sonnets",
+    "ballads"
+   ],
+   [
+    "tenors",
+    "baritones"
+   ],
+   [
+    "oaks",
+    "beeches"
+   ],
+   [
+    "copper",
+    "zinc"
+   ],
+   [
+    "lathes",
+    "drills"
+   ]
+  ]
+ }
+}

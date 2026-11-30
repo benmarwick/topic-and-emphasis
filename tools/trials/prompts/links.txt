@@ -1,0 +1,11 @@
+Here are two sentences that follow one another in a draft.
+
+Sentence 1: {first}
+
+Sentence 2: {second}
+
+Sentence 2 may refer back to something in sentence 1 in other words: by a synonym, a paraphrase or a pronoun, with no word repeated. Or it may be about something else.
+{rules}
+If sentence 2 refers back, copy from sentence 2 the words that do the referring, exactly as they are written, as one unbroken run of words. If sentence 2 is about something else, answer none.
+
+Answer in this shape: {"link": "..."} with the copied words, or {"link": "none"}

@@ -1,0 +1,406 @@
+{
+ "news_set": "news2",
+ "news_prompt": "news",
+ "answer_stopped_at_tokens": 16000,
+ "note": "The trial of docs/local-llm-plan.md, from tools/trials/run_llm_trials.py. Constructed cases only: they can fail a job and cannot pass one. The seconds are one run on one computer.",
+ "set": "tuning",
+ "prompt_version": "1",
+ "arms": [
+  "A",
+  "B"
+ ],
+ "judged_arm": "A",
+ "server": "http://127.0.0.1:1234/v1",
+ "temperature": {
+  "A": 0,
+  "B": 0,
+  "D": 0.7
+ },
+ "answer_held_to_a_schema_by_the_server": false,
+ "prompts_sha256": {
+  "system": "c21017a2d14efc52",
+  "news": "c3959fc9dfa13078",
+  "links": "b4bd46d1b6ebc0ff",
+  "point": "fac131bb4b2af522"
+ },
+ "jobs": {
+  "news": {
+   "items": 12,
+   "by_arm": {
+    "A": {
+     "last": 5,
+     "early": 6,
+     "of": 6,
+     "passes": true,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 3,
+       "early": 3,
+       "of": 3
+      },
+      "other words": {
+       "last": 2,
+       "early": 3,
+       "of": 3
+      }
+     },
+     "passed_the_checks": 12,
+     "could_not_be_read": 0,
+     "seconds_each_median": 17.5,
+     "thinking_tokens_median": 1662
+    },
+    "B": {
+     "last": 5,
+     "early": 6,
+     "of": 6,
+     "passes": true,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 3,
+       "early": 3,
+       "of": 3
+      },
+      "other words": {
+       "last": 2,
+       "early": 3,
+       "of": 3
+      }
+     },
+     "passed_the_checks": 11,
+     "could_not_be_read": 0,
+     "seconds_each_median": 24.4,
+     "thinking_tokens_median": 2330
+    }
+   },
+   "baselines": {
+    "the last third of the sentence": {
+     "last": 6,
+     "early": 2,
+     "of": 6,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 3,
+       "early": 2
+      },
+      "other words": {
+       "last": 3,
+       "early": 0
+      }
+     }
+    },
+    "the content words not used before": {
+     "last": 5,
+     "early": 5,
+     "of": 6,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 3,
+       "early": 3
+      },
+      "other words": {
+       "last": 2,
+       "early": 2
+      }
+     }
+    }
+   },
+   "rows": [
+    {
+     "id": "news2_tuning:1:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"fifty-one points\"}",
+      "seconds": 17.1,
+      "thinking_tokens": 1494,
+      "ok": true,
+      "pick": "fifty-one points",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"fifty-one points\"}",
+      "seconds": 14.4,
+      "thinking_tokens": 1436,
+      "ok": true,
+      "pick": "fifty-one points",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:1:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"fifty-one points\"}",
+      "seconds": 16.1,
+      "thinking_tokens": 1604,
+      "ok": true,
+      "pick": "fifty-one points",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"fifty-one points\"}",
+      "seconds": 19.4,
+      "thinking_tokens": 1877,
+      "ok": true,
+      "pick": "fifty-one points",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:2:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"a crack near the spillway\"}",
+      "seconds": 17.5,
+      "thinking_tokens": 1662,
+      "ok": true,
+      "pick": "a crack near the spillway",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"a crack near the spillway\"}",
+      "seconds": 16.2,
+      "thinking_tokens": 1585,
+      "ok": true,
+      "pick": "a crack near the spillway",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:2:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"a crack near the spillway\"}",
+      "seconds": 18.1,
+      "thinking_tokens": 1744,
+      "ok": true,
+      "pick": "a crack near the spillway",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"a crack near the spillway\"}",
+      "seconds": 17.2,
+      "thinking_tokens": 1683,
+      "ok": true,
+      "pick": "a crack near the spillway",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:3:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"in record numbers\"}",
+      "seconds": 23.7,
+      "thinking_tokens": 2322,
+      "ok": true,
+      "pick": "in record numbers",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"record numbers\"}",
+      "seconds": 15.7,
+      "thinking_tokens": 1502,
+      "ok": true,
+      "pick": "record numbers",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:3:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"record numbers this winter\"}",
+      "seconds": 18.8,
+      "thinking_tokens": 1826,
+      "ok": true,
+      "pick": "record numbers this winter",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"record numbers this winter\"}",
+      "seconds": 12.8,
+      "thinking_tokens": 1247,
+      "ok": true,
+      "pick": "record numbers this winter",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:4:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"patches of mould\"}",
+      "seconds": 15.1,
+      "thinking_tokens": 1490,
+      "ok": true,
+      "pick": "patches of mould",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"showed patches of mould\"}",
+      "seconds": 24.4,
+      "thinking_tokens": 2330,
+      "ok": true,
+      "pick": "showed patches of mould",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:4:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"patches of mould\"}",
+      "seconds": 14.5,
+      "thinking_tokens": 1411,
+      "ok": true,
+      "pick": "patches of mould",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"documents showed patches of mould\"}",
+      "seconds": 34.4,
+      "thinking_tokens": 3282,
+      "ok": true,
+      "pick": "documents showed patches of mould",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:5:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"for a month.\"}",
+      "seconds": 13.1,
+      "thinking_tokens": 1259,
+      "ok": true,
+      "pick": "for a month",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"rationed tap water for a month\"}",
+      "seconds": 65.3,
+      "thinking_tokens": 6391,
+      "ok": true,
+      "pick": "rationed tap water for a month",
+      "copied": true
+     },
+     "right": {
+      "A": false,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:5:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"tap water for a month\"}",
+      "seconds": 21.4,
+      "thinking_tokens": 2143,
+      "ok": true,
+      "pick": "tap water for a month",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"authority rationed tap water\"}",
+      "seconds": 26.9,
+      "thinking_tokens": 2643,
+      "ok": true,
+      "pick": "authority rationed tap water",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2_tuning:6:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"filled to the last seat\"}",
+      "seconds": 18.0,
+      "thinking_tokens": 1765,
+      "ok": true,
+      "pick": "filled to the last seat",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"cheaper tickets\"}",
+      "seconds": 31.8,
+      "thinking_tokens": 3111,
+      "ok": true,
+      "pick": "cheaper tickets",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "news2_tuning:6:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"filled to the last seat\"}",
+      "seconds": 16.6,
+      "thinking_tokens": 1654,
+      "ok": true,
+      "pick": "filled to the last seat",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"planes filled to the last seat\"}",
+      "seconds": 50.3,
+      "thinking_tokens": 4887,
+      "ok": false,
+      "pick": "planes filled to the last seat",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  }
+ },
+ "model": {
+  "name": "Qwen3.6-35B-A3B",
+  "served_as": "qwen3.6-35b-a3b",
+  "source": "",
+  "licence": ""
+ },
+ "seconds": 539
+}

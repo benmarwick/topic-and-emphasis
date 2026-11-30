@@ -48,6 +48,8 @@ Look at the repository's file list first. Many hold several versions of the weig
 | 5: EmbeddingGemma on trial 1 | `python3 tools/trials/run_trials.py --only link --embed-model trial/NAME --embed-dtype q8 --embed-output sentence_embedding --embed-prefix "task: sentence similarity \| query: " --margin-rule first-set --out docs/trials/results-NAME-q8.json` | A model that gives its sentence embedding as an output of its own and wants a prefix on its input. `--margin-rule first-set` chooses the margin on the first set of pairs alone, since 0.19 belongs to the shipped model's scale. |
 | 6: a restatement against its source, in Python | `python tools/trials/restate_trial.py --model model/trial/NAME --out docs/trials/results-NAME.json` | LettuceDetect, with its authors' package. |
 | 6: the same in the page | `python3 tools/trials/restate_page.py --model trial/NAME --dtype q8,fp16,fp32 --reference docs/trials/results-NAME.json --out docs/trials/results-NAME-page.json` | A token-classification model with ONNX files in `model/trial/NAME/onnx/`. LettuceDetect is published without them: `python tools/trials/prepare_models.py export --model model/trial/NAME` writes them. |
+| 8: another meaning model beside the shipped one | `python3 tools/trials/embed_trial.py --model trial/NAME --pooling mean --baseline docs/trials/results-embed-all-MiniLM-L6-v2-one-at-a-time.json --serve yes --biosses PATH/rows.json --out docs/trials/results-embed-NAME.json`, with the server on port 8768 | Any embedding model the page's library can read, by the mean, the first token, the last token or an output of its own, with or without a prefix. The [plan](../embedding-model-plan.md) has the sets and the marks. |
+| 10: resetting the fixed lines and checking 16-bit WebGPU (gate 4) | `python3 tools/trials/scale_trial.py --model trial/NAME --pooling cls --out docs/trials/results-scale-NAME.json`, with the server on port 8768 | An embedding model with `onnx/model_quantized.onnx`, `onnx/model_fp16.onnx` and `onnx/model.onnx` in `model/trial/NAME/`. Starts the full Chromium for WebGPU. |
 | 7: a generative model limited to a label | `python3 tools/trials/label_trial.py toulmin --persuade PATH --split test --variant NAME --out docs/trials/results-NAME-toulmin.json`, and the same with `nli`, `restate` or `moves` | A text-generation model that the page's library can load on WebGPU. The file of Qwen3-1.7B has to be repacked first, or the library aborts: `python tools/trials/prepare_models.py repack --src model/trial/Qwen3-1.7B --dst model/trial/Qwen3-1.7B-ext`. The scores of the five prompts are gathered by `prepare_models.py prompts`. |
 
 With `--embed-model`, the model takes the place of the page's own before the meaning model is switched on, so every view of the page uses it. Swapping in `all-MiniLM-L6-v2` this way gives exactly the published numbers, which is how the swap was checked.
@@ -56,7 +58,8 @@ With `--embed-model`, the model takes the place of the page's own before the mea
 
 | Model | Why the harness does not run it yet | What to write |
 |---|---|---|
-| "Said twice" pairs with another embedding model | The page's line between close and not (0.72) belongs to MiniLM's scale and does not carry over. | A fifth trial that is free of scale: a constructed draft with planted restatements, scored by how many planted pairs are among the closest pairs. |
+| "Said twice" pairs with another embedding model | Written since, as sets 1 and 2 of trial 8 (`tools/trials/embed_trial.py`). The page's line between close and not (0.72) belongs to MiniLM's scale, so the count there is of planted pairs among the closest. | Nothing more for this. |
+| The later gates of the language-model trial | `run_llm_trials.py` stops an answer at 6,000 tokens unless told otherwise. In trial 9 a model that thinks ran out twice before it answered. | Give `--max-tokens` a higher figure, or switch the model's thinking off, and say which. A higher figure is no cure: the second reading of job 1 allowed 16,000 tokens and one answer still ran out. |
 
 ## Pass marks
 
@@ -87,11 +90,20 @@ A model that passes has earned a look at its size, its licence and its speed in 
 |---|---|---|---|
 | PERSUADE 2.0 (Crossley et al. 2024) | Trial 7: the role of a passage in a school essay | The Google Drive links in the README of `github.com/scrosseye/persuade_corpus_2.0`. The test file is a zip with a password, which the README gives. | CC BY 4.0, by that README |
 | SKILL-IR-Discourse (Wolska et al. 2026) | Trial 7: the role of a sentence in a research article | `doi.org/10.5281/zenodo.17380680`, one zip of 8 MB | CC BY 4.0 |
+| BIOSSES (Soğancıoğlu, Öztürk and Özgür 2017) | Trial 8: closeness as five experts marked it | The dataset `tabilab/biosses` on Hugging Face, 100 rows | GPL-3.0 |
 | PubMed 200k RCT, the 20k files (Dernoncourt and Lee 2017) | Trial 3 | `github.com/Franck-Dernoncourt/pubmed-rct`, folder `PubMed_20k_RCT` | None stated in the repository |
 
 ## Trials of a generative model
 
-A separate plan asks what a language model run in the browser could add if it were held to picking and labelling, ranks eight jobs for it, and sets the cases, the gates and the pass marks: [local-llm-plan.md](../local-llm-plan.md). Its runner, `tools/trials/run_llm_trials.py`, is not written yet. It would talk to a model served on this computer, so the same setup as above applies, with a local model server in place of the files under `model/trial/`.
+A separate plan asks what a language model run in the browser could add if it were held to picking and labelling, ranks eight jobs for it, and sets the cases, the gates and the pass marks: [local-llm-plan.md](../local-llm-plan.md). Its runner, `tools/trials/run_llm_trials.py`, is written for jobs 1 to 3 on their constructed cases (`tools/trials/llm_cases.json`), with the prompts in `tools/trials/prompts/`. It talks to a model served on this computer in the OpenAI chat format, so it needs a local model server (LM Studio, Ollama or the llama.cpp server) in place of the files under `model/trial/`, and Node for the page's rule engine. Nothing else is installed, and no text leaves the computer.
+
+```sh
+python3 tools/trials/run_llm_trials.py --server http://127.0.0.1:1234/v1 --model NAME-AS-SERVED --name NAME --set tuning --out /tmp/tuning.json
+python3 tools/trials/run_llm_trials.py --server http://127.0.0.1:1234/v1 --model NAME-AS-SERVED --name NAME --set heldout \
+    --weights FOLDER-OF-THE-MODEL --source WHERE-IT-CAME-FROM --licence ITS-LICENCE --out docs/trials/results-llm-NAME.json
+```
+
+Change a prompt on the tuning set only, and read the held-out set once. Still to write: the cases for job 5, and arm C. The sheets for the two labellers of each natural set are drawn by `tools/trials/label_sheets.py draw`, which puts them in a folder outside the repository, and [LABELLING.md](LABELLING.md) says how to fill them in and what the author has to settle first. `label_sheets.py agree` counts how far the two agree. The runner has arm D (`--arms A,B,D`: three sampled runs and the checks), which belongs to the third gate and has not been run.
 
 ## Licences to check before anything is bundled
 

@@ -1,0 +1,643 @@
+{
+ "note": "Invented texts for the trial of a language model in docs/local-llm-plan.md, written before any model was run on them. They were written by a language model (Claude), so they may be easier for a language model than prose by people is: the plan lets a constructed set fail a job and not pass one. news: two sentences of context and a target sentence in two orders, with the same planted words as its news; in one order they close the sentence and in the other they come early. link_third: a third set of the design of link and link_heldout in cases.json: a first sentence, a second that opens on a link to it with no word repeated, the same link placed after the verb, and a sentence on another subject. point: a paragraph of five sentences with the sentence that states its point planted first, in the middle or last, and no phrase such as 'overall' to give it away. The sets named _tuning are for changing a prompt. The others are read once, after the prompts are fixed. news2 is a second set for job 1, written after the first was found at fault and before any model was run on it. In every passage the words outside the planted news are old. In half of the passages they repeat words of the passage, and in the other half they say the same thing in other words; points_back records which phrase of the passage each of those points to.",
+ "news_tuning": [
+  {
+   "context": [
+    "The city's bus drivers have worked ten-hour shifts for a decade.",
+    "Each pay round until now has left the length of the shift alone."
+   ],
+   "last": "After this year's pay round, the shift was cut to eight hours.",
+   "early": "The shift was cut to eight hours after this year's pay round.",
+   "news": "cut to eight hours"
+  },
+  {
+   "context": [
+    "The lab has measured nitrate in the river every week since 2010.",
+    "For most of that time the weekly readings stayed flat."
+   ],
+   "last": "In the readings for April, the nitrate level tripled within a fortnight.",
+   "early": "The nitrate level tripled within a fortnight in the readings for April.",
+   "news": "tripled within a fortnight"
+  },
+  {
+   "context": [
+    "The museum keeps its medieval maps in a basement store.",
+    "Curators check the maps in the store twice a year."
+   ],
+   "last": "At the last check, the curators found mould on eleven of the maps.",
+   "early": "The curators found mould on eleven of the maps at the last check.",
+   "news": "mould on eleven of the maps"
+  },
+  {
+   "context": [
+    "The school gives every new pupil a reading test in September.",
+    "The scores on that test have changed little for years."
+   ],
+   "last": "For this year's intake, the average score fell by nine points.",
+   "early": "The average score fell by nine points for this year's intake.",
+   "news": "fell by nine points"
+  },
+  {
+   "context": [
+    "Engineers have inspected the dam above the village every spring.",
+    "Each inspection so far has passed the dam as sound."
+   ],
+   "last": "During this spring's inspection, the engineers found a crack near the spillway.",
+   "early": "The engineers found a crack near the spillway during this spring's inspection.",
+   "news": "a crack near the spillway"
+  },
+  {
+   "context": [
+    "The clinic offers a free flu vaccine to its older patients, and this winter it began phoning them at home.",
+    "In earlier winters about half of them took up the offer."
+   ],
+   "last": "Since the phone calls began, the take-up has risen to four in five.",
+   "early": "The take-up has risen to four in five since the phone calls began.",
+   "news": "risen to four in five"
+  }
+ ],
+ "news": [
+  {
+   "context": [
+    "The orchard has grown the same variety of apple since the 1960s.",
+    "Its yearly harvest has rarely strayed far from forty tonnes."
+   ],
+   "last": "In last autumn's harvest, the orchard picked barely twelve tonnes.",
+   "early": "The orchard picked barely twelve tonnes in last autumn's harvest.",
+   "news": "barely twelve tonnes"
+  },
+  {
+   "context": [
+    "The ferry to the island takes cars as well as foot passengers.",
+    "The crossing has always run four times a day."
+   ],
+   "last": "From next month, the crossing will run only at weekends.",
+   "early": "The crossing will run only at weekends from next month.",
+   "news": "only at weekends"
+  },
+  {
+   "context": [
+    "The team has tracked a colony of bats in the church roof for six summers.",
+    "The count of the colony was close to two hundred in each of them."
+   ],
+   "last": "By the count this summer, the colony had shrunk to thirty-one.",
+   "early": "The colony had shrunk to thirty-one by the count this summer.",
+   "news": "shrunk to thirty-one"
+  },
+  {
+   "context": [
+    "The factory tests a sample of its brake pads from every batch.",
+    "No batch had failed the test in the eight years of its use."
+   ],
+   "last": "In the test of the March batch, the pads failed after half their rated life.",
+   "early": "The pads failed after half their rated life in the test of the March batch.",
+   "news": "failed after half their rated life"
+  },
+  {
+   "context": [
+    "The library lends tablets to pupils who have no computer at home.",
+    "Demand for the tablets was steady through the autumn term."
+   ],
+   "last": "During the spring term, the library ran out of tablets.",
+   "early": "The library ran out of tablets during the spring term.",
+   "news": "ran out of tablets"
+  },
+  {
+   "context": [
+    "The council resurfaces the coast road every five years.",
+    "The work has always been done by its own crews."
+   ],
+   "last": "For this year's resurfacing, the council has hired a private contractor.",
+   "early": "The council has hired a private contractor for this year's resurfacing.",
+   "news": "hired a private contractor"
+  },
+  {
+   "context": [
+    "The observatory has logged the brightness of the star nightly for a year.",
+    "The star's light was steady in every one of those logs until June."
+   ],
+   "last": "In the log for the first of July, the star's light dimmed by a fifth.",
+   "early": "The star's light dimmed by a fifth in the log for the first of July.",
+   "news": "dimmed by a fifth"
+  },
+  {
+   "context": [
+    "The bakery sells its bread through nine shops in the city.",
+    "All nine have stocked the full range since the bakery opened."
+   ],
+   "last": "Since the start of the year, the shops have stocked only the three best sellers.",
+   "early": "The shops have stocked only the three best sellers since the start of the year.",
+   "news": "only the three best sellers"
+  },
+  {
+   "context": [
+    "The survey asks the same thousand households about their energy bills each winter.",
+    "In past winters most households said that they could pay."
+   ],
+   "last": "In this winter's survey, most households said that they had fallen behind.",
+   "early": "Most households said that they had fallen behind in this winter's survey.",
+   "news": "had fallen behind"
+  },
+  {
+   "context": [
+    "The harbour has dredged its main channel every second year.",
+    "The dredging has kept the channel open to large ships, but last year's was skipped."
+   ],
+   "last": "Since last year's dredging was skipped, the channel has silted to half its depth.",
+   "early": "The channel has silted to half its depth since last year's dredging was skipped.",
+   "news": "silted to half its depth"
+  },
+  {
+   "context": [
+    "The trial gave a new sleeping pill to two hundred volunteers.",
+    "Each volunteer kept a diary of the hours slept."
+   ],
+   "last": "According to the diaries, the pill added only eleven minutes a night.",
+   "early": "The pill added only eleven minutes a night, according to the diaries.",
+   "news": "only eleven minutes a night"
+  },
+  {
+   "context": [
+    "The archive has scanned its collection of ships' logs for a decade.",
+    "Readers could consult the scans only in the reading room."
+   ],
+   "last": "From this week, the scans are free to read online.",
+   "early": "The scans are free to read online from this week.",
+   "news": "free to read online"
+  }
+ ],
+ "link_third": [
+  [
+   "The orchard lost most of its blossom to a late frost.",
+   "The cold snap left the growers with a third of their usual apples.",
+   "The growers picked a third of their usual apples after the cold snap.",
+   "Sonnets have fourteen lines."
+  ],
+  [
+   "The university moved its first-year lectures online.",
+   "Remote teaching emptied the campus cafes within a month.",
+   "The campus cafes emptied within a month of the switch to remote teaching.",
+   "Salmon return to the river where they hatched."
+  ],
+  [
+   "The factory fitted sensors to every machine on the line.",
+   "The stream of readings showed which motors ran hot.",
+   "Engineers could see which motors ran hot from the stream of readings.",
+   "Venice is built on wooden piles."
+  ],
+  [
+   "The village lost its last shop when the owner retired.",
+   "The closure left older residents with a six-mile trip for bread.",
+   "Older residents faced a six-mile trip for bread after the closure.",
+   "Light takes eight minutes to reach the Earth."
+  ],
+  [
+   "A storm brought down power lines across the county.",
+   "The blackout lasted three days in the hill farms.",
+   "The hill farms went three days without light because of the blackout.",
+   "Bamboo is a kind of grass."
+  ],
+  [
+   "The publisher halved the price of its e-books.",
+   "The cheaper titles sold four times as many copies.",
+   "Four times as many copies were sold of the cheaper titles.",
+   "Owls can turn their heads most of the way round."
+  ],
+  [
+   "The team sequenced DNA from a tooth found in the cave.",
+   "The genetic evidence placed the owner among the first farmers.",
+   "The owner was placed among the first farmers by the genetic evidence.",
+   "Tides are highest at the new and full moon."
+  ],
+  [
+   "The council banned cars from the market square.",
+   "The traffic-free space filled with stalls and benches.",
+   "Stalls and benches filled the traffic-free space.",
+   "Honey does not spoil."
+  ]
+ ],
+ "point_tuning": [
+  {
+   "place": "first",
+   "point": 1,
+   "sentences": [
+    "Street lighting does less for safety than most councils assume.",
+    "When one borough switched off half its lamps after midnight, recorded crime did not rise.",
+    "A second borough dimmed its lamps and saw the same.",
+    "Road accidents at night stayed at their earlier level in both.",
+    "The councils saved a fifth of their lighting bills."
+   ]
+  },
+  {
+   "place": "middle",
+   "point": 3,
+   "sentences": [
+    "The valley's farmers began to keep bees in the 1990s.",
+    "At first the hives were a sideline to the orchards.",
+    "Honey now earns the valley more than fruit does.",
+    "Last year the cooperative sold forty tonnes of it.",
+    "The apple crop brought in half as much money."
+   ]
+  },
+  {
+   "place": "last",
+   "point": 5,
+   "sentences": [
+    "The first survey reached households by letter and a third replied.",
+    "The second used telephone calls and half replied.",
+    "The third sent an interviewer to the door.",
+    "Nine in ten of those households answered.",
+    "People answer a survey when someone asks them in person."
+   ]
+  },
+  {
+   "place": "first",
+   "point": 1,
+   "sentences": [
+    "Small classes help the youngest pupils most.",
+    "In the state's trial, five-year-olds in classes of fifteen read better after one year than those in classes of twenty-five.",
+    "The gap was half as wide for eight-year-olds.",
+    "It had vanished by the age of eleven.",
+    "The trial followed six thousand children."
+   ]
+  },
+  {
+   "place": "middle",
+   "point": 3,
+   "sentences": [
+    "The harbour wall was built in 1870 from local sandstone.",
+    "Each winter storm since has loosened a few of its blocks.",
+    "The wall will fail within twenty years unless it is rebuilt.",
+    "Divers found gaps a metre wide below the waterline last spring.",
+    "The engineers' report counted three hundred missing blocks."
+   ]
+  },
+  {
+   "place": "last",
+   "point": 5,
+   "sentences": [
+    "Readers of the printed page finished the article in nine minutes.",
+    "Readers of the same text on a phone took seven.",
+    "A week later the first group recalled twice as many of its points.",
+    "They also made fewer mistakes about who had said what.",
+    "Reading on paper is slower and leaves more behind."
+   ]
+  }
+ ],
+ "point": [
+  {
+   "place": "first",
+   "point": 1,
+   "sentences": [
+    "Cycling to work lengthens life more than it endangers it.",
+    "A Dutch study set the gain from the exercise at three to fourteen months.",
+    "The same study put the loss from road accidents at a week.",
+    "Breathing traffic fumes cost a further three weeks at most.",
+    "The figures were for adults who gave up a short drive."
+   ]
+  },
+  {
+   "place": "first",
+   "point": 1,
+   "sentences": [
+    "The town's flood defences protect property and neglect people.",
+    "The new walls keep the river out of the shopping streets.",
+    "The plan has no route by which the care home could be emptied in a hurry.",
+    "The warning sirens cannot be heard in the estate beside the weir.",
+    "Nobody has been told where to go when they sound."
+   ]
+  },
+  {
+   "place": "first",
+   "point": 1,
+   "sentences": [
+    "Translated novels sell best when the translator is named on the cover.",
+    "One publisher added the name to half of a print run and left it off the rest.",
+    "The named copies sold a quarter more.",
+    "Booksellers said that customers asked for other work by the same translator.",
+    "Two rival houses have since changed their covers."
+   ]
+  },
+  {
+   "place": "first",
+   "point": 1,
+   "sentences": [
+    "Urban foxes are bolder than their country cousins.",
+    "In a test with a puzzle feeder, city foxes approached within a minute.",
+    "Rural foxes circled for ten minutes or stayed away.",
+    "City foxes also returned on later nights.",
+    "The feeders were the same in both places."
+   ]
+  },
+  {
+   "place": "middle",
+   "point": 3,
+   "sentences": [
+    "The reservoir was full in March.",
+    "Two dry months followed, and the council imposed a hosepipe ban in May.",
+    "The ban did little to cut the town's use of water.",
+    "Household meters showed a fall of two per cent in June.",
+    "Sales of garden sprinklers in the town were unchanged."
+   ]
+  },
+  {
+   "place": "middle",
+   "point": 3,
+   "sentences": [
+    "The company moved its staff to a four-day week in January.",
+    "Managers had feared that orders would be late.",
+    "The shorter week did the company no harm.",
+    "Each worker finished eleven per cent more orders than in the year before.",
+    "Sick leave fell by a third."
+   ]
+  },
+  {
+   "place": "middle",
+   "point": 3,
+   "sentences": [
+    "Archaeologists opened the mound in the summer of 2019.",
+    "They expected a burial from the Bronze Age.",
+    "The mound proved to be a rubbish heap from a medieval farm.",
+    "The trenches yielded broken cooking pots and the bones of sheep.",
+    "A coin from the lowest layer dated to about 1250."
+   ]
+  },
+  {
+   "place": "middle",
+   "point": 3,
+   "sentences": [
+    "Many gardeners water their tomato plants every evening.",
+    "The habit is an old one and feels like care.",
+    "Tomatoes fruit better when they are watered deeply twice a week.",
+    "Plants on that regime in one trial grew roots twice as long.",
+    "They bore a third more fruit and split less often."
+   ]
+  },
+  {
+   "place": "last",
+   "point": 5,
+   "sentences": [
+    "The first drug cleared the infection in six patients of ten.",
+    "The second cleared it in seven.",
+    "Given together, they cleared it in nine.",
+    "Side effects were no more common with the pair than with either alone.",
+    "The two drugs work better as a pair than apart."
+   ]
+  },
+  {
+   "place": "last",
+   "point": 5,
+   "sentences": [
+    "In 1990 the estuary had nine pairs of breeding avocets.",
+    "Wardens fenced the nesting islands against foxes in 1995.",
+    "By 2005 there were sixty pairs.",
+    "The count last spring was a hundred and forty.",
+    "Fencing out predators has brought the avocets back."
+   ]
+  },
+  {
+   "place": "last",
+   "point": 5,
+   "sentences": [
+    "Pupils who were told their marks alone improved little on the next essay.",
+    "Pupils who were given comments alone improved by a grade.",
+    "Pupils who were given both did no better than the first group.",
+    "Most of them read the mark and skipped the comments.",
+    "A mark on an essay stops the comments from being read."
+   ]
+  },
+  {
+   "place": "last",
+   "point": 5,
+   "sentences": [
+    "The old bridge took two lanes of traffic and no cyclists.",
+    "Its replacement has four lanes and a cycle path.",
+    "Journeys across the river at rush hour are as slow as before.",
+    "Counts show that half as many cars again now make the crossing.",
+    "A wider bridge has drawn more traffic and saved no time."
+   ]
+  }
+ ],
+ "news2_tuning": [
+  {
+   "context": [
+    "The school tests the reading of every new pupil in September.",
+    "For years the pupils scored about sixty on the test."
+   ],
+   "last": "This September the pupils scored fifty-one points.",
+   "early": "The pupils scored fifty-one points this September.",
+   "news": "fifty-one points",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "Engineers inspect the dam above the village every spring.",
+    "At each inspection so far the engineers found the dam sound."
+   ],
+   "last": "At the inspection this spring the engineers found a crack near the spillway.",
+   "early": "The engineers found a crack near the spillway at the inspection this spring.",
+   "news": "a crack near the spillway",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The clinic offers a flu vaccine to its older patients each winter.",
+    "Last winter half of the patients took the vaccine."
+   ],
+   "last": "This winter the patients took the vaccine in record numbers.",
+   "early": "The patients took the vaccine in record numbers this winter.",
+   "news": "in record numbers",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The museum keeps its medieval maps in a basement store.",
+    "Curators inspect them there twice a year."
+   ],
+   "last": "At the latest check, the documents showed patches of mould.",
+   "early": "The documents showed patches of mould at the latest check.",
+   "news": "showed patches of mould",
+   "old": "other words",
+   "points_back": {
+    "the latest check": "Curators inspect them there twice a year",
+    "the documents": "its medieval maps"
+   }
+  },
+  {
+   "context": [
+    "A long drought emptied the reservoir above the town.",
+    "The council had never before restricted the supply."
+   ],
+   "last": "After the dry spell, the authority rationed tap water for a month.",
+   "early": "The authority rationed tap water for a month after the dry spell.",
+   "news": "rationed tap water for a month",
+   "old": "other words",
+   "points_back": {
+    "the dry spell": "A long drought",
+    "the authority": "The council"
+   }
+  },
+  {
+   "context": [
+    "The airline cut its fares to the islands in May.",
+    "Its flights there had been half empty."
+   ],
+   "last": "With the cheaper tickets, the planes filled to the last seat.",
+   "early": "The planes filled to the last seat with the cheaper tickets.",
+   "news": "filled to the last seat",
+   "old": "other words",
+   "points_back": {
+    "the cheaper tickets": "cut its fares",
+    "the planes": "Its flights"
+   }
+  }
+ ],
+ "news2": [
+  {
+   "context": [
+    "The orchard records its apple harvest every autumn.",
+    "For years the harvest came to about forty tonnes."
+   ],
+   "last": "This autumn the harvest came to barely twelve tonnes.",
+   "early": "The harvest came to barely twelve tonnes this autumn.",
+   "news": "barely twelve tonnes",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The ferry takes cars and foot passengers to the island in summer and in winter.",
+    "In summer the ferry runs every hour."
+   ],
+   "last": "In winter the ferry runs on Saturdays and Sundays.",
+   "early": "The ferry runs on Saturdays and Sundays in winter.",
+   "news": "on Saturdays and Sundays",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The team counts the bats in the church roof each summer.",
+    "Until this year the count was close to two hundred bats."
+   ],
+   "last": "This summer the team counted thirty-one bats.",
+   "early": "The team counted thirty-one bats this summer.",
+   "news": "thirty-one bats",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The factory tests the brake pads of every batch for wear, and the latest batch was tested in March.",
+    "In the tests of earlier batches the pads lasted as long as they should."
+   ],
+   "last": "In the March tests the pads lasted half their rated life.",
+   "early": "The pads lasted half their rated life in the March tests.",
+   "news": "half their rated life",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "Pupils borrow tablets from the library in the autumn term and in the spring term.",
+    "In the autumn term the pupils borrowed forty tablets."
+   ],
+   "last": "In the spring term the pupils borrowed ninety-five tablets.",
+   "early": "The pupils borrowed ninety-five tablets in the spring term.",
+   "news": "ninety-five tablets",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The council has always paid its own crews to mend the coast road.",
+    "The crews mended it five years ago and ten years ago."
+   ],
+   "last": "This year the council paid a private contractor.",
+   "early": "The council paid a private contractor this year.",
+   "news": "a private contractor",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The observatory has logged the brightness of Vega nightly for a year.",
+    "Until the start of July the readings barely changed."
+   ],
+   "last": "At the beginning of that month, the star dimmed by a fifth.",
+   "early": "The star dimmed by a fifth at the beginning of that month.",
+   "news": "dimmed by a fifth",
+   "old": "other words",
+   "points_back": {
+    "the beginning of that month": "the start of July",
+    "the star": "Vega"
+   }
+  },
+  {
+   "context": [
+    "The council lifted its cap on rents in January.",
+    "Before that, few tenants in the old town moved house."
+   ],
+   "last": "Once the limit was gone, renters there relocated at twice the rate.",
+   "early": "Renters there relocated at twice the rate once the limit was gone.",
+   "news": "at twice the rate",
+   "old": "other words",
+   "points_back": {
+    "the limit was gone": "lifted its cap on rents",
+    "renters there": "tenants in the old town",
+    "relocated": "moved house"
+   }
+  },
+  {
+   "context": [
+    "Farmers in the valley replaced wheat with sorghum some seasons ago.",
+    "Wheat had needed water from the canal all summer."
+   ],
+   "last": "Since the switch, the growers run their pumps for six weeks a year.",
+   "early": "The growers run their pumps for six weeks a year since the switch.",
+   "news": "for six weeks a year",
+   "old": "other words",
+   "points_back": {
+    "the switch": "replaced wheat with sorghum",
+    "the growers": "Farmers in the valley",
+    "run their pumps": "needed water from the canal"
+   }
+  },
+  {
+   "context": [
+    "The hospital gave its surgical teams a checklist last spring.",
+    "Before then, one operation in twenty was followed by an infection."
+   ],
+   "last": "With the new routine, such complications fell to one in sixty.",
+   "early": "Such complications fell to one in sixty with the new routine.",
+   "news": "fell to one in sixty",
+   "old": "other words",
+   "points_back": {
+    "the new routine": "a checklist",
+    "such complications": "an infection"
+   }
+  },
+  {
+   "context": [
+    "The town swapped its diesel buses for electric ones in March.",
+    "The old fleet could be heard two streets away."
+   ],
+   "last": "After the change, the replacements pass in near silence.",
+   "early": "The replacements pass in near silence after the change.",
+   "news": "pass in near silence",
+   "old": "other words",
+   "points_back": {
+    "the change": "swapped its diesel buses for electric ones",
+    "the replacements": "electric ones"
+   }
+  },
+  {
+   "context": [
+    "Archaeologists dated charcoal from the lowest layer of the cave.",
+    "They had expected the site to be about four thousand years old."
+   ],
+   "last": "By that measurement, the shelter is of the last ice age.",
+   "early": "The shelter is of the last ice age by that measurement.",
+   "news": "of the last ice age",
+   "old": "other words",
+   "points_back": {
+    "that measurement": "dated charcoal",
+    "the shelter": "the cave"
+   }
+  }
+ ]
+}

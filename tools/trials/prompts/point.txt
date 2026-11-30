@@ -1,0 +1,9 @@
+Here is a paragraph with its sentences numbered.
+
+{paragraph}
+
+One sentence of a paragraph may state its point: the one claim that the other sentences are there to support, to explain or to lead up to. Some paragraphs have no such sentence.
+{rules}
+Give the number of the sentence that states the point of this paragraph. If no single sentence states it, answer none.
+
+Answer in this shape: {"sentence": 3} with the number, or {"sentence": "none"}

@@ -1,10 +1,10 @@
 # Plan: feedback on a writer's Toulmin diagram
 
-A proposal for discussion. Nothing in it has been built.
+A proposal for discussion. Stage 1 has since been built, on 29 November 2026: the Claim tracer now sets the sentences a writer places beside what fixed cues see in them, and asks a question where the two differ. Stages 2 and 3 have not been built.
 
 ## Where the page is now
 
-In the Claim tracer, a writer states a claim, then picks sentences from the draft, or types their own, for four elements: grounds, warrant, backing and rebuttal. The page draws the layout and copies it as text. It asks the question that belongs to each element. It does not say anything about the choices.
+In the Claim tracer, a writer states a claim, then picks sentences from the draft, or types their own, for four elements: grounds, warrant, backing and rebuttal. The page draws the layout and copies it as text. It asks the question that belongs to each element. It does not say anything about the choices. That was the page when this plan was written, and stage 1 has changed it.
 
 ## What feedback would help a student
 
@@ -69,6 +69,6 @@ Build A, then B, and test D on paper before deciding anything about it.
 - **Roles are relations.** Any method that labels one sentence at a time will miss that.
 - **Size.** Each added model is a download. The page works without any of them, and that must stay true.
 
-## Decision needed
+## Decisions
 
-Whether to build stage 1.
+Stage 1 was built on 29 November 2026, and `tests/toulmin.test.js` covers it on constructed diagrams. Still to decide: whether to build stage 2.

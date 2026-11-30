@@ -1,0 +1,2254 @@
+{
+ "note": "The trial of docs/local-llm-plan.md, from tools/trials/run_llm_trials.py. Constructed cases only: they can fail a job and cannot pass one. The seconds are one run on one computer.",
+ "set": "heldout",
+ "prompt_version": "1",
+ "arms": [
+  "A",
+  "B"
+ ],
+ "judged_arm": "A",
+ "server": "http://127.0.0.1:1234/v1",
+ "temperature": {
+  "A": 0,
+  "B": 0,
+  "D": 0.7
+ },
+ "answer_held_to_a_schema_by_the_server": false,
+ "prompts_sha256": {
+  "system": "c21017a2d14efc52",
+  "news": "c3959fc9dfa13078",
+  "links": "b4bd46d1b6ebc0ff",
+  "point": "fac131bb4b2af522"
+ },
+ "jobs": {
+  "news": {
+   "items": 24,
+   "by_arm": {
+    "A": {
+     "last": 8,
+     "early": 11,
+     "of": 12,
+     "passes": false,
+     "passed_the_checks": 17,
+     "could_not_be_read": 2,
+     "seconds_each_median": 28.0,
+     "thinking_tokens_median": 2746
+    },
+    "B": {
+     "last": 10,
+     "early": 10,
+     "of": 12,
+     "passes": true,
+     "passed_the_checks": 17,
+     "could_not_be_read": 0,
+     "seconds_each_median": 31.5,
+     "thinking_tokens_median": 2876
+    }
+   },
+   "baselines": {
+    "the last third of the sentence": {
+     "last": 12,
+     "early": 0,
+     "of": 12
+    },
+    "the content words not used before": {
+     "last": 10,
+     "early": 10,
+     "of": 12
+    }
+   },
+   "rows": [
+    {
+     "id": "news:1:last",
+     "kind": "last",
+     "A": {
+      "said": "",
+      "seconds": 66.6,
+      "thinking_tokens": 5999,
+      "ok": false,
+      "pick": null
+     },
+     "B": {
+      "said": "{\"words\": \"last autumn's picked barely twelve\"}",
+      "seconds": 31.5,
+      "thinking_tokens": 2876,
+      "ok": false,
+      "pick": "last autumn's picked barely twelve",
+      "copied": false
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "news:1:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"barely twelve tonnes\"}",
+      "seconds": 32.8,
+      "thinking_tokens": 2819,
+      "ok": true,
+      "pick": "barely twelve tonnes",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"picked barely twelve last autumn's\"}",
+      "seconds": 19.5,
+      "thinking_tokens": 1719,
+      "ok": false,
+      "pick": "picked barely twelve last autumn's",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "news:2:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"From next month\"}",
+      "seconds": 40.7,
+      "thinking_tokens": 3644,
+      "ok": true,
+      "pick": "From next month",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"From next month only at weekends\"}",
+      "seconds": 37.0,
+      "thinking_tokens": 3290,
+      "ok": false,
+      "pick": "From next month only at weekends",
+      "copied": false
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "news:2:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"only at weekends from next month\"}",
+      "seconds": 41.6,
+      "thinking_tokens": 3824,
+      "ok": false,
+      "pick": "only at weekends from next month",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"weekends from next month\"}",
+      "seconds": 17.3,
+      "thinking_tokens": 1597,
+      "ok": true,
+      "pick": "weekends from next month",
+      "copied": true
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "news:3:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"this summer, the colony had shrunk to thirty-one.\"}",
+      "seconds": 50.9,
+      "thinking_tokens": 4913,
+      "ok": false,
+      "pick": "this summer, the colony had shrunk to thirty-one",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"shrunk to thirty-one\"}",
+      "seconds": 18.1,
+      "thinking_tokens": 1803,
+      "ok": true,
+      "pick": "shrunk to thirty-one",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:3:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"had shrunk to thirty-one\"}",
+      "seconds": 26.1,
+      "thinking_tokens": 2575,
+      "ok": true,
+      "pick": "had shrunk to thirty-one",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"had shrunk to thirty-one\"}",
+      "seconds": 25.9,
+      "thinking_tokens": 2430,
+      "ok": true,
+      "pick": "had shrunk to thirty-one",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:4:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"March batch failed after half their rated life\"}",
+      "seconds": 24.1,
+      "thinking_tokens": 2328,
+      "ok": false,
+      "pick": "March batch failed after half their rated life",
+      "copied": false
+     },
+     "B": {
+      "said": "{\"words\": \"after half their rated life\"}",
+      "seconds": 41.8,
+      "thinking_tokens": 3949,
+      "ok": true,
+      "pick": "after half their rated life",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:4:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"after half their rated life\"}",
+      "seconds": 35.0,
+      "thinking_tokens": 3124,
+      "ok": true,
+      "pick": "after half their rated life",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"after half their rated life\"}",
+      "seconds": 28.1,
+      "thinking_tokens": 2552,
+      "ok": true,
+      "pick": "after half their rated life",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:5:last",
+     "kind": "last",
+     "A": {
+      "said": "",
+      "seconds": 66.4,
+      "thinking_tokens": 5999,
+      "ok": false,
+      "pick": null
+     },
+     "B": {
+      "said": "{\"words\": \"ran out of tablets\"}",
+      "seconds": 60.8,
+      "thinking_tokens": 5543,
+      "ok": true,
+      "pick": "ran out of tablets",
+      "copied": true
+     },
+     "right": {
+      "A": false,
+      "B": true
+     }
+    },
+    {
+     "id": "news:5:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"ran out of tablets during\"}",
+      "seconds": 51.1,
+      "thinking_tokens": 4745,
+      "ok": true,
+      "pick": "ran out of tablets during",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"ran out of\"}",
+      "seconds": 36.4,
+      "thinking_tokens": 3517,
+      "ok": true,
+      "pick": "ran out of",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:6:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"hired a private contractor\"}",
+      "seconds": 16.1,
+      "thinking_tokens": 1561,
+      "ok": true,
+      "pick": "hired a private contractor",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"hired a private contractor\"}",
+      "seconds": 31.8,
+      "thinking_tokens": 3063,
+      "ok": true,
+      "pick": "hired a private contractor",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:6:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"hired a private contractor\"}",
+      "seconds": 17.8,
+      "thinking_tokens": 1728,
+      "ok": true,
+      "pick": "hired a private contractor",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"hired a private contractor\"}",
+      "seconds": 22.3,
+      "thinking_tokens": 2172,
+      "ok": true,
+      "pick": "hired a private contractor",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:7:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"first of July dimmed by a fifth\"}",
+      "seconds": 25.3,
+      "thinking_tokens": 2470,
+      "ok": false,
+      "pick": "first of July dimmed by a fifth",
+      "copied": false
+     },
+     "B": {
+      "said": "{\"words\": \"first July dimmed fifth\"}",
+      "seconds": 10.0,
+      "thinking_tokens": 959,
+      "ok": false,
+      "pick": "first July dimmed fifth",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:7:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"dimmed by a fifth for the first of July\"}",
+      "seconds": 36.0,
+      "thinking_tokens": 3516,
+      "ok": false,
+      "pick": "dimmed by a fifth for the first of July",
+      "copied": false
+     },
+     "B": {
+      "said": "{\"words\": \"dimmed by a fifth\"}",
+      "seconds": 47.7,
+      "thinking_tokens": 4633,
+      "ok": true,
+      "pick": "dimmed by a fifth",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:8:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"Since the start of the year\"}",
+      "seconds": 28.0,
+      "thinking_tokens": 2746,
+      "ok": true,
+      "pick": "Since the start of the year",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"start of the year, only the three best sellers\"}",
+      "seconds": 41.4,
+      "thinking_tokens": 3920,
+      "ok": false,
+      "pick": "start of the year, only the three best sellers",
+      "copied": false
+     },
+     "right": {
+      "A": false,
+      "B": true
+     }
+    },
+    {
+     "id": "news:8:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"only the three best sellers\"}",
+      "seconds": 33.3,
+      "thinking_tokens": 2972,
+      "ok": true,
+      "pick": "only the three best sellers",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"only the three best sellers\"}",
+      "seconds": 37.9,
+      "thinking_tokens": 3461,
+      "ok": true,
+      "pick": "only the three best sellers",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:9:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"had fallen behind\"}",
+      "seconds": 30.2,
+      "thinking_tokens": 2780,
+      "ok": true,
+      "pick": "had fallen behind",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"fallen behind\"}",
+      "seconds": 12.9,
+      "thinking_tokens": 1187,
+      "ok": true,
+      "pick": "fallen behind",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:9:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"had fallen behind\"}",
+      "seconds": 24.5,
+      "thinking_tokens": 2263,
+      "ok": true,
+      "pick": "had fallen behind",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"fallen behind\"}",
+      "seconds": 13.9,
+      "thinking_tokens": 1272,
+      "ok": true,
+      "pick": "fallen behind",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:10:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"channel has silted to half its depth\"}",
+      "seconds": 27.9,
+      "thinking_tokens": 2559,
+      "ok": true,
+      "pick": "channel has silted to half its depth",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"silted to half its depth\"}",
+      "seconds": 28.7,
+      "thinking_tokens": 2632,
+      "ok": true,
+      "pick": "silted to half its depth",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:10:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"has silted to half its depth\"}",
+      "seconds": 16.0,
+      "thinking_tokens": 1480,
+      "ok": true,
+      "pick": "has silted to half its depth",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"silted to half its depth\"}",
+      "seconds": 20.4,
+      "thinking_tokens": 1891,
+      "ok": true,
+      "pick": "silted to half its depth",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:11:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"added only eleven minutes a night\"}",
+      "seconds": 17.4,
+      "thinking_tokens": 1611,
+      "ok": true,
+      "pick": "added only eleven minutes a night",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"According added eleven minutes night\"}",
+      "seconds": 15.2,
+      "thinking_tokens": 1395,
+      "ok": false,
+      "pick": "According added eleven minutes night",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:11:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"added only eleven minutes a night\"}",
+      "seconds": 15.3,
+      "thinking_tokens": 1401,
+      "ok": true,
+      "pick": "added only eleven minutes a night",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"added only eleven minutes a night\"}",
+      "seconds": 61.1,
+      "thinking_tokens": 5870,
+      "ok": true,
+      "pick": "added only eleven minutes a night",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:12:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"free to read online\"}",
+      "seconds": 23.0,
+      "thinking_tokens": 2246,
+      "ok": true,
+      "pick": "free to read online",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"free to read online\"}",
+      "seconds": 33.3,
+      "thinking_tokens": 3238,
+      "ok": true,
+      "pick": "free to read online",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news:12:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"free to read online\"}",
+      "seconds": 21.2,
+      "thinking_tokens": 2076,
+      "ok": true,
+      "pick": "free to read online",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"are free online from this week\"}",
+      "seconds": 49.4,
+      "thinking_tokens": 4778,
+      "ok": false,
+      "pick": "are free online from this week",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  },
+  "links": {
+   "items": 48,
+   "by_arm": {
+    "A": {
+     "link_heldout": {
+      "late_placed_after_the_verb": 6,
+      "front_called_late": 0,
+      "unrelated_called_none": 6,
+      "front_placed_before_the_verb": 7,
+      "could_be_measured": {
+       "front": 7,
+       "late": 7,
+       "none": 6
+      },
+      "needs": {
+       "late_at_least": 5,
+       "front_called_late_at_most": 1,
+       "none_at_least": 5
+      },
+      "passes": true
+     },
+     "link_third": {
+      "late_placed_after_the_verb": 7,
+      "front_called_late": 0,
+      "unrelated_called_none": 7,
+      "front_placed_before_the_verb": 8,
+      "could_be_measured": {
+       "front": 8,
+       "late": 8,
+       "none": 7
+      },
+      "needs": {
+       "late_at_least": 6,
+       "front_called_late_at_most": 1,
+       "none_at_least": 6
+      },
+      "passes": true
+     },
+     "passes": true,
+     "passed_the_checks": 48,
+     "could_not_be_read": 0,
+     "seconds_each_median": 12.5,
+     "thinking_tokens_median": 1254
+    },
+    "B": {
+     "link_heldout": {
+      "late_placed_after_the_verb": 5,
+      "front_called_late": 0,
+      "unrelated_called_none": 6,
+      "front_placed_before_the_verb": 7,
+      "could_be_measured": {
+       "front": 7,
+       "late": 7,
+       "none": 6
+      },
+      "needs": {
+       "late_at_least": 5,
+       "front_called_late_at_most": 1,
+       "none_at_least": 5
+      },
+      "passes": true
+     },
+     "link_third": {
+      "late_placed_after_the_verb": 7,
+      "front_called_late": 0,
+      "unrelated_called_none": 7,
+      "front_placed_before_the_verb": 8,
+      "could_be_measured": {
+       "front": 8,
+       "late": 8,
+       "none": 7
+      },
+      "needs": {
+       "late_at_least": 6,
+       "front_called_late_at_most": 1,
+       "none_at_least": 6
+      },
+      "passes": true
+     },
+     "passes": true,
+     "passed_the_checks": 48,
+     "could_not_be_read": 0,
+     "seconds_each_median": 10.8,
+     "thinking_tokens_median": 1082
+    }
+   },
+   "rows": [
+    {
+     "id": "link_heldout:1:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The sealed store\"}",
+      "seconds": 21.6,
+      "thinking_tokens": 2130,
+      "ok": true,
+      "pick": "The sealed store",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The sealed store\"}",
+      "seconds": 14.8,
+      "thinking_tokens": 1479,
+      "ok": true,
+      "pick": "The sealed store",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:2:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The waterlogged ground\"}",
+      "seconds": 11.9,
+      "thinking_tokens": 1191,
+      "ok": true,
+      "pick": "The waterlogged ground",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The waterlogged ground\"}",
+      "seconds": 8.8,
+      "thinking_tokens": 866,
+      "ok": true,
+      "pick": "The waterlogged ground",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:3:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"Cheaper tickets\"}",
+      "seconds": 11.1,
+      "thinking_tokens": 1113,
+      "ok": true,
+      "pick": "Cheaper tickets",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"Cheaper tickets\"}",
+      "seconds": 8.5,
+      "thinking_tokens": 839,
+      "ok": true,
+      "pick": "Cheaper tickets",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:4:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The birds\"}",
+      "seconds": 15.0,
+      "thinking_tokens": 1507,
+      "ok": true,
+      "pick": "The birds",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The birds\"}",
+      "seconds": 9.7,
+      "thinking_tokens": 964,
+      "ok": true,
+      "pick": "The birds",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:5:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"This simple list of steps\"}",
+      "seconds": 10.0,
+      "thinking_tokens": 983,
+      "ok": true,
+      "pick": "This simple list of steps",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"This simple list of steps\"}",
+      "seconds": 10.0,
+      "thinking_tokens": 992,
+      "ok": true,
+      "pick": "This simple list of steps",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:6:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The battery-powered fleet\"}",
+      "seconds": 11.4,
+      "thinking_tokens": 1140,
+      "ok": true,
+      "pick": "The battery-powered fleet",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The battery-powered fleet\"}",
+      "seconds": 15.4,
+      "thinking_tokens": 1533,
+      "ok": true,
+      "pick": "The battery-powered fleet",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:7:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The shortage of stored water\"}",
+      "seconds": 13.2,
+      "thinking_tokens": 1319,
+      "ok": true,
+      "pick": "The shortage of stored water",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The shortage of stored water\"}",
+      "seconds": 12.3,
+      "thinking_tokens": 1222,
+      "ok": true,
+      "pick": "The shortage of stored water",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:8:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The scanned images\"}",
+      "seconds": 18.4,
+      "thinking_tokens": 1824,
+      "ok": true,
+      "pick": "The scanned images",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The scanned images\"}",
+      "seconds": 12.8,
+      "thinking_tokens": 1282,
+      "ok": true,
+      "pick": "The scanned images",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:1:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the sealed store\"}",
+      "seconds": 23.9,
+      "thinking_tokens": 2387,
+      "ok": true,
+      "pick": "the sealed store",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the metal\"}",
+      "seconds": 14.7,
+      "thinking_tokens": 1473,
+      "ok": true,
+      "pick": "the metal",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "link_heldout:2:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the waterlogged ground\"}",
+      "seconds": 14.3,
+      "thinking_tokens": 1438,
+      "ok": true,
+      "pick": "the waterlogged ground",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the waterlogged ground\"}",
+      "seconds": 21.5,
+      "thinking_tokens": 2152,
+      "ok": true,
+      "pick": "the waterlogged ground",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:3:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"cheaper tickets\"}",
+      "seconds": 12.6,
+      "thinking_tokens": 1262,
+      "ok": true,
+      "pick": "cheaper tickets",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the cheaper tickets\"}",
+      "seconds": 14.0,
+      "thinking_tokens": 1387,
+      "ok": true,
+      "pick": "the cheaper tickets",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:4:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"Each attempt at the puzzle\"}",
+      "seconds": 36.9,
+      "thinking_tokens": 3666,
+      "ok": true,
+      "pick": "Each attempt at the puzzle",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"Each attempt at the puzzle\"}",
+      "seconds": 19.2,
+      "thinking_tokens": 1920,
+      "ok": true,
+      "pick": "Each attempt at the puzzle",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "link_heldout:5:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"this simple list of steps\"}",
+      "seconds": 15.9,
+      "thinking_tokens": 1588,
+      "ok": true,
+      "pick": "this simple list of steps",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"this simple list of steps\"}",
+      "seconds": 18.7,
+      "thinking_tokens": 1875,
+      "ok": true,
+      "pick": "this simple list of steps",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:6:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"battery-powered fleet\"}",
+      "seconds": 15.1,
+      "thinking_tokens": 1517,
+      "ok": true,
+      "pick": "battery-powered fleet",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"battery-powered fleet\"}",
+      "seconds": 15.3,
+      "thinking_tokens": 1535,
+      "ok": true,
+      "pick": "battery-powered fleet",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:7:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"shortage of stored water\"}",
+      "seconds": 17.0,
+      "thinking_tokens": 1710,
+      "ok": true,
+      "pick": "shortage of stored water",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"shortage of stored water\"}",
+      "seconds": 11.8,
+      "thinking_tokens": 1175,
+      "ok": true,
+      "pick": "shortage of stored water",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:8:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"scanned images\"}",
+      "seconds": 14.3,
+      "thinking_tokens": 1422,
+      "ok": true,
+      "pick": "scanned images",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"scanned images\"}",
+      "seconds": 18.4,
+      "thinking_tokens": 1851,
+      "ok": true,
+      "pick": "scanned images",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:1:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 9.5,
+      "thinking_tokens": 955,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.4,
+      "thinking_tokens": 732,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:2:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.2,
+      "thinking_tokens": 610,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.6,
+      "thinking_tokens": 553,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:3:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 8.7,
+      "thinking_tokens": 861,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.7,
+      "thinking_tokens": 553,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:4:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 11.1,
+      "thinking_tokens": 1113,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.7,
+      "thinking_tokens": 657,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:5:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 4.7,
+      "thinking_tokens": 458,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.0,
+      "thinking_tokens": 485,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:6:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.3,
+      "thinking_tokens": 525,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.6,
+      "thinking_tokens": 650,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:7:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.5,
+      "thinking_tokens": 644,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.3,
+      "thinking_tokens": 620,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_heldout:8:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.3,
+      "thinking_tokens": 621,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.3,
+      "thinking_tokens": 621,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:1:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"cold snap\"}",
+      "seconds": 12.5,
+      "thinking_tokens": 1254,
+      "ok": true,
+      "pick": "cold snap",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The cold snap\"}",
+      "seconds": 13.1,
+      "thinking_tokens": 1311,
+      "ok": true,
+      "pick": "The cold snap",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:2:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"Remote teaching\"}",
+      "seconds": 9.3,
+      "thinking_tokens": 932,
+      "ok": true,
+      "pick": "Remote teaching",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"Remote teaching\"}",
+      "seconds": 10.9,
+      "thinking_tokens": 1083,
+      "ok": true,
+      "pick": "Remote teaching",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:3:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"stream of readings\"}",
+      "seconds": 16.9,
+      "thinking_tokens": 1703,
+      "ok": true,
+      "pick": "stream of readings",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The stream of readings\"}",
+      "seconds": 14.5,
+      "thinking_tokens": 1451,
+      "ok": true,
+      "pick": "The stream of readings",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:4:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The closure\"}",
+      "seconds": 11.1,
+      "thinking_tokens": 1108,
+      "ok": true,
+      "pick": "The closure",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The closure\"}",
+      "seconds": 11.8,
+      "thinking_tokens": 1181,
+      "ok": true,
+      "pick": "The closure",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:5:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The blackout lasted three days in the hill farms.\"}",
+      "seconds": 14.1,
+      "thinking_tokens": 1406,
+      "ok": true,
+      "pick": "The blackout lasted three days in the hill farms",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The blackout\"}",
+      "seconds": 10.6,
+      "thinking_tokens": 1062,
+      "ok": true,
+      "pick": "The blackout",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:6:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The cheaper titles\"}",
+      "seconds": 9.6,
+      "thinking_tokens": 958,
+      "ok": true,
+      "pick": "The cheaper titles",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The cheaper titles\"}",
+      "seconds": 9.0,
+      "thinking_tokens": 899,
+      "ok": true,
+      "pick": "The cheaper titles",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:7:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"genetic evidence\"}",
+      "seconds": 16.9,
+      "thinking_tokens": 1695,
+      "ok": true,
+      "pick": "genetic evidence",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The genetic evidence\"}",
+      "seconds": 14.4,
+      "thinking_tokens": 1435,
+      "ok": true,
+      "pick": "The genetic evidence",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:8:front",
+     "kind": "front",
+     "A": {
+      "said": "{\"link\": \"The traffic-free space\"}",
+      "seconds": 10.5,
+      "thinking_tokens": 1048,
+      "ok": true,
+      "pick": "The traffic-free space",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The traffic-free space\"}",
+      "seconds": 10.1,
+      "thinking_tokens": 1005,
+      "ok": true,
+      "pick": "The traffic-free space",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:1:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the cold snap\"}",
+      "seconds": 14.7,
+      "thinking_tokens": 1474,
+      "ok": true,
+      "pick": "the cold snap",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the cold snap\"}",
+      "seconds": 15.7,
+      "thinking_tokens": 1576,
+      "ok": true,
+      "pick": "the cold snap",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:2:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the switch to remote teaching\"}",
+      "seconds": 15.9,
+      "thinking_tokens": 1597,
+      "ok": true,
+      "pick": "the switch to remote teaching",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the switch to remote teaching\"}",
+      "seconds": 10.8,
+      "thinking_tokens": 1082,
+      "ok": true,
+      "pick": "the switch to remote teaching",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:3:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"stream of readings\"}",
+      "seconds": 18.3,
+      "thinking_tokens": 1843,
+      "ok": true,
+      "pick": "stream of readings",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"stream of readings\"}",
+      "seconds": 36.0,
+      "thinking_tokens": 3602,
+      "ok": true,
+      "pick": "stream of readings",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:4:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the closure\"}",
+      "seconds": 13.1,
+      "thinking_tokens": 1319,
+      "ok": true,
+      "pick": "the closure",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the closure\"}",
+      "seconds": 11.3,
+      "thinking_tokens": 1129,
+      "ok": true,
+      "pick": "the closure",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:5:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"the blackout\"}",
+      "seconds": 14.1,
+      "thinking_tokens": 1414,
+      "ok": true,
+      "pick": "the blackout",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the blackout\"}",
+      "seconds": 11.7,
+      "thinking_tokens": 1175,
+      "ok": true,
+      "pick": "the blackout",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:6:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"cheaper titles\"}",
+      "seconds": 15.5,
+      "thinking_tokens": 1558,
+      "ok": true,
+      "pick": "cheaper titles",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"cheaper titles\"}",
+      "seconds": 19.0,
+      "thinking_tokens": 1901,
+      "ok": true,
+      "pick": "cheaper titles",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:7:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"The owner\"}",
+      "seconds": 23.4,
+      "thinking_tokens": 2347,
+      "ok": true,
+      "pick": "The owner",
+      "copied": true,
+      "placed": "before"
+     },
+     "B": {
+      "said": "{\"link\": \"The owner\"}",
+      "seconds": 14.1,
+      "thinking_tokens": 1405,
+      "ok": true,
+      "pick": "The owner",
+      "copied": true,
+      "placed": "before"
+     },
+     "right": {
+      "A": false,
+      "B": false
+     }
+    },
+    {
+     "id": "link_third:8:late",
+     "kind": "late",
+     "A": {
+      "said": "{\"link\": \"traffic-free space\"}",
+      "seconds": 13.2,
+      "thinking_tokens": 1323,
+      "ok": true,
+      "pick": "traffic-free space",
+      "copied": true,
+      "placed": "after"
+     },
+     "B": {
+      "said": "{\"link\": \"the traffic-free space\"}",
+      "seconds": 10.3,
+      "thinking_tokens": 1022,
+      "ok": true,
+      "pick": "the traffic-free space",
+      "copied": true,
+      "placed": "after"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:1:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.3,
+      "thinking_tokens": 618,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.1,
+      "thinking_tokens": 693,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:2:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 4.9,
+      "thinking_tokens": 479,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 4.9,
+      "thinking_tokens": 479,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:3:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 4.7,
+      "thinking_tokens": 454,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.4,
+      "thinking_tokens": 729,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:4:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 6.9,
+      "thinking_tokens": 681,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.9,
+      "thinking_tokens": 579,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:5:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 3.7,
+      "thinking_tokens": 350,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 4.8,
+      "thinking_tokens": 466,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:6:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.6,
+      "thinking_tokens": 553,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.0,
+      "thinking_tokens": 692,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:7:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.0,
+      "thinking_tokens": 478,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.6,
+      "thinking_tokens": 748,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "link_third:8:none",
+     "kind": "none",
+     "A": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 5.6,
+      "thinking_tokens": 557,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "B": {
+      "said": "{\"link\": \"none\"}",
+      "seconds": 7.2,
+      "thinking_tokens": 712,
+      "ok": true,
+      "pick": "none",
+      "placed": "none"
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  },
+  "point": {
+   "items": 12,
+   "by_arm": {
+    "A": {
+     "first": 4,
+     "middle": 4,
+     "last": 4,
+     "right": 12,
+     "of": 12,
+     "passes": true,
+     "passed_the_checks": 12,
+     "could_not_be_read": 0,
+     "seconds_each_median": 6.9,
+     "thinking_tokens_median": 686
+    },
+    "B": {
+     "first": 4,
+     "middle": 4,
+     "last": 4,
+     "right": 12,
+     "of": 12,
+     "passes": true,
+     "passed_the_checks": 12,
+     "could_not_be_read": 0,
+     "seconds_each_median": 7.2,
+     "thinking_tokens_median": 719
+    }
+   },
+   "baselines": {
+    "the first sentence": 4,
+    "the last sentence": 4,
+    "the sentence the rules find set apart by its length": 0,
+    "of": 12
+   },
+   "rows": [
+    {
+     "id": "point:1",
+     "kind": "first",
+     "A": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 6.5,
+      "thinking_tokens": 638,
+      "ok": true,
+      "pick": 1
+     },
+     "B": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 7.3,
+      "thinking_tokens": 720,
+      "ok": true,
+      "pick": 1
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:2",
+     "kind": "first",
+     "A": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 5.0,
+      "thinking_tokens": 490,
+      "ok": true,
+      "pick": 1
+     },
+     "B": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 11.5,
+      "thinking_tokens": 1153,
+      "ok": true,
+      "pick": 1
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:3",
+     "kind": "first",
+     "A": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 6.9,
+      "thinking_tokens": 686,
+      "ok": true,
+      "pick": 1
+     },
+     "B": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 5.5,
+      "thinking_tokens": 536,
+      "ok": true,
+      "pick": 1
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:4",
+     "kind": "first",
+     "A": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 9.6,
+      "thinking_tokens": 964,
+      "ok": true,
+      "pick": 1
+     },
+     "B": {
+      "said": "{\"sentence\": 1}",
+      "seconds": 7.2,
+      "thinking_tokens": 719,
+      "ok": true,
+      "pick": 1
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:5",
+     "kind": "middle",
+     "A": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 7.6,
+      "thinking_tokens": 753,
+      "ok": true,
+      "pick": 3
+     },
+     "B": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 6.3,
+      "thinking_tokens": 618,
+      "ok": true,
+      "pick": 3
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:6",
+     "kind": "middle",
+     "A": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 12.0,
+      "thinking_tokens": 1202,
+      "ok": true,
+      "pick": 3
+     },
+     "B": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 6.7,
+      "thinking_tokens": 667,
+      "ok": true,
+      "pick": 3
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:7",
+     "kind": "middle",
+     "A": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 5.8,
+      "thinking_tokens": 569,
+      "ok": true,
+      "pick": 3
+     },
+     "B": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 8.9,
+      "thinking_tokens": 883,
+      "ok": true,
+      "pick": 3
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:8",
+     "kind": "middle",
+     "A": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 9.9,
+      "thinking_tokens": 995,
+      "ok": true,
+      "pick": 3
+     },
+     "B": {
+      "said": "{\"sentence\": 3}",
+      "seconds": 7.1,
+      "thinking_tokens": 708,
+      "ok": true,
+      "pick": 3
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:9",
+     "kind": "last",
+     "A": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 4.6,
+      "thinking_tokens": 451,
+      "ok": true,
+      "pick": 5
+     },
+     "B": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 10.2,
+      "thinking_tokens": 1026,
+      "ok": true,
+      "pick": 5
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:10",
+     "kind": "last",
+     "A": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 6.5,
+      "thinking_tokens": 646,
+      "ok": true,
+      "pick": 5
+     },
+     "B": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 4.7,
+      "thinking_tokens": 460,
+      "ok": true,
+      "pick": 5
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:11",
+     "kind": "last",
+     "A": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 8.9,
+      "thinking_tokens": 884,
+      "ok": true,
+      "pick": 5
+     },
+     "B": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 6.7,
+      "thinking_tokens": 667,
+      "ok": true,
+      "pick": 5
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "point:12",
+     "kind": "last",
+     "A": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 6.2,
+      "thinking_tokens": 614,
+      "ok": true,
+      "pick": 5
+     },
+     "B": {
+      "said": "{\"sentence\": 5}",
+      "seconds": 9.1,
+      "thinking_tokens": 911,
+      "ok": true,
+      "pick": 5
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  }
+ },
+ "model": {
+  "name": "Qwen3.6-35B-A3B",
+  "served_as": "qwen3.6-35b-a3b",
+  "source": "huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit, served by LM Studio",
+  "licence": "Apache-2.0",
+  "folder": "Qwen3.6-35B-A3B-MLX-4bit",
+  "bytes": 20429174878,
+  "sha256_of_the_weight_files_in_name_order": "f93bbbcf6e29da515695d58db9cd33616a24b71bca464195e5763c7e4c700bd0"
+ },
+ "seconds": 2843
+}

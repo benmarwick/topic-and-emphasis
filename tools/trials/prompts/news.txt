@@ -1,0 +1,11 @@
+Here is a short passage, and then the sentence that follows it.
+
+Passage: {context}
+
+Sentence: {sentence}
+
+In the sentence, some words are the news: what the sentence adds that a reader of the passage did not already have. The other words repeat or point back to what the passage has already said.
+{rules}
+Copy the words of the sentence that are its news. Copy them exactly as they are written, as one unbroken run of words, and copy no more than half of the sentence.
+
+Answer in this shape: {"words": "..."}

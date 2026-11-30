@@ -1,0 +1,2533 @@
+{
+ "note": "Where the items of the natural sets of docs/local-llm-plan.md are, from tools/trials/label_sheets.py draw. The words are in the sheets, outside the repository. Drawn by rule and by seed from the gold standard of SKILL-IR-Discourse (Wolska et al. 2026; CC BY 4.0), the same number from each article, and not read while they were drawn.",
+ "seed": 20261129,
+ "articles": [
+  "heinzel",
+  "carpenter",
+  "finnemore",
+  "waltz",
+  "putnam"
+ ],
+ "jobs": {
+  "news": {
+   "asked_for": 60,
+   "drawn": 60,
+   "by_article": {
+    "heinzel": {
+     "candidates": 244,
+     "that_the_rules_can_measure": 218
+    },
+    "carpenter": {
+     "candidates": 327,
+     "that_the_rules_can_measure": 145
+    },
+    "finnemore": {
+     "candidates": 371,
+     "that_the_rules_can_measure": 166
+    },
+    "waltz": {
+     "candidates": 484,
+     "that_the_rules_can_measure": 275
+    },
+    "putnam": {
+     "candidates": 281,
+     "that_the_rules_can_measure": 158
+    }
+   },
+   "items": [
+    {
+     "id": "news-001",
+     "article": "carpenter",
+     "paragraph": "10",
+     "sentences": [
+      37,
+      38,
+      39
+     ]
+    },
+    {
+     "id": "news-002",
+     "article": "finnemore",
+     "paragraph": "43",
+     "sentences": [
+      304,
+      305,
+      306
+     ]
+    },
+    {
+     "id": "news-003",
+     "article": "heinzel",
+     "paragraph": "19",
+     "sentences": [
+      101,
+      102,
+      103
+     ]
+    },
+    {
+     "id": "news-004",
+     "article": "waltz",
+     "paragraph": "67",
+     "sentences": [
+      539,
+      540,
+      541
+     ]
+    },
+    {
+     "id": "news-005",
+     "article": "heinzel",
+     "paragraph": "19",
+     "sentences": [
+      100,
+      101,
+      102
+     ]
+    },
+    {
+     "id": "news-006",
+     "article": "putnam",
+     "paragraph": "3",
+     "sentences": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "news-007",
+     "article": "heinzel",
+     "paragraph": "10",
+     "sentences": [
+      54,
+      55,
+      56
+     ]
+    },
+    {
+     "id": "news-008",
+     "article": "putnam",
+     "paragraph": "46",
+     "sentences": [
+      209,
+      210,
+      211
+     ]
+    },
+    {
+     "id": "news-009",
+     "article": "finnemore",
+     "paragraph": "52",
+     "sentences": [
+      361,
+      362,
+      363
+     ]
+    },
+    {
+     "id": "news-010",
+     "article": "heinzel",
+     "paragraph": "26",
+     "sentences": [
+      141,
+      142,
+      143
+     ]
+    },
+    {
+     "id": "news-011",
+     "article": "heinzel",
+     "paragraph": "43",
+     "sentences": [
+      294,
+      295,
+      296
+     ]
+    },
+    {
+     "id": "news-012",
+     "article": "waltz",
+     "paragraph": "59",
+     "sentences": [
+      475,
+      476,
+      477
+     ]
+    },
+    {
+     "id": "news-013",
+     "article": "heinzel",
+     "paragraph": "38",
+     "sentences": [
+      227,
+      228,
+      229
+     ]
+    },
+    {
+     "id": "news-014",
+     "article": "carpenter",
+     "paragraph": "90",
+     "sentences": [
+      455,
+      456,
+      457
+     ]
+    },
+    {
+     "id": "news-015",
+     "article": "finnemore",
+     "paragraph": "3",
+     "sentences": [
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "news-016",
+     "article": "carpenter",
+     "paragraph": "10",
+     "sentences": [
+      36,
+      37,
+      38
+     ]
+    },
+    {
+     "id": "news-017",
+     "article": "putnam",
+     "paragraph": "7",
+     "sentences": [
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "news-018",
+     "article": "heinzel",
+     "paragraph": "43",
+     "sentences": [
+      290,
+      291,
+      292
+     ]
+    },
+    {
+     "id": "news-019",
+     "article": "finnemore",
+     "paragraph": "14",
+     "sentences": [
+      98,
+      99,
+      100
+     ]
+    },
+    {
+     "id": "news-020",
+     "article": "waltz",
+     "paragraph": "56",
+     "sentences": [
+      451,
+      452,
+      453
+     ]
+    },
+    {
+     "id": "news-021",
+     "article": "carpenter",
+     "paragraph": "95",
+     "sentences": [
+      484,
+      485,
+      486
+     ]
+    },
+    {
+     "id": "news-022",
+     "article": "carpenter",
+     "paragraph": "84",
+     "sentences": [
+      411,
+      412,
+      413
+     ]
+    },
+    {
+     "id": "news-023",
+     "article": "finnemore",
+     "paragraph": "61",
+     "sentences": [
+      426,
+      427,
+      428
+     ]
+    },
+    {
+     "id": "news-024",
+     "article": "finnemore",
+     "paragraph": "66",
+     "sentences": [
+      472,
+      473,
+      474
+     ]
+    },
+    {
+     "id": "news-025",
+     "article": "heinzel",
+     "paragraph": "33",
+     "sentences": [
+      197,
+      198,
+      199
+     ]
+    },
+    {
+     "id": "news-026",
+     "article": "heinzel",
+     "paragraph": "42",
+     "sentences": [
+      267,
+      268,
+      269
+     ]
+    },
+    {
+     "id": "news-027",
+     "article": "carpenter",
+     "paragraph": "61",
+     "sentences": [
+      306,
+      307,
+      308
+     ]
+    },
+    {
+     "id": "news-028",
+     "article": "waltz",
+     "paragraph": "77",
+     "sentences": [
+      615,
+      616,
+      617
+     ]
+    },
+    {
+     "id": "news-029",
+     "article": "heinzel",
+     "paragraph": "8",
+     "sentences": [
+      44,
+      45,
+      46
+     ]
+    },
+    {
+     "id": "news-030",
+     "article": "waltz",
+     "paragraph": "19",
+     "sentences": [
+      140,
+      141,
+      142
+     ]
+    },
+    {
+     "id": "news-031",
+     "article": "carpenter",
+     "paragraph": "49",
+     "sentences": [
+      239,
+      240,
+      241
+     ]
+    },
+    {
+     "id": "news-032",
+     "article": "carpenter",
+     "paragraph": "46",
+     "sentences": [
+      225,
+      226,
+      227
+     ]
+    },
+    {
+     "id": "news-033",
+     "article": "putnam",
+     "paragraph": "38",
+     "sentences": [
+      180,
+      181,
+      182
+     ]
+    },
+    {
+     "id": "news-034",
+     "article": "waltz",
+     "paragraph": "74",
+     "sentences": [
+      593,
+      594,
+      595
+     ]
+    },
+    {
+     "id": "news-035",
+     "article": "waltz",
+     "paragraph": "25",
+     "sentences": [
+      185,
+      186,
+      187
+     ]
+    },
+    {
+     "id": "news-036",
+     "article": "putnam",
+     "paragraph": "8",
+     "sentences": [
+      37,
+      38,
+      39
+     ]
+    },
+    {
+     "id": "news-037",
+     "article": "waltz",
+     "paragraph": "30",
+     "sentences": [
+      210,
+      211,
+      212
+     ]
+    },
+    {
+     "id": "news-038",
+     "article": "heinzel",
+     "paragraph": "23",
+     "sentences": [
+      120,
+      121,
+      122
+     ]
+    },
+    {
+     "id": "news-039",
+     "article": "finnemore",
+     "paragraph": "38",
+     "sentences": [
+      260,
+      261,
+      262
+     ]
+    },
+    {
+     "id": "news-040",
+     "article": "heinzel",
+     "paragraph": "43",
+     "sentences": [
+      292,
+      293,
+      294
+     ]
+    },
+    {
+     "id": "news-041",
+     "article": "carpenter",
+     "paragraph": "40",
+     "sentences": [
+      188,
+      189,
+      190
+     ]
+    },
+    {
+     "id": "news-042",
+     "article": "waltz",
+     "paragraph": "3",
+     "sentences": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "id": "news-043",
+     "article": "waltz",
+     "paragraph": "32",
+     "sentences": [
+      236,
+      237,
+      238
+     ]
+    },
+    {
+     "id": "news-044",
+     "article": "putnam",
+     "paragraph": "6",
+     "sentences": [
+      26,
+      27,
+      28
+     ]
+    },
+    {
+     "id": "news-045",
+     "article": "waltz",
+     "paragraph": "41",
+     "sentences": [
+      306,
+      307,
+      308
+     ]
+    },
+    {
+     "id": "news-046",
+     "article": "putnam",
+     "paragraph": "62",
+     "sentences": [
+      305,
+      306,
+      307
+     ]
+    },
+    {
+     "id": "news-047",
+     "article": "putnam",
+     "paragraph": "82",
+     "sentences": [
+      396,
+      397,
+      398
+     ]
+    },
+    {
+     "id": "news-048",
+     "article": "waltz",
+     "paragraph": "61",
+     "sentences": [
+      489,
+      490,
+      491
+     ]
+    },
+    {
+     "id": "news-049",
+     "article": "putnam",
+     "paragraph": "58",
+     "sentences": [
+      281,
+      282,
+      283
+     ]
+    },
+    {
+     "id": "news-050",
+     "article": "carpenter",
+     "paragraph": "84",
+     "sentences": [
+      407,
+      408,
+      409
+     ]
+    },
+    {
+     "id": "news-051",
+     "article": "carpenter",
+     "paragraph": "33",
+     "sentences": [
+      142,
+      143,
+      144
+     ]
+    },
+    {
+     "id": "news-052",
+     "article": "putnam",
+     "paragraph": "36",
+     "sentences": [
+      172,
+      173,
+      174
+     ]
+    },
+    {
+     "id": "news-053",
+     "article": "putnam",
+     "paragraph": "26",
+     "sentences": [
+      122,
+      123,
+      124
+     ]
+    },
+    {
+     "id": "news-054",
+     "article": "finnemore",
+     "paragraph": "50",
+     "sentences": [
+      355,
+      356,
+      357
+     ]
+    },
+    {
+     "id": "news-055",
+     "article": "finnemore",
+     "paragraph": "31",
+     "sentences": [
+      207,
+      208,
+      209
+     ]
+    },
+    {
+     "id": "news-056",
+     "article": "finnemore",
+     "paragraph": "4",
+     "sentences": [
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "news-057",
+     "article": "carpenter",
+     "paragraph": "86",
+     "sentences": [
+      420,
+      421,
+      422
+     ]
+    },
+    {
+     "id": "news-058",
+     "article": "putnam",
+     "paragraph": "72",
+     "sentences": [
+      348,
+      349,
+      350
+     ]
+    },
+    {
+     "id": "news-059",
+     "article": "finnemore",
+     "paragraph": "63",
+     "sentences": [
+      452,
+      453,
+      454
+     ]
+    },
+    {
+     "id": "news-060",
+     "article": "finnemore",
+     "paragraph": "68",
+     "sentences": [
+      486,
+      487,
+      488
+     ]
+    }
+   ]
+  },
+  "links": {
+   "asked_for": 150,
+   "drawn": 150,
+   "by_article": {
+    "heinzel": {
+     "candidates": 287,
+     "that_the_rules_can_measure": 81
+    },
+    "carpenter": {
+     "candidates": 430,
+     "that_the_rules_can_measure": 55
+    },
+    "finnemore": {
+     "candidates": 442,
+     "that_the_rules_can_measure": 52
+    },
+    "waltz": {
+     "candidates": 562,
+     "that_the_rules_can_measure": 171
+    },
+    "putnam": {
+     "candidates": 374,
+     "that_the_rules_can_measure": 76
+    }
+   },
+   "items": [
+    {
+     "id": "links-001",
+     "article": "putnam",
+     "paragraph": "6",
+     "sentences": [
+      28,
+      29
+     ]
+    },
+    {
+     "id": "links-002",
+     "article": "heinzel",
+     "paragraph": "42",
+     "sentences": [
+      259,
+      260
+     ]
+    },
+    {
+     "id": "links-003",
+     "article": "waltz",
+     "paragraph": "9",
+     "sentences": [
+      77,
+      78
+     ]
+    },
+    {
+     "id": "links-004",
+     "article": "finnemore",
+     "paragraph": "17",
+     "sentences": [
+      120,
+      121
+     ]
+    },
+    {
+     "id": "links-005",
+     "article": "heinzel",
+     "paragraph": "45",
+     "sentences": [
+      311,
+      312
+     ]
+    },
+    {
+     "id": "links-006",
+     "article": "carpenter",
+     "paragraph": "30",
+     "sentences": [
+      121,
+      122
+     ]
+    },
+    {
+     "id": "links-007",
+     "article": "carpenter",
+     "paragraph": "84",
+     "sentences": [
+      409,
+      410
+     ]
+    },
+    {
+     "id": "links-008",
+     "article": "heinzel",
+     "paragraph": "34",
+     "sentences": [
+      202,
+      203
+     ]
+    },
+    {
+     "id": "links-009",
+     "article": "waltz",
+     "paragraph": "43",
+     "sentences": [
+      334,
+      335
+     ]
+    },
+    {
+     "id": "links-010",
+     "article": "carpenter",
+     "paragraph": "100",
+     "sentences": [
+      508,
+      509
+     ]
+    },
+    {
+     "id": "links-011",
+     "article": "putnam",
+     "paragraph": "84",
+     "sentences": [
+      404,
+      405
+     ]
+    },
+    {
+     "id": "links-012",
+     "article": "carpenter",
+     "paragraph": "36",
+     "sentences": [
+      157,
+      158
+     ]
+    },
+    {
+     "id": "links-013",
+     "article": "putnam",
+     "paragraph": "27",
+     "sentences": [
+      130,
+      131
+     ]
+    },
+    {
+     "id": "links-014",
+     "article": "waltz",
+     "paragraph": "9",
+     "sentences": [
+      76,
+      77
+     ]
+    },
+    {
+     "id": "links-015",
+     "article": "putnam",
+     "paragraph": "91",
+     "sentences": [
+      450,
+      451
+     ]
+    },
+    {
+     "id": "links-016",
+     "article": "heinzel",
+     "paragraph": "6",
+     "sentences": [
+      35,
+      36
+     ]
+    },
+    {
+     "id": "links-017",
+     "article": "waltz",
+     "paragraph": "45",
+     "sentences": [
+      352,
+      353
+     ]
+    },
+    {
+     "id": "links-018",
+     "article": "heinzel",
+     "paragraph": "45",
+     "sentences": [
+      313,
+      314
+     ]
+    },
+    {
+     "id": "links-019",
+     "article": "waltz",
+     "paragraph": "78",
+     "sentences": [
+      621,
+      622
+     ]
+    },
+    {
+     "id": "links-020",
+     "article": "finnemore",
+     "paragraph": "60",
+     "sentences": [
+      416,
+      417
+     ]
+    },
+    {
+     "id": "links-021",
+     "article": "waltz",
+     "paragraph": "45",
+     "sentences": [
+      342,
+      343
+     ]
+    },
+    {
+     "id": "links-022",
+     "article": "carpenter",
+     "paragraph": "46",
+     "sentences": [
+      225,
+      226
+     ]
+    },
+    {
+     "id": "links-023",
+     "article": "finnemore",
+     "paragraph": "34",
+     "sentences": [
+      229,
+      230
+     ]
+    },
+    {
+     "id": "links-024",
+     "article": "finnemore",
+     "paragraph": "63",
+     "sentences": [
+      447,
+      448
+     ]
+    },
+    {
+     "id": "links-025",
+     "article": "carpenter",
+     "paragraph": "104",
+     "sentences": [
+      532,
+      533
+     ]
+    },
+    {
+     "id": "links-026",
+     "article": "finnemore",
+     "paragraph": "4",
+     "sentences": [
+      29,
+      30
+     ]
+    },
+    {
+     "id": "links-027",
+     "article": "finnemore",
+     "paragraph": "1",
+     "sentences": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "links-028",
+     "article": "finnemore",
+     "paragraph": "17",
+     "sentences": [
+      119,
+      120
+     ]
+    },
+    {
+     "id": "links-029",
+     "article": "carpenter",
+     "paragraph": "37",
+     "sentences": [
+      162,
+      163
+     ]
+    },
+    {
+     "id": "links-030",
+     "article": "carpenter",
+     "paragraph": "99",
+     "sentences": [
+      501,
+      502
+     ]
+    },
+    {
+     "id": "links-031",
+     "article": "finnemore",
+     "paragraph": "31",
+     "sentences": [
+      209,
+      210
+     ]
+    },
+    {
+     "id": "links-032",
+     "article": "carpenter",
+     "paragraph": "102",
+     "sentences": [
+      516,
+      517
+     ]
+    },
+    {
+     "id": "links-033",
+     "article": "putnam",
+     "paragraph": "2",
+     "sentences": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "links-034",
+     "article": "finnemore",
+     "paragraph": "43",
+     "sentences": [
+      308,
+      309
+     ]
+    },
+    {
+     "id": "links-035",
+     "article": "carpenter",
+     "paragraph": "25",
+     "sentences": [
+      101,
+      102
+     ]
+    },
+    {
+     "id": "links-036",
+     "article": "heinzel",
+     "paragraph": "43",
+     "sentences": [
+      296,
+      297
+     ]
+    },
+    {
+     "id": "links-037",
+     "article": "finnemore",
+     "paragraph": "43",
+     "sentences": [
+      307,
+      308
+     ]
+    },
+    {
+     "id": "links-038",
+     "article": "putnam",
+     "paragraph": "34",
+     "sentences": [
+      163,
+      164
+     ]
+    },
+    {
+     "id": "links-039",
+     "article": "waltz",
+     "paragraph": "25",
+     "sentences": [
+      182,
+      183
+     ]
+    },
+    {
+     "id": "links-040",
+     "article": "carpenter",
+     "paragraph": "98",
+     "sentences": [
+      497,
+      498
+     ]
+    },
+    {
+     "id": "links-041",
+     "article": "putnam",
+     "paragraph": "23",
+     "sentences": [
+      109,
+      110
+     ]
+    },
+    {
+     "id": "links-042",
+     "article": "finnemore",
+     "paragraph": "70",
+     "sentences": [
+      502,
+      503
+     ]
+    },
+    {
+     "id": "links-043",
+     "article": "waltz",
+     "paragraph": "56",
+     "sentences": [
+      462,
+      463
+     ]
+    },
+    {
+     "id": "links-044",
+     "article": "putnam",
+     "paragraph": "79",
+     "sentences": [
+      380,
+      381
+     ]
+    },
+    {
+     "id": "links-045",
+     "article": "heinzel",
+     "paragraph": "44",
+     "sentences": [
+      299,
+      300
+     ]
+    },
+    {
+     "id": "links-046",
+     "article": "waltz",
+     "paragraph": "41",
+     "sentences": [
+      311,
+      312
+     ]
+    },
+    {
+     "id": "links-047",
+     "article": "putnam",
+     "paragraph": "50",
+     "sentences": [
+      233,
+      234
+     ]
+    },
+    {
+     "id": "links-048",
+     "article": "heinzel",
+     "paragraph": "47",
+     "sentences": [
+      328,
+      329
+     ]
+    },
+    {
+     "id": "links-049",
+     "article": "finnemore",
+     "paragraph": "31",
+     "sentences": [
+      208,
+      209
+     ]
+    },
+    {
+     "id": "links-050",
+     "article": "carpenter",
+     "paragraph": "72",
+     "sentences": [
+      352,
+      353
+     ]
+    },
+    {
+     "id": "links-051",
+     "article": "heinzel",
+     "paragraph": "15",
+     "sentences": [
+      88,
+      89
+     ]
+    },
+    {
+     "id": "links-052",
+     "article": "carpenter",
+     "paragraph": "102",
+     "sentences": [
+      515,
+      516
+     ]
+    },
+    {
+     "id": "links-053",
+     "article": "heinzel",
+     "paragraph": "29",
+     "sentences": [
+      172,
+      173
+     ]
+    },
+    {
+     "id": "links-054",
+     "article": "carpenter",
+     "paragraph": "60",
+     "sentences": [
+      299,
+      300
+     ]
+    },
+    {
+     "id": "links-055",
+     "article": "heinzel",
+     "paragraph": "39",
+     "sentences": [
+      238,
+      239
+     ]
+    },
+    {
+     "id": "links-056",
+     "article": "heinzel",
+     "paragraph": "17",
+     "sentences": [
+      92,
+      93
+     ]
+    },
+    {
+     "id": "links-057",
+     "article": "putnam",
+     "paragraph": "75",
+     "sentences": [
+      360,
+      361
+     ]
+    },
+    {
+     "id": "links-058",
+     "article": "heinzel",
+     "paragraph": "39",
+     "sentences": [
+      237,
+      238
+     ]
+    },
+    {
+     "id": "links-059",
+     "article": "finnemore",
+     "paragraph": "14",
+     "sentences": [
+      96,
+      97
+     ]
+    },
+    {
+     "id": "links-060",
+     "article": "heinzel",
+     "paragraph": "47",
+     "sentences": [
+      330,
+      331
+     ]
+    },
+    {
+     "id": "links-061",
+     "article": "waltz",
+     "paragraph": "77",
+     "sentences": [
+      617,
+      618
+     ]
+    },
+    {
+     "id": "links-062",
+     "article": "carpenter",
+     "paragraph": "69",
+     "sentences": [
+      340,
+      341
+     ]
+    },
+    {
+     "id": "links-063",
+     "article": "finnemore",
+     "paragraph": "41",
+     "sentences": [
+      290,
+      291
+     ]
+    },
+    {
+     "id": "links-064",
+     "article": "heinzel",
+     "paragraph": "33",
+     "sentences": [
+      198,
+      199
+     ]
+    },
+    {
+     "id": "links-065",
+     "article": "waltz",
+     "paragraph": "28",
+     "sentences": [
+      205,
+      206
+     ]
+    },
+    {
+     "id": "links-066",
+     "article": "putnam",
+     "paragraph": "5",
+     "sentences": [
+      24,
+      25
+     ]
+    },
+    {
+     "id": "links-067",
+     "article": "heinzel",
+     "paragraph": "47",
+     "sentences": [
+      333,
+      334
+     ]
+    },
+    {
+     "id": "links-068",
+     "article": "heinzel",
+     "paragraph": "8",
+     "sentences": [
+      48,
+      49
+     ]
+    },
+    {
+     "id": "links-069",
+     "article": "waltz",
+     "paragraph": "11",
+     "sentences": [
+      91,
+      92
+     ]
+    },
+    {
+     "id": "links-070",
+     "article": "putnam",
+     "paragraph": "33",
+     "sentences": [
+      159,
+      160
+     ]
+    },
+    {
+     "id": "links-071",
+     "article": "finnemore",
+     "paragraph": "1",
+     "sentences": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "links-072",
+     "article": "waltz",
+     "paragraph": "59",
+     "sentences": [
+      471,
+      472
+     ]
+    },
+    {
+     "id": "links-073",
+     "article": "waltz",
+     "paragraph": "23",
+     "sentences": [
+      172,
+      173
+     ]
+    },
+    {
+     "id": "links-074",
+     "article": "finnemore",
+     "paragraph": "66",
+     "sentences": [
+      472,
+      473
+     ]
+    },
+    {
+     "id": "links-075",
+     "article": "waltz",
+     "paragraph": "76",
+     "sentences": [
+      606,
+      607
+     ]
+    },
+    {
+     "id": "links-076",
+     "article": "waltz",
+     "paragraph": "50",
+     "sentences": [
+      412,
+      413
+     ]
+    },
+    {
+     "id": "links-077",
+     "article": "waltz",
+     "paragraph": "10",
+     "sentences": [
+      82,
+      83
+     ]
+    },
+    {
+     "id": "links-078",
+     "article": "heinzel",
+     "paragraph": "28",
+     "sentences": [
+      163,
+      164
+     ]
+    },
+    {
+     "id": "links-079",
+     "article": "finnemore",
+     "paragraph": "5",
+     "sentences": [
+      44,
+      45
+     ]
+    },
+    {
+     "id": "links-080",
+     "article": "heinzel",
+     "paragraph": "8",
+     "sentences": [
+      43,
+      44
+     ]
+    },
+    {
+     "id": "links-081",
+     "article": "carpenter",
+     "paragraph": "54",
+     "sentences": [
+      271,
+      272
+     ]
+    },
+    {
+     "id": "links-082",
+     "article": "finnemore",
+     "paragraph": "64",
+     "sentences": [
+      465,
+      466
+     ]
+    },
+    {
+     "id": "links-083",
+     "article": "finnemore",
+     "paragraph": "48",
+     "sentences": [
+      329,
+      330
+     ]
+    },
+    {
+     "id": "links-084",
+     "article": "heinzel",
+     "paragraph": "47",
+     "sentences": [
+      323,
+      324
+     ]
+    },
+    {
+     "id": "links-085",
+     "article": "finnemore",
+     "paragraph": "1",
+     "sentences": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "links-086",
+     "article": "finnemore",
+     "paragraph": "21",
+     "sentences": [
+      146,
+      147
+     ]
+    },
+    {
+     "id": "links-087",
+     "article": "putnam",
+     "paragraph": "76",
+     "sentences": [
+      366,
+      367
+     ]
+    },
+    {
+     "id": "links-088",
+     "article": "heinzel",
+     "paragraph": "2",
+     "sentences": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "links-089",
+     "article": "putnam",
+     "paragraph": "50",
+     "sentences": [
+      236,
+      237
+     ]
+    },
+    {
+     "id": "links-090",
+     "article": "waltz",
+     "paragraph": "32",
+     "sentences": [
+      237,
+      238
+     ]
+    },
+    {
+     "id": "links-091",
+     "article": "heinzel",
+     "paragraph": "43",
+     "sentences": [
+      283,
+      284
+     ]
+    },
+    {
+     "id": "links-092",
+     "article": "carpenter",
+     "paragraph": "6",
+     "sentences": [
+      19,
+      20
+     ]
+    },
+    {
+     "id": "links-093",
+     "article": "heinzel",
+     "paragraph": "42",
+     "sentences": [
+      258,
+      259
+     ]
+    },
+    {
+     "id": "links-094",
+     "article": "putnam",
+     "paragraph": "5",
+     "sentences": [
+      23,
+      24
+     ]
+    },
+    {
+     "id": "links-095",
+     "article": "finnemore",
+     "paragraph": "26",
+     "sentences": [
+      179,
+      180
+     ]
+    },
+    {
+     "id": "links-096",
+     "article": "waltz",
+     "paragraph": "48",
+     "sentences": [
+      389,
+      390
+     ]
+    },
+    {
+     "id": "links-097",
+     "article": "carpenter",
+     "paragraph": "49",
+     "sentences": [
+      240,
+      241
+     ]
+    },
+    {
+     "id": "links-098",
+     "article": "waltz",
+     "paragraph": "61",
+     "sentences": [
+      488,
+      489
+     ]
+    },
+    {
+     "id": "links-099",
+     "article": "waltz",
+     "paragraph": "23",
+     "sentences": [
+      169,
+      170
+     ]
+    },
+    {
+     "id": "links-100",
+     "article": "waltz",
+     "paragraph": "3",
+     "sentences": [
+      18,
+      19
+     ]
+    },
+    {
+     "id": "links-101",
+     "article": "putnam",
+     "paragraph": "66",
+     "sentences": [
+      326,
+      327
+     ]
+    },
+    {
+     "id": "links-102",
+     "article": "putnam",
+     "paragraph": "8",
+     "sentences": [
+      44,
+      45
+     ]
+    },
+    {
+     "id": "links-103",
+     "article": "putnam",
+     "paragraph": "85",
+     "sentences": [
+      413,
+      414
+     ]
+    },
+    {
+     "id": "links-104",
+     "article": "finnemore",
+     "paragraph": "48",
+     "sentences": [
+      331,
+      332
+     ]
+    },
+    {
+     "id": "links-105",
+     "article": "carpenter",
+     "paragraph": "28",
+     "sentences": [
+      110,
+      111
+     ]
+    },
+    {
+     "id": "links-106",
+     "article": "waltz",
+     "paragraph": "5",
+     "sentences": [
+      37,
+      38
+     ]
+    },
+    {
+     "id": "links-107",
+     "article": "waltz",
+     "paragraph": "78",
+     "sentences": [
+      627,
+      628
+     ]
+    },
+    {
+     "id": "links-108",
+     "article": "waltz",
+     "paragraph": "46",
+     "sentences": [
+      361,
+      362
+     ]
+    },
+    {
+     "id": "links-109",
+     "article": "putnam",
+     "paragraph": "7",
+     "sentences": [
+      32,
+      33
+     ]
+    },
+    {
+     "id": "links-110",
+     "article": "carpenter",
+     "paragraph": "8",
+     "sentences": [
+      26,
+      27
+     ]
+    },
+    {
+     "id": "links-111",
+     "article": "finnemore",
+     "paragraph": "55",
+     "sentences": [
+      379,
+      380
+     ]
+    },
+    {
+     "id": "links-112",
+     "article": "carpenter",
+     "paragraph": "24",
+     "sentences": [
+      96,
+      97
+     ]
+    },
+    {
+     "id": "links-113",
+     "article": "carpenter",
+     "paragraph": "95",
+     "sentences": [
+      486,
+      487
+     ]
+    },
+    {
+     "id": "links-114",
+     "article": "carpenter",
+     "paragraph": "23",
+     "sentences": [
+      94,
+      95
+     ]
+    },
+    {
+     "id": "links-115",
+     "article": "carpenter",
+     "paragraph": "54",
+     "sentences": [
+      272,
+      273
+     ]
+    },
+    {
+     "id": "links-116",
+     "article": "putnam",
+     "paragraph": "35",
+     "sentences": [
+      167,
+      168
+     ]
+    },
+    {
+     "id": "links-117",
+     "article": "putnam",
+     "paragraph": "81",
+     "sentences": [
+      390,
+      391
+     ]
+    },
+    {
+     "id": "links-118",
+     "article": "waltz",
+     "paragraph": "64",
+     "sentences": [
+      513,
+      514
+     ]
+    },
+    {
+     "id": "links-119",
+     "article": "putnam",
+     "paragraph": "48",
+     "sentences": [
+      221,
+      222
+     ]
+    },
+    {
+     "id": "links-120",
+     "article": "waltz",
+     "paragraph": "32",
+     "sentences": [
+      241,
+      242
+     ]
+    },
+    {
+     "id": "links-121",
+     "article": "finnemore",
+     "paragraph": "4",
+     "sentences": [
+      30,
+      31
+     ]
+    },
+    {
+     "id": "links-122",
+     "article": "putnam",
+     "paragraph": "90",
+     "sentences": [
+      442,
+      443
+     ]
+    },
+    {
+     "id": "links-123",
+     "article": "carpenter",
+     "paragraph": "99",
+     "sentences": [
+      502,
+      503
+     ]
+    },
+    {
+     "id": "links-124",
+     "article": "finnemore",
+     "paragraph": "26",
+     "sentences": [
+      177,
+      178
+     ]
+    },
+    {
+     "id": "links-125",
+     "article": "carpenter",
+     "paragraph": "80",
+     "sentences": [
+      387,
+      388
+     ]
+    },
+    {
+     "id": "links-126",
+     "article": "heinzel",
+     "paragraph": "19",
+     "sentences": [
+      101,
+      102
+     ]
+    },
+    {
+     "id": "links-127",
+     "article": "heinzel",
+     "paragraph": "23",
+     "sentences": [
+      123,
+      124
+     ]
+    },
+    {
+     "id": "links-128",
+     "article": "putnam",
+     "paragraph": "56",
+     "sentences": [
+      271,
+      272
+     ]
+    },
+    {
+     "id": "links-129",
+     "article": "finnemore",
+     "paragraph": "43",
+     "sentences": [
+      306,
+      307
+     ]
+    },
+    {
+     "id": "links-130",
+     "article": "putnam",
+     "paragraph": "47",
+     "sentences": [
+      219,
+      220
+     ]
+    },
+    {
+     "id": "links-131",
+     "article": "waltz",
+     "paragraph": "34",
+     "sentences": [
+      253,
+      254
+     ]
+    },
+    {
+     "id": "links-132",
+     "article": "heinzel",
+     "paragraph": "13",
+     "sentences": [
+      78,
+      79
+     ]
+    },
+    {
+     "id": "links-133",
+     "article": "waltz",
+     "paragraph": "12",
+     "sentences": [
+      97,
+      98
+     ]
+    },
+    {
+     "id": "links-134",
+     "article": "putnam",
+     "paragraph": "40",
+     "sentences": [
+      185,
+      186
+     ]
+    },
+    {
+     "id": "links-135",
+     "article": "carpenter",
+     "paragraph": "104",
+     "sentences": [
+      531,
+      532
+     ]
+    },
+    {
+     "id": "links-136",
+     "article": "putnam",
+     "paragraph": "76",
+     "sentences": [
+      364,
+      365
+     ]
+    },
+    {
+     "id": "links-137",
+     "article": "putnam",
+     "paragraph": "48",
+     "sentences": [
+      222,
+      223
+     ]
+    },
+    {
+     "id": "links-138",
+     "article": "putnam",
+     "paragraph": "73",
+     "sentences": [
+      353,
+      354
+     ]
+    },
+    {
+     "id": "links-139",
+     "article": "carpenter",
+     "paragraph": "66",
+     "sentences": [
+      327,
+      328
+     ]
+    },
+    {
+     "id": "links-140",
+     "article": "heinzel",
+     "paragraph": "42",
+     "sentences": [
+      250,
+      251
+     ]
+    },
+    {
+     "id": "links-141",
+     "article": "heinzel",
+     "paragraph": "35",
+     "sentences": [
+      216,
+      217
+     ]
+    },
+    {
+     "id": "links-142",
+     "article": "heinzel",
+     "paragraph": "29",
+     "sentences": [
+      175,
+      176
+     ]
+    },
+    {
+     "id": "links-143",
+     "article": "finnemore",
+     "paragraph": "58",
+     "sentences": [
+      400,
+      401
+     ]
+    },
+    {
+     "id": "links-144",
+     "article": "heinzel",
+     "paragraph": "34",
+     "sentences": [
+      205,
+      206
+     ]
+    },
+    {
+     "id": "links-145",
+     "article": "carpenter",
+     "paragraph": "60",
+     "sentences": [
+      298,
+      299
+     ]
+    },
+    {
+     "id": "links-146",
+     "article": "waltz",
+     "paragraph": "5",
+     "sentences": [
+      33,
+      34
+     ]
+    },
+    {
+     "id": "links-147",
+     "article": "putnam",
+     "paragraph": "52",
+     "sentences": [
+      246,
+      247
+     ]
+    },
+    {
+     "id": "links-148",
+     "article": "carpenter",
+     "paragraph": "52",
+     "sentences": [
+      255,
+      256
+     ]
+    },
+    {
+     "id": "links-149",
+     "article": "finnemore",
+     "paragraph": "43",
+     "sentences": [
+      303,
+      304
+     ]
+    },
+    {
+     "id": "links-150",
+     "article": "finnemore",
+     "paragraph": "42",
+     "sentences": [
+      293,
+      294
+     ]
+    }
+   ]
+  },
+  "point": {
+   "asked_for": 40,
+   "drawn": 40,
+   "by_article": {
+    "heinzel": {
+     "candidates": 25,
+     "that_the_rules_can_measure": 24
+    },
+    "carpenter": {
+     "candidates": 71,
+     "that_the_rules_can_measure": 39
+    },
+    "finnemore": {
+     "candidates": 43,
+     "that_the_rules_can_measure": 10
+    },
+    "waltz": {
+     "candidates": 35,
+     "that_the_rules_can_measure": 19
+    },
+    "putnam": {
+     "candidates": 76,
+     "that_the_rules_can_measure": 30
+    }
+   },
+   "items": [
+    {
+     "id": "point-001",
+     "article": "heinzel",
+     "paragraph": "29",
+     "sentences": [
+      172,
+      173,
+      174,
+      175,
+      176,
+      177
+     ]
+    },
+    {
+     "id": "point-002",
+     "article": "waltz",
+     "paragraph": "51",
+     "sentences": [
+      415,
+      416,
+      417,
+      418
+     ]
+    },
+    {
+     "id": "point-003",
+     "article": "heinzel",
+     "paragraph": "11",
+     "sentences": [
+      57,
+      58,
+      59,
+      60,
+      61
+     ]
+    },
+    {
+     "id": "point-004",
+     "article": "putnam",
+     "paragraph": "77",
+     "sentences": [
+      370,
+      371,
+      372,
+      373,
+      374
+     ]
+    },
+    {
+     "id": "point-005",
+     "article": "waltz",
+     "paragraph": "50",
+     "sentences": [
+      410,
+      411,
+      412,
+      413,
+      414
+     ]
+    },
+    {
+     "id": "point-006",
+     "article": "waltz",
+     "paragraph": "77",
+     "sentences": [
+      615,
+      616,
+      617,
+      618,
+      619
+     ]
+    },
+    {
+     "id": "point-007",
+     "article": "putnam",
+     "paragraph": "19",
+     "sentences": [
+      85,
+      86,
+      87,
+      88
+     ]
+    },
+    {
+     "id": "point-008",
+     "article": "finnemore",
+     "paragraph": "69",
+     "sentences": [
+      496,
+      497,
+      498,
+      499,
+      500
+     ]
+    },
+    {
+     "id": "point-009",
+     "article": "putnam",
+     "paragraph": "88",
+     "sentences": [
+      427,
+      428,
+      429,
+      430
+     ]
+    },
+    {
+     "id": "point-010",
+     "article": "waltz",
+     "paragraph": "36",
+     "sentences": [
+      258,
+      259,
+      260,
+      261,
+      262,
+      263
+     ]
+    },
+    {
+     "id": "point-011",
+     "article": "carpenter",
+     "paragraph": "53",
+     "sentences": [
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267
+     ]
+    },
+    {
+     "id": "point-012",
+     "article": "finnemore",
+     "paragraph": "52",
+     "sentences": [
+      361,
+      362,
+      363,
+      364,
+      365
+     ]
+    },
+    {
+     "id": "point-013",
+     "article": "carpenter",
+     "paragraph": "21",
+     "sentences": [
+      85,
+      86,
+      87,
+      88
+     ]
+    },
+    {
+     "id": "point-014",
+     "article": "heinzel",
+     "paragraph": "40",
+     "sentences": [
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+     ]
+    },
+    {
+     "id": "point-015",
+     "article": "finnemore",
+     "paragraph": "19",
+     "sentences": [
+      125,
+      126,
+      127,
+      128,
+      129
+     ]
+    },
+    {
+     "id": "point-016",
+     "article": "waltz",
+     "paragraph": "65",
+     "sentences": [
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529
+     ]
+    },
+    {
+     "id": "point-017",
+     "article": "finnemore",
+     "paragraph": "60",
+     "sentences": [
+      413,
+      414,
+      415,
+      416,
+      417
+     ]
+    },
+    {
+     "id": "point-018",
+     "article": "finnemore",
+     "paragraph": "16",
+     "sentences": [
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+     ]
+    },
+    {
+     "id": "point-019",
+     "article": "carpenter",
+     "paragraph": "24",
+     "sentences": [
+      96,
+      97,
+      98,
+      99
+     ]
+    },
+    {
+     "id": "point-020",
+     "article": "heinzel",
+     "paragraph": "13",
+     "sentences": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+     ]
+    },
+    {
+     "id": "point-021",
+     "article": "putnam",
+     "paragraph": "70",
+     "sentences": [
+      338,
+      339,
+      340,
+      341
+     ]
+    },
+    {
+     "id": "point-022",
+     "article": "waltz",
+     "paragraph": "17",
+     "sentences": [
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+     ]
+    },
+    {
+     "id": "point-023",
+     "article": "heinzel",
+     "paragraph": "2",
+     "sentences": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "point-024",
+     "article": "putnam",
+     "paragraph": "38",
+     "sentences": [
+      179,
+      180,
+      181,
+      182
+     ]
+    },
+    {
+     "id": "point-025",
+     "article": "heinzel",
+     "paragraph": "23",
+     "sentences": [
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124
+     ]
+    },
+    {
+     "id": "point-026",
+     "article": "waltz",
+     "paragraph": "28",
+     "sentences": [
+      204,
+      205,
+      206,
+      207,
+      208
+     ]
+    },
+    {
+     "id": "point-027",
+     "article": "putnam",
+     "paragraph": "47",
+     "sentences": [
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+     ]
+    },
+    {
+     "id": "point-028",
+     "article": "finnemore",
+     "paragraph": "28",
+     "sentences": [
+      188,
+      189,
+      190,
+      191
+     ]
+    },
+    {
+     "id": "point-029",
+     "article": "carpenter",
+     "paragraph": "54",
+     "sentences": [
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275
+     ]
+    },
+    {
+     "id": "point-030",
+     "article": "heinzel",
+     "paragraph": "33",
+     "sentences": [
+      195,
+      196,
+      197,
+      198,
+      199
+     ]
+    },
+    {
+     "id": "point-031",
+     "article": "waltz",
+     "paragraph": "11",
+     "sentences": [
+      90,
+      91,
+      92,
+      93
+     ]
+    },
+    {
+     "id": "point-032",
+     "article": "putnam",
+     "paragraph": "5",
+     "sentences": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "point-033",
+     "article": "carpenter",
+     "paragraph": "57",
+     "sentences": [
+      286,
+      287,
+      288,
+      289
+     ]
+    },
+    {
+     "id": "point-034",
+     "article": "finnemore",
+     "paragraph": "14",
+     "sentences": [
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+     ]
+    },
+    {
+     "id": "point-035",
+     "article": "putnam",
+     "paragraph": "75",
+     "sentences": [
+      360,
+      361,
+      362,
+      363
+     ]
+    },
+    {
+     "id": "point-036",
+     "article": "finnemore",
+     "paragraph": "41",
+     "sentences": [
+      287,
+      288,
+      289,
+      290,
+      291,
+      292
+     ]
+    },
+    {
+     "id": "point-037",
+     "article": "carpenter",
+     "paragraph": "61",
+     "sentences": [
+      305,
+      306,
+      307,
+      308
+     ]
+    },
+    {
+     "id": "point-038",
+     "article": "heinzel",
+     "paragraph": "9",
+     "sentences": [
+      50,
+      51,
+      52,
+      53
+     ]
+    },
+    {
+     "id": "point-039",
+     "article": "carpenter",
+     "paragraph": "95",
+     "sentences": [
+      483,
+      484,
+      485,
+      486,
+      487
+     ]
+    },
+    {
+     "id": "point-040",
+     "article": "carpenter",
+     "paragraph": "83",
+     "sentences": [
+      403,
+      404,
+      405,
+      406
+     ]
+    }
+   ]
+  }
+ }
+}

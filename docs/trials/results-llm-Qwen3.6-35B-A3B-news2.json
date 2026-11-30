@@ -1,0 +1,696 @@
+{
+ "news_set": "news2",
+ "news_prompt": "news",
+ "answer_stopped_at_tokens": 16000,
+ "note": "The trial of docs/local-llm-plan.md, from tools/trials/run_llm_trials.py. Constructed cases only: they can fail a job and cannot pass one. The seconds are one run on one computer.",
+ "set": "heldout",
+ "prompt_version": "1",
+ "arms": [
+  "A",
+  "B"
+ ],
+ "judged_arm": "A",
+ "server": "http://127.0.0.1:1234/v1",
+ "temperature": {
+  "A": 0,
+  "B": 0,
+  "D": 0.7
+ },
+ "answer_held_to_a_schema_by_the_server": false,
+ "prompts_sha256": {
+  "system": "c21017a2d14efc52",
+  "news": "c3959fc9dfa13078",
+  "links": "b4bd46d1b6ebc0ff",
+  "point": "fac131bb4b2af522"
+ },
+ "jobs": {
+  "news": {
+   "items": 24,
+   "by_arm": {
+    "A": {
+     "last": 11,
+     "early": 12,
+     "of": 12,
+     "passes": true,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 5,
+       "early": 6,
+       "of": 6
+      },
+      "other words": {
+       "last": 6,
+       "early": 6,
+       "of": 6
+      }
+     },
+     "passed_the_checks": 22,
+     "could_not_be_read": 1,
+     "seconds_each_median": 20.7,
+     "thinking_tokens_median": 2030
+    },
+    "B": {
+     "last": 12,
+     "early": 11,
+     "of": 12,
+     "passes": true,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 6,
+       "early": 6,
+       "of": 6
+      },
+      "other words": {
+       "last": 6,
+       "early": 5,
+       "of": 6
+      }
+     },
+     "passed_the_checks": 18,
+     "could_not_be_read": 0,
+     "seconds_each_median": 23.0,
+     "thinking_tokens_median": 2207
+    }
+   },
+   "baselines": {
+    "the last third of the sentence": {
+     "last": 12,
+     "early": 4,
+     "of": 12,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 6,
+       "early": 3
+      },
+      "other words": {
+       "last": 6,
+       "early": 1
+      }
+     }
+    },
+    "the content words not used before": {
+     "last": 8,
+     "early": 8,
+     "of": 12,
+     "by_how_the_old_is_said": {
+      "repeated": {
+       "last": 6,
+       "early": 6
+      },
+      "other words": {
+       "last": 2,
+       "early": 2
+      }
+     }
+    }
+   },
+   "rows": [
+    {
+     "id": "news2:1:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"barely twelve tonnes\"}",
+      "seconds": 27.1,
+      "thinking_tokens": 2651,
+      "ok": true,
+      "pick": "barely twelve tonnes",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"barely twelve tonnes\"}",
+      "seconds": 11.7,
+      "thinking_tokens": 1163,
+      "ok": true,
+      "pick": "barely twelve tonnes",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:1:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"barely twelve tonnes\"}",
+      "seconds": 26.4,
+      "thinking_tokens": 2626,
+      "ok": true,
+      "pick": "barely twelve tonnes",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"barely twelve\"}",
+      "seconds": 6.0,
+      "thinking_tokens": 581,
+      "ok": true,
+      "pick": "barely twelve",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:2:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"on Saturdays and Sundays\"}",
+      "seconds": 13.2,
+      "thinking_tokens": 1286,
+      "ok": true,
+      "pick": "on Saturdays and Sundays",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"Saturdays and Sundays\"}",
+      "seconds": 14.7,
+      "thinking_tokens": 1449,
+      "ok": true,
+      "pick": "Saturdays and Sundays",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:2:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"on Saturdays and Sundays\"}",
+      "seconds": 16.9,
+      "thinking_tokens": 1674,
+      "ok": true,
+      "pick": "on Saturdays and Sundays",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"Saturdays and Sundays\"}",
+      "seconds": 13.6,
+      "thinking_tokens": 1321,
+      "ok": true,
+      "pick": "Saturdays and Sundays",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:3:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"thirty-one\"}",
+      "seconds": 17.5,
+      "thinking_tokens": 1703,
+      "ok": true,
+      "pick": "thirty-one",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"thirty-one\"}",
+      "seconds": 13.1,
+      "thinking_tokens": 1256,
+      "ok": true,
+      "pick": "thirty-one",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:3:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"thirty-one\"}",
+      "seconds": 18.5,
+      "thinking_tokens": 1809,
+      "ok": true,
+      "pick": "thirty-one",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"thirty-one\"}",
+      "seconds": 10.3,
+      "thinking_tokens": 993,
+      "ok": true,
+      "pick": "thirty-one",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:4:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"half their rated life\"}",
+      "seconds": 11.9,
+      "thinking_tokens": 1164,
+      "ok": true,
+      "pick": "half their rated life",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"half their rated life\"}",
+      "seconds": 10.5,
+      "thinking_tokens": 1005,
+      "ok": true,
+      "pick": "half their rated life",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:4:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"half their rated life\"}",
+      "seconds": 11.5,
+      "thinking_tokens": 1123,
+      "ok": true,
+      "pick": "half their rated life",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"half rated life\"}",
+      "seconds": 8.0,
+      "thinking_tokens": 773,
+      "ok": false,
+      "pick": "half rated life",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:5:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"ninety-five tablets.\"}",
+      "seconds": 22.3,
+      "thinking_tokens": 2174,
+      "ok": true,
+      "pick": "ninety-five tablets",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"ninety-five tablets\"}",
+      "seconds": 22.4,
+      "thinking_tokens": 2175,
+      "ok": true,
+      "pick": "ninety-five tablets",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:5:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"ninety-five\"}",
+      "seconds": 20.7,
+      "thinking_tokens": 1935,
+      "ok": true,
+      "pick": "ninety-five",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"ninety-five\"}",
+      "seconds": 10.8,
+      "thinking_tokens": 1027,
+      "ok": true,
+      "pick": "ninety-five",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:6:last",
+     "kind": "last",
+     "A": {
+      "said": "",
+      "seconds": 173.2,
+      "thinking_tokens": 15999,
+      "ok": false,
+      "pick": null
+     },
+     "B": {
+      "said": "{\"words\": \"a private contractor\"}",
+      "seconds": 11.0,
+      "thinking_tokens": 1085,
+      "ok": true,
+      "pick": "a private contractor",
+      "copied": true
+     },
+     "right": {
+      "A": false,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:6:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"a private contractor\"}",
+      "seconds": 38.5,
+      "thinking_tokens": 3781,
+      "ok": true,
+      "pick": "a private contractor",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"private contractor\"}",
+      "seconds": 35.5,
+      "thinking_tokens": 3316,
+      "ok": true,
+      "pick": "private contractor",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:7:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"dimmed by a fifth\"}",
+      "seconds": 15.6,
+      "thinking_tokens": 1457,
+      "ok": true,
+      "pick": "dimmed by a fifth",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"dimmed by a fifth\"}",
+      "seconds": 14.3,
+      "thinking_tokens": 1393,
+      "ok": true,
+      "pick": "dimmed by a fifth",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:7:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"dimmed by a fifth\"}",
+      "seconds": 15.3,
+      "thinking_tokens": 1515,
+      "ok": true,
+      "pick": "dimmed by a fifth",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"star dimmed by a fifth\"}",
+      "seconds": 31.4,
+      "thinking_tokens": 3081,
+      "ok": true,
+      "pick": "star dimmed by a fifth",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:8:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"at twice the rate.\"}",
+      "seconds": 16.4,
+      "thinking_tokens": 1618,
+      "ok": true,
+      "pick": "at twice the rate",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"renters relocated at twice the rate.\"}",
+      "seconds": 41.9,
+      "thinking_tokens": 4151,
+      "ok": false,
+      "pick": "renters relocated at twice the rate",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:8:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"at twice the rate\"}",
+      "seconds": 17.2,
+      "thinking_tokens": 1718,
+      "ok": true,
+      "pick": "at twice the rate",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"twice the rate\"}",
+      "seconds": 25.8,
+      "thinking_tokens": 2560,
+      "ok": true,
+      "pick": "twice the rate",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:9:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"for six weeks a year\"}",
+      "seconds": 20.7,
+      "thinking_tokens": 2030,
+      "ok": true,
+      "pick": "for six weeks a year",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"run their pumps for six weeks a year\"}",
+      "seconds": 45.0,
+      "thinking_tokens": 4373,
+      "ok": false,
+      "pick": "run their pumps for six weeks a year",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:9:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"for six weeks a year\"}",
+      "seconds": 21.4,
+      "thinking_tokens": 2124,
+      "ok": true,
+      "pick": "for six weeks a year",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"growers run their pumps for six weeks\"}",
+      "seconds": 30.9,
+      "thinking_tokens": 3021,
+      "ok": false,
+      "pick": "growers run their pumps for six weeks",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": false
+     }
+    },
+    {
+     "id": "news2:10:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"fell to one in sixty\"}",
+      "seconds": 26.6,
+      "thinking_tokens": 2455,
+      "ok": true,
+      "pick": "fell to one in sixty",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"complications fell\"}",
+      "seconds": 29.0,
+      "thinking_tokens": 2599,
+      "ok": true,
+      "pick": "complications fell",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:10:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"one in sixty\"}",
+      "seconds": 39.0,
+      "thinking_tokens": 3484,
+      "ok": true,
+      "pick": "one in sixty",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"complications fell\"}",
+      "seconds": 29.0,
+      "thinking_tokens": 2859,
+      "ok": true,
+      "pick": "complications fell",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:11:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"near silence\"}",
+      "seconds": 20.1,
+      "thinking_tokens": 2002,
+      "ok": true,
+      "pick": "near silence",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"in near silence\"}",
+      "seconds": 29.8,
+      "thinking_tokens": 2912,
+      "ok": true,
+      "pick": "in near silence",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:11:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"in near silence\"}",
+      "seconds": 21.0,
+      "thinking_tokens": 2078,
+      "ok": true,
+      "pick": "in near silence",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"replacements pass silence change\"}",
+      "seconds": 23.0,
+      "thinking_tokens": 2207,
+      "ok": false,
+      "pick": "replacements pass silence change",
+      "copied": false
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:12:last",
+     "kind": "last",
+     "A": {
+      "said": "{\"words\": \"is of the last ice age\"}",
+      "seconds": 27.0,
+      "thinking_tokens": 2674,
+      "ok": false,
+      "pick": "is of the last ice age",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"the last ice age\"}",
+      "seconds": 35.4,
+      "thinking_tokens": 3472,
+      "ok": true,
+      "pick": "the last ice age",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    },
+    {
+     "id": "news2:12:early",
+     "kind": "early",
+     "A": {
+      "said": "{\"words\": \"last ice age\"}",
+      "seconds": 22.5,
+      "thinking_tokens": 2225,
+      "ok": true,
+      "pick": "last ice age",
+      "copied": true
+     },
+     "B": {
+      "said": "{\"words\": \"shelter is of the last ice age\"}",
+      "seconds": 39.4,
+      "thinking_tokens": 3874,
+      "ok": false,
+      "pick": "shelter is of the last ice age",
+      "copied": true
+     },
+     "right": {
+      "A": true,
+      "B": true
+     }
+    }
+   ]
+  }
+ },
+ "model": {
+  "name": "Qwen3.6-35B-A3B",
+  "served_as": "qwen3.6-35b-a3b",
+  "source": "huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit, served by LM Studio",
+  "licence": "Apache-2.0",
+  "folder": "Qwen3.6-35B-A3B-MLX-4bit",
+  "bytes": 20429174878,
+  "sha256_of_the_weight_files_in_name_order": "f93bbbcf6e29da515695d58db9cd33616a24b71bca464195e5763c7e4c700bd0"
+ },
+ "seconds": 1212
+}
