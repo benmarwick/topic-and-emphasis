@@ -226,7 +226,7 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   const tipA = s => ' data-tip="' + esc(s) + '"';
   const UEURL = 'https://www.uefap.org/', UEFAP = {cause: ['Reasons and explanations', 'writing-functions-16-reasons']};
   const PHR = {st: 'off', D: null, T: null, err: ''}, state = {tlPhrOpen: true}, store = {get: () => ''};
-  const runFrames = new Function('PHR', 'state', 'store', 'UEURL', 'UEFAP', 'tipA', 'esc', 'phrLoad', tplBlk + '\n' + fnBlk + '\nreturn toulReasonFrames;')(PHR, state, store, UEURL, UEFAP, tipA, esc, () => {});
+  const runFrames = new Function('PHR', 'state', 'store', 'UEURL', 'UEFAP', 'tipA', 'esc', 'phrLoad', 'figN', tplBlk + '\n' + fnBlk + '\nreturn toulReasonFrames;')(PHR, state, store, UEURL, UEFAP, tipA, esc, () => {}, k => '(' + k + ')');
 
   const offHtml = runFrames();
   assert.ok(offHtml.includes('data-tlphr="1"') && !offHtml.includes('ph-row'), 'before loading, warrant helper offers load button without embedded phrases');
@@ -250,7 +250,7 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const tipA = s => ' data-tip="' + esc(s) + '"', cutT = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
   const PHR = {st: 'off', D: null, T: null, err: ''}, state = {tlPhrOpen: true}, store = {get: () => ''};
-  const G = new Function('PHR', 'state', 'store', 'UEURL', 'UEFAP', 'tipA', 'esc', 'phrLoad', 'cutT', tplBlk + '\n' + fnBlk + '\nreturn {toulFrames,toulAnsOpts,toulConCand,TLFR,UEVAL};')(PHR, state, store, 'https://www.uefap.org/', {}, tipA, esc, () => {}, cutT);
+  const G = new Function('PHR', 'state', 'store', 'UEURL', 'UEFAP', 'tipA', 'esc', 'phrLoad', 'cutT', 'figN', tplBlk + '\n' + fnBlk + '\nreturn {toulFrames,toulAnsOpts,toulConCand,TLFR,UEVAL};')(PHR, state, store, 'https://www.uefap.org/', {}, tipA, esc, () => {}, cutT, k => '(' + k + ')');
   const tipped = h => (h.match(/<(?:button|a|summary)\b[^>]*>/g) || []).every(t => / data-tip="[^"]+"/.test(t));
 
   // sentence frames for the Rebuttal box, as the Warrant box has

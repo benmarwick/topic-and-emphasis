@@ -1,34 +1,11 @@
-// Guide coverage, navigation, dynamic counts and prose readability.  Run:  node tests/guide.test.js
+// Guide coverage, navigation and prose readability.  Run:  node tests/guide.test.js
 'use strict';
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 const html = read('index.html'), ui = read('src/ui.js'), body = read('src/body.html');
 
-// 1. Dynamic APP metadata in index.html matches live repository files
-const appM = html.match(/const APP=(\{[^\n;]+\});/);
-assert.ok(appM, 'index.html is missing const APP');
-const APP = JSON.parse(appM[1]);
-const testFiles = fs.readdirSync(path.join(ROOT, 'tests')).filter(f => f.endsWith('.js')).length;
-assert.strictEqual(APP.tests, testFiles, 'APP.tests (' + APP.tests + ') != tests/*.js count (' + testFiles + ')');
-const mcpTools = (read('mcp/server.js').match(/\{\s*name:\s*'[a-z_]+',\s*description:/g) || []).length;
-assert.strictEqual(APP.mcp, mcpTools, 'APP.mcp (' + APP.mcp + ') != mcp/server.js tool count (' + mcpTools + ')');
-assert.strictEqual(APP.ngsl, read('src/ngsl.txt').trim().split(/\s+/).length, 'APP.ngsl mismatch');
-assert.strictEqual(APP.nawl, read('src/nawl.txt').trim().split(/\s+/).length, 'APP.nawl mismatch');
-assert.strictEqual(APP.syl, read('src/syllables.txt').trim().split(/\s+/).length, 'APP.syl mismatch');
-const phr = JSON.parse(read('data/phrases/academic-phrases.json'));
-assert.strictEqual(APP.phr, phr.cats.reduce((a, c) => a + c.items.length, 0), 'APP.phr mismatch');
-assert.strictEqual(APP.phrCats, phr.cats.length, 'APP.phrCats mismatch');
-const awl = JSON.parse(read('data/lists/awl.json'));
-assert.strictEqual(APP.awl, Object.values(awl.sublists).reduce((a, x) => a + Object.keys(x).length, 0), 'APP.awl mismatch');
-assert.strictEqual(APP.afl, JSON.parse(read('data/lists/afl.json')).formulas.length, 'APP.afl mismatch');
-assert.strictEqual(APP.brill, read('data/pos/brill-lexicon.txt').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).length, 'APP.brill mismatch');
-
-// 2. Every dynamic span ID in body.html is wired in syncAppNums()
-const dynIds = [...body.matchAll(/<span id="((?:inf|ft)[A-Za-z0-9]+)">/g)].map(m => m[1]);
-assert.ok(dynIds.length >= 20, 'expected dynamic span IDs in body.html');
-const syncFn = ui.slice(ui.indexOf('function syncAppNums()'), ui.indexOf('function infoOpen()'));
-for (const id of dynIds) assert.ok(syncFn.includes("'" + id + "'"), 'syncAppNums() is missing #' + id);
+// 1 and 2. The figures the page states are held to the build by tests/figures.test.js and tools/sync_figures.js.
 
 // 3. Guide navigation bar, split sections and preserved anchors exist
 assert.ok(ui.includes('<nav class="gnav"'), 'Guide is missing .gnav jump bar');
@@ -81,6 +58,6 @@ for (const p of paras) {
   assert.strictEqual(dblNeg.length, 0, 'Guide paragraph has double negative: ' + p);
 }
 
-console.log('guide: ' + Object.keys(APP).length + ' dynamic APP fields verified, ' + wbTabs.length + ' workbench tabs & ' +
+console.log('guide: ' + wbTabs.length + ' workbench tabs & ' +
   reqIds.length + ' anchors present, ' + paras.length + ' prose paragraphs checked (max ' + maxParaWords + ' words, ' +
   maxParaSents + ' sentences; longest sentence ' + maxSentWords + ' words)');

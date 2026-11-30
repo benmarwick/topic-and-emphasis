@@ -208,16 +208,16 @@ Everything in this table is off until you ask for it, is labelled where it shows
 | Plain-language pairs and hidden verbs | Clutter; Action in verbs; the last hint on a note | US plain language guidelines |
 | Connectives by sense | Signal phrases | Das et al. (2018) |
 | Shell nouns | Old → new; the last hint on a “This what?” note | [ycd2016/shellnouns](https://github.com/ycd2016/shellnouns) |
-| Phrase bank: about 590 sentence frames in 57 groups | The *Phrases* tab of the workbench | [nashamri/academic-phrases](https://github.com/nashamri/academic-phrases) (GPL-3.0) |
+| Phrase bank: 592 sentence frames in 57 groups | The *Phrases* tab of the workbench | [nashamri/academic-phrases](https://github.com/nashamri/academic-phrases) (GPL-3.0) |
 | Part-of-speech lexicon | Subject → verb; Dense phrases; typographic view | [Brill 1992](https://doi.org/10.3115/974499.974526) |
 | compromise, a second rule-based parser | Subject → verb (*A second reading*) | [compromise](https://github.com/spencermountain/compromise) |
 | Harper, a rule-based grammar and spelling checker | Typing slips | [Automattic](https://github.com/Automattic/harper) |
-| Meaning model (AI) | Ten lenses and Meaning views; see below | [Reimers & Gurevych 2019](https://doi.org/10.18653/v1/D19-1410) |
+| Meaning model (AI) | The lenses in the table below, and Meaning views | [Reimers & Gurevych 2019](https://doi.org/10.18653/v1/D19-1410) |
 | Entailment model (AI) | Clutter, Claim tracer, Before & after, Source overlap, Meaning views; see below | [nli-deberta-v3-xsmall](https://huggingface.co/Xenova/nli-deberta-v3-xsmall) |
 
 ### Meaning model (optional)
 
-Switched off unless the student turns it on. It loads a small sentence-embedding model, all-MiniLM-L6-v2 ([Reimers & Gurevych 2019](https://doi.org/10.18653/v1/D19-1410); [Wang et al. 2020](https://papers.nips.cc/paper/2020/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)), from the `model/` folder and compares sentences by meaning, following the methods set out by [Kjell, Giorgi & Schwartz (2023)](https://doi.org/10.1037/met0000542). It is a trained language model and therefore a form of AI. It runs in the browser, generates no text, and gives the same result for the same text. The first use downloads about 45 MB.
+Switched off unless the student turns it on. It loads a small sentence-embedding model, all-MiniLM-L6-v2 ([Reimers & Gurevych 2019](https://doi.org/10.18653/v1/D19-1410); [Wang et al. 2020](https://papers.nips.cc/paper/2020/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)), from the `model/` folder and compares sentences by meaning, following the methods set out by [Kjell, Giorgi & Schwartz (2023)](https://doi.org/10.1037/met0000542). It is a trained language model and therefore a form of AI. It runs in the browser, generates no text, and gives the same result for the same text. The first use downloads 24 MB for the model (46 MB on the graphics processor) and 23 MB for the program that runs it.
 
 | Lens | What the model adds |
 |---|---|
@@ -246,7 +246,7 @@ With the model on, the **Meaning views** lens draws the whole draft in eight way
 
 The model does not see negation or logic, and its scores only rank things within one draft, so nothing it reports is a pass or a fail. Its results appear as labelled lines, lists and tables. They never become notes, and they do not change the counts of open notes or the revision receipt, which stay rule-based.
 
-An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co/Xenova/nli-deberta-v3-xsmall), about 90 MB, loaded only when asked for) says of two sentences whether one implies the other, contradicts it, or neither, which closeness in meaning cannot tell apart. It labels pairs of sentences that say the same thing or contradict each other (Clutter), reads the sentences you placed in the Toulmin layout against your claim and lists sentences that read as contradicting it (Claim tracer), says whether a rewrite changed what a sentence says (Before & after), reads your closest sentences against a source (Source overlap), and reads the ending against the opening (Meaning views). It is used only on pairs the meaning model puts close together, because it calls some unrelated sentences contradictions. It is AI, it is labelled as such, and it makes no note.
+An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co/Xenova/nli-deberta-v3-xsmall), 96 MB, loaded only when asked for) says of two sentences whether one implies the other, contradicts it, or neither, which closeness in meaning cannot tell apart. It labels pairs of sentences that say the same thing or contradict each other (Clutter), reads the sentences you placed in the Toulmin layout against your claim and lists sentences that read as contradicting it (Claim tracer), says whether a rewrite changed what a sentence says (Before & after), reads your closest sentences against a source (Source overlap), and reads the ending against the opening (Meaning views). It is used only on pairs the meaning model puts close together, because it calls some unrelated sentences contradictions. It is AI, it is labelled as such, and it makes no note.
 
 ### Working on a draft
 
@@ -262,7 +262,7 @@ An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co
 | Rearrange | Drag the labelled parts of a sentence into a new order; a table shows what the move did to the opening, the subject-to-verb distance and the close |
 | Profile | Why this sentence is heavy: each measure for the sentence on the draft's own range, with the draft's middle and the lens to open |
 | Unpack the noun | A fill-in template that turns a noun such as "implementation" back into a verb and leaves the actor for the writer to supply |
-| Phrases | About 590 sentence frames in 57 groups, opening on the group that fits the paragraph's job or the sentence's move (optional data) |
+| Phrases | 592 sentence frames in 57 groups, opening on the group that fits the paragraph's job or the sentence's move (optional data) |
 | Phrase look-up | Sends the words you select, eight at most, to SkELL or Linggle to see them in real use, or copies them for Ludwig |
 | Four stages | Narrow the page to argument, flow, polish or calibration, and record each stage as reviewed |
 | Focus timer and quiet drafting | A timer for 10, 15, 25 or 45 minutes that reports what changed; a switch that hides the live counts while you write |
@@ -273,7 +273,7 @@ An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co
 | Reading comfort | Text size, spacing and colour settings, and “Still pictures”, which stops the pictures drawing themselves in |
 | For instructors | [A one-page section of the Guide](https://benmarwick.github.io/topic-and-emphasis/#guide-teach) on using the page in a class, with the links that open a set step, a lens, a card or the [Guide](https://benmarwick.github.io/topic-and-emphasis/#guide) itself |
 
-Each citation above links to its DOI or to the full text where one could be confirmed. Books, and articles whose DOI could not be confirmed, are named without a link. All 205 sources are listed at the foot of the application, 88 of them with a DOI and 84 more with a link to the full text or the publisher's page.
+Each citation above links to its DOI or to the full text where one could be confirmed. Books, and articles whose DOI could not be confirmed, are named without a link. All the sources are listed at the foot of the application.
 
 ---
 
@@ -348,6 +348,8 @@ The rules read structure and have no idea what your sentences mean. There is no 
 for t in tests/*.js; do node "$t"; done
 ```
 
+A figure about the project or its data is counted by the build and never typed. `src/body.html` asks for one as `{{fig:key}}`, and `src/ui.js` reads one with `fig()` or `figN()`, and the size of a download with `figSize()`. `node tools/sync_figures.js` checks the README, `mcp/guide.json` and `src/` against the build, and `node tools/sync_figures.js --write` puts the README's figures in.
+
 `tests/readability/` holds five fixed passages, this page's figures for them, and two scripts (Python with textstat, R with quanteda.textstats; [Benoit et al. 2018](https://doi.org/10.21105/joss.00774)) that record what those calculators give for the same passages, because readability calculators are known to disagree. [`tests/validation/RESULTS.md`](tests/validation/RESULTS.md) gives the correlation of each count with teachers' judgements of reading ease on 4,721 passages of the CLEAR corpus ([Crossley et al. 2023](https://doi.org/10.3758/s13428-022-01802-x)); the corpus is not in the repository, and `tests/validation/clear.js` reproduces the table from its CSV file. `tests/probe.test.js` holds hard cases for three rules (passive or adjective, noun stack or not, the main verb) and fails if a score falls.
 
 `.github/workflows/ci.yml` runs the build and the tests on every push and pull request, and fails if the committed `index.html` is not the built page. On a push to `main` that passes, it publishes the site to GitHub Pages. For that last step, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The animation at the top of this page is made by `tools/make_tutorial_gif.py` and the pictures in the gallery by `tools/make_gallery.py`. Both, and `tools/make_guide_shots.py`, should be run on a machine that has the page's typefaces (Newsreader, IBM Plex Sans, IBM Plex Mono) or can reach Google Fonts; `tests/readme.test.js` checks that every picture named here exists and has an alternative text.
@@ -356,7 +358,7 @@ for t in tests/*.js; do node "$t"; done
 
 - Report a problem or suggest a rule in the [issue tracker](https://github.com/benmarwick/topic-and-emphasis/issues). A sentence the rules misread is especially useful: paste the sentence and say which lens marked it.
 - Changes are recorded in the [changelog](CHANGELOG.md).
-- The source is four files in `src/`: `head.html` (styles), `body.html` (page structure), `engine.js` (the rules) and `ui.js` (the interface), with eight word-list files beside them as `.txt` files. Optional data is in `data/` and is rebuilt by the scripts in `tools/`. Run `python3 build.py` and every file in `tests/` before opening a pull request.
+- The source is in `src/`: `head.html` (styles), `body.html` (page structure), `engine.js` (the rules) and `ui.js` (the interface), with the word-list files beside them as `.txt` files. Optional data is in `data/` and is rebuilt by the scripts in `tools/`. Run `python3 build.py` and every file in `tests/` before opening a pull request.
 
 ---
 

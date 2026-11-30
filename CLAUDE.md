@@ -32,6 +32,7 @@ A single-page web app that marks a pasted draft with rule-based notes so that st
 python3 build.py                                   # index.html
 python3 mcp/export_guide.py                        # mcp/guide.json (needs Playwright and Chrome; set CHROME if it is not found)
 python3 tools/build_api.py                         # the bundle and its copies, and the version stamps
+node tools/sync_figures.js                         # every stated figure is the one the build counts (--write puts the README's in)
 for t in tests/*.js; do node "$t" || break; done   # all must pass
 (cd python && PYTHONPATH=src python3 -m pytest -q)
 ```
@@ -41,7 +42,7 @@ If a rule changes what the tables hold, regenerate the shared cases:
 
 ## Releasing
 
-`CITATION.cff` holds the version. Bump it, run `tools/build_api.py`, regenerate the shared cases, update the two citation strings in the README and the count of sources if it changed, and add an entry at the top of `CHANGELOG.md`. Commit, push to `main`, and check that every CI job passes.
+`CITATION.cff` holds the version. Bump it, run `python3 build.py`, `tools/build_api.py` and `node tools/sync_figures.js --write` (which puts the version into the two citation strings of the README), regenerate the shared cases, and add an entry at the top of `CHANGELOG.md`. Commit, push to `main`, and check that every CI job passes.
 
 ## Writing in the page and the docs
 

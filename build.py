@@ -16,7 +16,7 @@ def read(name):
 
 
 def fragment():
-    head, body, engine, ui = read('head.html'), read('body.html'), read('engine.js'), read('ui.js')
+    head, body, engine, ui = read('head.html'), fill(read('body.html')), read('engine.js'), read('ui.js')
     ngsl = ' '.join(read('ngsl.txt').split())
     nawl = ' '.join(read('nawl.txt').split())
     lists = ('\n/* Word lists: New General Service List 1.2 and New Academic Word List 1.2, '
@@ -72,44 +72,47 @@ def guide_shots():
         return json.dumps(json.load(f), ensure_ascii=False, separators=(',', ':'))
 
 
-def app_meta():
-    """The version, release date, and dynamic repository counts for the Guide and information box."""
-    v = d = ''
-    p = os.path.join(ROOT, 'CITATION.cff')
-    if os.path.exists(p):
-        with io.open(p, encoding='utf-8') as f:
-            for line in f:
-                if line.startswith('version:'):
-                    v = line.split(':', 1)[1].strip().strip('"')
-                elif line.startswith('date-released:'):
-                    d = line.split(':', 1)[1].strip().strip('"')
-    def jload(*rel):
+# The files the browser fetches when each optional part is switched on. A size is the sum of its files, in MB of a
+# million bytes. The lists for the processor were read from the page's own requests (tools/fetched_files.py prints
+# them again). The list for the graphics processor follows from the code, which asks for the half-precision file there.
+_MINI, _NLI, _LIB = 'model/all-MiniLM-L6-v2/', 'model/nli-deberta-v3-xsmall/', 'model/lib-next/'
+FETCHED = {
+    'meanMb': [_MINI + f for f in ('config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx')],
+    'meanGpuMb': [_MINI + f for f in ('config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_fp16.onnx')],
+    'runtimeMb': [_LIB + f for f in ('transformers.min.js', 'ort-wasm-simd-threaded.jsep.mjs', 'ort-wasm-simd-threaded.jsep.wasm')],
+    'nliMb': [_NLI + f for f in ('config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx')],
+}
+# Harper: every script and the program file in its folder. This is the folder's content and was not read from the page's requests.
+HARPER_DIR = 'lib/harper/dist'
+
+
+def figures():
+    """Every figure the page states about itself and its data, counted from the files. Nothing here is typed by hand.
+
+    The page reads them through fig() and figN(), src/body.html asks for one with {{fig:key}}, and
+    tools/sync_figures.js checks the README and mcp/guide.json against them. A file that is missing stops the build,
+    because a figure of nought would be wrong.
+    """
+    def need(*rel):
         fp = os.path.join(ROOT, *rel)
         if not os.path.exists(fp):
-            return None
-        with io.open(fp, encoding='utf-8') as f:
+            raise SystemExit('build.py cannot count a figure: ' + os.path.join(*rel) + ' is missing')
+        return fp
+    def jload(*rel):
+        with io.open(need(*rel), encoding='utf-8') as f:
             return json.load(f)
-    def fmb(*rel):
-        fp = os.path.join(ROOT, *rel)
-        return round(os.path.getsize(fp) / 1e6) if os.path.exists(fp) else 0
-    phr = jload('data', 'phrases', 'academic-phrases.json') or {'cats': []}
-    awl = jload('data', 'lists', 'awl.json') or {'sublists': {}}
-    afl = jload('data', 'lists', 'afl.json') or {'formulas': []}
-    md = jload('data', 'lists', 'metadiscourse_hyland2005.json') or {}
-    pw = jload('data', 'lists', 'plain_words.json') or {'simple': [], 'hidden': []}
-    cn = jload('data', 'lists', 'connectives_en_dimlex.json') or {'items': []}
-    sh = jload('data', 'lists', 'shell_nouns.json') or {'items': []}
-    brill_p = os.path.join(ROOT, 'data', 'pos', 'brill-lexicon.txt')
-    brill_n = sum(1 for l in io.open(brill_p, encoding='utf-8') if l.strip() and not l.startswith('#')) if os.path.exists(brill_p) else 0
-    vad_p = os.path.join(ROOT, 'data', 'norms', 'vad_Warriner_et_al_2013.tsv')
-    vad_n = (sum(1 for l in io.open(vad_p, encoding='utf-8') if l.strip() and not l.startswith('#')) - 1) if os.path.exists(vad_p) else 0
-    tdir = os.path.join(ROOT, 'tests')
-    tests_n = len([f for f in os.listdir(tdir) if f.endswith('.js')]) if os.path.isdir(tdir) else 0
-    mcp_p = os.path.join(ROOT, 'mcp', 'server.js')
-    mcp_n = len(re.findall(r"\{\s*name:\s*'[a-z_]+',\s*description:", io.open(mcp_p, encoding='utf-8').read())) if os.path.exists(mcp_p) else 0
-    return json.dumps({
+    def rows(*rel):
+        return sum(1 for l in io.open(need(*rel), encoding='utf-8') if l.strip() and not l.startswith('#'))
+    v = d = ''
+    for line in io.open(need('CITATION.cff'), encoding='utf-8'):
+        if line.startswith('version:'):
+            v = line.split(':', 1)[1].strip().strip('"')
+        elif line.startswith('date-released:'):
+            d = line.split(':', 1)[1].strip().strip('"')
+    phr, awl, afl = jload('data', 'phrases', 'academic-phrases.json'), jload('data', 'lists', 'awl.json'), jload('data', 'lists', 'afl.json')
+    md, pw = jload('data', 'lists', 'metadiscourse_hyland2005.json'), jload('data', 'lists', 'plain_words.json')
+    F = {
         'v': v, 'date': d,
-        'tests': tests_n, 'mcp': mcp_n,
         'ngsl': len(read('ngsl.txt').split()),
         'nawl': len(read('nawl.txt').split()),
         'syl': len(read('syllables.txt').split()),
@@ -121,14 +124,46 @@ def app_meta():
         'mdKinds': sum(len(md.get(g, {})) for g in ('interactive', 'interactional')),
         'plain': len(pw['simple']),
         'hidden': len(pw['hidden']),
-        'conn': len(cn['items']),
-        'shell': len(sh['items']),
-        'brill': brill_n,
-        'vad': vad_n,
-        'meanQ8Mb': fmb('model', 'all-MiniLM-L6-v2', 'onnx', 'model_quantized.onnx'),
-        'meanFp16Mb': fmb('model', 'all-MiniLM-L6-v2', 'onnx', 'model_fp16.onnx'),
-        'nliMb': fmb('model', 'nli-deberta-v3-xsmall', 'onnx', 'model_quantized.onnx'),
-    }, separators=(',', ':'))
+        'conn': len(jload('data', 'lists', 'connectives_en_dimlex.json')['items']),
+        'shell': len(jload('data', 'lists', 'shell_nouns.json')['items']),
+        'brill': rows('data', 'pos', 'brill-lexicon.txt'),
+        'vad': rows('data', 'norms', 'vad_Warriner_et_al_2013.tsv') - 1,
+        'mwe': rows('data', 'norms', 'mwe_concreteness_Muraki_et_al_2022.tsv') - 1,
+        'passages': jload('tests', 'validation', 'results.json')['passages'],
+    }
+    for k, files in FETCHED.items():
+        F[k] = round(sum(os.path.getsize(need(*f.split('/'))) for f in files) / 1e6)
+    # The size of each optional file that src/ui.js names, so that the page can state it from the path its loader fetches
+    # (figSize()). Only the files the page names are measured: a file that merely sits in a data folder is not.
+    ui = read('ui.js')
+    named = set(re.findall(r"'((?:data|lib)/[A-Za-z0-9_./-]+\.[a-z]+)'", ui))
+    m = re.search(r"NORMF=\{([^}]*)\}", ui)
+    named |= {'data/norms/' + f for f in re.findall(r":'([^']+)'", m.group(1))} if m else set()
+    F['sizes'] = {f: os.path.getsize(os.path.join(ROOT, *f.split('/'))) for f in sorted(named) if os.path.isfile(os.path.join(ROOT, *f.split('/')))}
+    hd = need(*HARPER_DIR.split('/'))
+    F['harperMb'] = round(sum(os.path.getsize(os.path.join(hd, f)) for f in os.listdir(hd) if f.endswith(('.js', '.wasm'))) / 1e6)
+    return F
+
+
+def app_meta():
+    """The figures as the page reads them (const APP)."""
+    return json.dumps(figures(), separators=(',', ':'))
+
+
+def fill(html):
+    """Write each figure that src/body.html asks for as {{fig:key}}: a plain number, with commas from 1,000.
+
+    A figure below ten is written as a word in prose (numWord() in src/ui.js), so the markup may not ask for one here.
+    """
+    F = figures()
+    def sub(m):
+        k = m.group(1)
+        if k not in F or not isinstance(F[k], int):
+            raise SystemExit('src/body.html asks for a figure the build does not count: ' + k)
+        if F[k] < 10:
+            raise SystemExit('src/body.html asks for ' + k + ', which is below ten and is written as a word: state it from src/ui.js with figN()')
+        return format(F[k], ',')
+    return re.sub(r'\{\{fig:([A-Za-z0-9]+)\}\}', sub, html)
 
 
 # What a bare page needs that an embedding host would otherwise supply.
