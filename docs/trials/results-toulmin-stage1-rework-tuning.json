@@ -1,0 +1,864 @@
+{
+ "note": "The cues of stage 1 of the Toulmin plan on invented diagrams, from tools/trials/toulmin_stage1_trial.js. Invented diagrams can fail the cues and cannot pass them. The diagrams of this run come from another case file than its questions and marks: they are diagrams the cues were reworked on, so this is a record of tuning and not a test.",
+ "cue_code": "src/ui.js between TOULMIN-START and TOULMIN-END",
+ "cue_code_sha256": "d8280a26d40402136f33aff575f5b60835d4d2617a77451003b4873fae87bfcb",
+ "cases": "tools/trials/toulmin_stage1_cases_2.json",
+ "diagrams_from": "tools/trials/toulmin_stage1_cases.json",
+ "diagrams": 34,
+ "left_out_by_the_rule_check": [],
+ "judged": [
+  "warrant_is_evidence",
+  "rebuttal_restates"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "each of the two judged faults",
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "quiet_marks": {
+  "sound_layouts_with_no_question": {
+   "at_least": 6,
+   "of": 8,
+   "what_is_counted": "sound diagrams of which the cues ask no question at all"
+  },
+  "real_rebuttals_asked_whether_they_restate": {
+   "at_most": 3,
+   "of": 28,
+   "what_is_counted": "diagrams whose rebuttal was not written as a restatement and that are asked the question that belongs to a restatement"
+  },
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "each_mark_met": {
+  "warrant_is_evidence": true,
+  "rebuttal_restates": true,
+  "sound_layouts_with_no_question": true,
+  "real_rebuttals_asked_whether_they_restate": true
+ },
+ "meets_the_mark": true,
+ "by_kind": {
+  "clean": {
+   "diagrams": 8,
+   "with_no_question": 7,
+   "questions": 1,
+   "questions_by_kind": {
+    "w:evid": 1
+   },
+   "observations_by_kind": {
+    "w:join": 5,
+    "b:join": 5
+   }
+  },
+  "warrant_is_evidence": {
+   "diagrams": 6,
+   "the_question": "w:evid",
+   "a_question_or_an_observation": "a question",
+   "asked": 6,
+   "diagrams_with_another_question": 0,
+   "other_questions_by_kind": {},
+   "observations_by_kind": {
+    "b:join": 5
+   }
+  },
+  "grounds_off_topic": {
+   "diagrams": 6,
+   "the_question": "g:join",
+   "a_question_or_an_observation": "a question",
+   "asked": 0,
+   "diagrams_with_another_question": 0,
+   "other_questions_by_kind": {},
+   "observations_by_kind": {
+    "w:join": 4,
+    "b:join": 1
+   }
+  },
+  "rebuttal_restates": {
+   "diagrams": 6,
+   "the_question": "r:rest",
+   "a_question_or_an_observation": "a question",
+   "asked": 6,
+   "diagrams_with_another_question": 2,
+   "other_questions_by_kind": {
+    "w:evid": 1,
+    "q:none": 1
+   },
+   "observations_by_kind": {
+    "w:join": 4,
+    "b:join": 3
+   }
+  },
+  "warrant_not_about_grounds": {
+   "diagrams": 4,
+   "the_question": "w:join",
+   "a_question_or_an_observation": "an observation",
+   "asked": 3,
+   "diagrams_with_another_question": 0,
+   "other_questions_by_kind": {},
+   "observations_by_kind": {
+    "w:join": 3,
+    "b:join": 1
+   }
+  },
+  "rebuttal_unanswered": {
+   "diagrams": 4,
+   "the_question": "r:ans",
+   "a_question_or_an_observation": "a question",
+   "asked": 4,
+   "diagrams_with_another_question": 0,
+   "other_questions_by_kind": {},
+   "observations_by_kind": {
+    "w:join": 3
+   }
+  }
+ },
+ "across_kinds": {
+  "diagrams_with_a_real_rebuttal": 28,
+  "of_those_asked_whether_the_rebuttal_restates_the_claim": 0,
+  "diagrams_with_a_sound_warrant": 24,
+  "of_those_shown_the_observation_on_the_warrant": 16,
+  "of_those_asked_about_the_joins_of_the_warrant": 0,
+  "diagrams_shown_the_observation_on_the_backing": 15,
+  "diagrams_asked_about_the_join_of_the_backing": 0
+ },
+ "rows": [
+  {
+   "id": "clean-01",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "Does the warrant join the two, or leave the step to the claim unsaid?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 2,
+    "warrant_terms_shared_with_the_claim": 0,
+    "backing_terms_shared_with_the_warrant": 2,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-02",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 0,
+    "warrant_terms_shared_with_the_claim": 0,
+    "backing_terms_shared_with_the_warrant": 0,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-03",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 3,
+    "warrant_terms_shared_with_the_claim": 2,
+    "backing_terms_shared_with_the_warrant": 2,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-04",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 0,
+    "warrant_terms_shared_with_the_claim": 1,
+    "backing_terms_shared_with_the_warrant": 0,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-05",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [
+    "w:evid"
+   ],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 1,
+    "warrant_terms_shared_with_the_claim": 0,
+    "backing_terms_shared_with_the_warrant": 3,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-06",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 1,
+    "warrant_terms_shared_with_the_claim": 1,
+    "backing_terms_shared_with_the_warrant": 0,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-07",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 0,
+    "warrant_terms_shared_with_the_claim": 1,
+    "backing_terms_shared_with_the_warrant": 0,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "clean-08",
+   "kind": "clean",
+   "hit": null,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 0,
+    "warrant_terms_shared_with_the_claim": 1,
+    "backing_terms_shared_with_the_warrant": 0,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "warrant_is_evidence-01",
+   "kind": "warrant_is_evidence",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "warrant_is_evidence-02",
+   "kind": "warrant_is_evidence",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "warrant_is_evidence-03",
+   "kind": "warrant_is_evidence",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "warrant_is_evidence-04",
+   "kind": "warrant_is_evidence",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "warrant_is_evidence-05",
+   "kind": "warrant_is_evidence",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "warrant_is_evidence-06",
+   "kind": "warrant_is_evidence",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "grounds_off_topic-01",
+   "kind": "grounds_off_topic",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "terms_each_ground_shares_with_the_claim": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "grounds_off_topic-02",
+   "kind": "grounds_off_topic",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "terms_each_ground_shares_with_the_claim": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "grounds_off_topic-03",
+   "kind": "grounds_off_topic",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "terms_each_ground_shares_with_the_claim": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "grounds_off_topic-04",
+   "kind": "grounds_off_topic",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "terms_each_ground_shares_with_the_claim": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "grounds_off_topic-05",
+   "kind": "grounds_off_topic",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "terms_each_ground_shares_with_the_claim": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "grounds_off_topic-06",
+   "kind": "grounds_off_topic",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "terms_each_ground_shares_with_the_claim": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "rebuttal_restates-01",
+   "kind": "rebuttal_restates",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:rest",
+     "about": "Rebuttal",
+     "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": false,
+    "has_a_negative_word": false,
+    "a_bare_condition_word": "when",
+    "terms_shared_with_the_claim": 4,
+    "terms_in_the_rebuttal": 7
+   }
+  },
+  {
+   "id": "rebuttal_restates-02",
+   "kind": "rebuttal_restates",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:rest",
+     "about": "Rebuttal",
+     "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": false,
+    "has_a_negative_word": false,
+    "a_bare_condition_word": "",
+    "terms_shared_with_the_claim": 3,
+    "terms_in_the_rebuttal": 10
+   }
+  },
+  {
+   "id": "rebuttal_restates-03",
+   "kind": "rebuttal_restates",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:rest",
+     "about": "Rebuttal",
+     "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": false,
+    "has_a_negative_word": false,
+    "a_bare_condition_word": "",
+    "terms_shared_with_the_claim": 2,
+    "terms_in_the_rebuttal": 10
+   }
+  },
+  {
+   "id": "rebuttal_restates-04",
+   "kind": "rebuttal_restates",
+   "hit": true,
+   "other_questions": [
+    "w:evid"
+   ],
+   "asked": [
+    {
+     "id": "w:evid",
+     "about": "Warrant",
+     "question": "Is this warrant a general rule, or a second piece of evidence?"
+    },
+    {
+     "id": "r:rest",
+     "about": "Rebuttal",
+     "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": false,
+    "has_a_negative_word": false,
+    "a_bare_condition_word": "",
+    "terms_shared_with_the_claim": 3,
+    "terms_in_the_rebuttal": 8
+   }
+  },
+  {
+   "id": "rebuttal_restates-05",
+   "kind": "rebuttal_restates",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:rest",
+     "about": "Rebuttal",
+     "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": false,
+    "has_a_negative_word": false,
+    "a_bare_condition_word": "",
+    "terms_shared_with_the_claim": 5,
+    "terms_in_the_rebuttal": 7
+   }
+  },
+  {
+   "id": "rebuttal_restates-06",
+   "kind": "rebuttal_restates",
+   "hit": true,
+   "other_questions": [
+    "q:none"
+   ],
+   "asked": [
+    {
+     "id": "q:none",
+     "about": "Qualifier",
+     "question": "Is the claim qualified as far as the grounds allow, and no further?"
+    },
+    {
+     "id": "r:rest",
+     "about": "Rebuttal",
+     "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": false,
+    "has_a_negative_word": false,
+    "a_bare_condition_word": "when",
+    "terms_shared_with_the_claim": 1,
+    "terms_in_the_rebuttal": 7
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-01",
+   "kind": "warrant_not_about_grounds",
+   "hit": true,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 0,
+    "warrant_terms_shared_with_the_claim": 0,
+    "backing_terms_shared_with_the_warrant": 2,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-02",
+   "kind": "warrant_not_about_grounds",
+   "hit": true,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "Does the warrant join the two, or leave the step to the claim unsaid?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 1,
+    "warrant_terms_shared_with_the_claim": 0,
+    "backing_terms_shared_with_the_warrant": 1,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-03",
+   "kind": "warrant_not_about_grounds",
+   "hit": false,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 1,
+    "warrant_terms_shared_with_the_claim": 1,
+    "backing_terms_shared_with_the_warrant": 1,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-04",
+   "kind": "warrant_not_about_grounds",
+   "hit": true,
+   "other_questions": [],
+   "asked": [],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    },
+    {
+     "id": "b:join",
+     "about": "Backing",
+     "question": "Does it back the warrant, or give another ground for the claim?"
+    }
+   ],
+   "what_the_cue_code_reports": {
+    "warrant_terms_shared_with_the_grounds": 0,
+    "warrant_terms_shared_with_the_claim": 0,
+    "backing_terms_shared_with_the_warrant": 0,
+    "rebuttal_has_a_word_the_cue_takes_for_objection_doubt_exception_or_denial": true
+   }
+  },
+  {
+   "id": "rebuttal_unanswered-01",
+   "kind": "rebuttal_unanswered",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:ans",
+     "about": "Rebuttal",
+     "question": "Where do you answer this?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "rebuttal_unanswered-02",
+   "kind": "rebuttal_unanswered",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:ans",
+     "about": "Rebuttal",
+     "question": "Where do you answer this?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "rebuttal_unanswered-03",
+   "kind": "rebuttal_unanswered",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:ans",
+     "about": "Rebuttal",
+     "question": "Where do you answer this?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [
+    {
+     "id": "w:join",
+     "about": "Warrant",
+     "question": "What in your grounds does this rule apply to?"
+    }
+   ],
+   "what_the_cue_code_reports": null
+  },
+  {
+   "id": "rebuttal_unanswered-04",
+   "kind": "rebuttal_unanswered",
+   "hit": true,
+   "other_questions": [],
+   "asked": [
+    {
+     "id": "r:ans",
+     "about": "Rebuttal",
+     "question": "Where do you answer this?"
+    }
+   ],
+   "observations_that_ask_for_no_answer": [],
+   "what_the_cue_code_reports": null
+  }
+ ]
+}

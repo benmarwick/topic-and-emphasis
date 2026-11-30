@@ -1,0 +1,669 @@
+{
+ "note": "Invented academic argument cases for testing Stage 2 of docs/toulmin-feedback-plan.md on the shipped all-MiniLM-L6-v2 encoder (both model_fp16.onnx at 45.30 MB and model_quantized.onnx at 22.97 MB), written and checked with the rule engine before any model was run on them. Tuning (8 items) chooses the bridge formula and thresholds; heldout (12 items across 12 other disciplines) is read once against marks fixed beforehand.",
+ "pass_marks": {
+  "set": "heldout",
+  "n": 12,
+  "warrant_bridge": {
+   "bridge_paraphrase_ranks_first_of_4_honest_of_12_at_least": 10,
+   "bridge_paraphrase_accepted_of_12_at_least": 9,
+   "bridge_lexical_accepted_of_12_at_least": 10,
+   "grounds_only_false_accepted_of_12_at_most": 2,
+   "claim_only_false_accepted_of_12_at_most": 2,
+   "unrelated_false_accepted_of_12_at_most": 0
+  },
+  "unchosen_grounds": {
+   "at_least_one_planted_in_top_2_of_12_at_least": 10,
+   "planted_in_top_2_total_of_24_at_least": 16
+  },
+  "rebuttal_far": {
+   "unrelated_flagged_of_12_at_least": 12,
+   "adjacent_drift_flagged_of_12_at_least": 8,
+   "on_topic_paraphrase_false_flagged_of_12_at_most": 2,
+   "on_topic_lexical_false_flagged_of_12_at_most": 1
+  }
+ },
+ "tuning": [
+  {
+   "id": "tun_01_housing",
+   "field": "urban housing",
+   "claim": "Municipal rent ceilings reduce involuntary residential turnover.",
+   "grounds": [
+    "Eviction court filings dropped by 28% in boroughs that capped annual lease hikes (Vega, 2023).",
+    "Tenant panel logs from 640 flats recorded longer tenancies under regulated leases."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Predictable monthly accommodation charges allow families to remain in their homes rather than being forced out.",
+    "bridge_lexical": "Capping annual lease hikes lowers eviction filings and keeps residential turnover down.",
+    "grounds_only": "Eviction court filings are compiled each quarter from civil docket ledgers in metropolitan boroughs.",
+    "claim_only": "Involuntary residential turnover disrupts local school attendance and neighbourhood civic ties.",
+    "unrelated": "Basalt columns fracture along hexagonal joints when lava cools slowly.",
+    "inverted_bridge": "Predictable monthly accommodation charges force families out of their homes far more often."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Landlord exit interviews confirmed fewer non-renewal notices once the ordinance took effect.",
+     "Utility shutoff and forwarding-address requests also declined across regulated blocks."
+    ],
+    "background": "Post-war European cities debated housing price rules for several decades.",
+    "method_admin": "All interviews followed institutional ethics protocol approval and anonymised street names.",
+    "implication": "Planners should pair price regulation with streamlined inspection staffing."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Critics warn that strict limits on monthly housing charges discourage builders from constructing new apartments.",
+    "on_topic_lexical": "Unless newly built flats are exempt, rent ceilings may slow residential construction.",
+    "adjacent_drift": "Although commercial property tax appeals delay municipal budget forecasts, assessors rarely revise warehouse valuations.",
+    "unrelated": "Unless alpine glaciers receive winter snowfall, summer meltwater drops sharply."
+   }
+  },
+  {
+   "id": "tun_02_agronomy",
+   "field": "agronomy",
+   "claim": "Subsurface drip lines conserve irrigation water in semi-arid orchards.",
+   "grounds": [
+    "Soil moisture sensors at 30 cm depth logged 34% lower seasonal water draw under buried emitters (Kaur, 2022).",
+    "Evaporative crusting vanished across the twelve buried-emitter plots during July."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Delivering liquid directly to root zones prevents vapour loss from baked topsoil.",
+    "bridge_lexical": "Buried emitters cut evaporative losses and lower seasonal irrigation water draw in orchards.",
+    "grounds_only": "Capacitive moisture sensors require calibration against gravimetric core samples in loamy soils.",
+    "claim_only": "Conserving irrigation supplies in semi-arid orchards eases pressure on regional aquifers.",
+    "unrelated": "Medieval guild statutes govern apprentice wages across Flemish cloth towns.",
+    "inverted_bridge": "Delivering liquid directly to root zones accelerates vapour loss from baked topsoil."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Canopy leaf turgor stayed firm through afternoon heatwaves in the buried-line rows.",
+     "Surface runoff channels between tree rows remained dry after every scheduled watering cycle."
+    ],
+    "background": "Fruit growers in Mediterranean basins face tighter seasonal canal allocations.",
+    "method_admin": "Sensor telemetry uploaded every hour to a solar logger housed at the orchard gate.",
+    "implication": "Extension services could subsidise emitter installation for smallholder growers."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Unless farmers flush fine silt from underground tubing, clogged pores starve tree roots of moisture.",
+    "on_topic_lexical": "Critics note that subsurface drip lines clog when canal water contains heavy silt.",
+    "adjacent_drift": "Although nitrogen foliar sprays boost citrus peel colour, excess urea burns young shoots.",
+    "unrelated": "Although choral rehearsals improve pitch memory, sight-reading still takes practice."
+   }
+  },
+  {
+   "id": "tun_03_sleep",
+   "field": "sleep medicine",
+   "claim": "Evening amber-tinted lenses hasten sleep onset in shift nurses.",
+   "grounds": [
+    "Salivary dim-light melatonin rose 46 minutes earlier when nurses wore short-wavelength blockers after dusk shifts (Cho, 2021).",
+    "Actigraphy wristwatches showed shorter latency to stillness on blocker nights across 48 participants."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Filtering blue wavelengths after dark restores the pineal hormone surge that initiates drowsiness.",
+    "bridge_lexical": "Short-wavelength blockers advance evening melatonin release and shorten latency to sleep onset.",
+    "grounds_only": "Salivary melatonin assays depend on cold centrifugation and dark collection tubes.",
+    "claim_only": "Faster sleep onset among hospital staff lowers fatigue errors on morning clinical wards.",
+    "unrelated": "Tectonic subduction zones recycle oceanic crust into the upper mantle.",
+    "inverted_bridge": "Filtering blue wavelengths after dark suppresses the pineal hormone surge and delays drowsiness."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Morning sleepiness diaries recorded fewer episodes of tossing awake past midnight during the intervention week.",
+     "Bedtime heart-rate deceleration began noticeably sooner on evenings when nurses wore the tinted frames."
+    ],
+    "background": "Rotating hospital rosters expose clinical staff to bright corridor lamps late at night.",
+    "method_admin": "Participants signed written consent forms and returned undamaged frames at study close.",
+    "implication": "Hospital occupational health units might supply filtered eyewear alongside locker equipment."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Unless bedrooms block streetlamp glare and traffic noise, filtering blue light beforehand will not prevent wakefulness.",
+    "on_topic_lexical": "Although amber-tinted lenses help, caffeine taken late on shift still delays sleep onset.",
+    "adjacent_drift": "Critics note that twelve-hour surgical rotations increase musculoskeletal back strain among scrub technicians.",
+    "unrelated": "Critics argue that tariff quotas distort soybean export shipping routes."
+   }
+  },
+  {
+   "id": "tun_04_ecology",
+   "field": "freshwater ecology",
+   "claim": "Riparian alder buffers curb nitrate leaching into headwater streams.",
+   "grounds": [
+    "Porewater samplers along wooded banks measured 62% less dissolved inorganic nitrogen than adjacent mowed pastures (Lind, 2020).",
+    "Fine root mats and denitrifying bacteria were three times denser beneath mature bankside trees."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Woody waterside vegetation and soil microbes intercept agricultural fertilizer runoff before groundwater enters creeks.",
+    "bridge_lexical": "Dense alder root mats and denitrifying bacteria remove dissolved nitrogen and cut nitrate leaching into streams.",
+    "grounds_only": "Suction lysimeters extract shallow porewater through porous ceramic cups after rainfall.",
+    "claim_only": "Curbing nitrate leaching into headwater streams prevents downstream algal blooms and hypoxia.",
+    "unrelated": "Phonemic vowel shifts spread fastest among adolescent peer networks in port cities.",
+    "inverted_bridge": "Woody waterside vegetation and soil microbes flush extra agricultural fertilizer straight into creeks."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Spring snowmelt samples below forested reaches stayed clear of green filamentous mats.",
+     "Isotope tracers confirmed rapid microbial uptake across the shaded floodplain strip."
+    ],
+    "background": "Intensive lowland grazing has raised nutrient loads across temperate catchments.",
+    "method_admin": "Field crews rinsed polyethylene bottles thrice before storing samples on crushed ice.",
+    "implication": "Catchment grants should pay livestock farms to fence off streambank corridors."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "When field tile pipes bypass wooded banks and empty directly into ditches, fertilizer still reaches the creek.",
+    "on_topic_lexical": "Unless subsurface tile drains are rerouted, riparian alder buffers cannot intercept bypassed nitrate.",
+    "adjacent_drift": "Although weir fish ladders help migrating trout pass low dams, siltation still buries spawning gravel.",
+    "unrelated": "Unless lithium cathode coatings stay uniform, battery cycle life drops."
+   }
+  },
+  {
+   "id": "tun_05_cognition",
+   "field": "cognitive psychology",
+   "claim": "Interleaved problem sets strengthen long-term algebraic transfer in undergraduates.",
+   "grounds": [
+    "Delayed exam scores two weeks later were 19 points higher when homework mixed equation types rather than grouping identical drills (Patel, 2022).",
+    "Think-aloud protocols showed mixed-practice students checking structural cues before picking a formula."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Contrasting varied tasks side by side trains learners to recognise which solution method fits an unfamiliar question.",
+    "bridge_lexical": "Mixing equation types forces students to inspect structural cues, which improves delayed algebraic transfer.",
+    "grounds_only": "Think-aloud recordings are transcribed verbatim and segmented into numbered clause units by raters.",
+    "claim_only": "Stronger algebraic transfer prepares science undergraduates for quantitative upper-division coursework.",
+    "unrelated": "Coral skeletons incorporate strontium in inverse proportion to sea surface warmth.",
+    "inverted_bridge": "Contrasting varied tasks side by side prevents learners from recognising which solution method fits an unfamiliar question."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Tutors observed far fewer blind plug-and-chug substitutions among students from the mixed-homework sections.",
+     "On novel word problems, mixed-practice learners selected appropriate setup equations on their initial attempt."
+    ],
+    "background": "Introductory mathematics textbooks traditionally group practice exercises by single chapter rules.",
+    "method_admin": "Course instructors blinded grading identifiers before scoring the end-of-term booklets.",
+    "implication": "Textbook platforms can shuffle review exercises across earlier chapters automatically."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "If novices have never seen the basic rule worked through once, shuffling unfamiliar exercises overwhelms working memory.",
+    "on_topic_lexical": "Unless students first grasp each individual formula, interleaved problem sets can frustrate beginners.",
+    "adjacent_drift": "Although anonymous peer grading speeds essay turnaround in seminar courses, rubric drift worries Writing Programme directors.",
+    "unrelated": "Although bronze bells corrode in damp belfries, tin alloys resist pitting."
+   }
+  },
+  {
+   "id": "tun_06_grid",
+   "field": "energy systems",
+   "claim": "Workplace daytime charging tariffs shave evening feeder peaks on suburban distribution grids.",
+   "grounds": [
+    "Substation transformers in circuits offering cheap midday commuter kWh saw 24% lower load at 19:00 (Okafor, 2023).",
+    "Smart-meter logs from 1,100 electric vehicles shifted plug-in sessions from home driveways to office car parks."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Replenishing automobile batteries during sunny noon hours removes heavy power demand when families return at dusk.",
+    "bridge_lexical": "Shifting electric vehicle plug-in sessions to midday office car parks cuts dusk transformer load and shaves evening feeder peaks.",
+    "grounds_only": "Smart-meter interval logs transmit fifteen-minute kilowatt readings over cellular mesh gateways.",
+    "claim_only": "Shaving evening feeder peaks defers costly copper upgrades on ageing suburban distribution grids.",
+    "unrelated": "Avian song dialects diverge across mountain ridges where dispersal is rare.",
+    "inverted_bridge": "Replenishing automobile batteries during sunny noon hours concentrates heavy power demand when families return at dusk."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Voltage sag alarms on residential cul-de-sacs disappeared during heatwave evenings in the pilot zone.",
+     "Participating drivers arrived home with nearly full battery state and skipped suppertime charging."
+    ],
+    "background": "Rapid electric vehicle adoption clusters on outer suburban streets with small pole transformers.",
+    "method_admin": "Data sharing agreements stripped account numbers and street coordinates prior to analysis.",
+    "implication": "Regulators should approve time-of-use commercial rates where rooftop solar is abundant."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Where commuters travel by train or lack plugs at offices, noon discounts leave dusk residential power demand untouched.",
+    "on_topic_lexical": "Unless employers install enough car-park chargers, daytime tariffs cannot shift evening feeder peaks.",
+    "adjacent_drift": "Critics note that offshore wind turbine wake turbulence reduces output in tightly spaced marine arrays.",
+    "unrelated": "Critics note that parchment manuscripts curl when gallery humidity fluctuates."
+   }
+  },
+  {
+   "id": "tun_07_linguistics",
+   "field": "historical linguistics",
+   "claim": "High token frequency shields irregular past-tense verbs from analogical regularisation.",
+   "grounds": [
+    "Across eight centuries of English corpora, verbs above 100 occurrences per million kept ablaut forms while rare strong verbs gained -ed endings (Bybee, 2007).",
+    "Child elicitation errors regularised uncommon strong verbs four times as often as everyday ones."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Words heard and spoken constantly leave entrenched memory traces that speakers retrieve directly without applying default suffix rules.",
+    "bridge_lexical": "Frequent occurrences entrench ablaut forms in memory so speakers resist replacing them with regular -ed endings.",
+    "grounds_only": "Diachronic parsed corpora normalise scribal spelling variants before lemma counts are tabulated.",
+    "claim_only": "Analogical levelling reshapes inflectional paradigms across Germanic daughter languages.",
+    "unrelated": "Mycelial hyphae secrete organic acids that weather feldspar grains in forest podzols.",
+    "inverted_bridge": "Words heard and spoken constantly erase memory traces so speakers replace them immediately with default suffix rules."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Lexical decision latencies were sharpest for everyday irregulars, showing instant whole-word lookup.",
+     "Rare archaic forms survived only inside fixed proverbs where speakers memorised the whole phrase."
+    ],
+    "background": "Old English distinguished seven classes of vowel-changing verbs in its inflectional system.",
+    "method_admin": "Corpus scripts excluded Latin quotations and damaged folio margins from word counts.",
+    "implication": "Computational models of language change must weight lexical usage alongside phonological shape."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "When adult second-language learners dominate a contact community, even everyday words lose idiosyncratic forms to simple rules.",
+    "on_topic_lexical": "Although high token frequency protects irregulars in stable speech communities, intense adult language contact accelerates regularisation.",
+    "adjacent_drift": "Unless acoustic forced aligners calibrate formant ceilings, vowel space plots misread breathy stops.",
+    "unrelated": "Although rotary kilns calcine limestone evenly, fuel ash alters clinker chemistry."
+   }
+  },
+  {
+   "id": "tun_08_ergonomics",
+   "field": "workplace ergonomics",
+   "claim": "Split tented keyboards lower forearm pronation strain in medical transcriptionists.",
+   "grounds": [
+    "Surface electromyography recorded 31% lower extensor carpi ulnaris activation on 25-degree gabled keysets than on flat boards (Niemi, 2021).",
+    "Motion-capture markers showed neutral wrist alignment throughout four-hour typing bouts."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Angling the halves of an input device inward lets hands rest in a handshake posture instead of twisting the radius and ulna.",
+    "bridge_lexical": "Gabled split keysets keep wrists in neutral alignment and cut forearm extensor muscle activation during typing.",
+    "grounds_only": "Bipolar surface electrodes require alcohol skin prep and inter-electrode spacing of two centimetres.",
+    "claim_only": "Reducing forearm pronation strain cuts sick leave and repetitive discomfort among transcription staff.",
+    "unrelated": "Estuarine salt wedges advance upstream when summer river discharge dwindles.",
+    "inverted_bridge": "Angling the halves of an input device inward twists the radius and ulna harder and worsens muscular tension."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "End-of-shift soreness ratings across the elbow and outer wrist fell steadily after staff switched keysets.",
+     "Tendon ultrasound checks showed less synovial swelling after six weeks on the angled layout."
+    ],
+    "background": "Hospital records departments process thousands of dictated clinical notes every week.",
+    "method_admin": "Calibration trials were archived in lossless format on encrypted laboratory drives.",
+    "implication": "Procurement checklists for clerical workstations should include adjustable keyboard geometry."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "If desk height stays too tall, typists shrug their shoulders and tense upper trapezius muscles despite neutral hand posture.",
+    "on_topic_lexical": "Unless chair and desk height are adjusted too, split tented keyboards alone will not prevent shoulder and forearm strain.",
+    "adjacent_drift": "Critics note that open-plan acoustic baffles rarely block low-frequency air-handling hum in call centres.",
+    "unrelated": "Critics note that supernova light curves dim behind circumstellar dust shells."
+   }
+  }
+ ],
+ "heldout": [
+  {
+   "id": "ho_01_marine",
+   "field": "marine biology",
+   "claim": "Recovering sea otter populations restore coastal kelp canopies.",
+   "grounds": [
+    "Aerial infrared surveys mapped a fourfold expansion of Macrocystis beds within ten years of predator return along Vancouver Island (Watson, 2011).",
+    "Subtidal quadrat counts found sea urchin biomass down by 82% on reefs patrolled by foraging rafts."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Marine carnivores that consume grazing invertebrates release benthic macroalgae from herbivore defoliation.",
+    "bridge_lexical": "Foraging sea otters suppress sea urchin biomass, allowing Macrocystis kelp canopies to expand.",
+    "grounds_only": "Subtidal quadrat surveys require divers to swim fixed compass transects along rocky contours.",
+    "claim_only": "Coastal kelp canopies shelter juvenile rockfish and dampen nearshore wave energy.",
+    "unrelated": "Sovereign debt auctions clear at tighter spreads when central banks publish forward guidance.",
+    "inverted_bridge": "Marine carnivores that consume grazing invertebrates accelerate herbivore defoliation of benthic macroalgae."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Barren limestone ledges rapidly sprouted dense brown holdfasts wherever dive teams spotted cracked shells.",
+     "Tethered grazing assays showed algae blades surviving intact on patrolled reefs while vanishing overnight on predator-free shoals."
+    ],
+    "background": "Nineteenth-century maritime fur hunting eliminated top carnivores across Northeast Pacific shores.",
+    "method_admin": "Boat skippers logged GPS waypoints and tide heights before every dive deployment.",
+    "implication": "Marine sanctuary boundaries should connect island haul-out reefs along recolonisation corridors."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "During prolonged marine heatwaves, warm nutrient-poor water kills macroalgae fronds even where grazing invertebrates are scarce.",
+    "on_topic_lexical": "Unless ocean temperatures stay cool enough for growth, sea otters alone cannot restore kelp canopies.",
+    "adjacent_drift": "Although gillnet bycatch pingers deter harbour porpoises, acoustic habituation weakens avoidance over successive fishing seasons.",
+    "unrelated": "Unless medieval lime mortar cures slowly, frost cracks masonry joints."
+   }
+  },
+  {
+   "id": "ho_02_archaeology",
+   "field": "archaeology",
+   "claim": "Neolithic coastal villages maintained maritime exchange networks across the Aegean.",
+   "grounds": [
+    "Portable X-ray fluorescence matched 74% of chipped obsidian blades at mainland Franchthi Cave to volcanic quarries on the island of Melos (Perlès, 2001).",
+    "Melian cores and cortical flakes appeared in occupation layers separated from the quarry by 130 km of open sea."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Igneous toolstone originating on an offshore outcrop reaches continental settlements only through seafaring transport.",
+    "bridge_lexical": "Melian obsidian cores cross open sea to mainland caves through maritime exchange networks.",
+    "grounds_only": "Portable X-ray fluorescence spectrometers measure trace rubidium, strontium and zirconium ratios without destroying lithic artefacts.",
+    "claim_only": "Active maritime exchange networks allow littoral communities to share ceramic motifs and grain varieties.",
+    "unrelated": "Beta-adrenergic blockers slow sinoatrial nodal firing in hypertensive patients.",
+    "inverted_bridge": "Igneous toolstone originating on an offshore outcrop reaches continental settlements through local riverbed erosion without seafaring."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Unworked nodules arrived in sizes requiring deliberate boat ballast rather than casual beach drift.",
+     "Knapping debris showed mainland artisans shaping raw island blocks locally rather than hoarding rare heirlooms."
+    ],
+    "background": "Early farming settlements spread around the eastern Mediterranean basin during the seventh millennium BCE.",
+    "method_admin": "Museum curators catalogued each bagged specimen under controlled lighting prior to export.",
+    "implication": "Excavations on intervening islets should search for seasonal boat landing camps."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Seasonal direct foraging expeditions to uninhabited quarries can bring island stone ashore without reciprocal trade between communities.",
+    "on_topic_lexical": "Critics note that direct quarry voyages to Melos could explain mainland obsidian without gift exchange networks.",
+    "adjacent_drift": "Although radiocarbon wiggle-matching refines timber felling dates, old-wood charcoal inflates hearth ages.",
+    "unrelated": "Critics warn that dynamic surge pricing alienates off-peak bus riders."
+   }
+  },
+  {
+   "id": "ho_03_epidemiology",
+   "field": "epidemiology",
+   "claim": "Municipal wastewater viral surveillance gives early warning of respiratory outbreak waves.",
+   "grounds": [
+    "Influenza A RNA concentrations in treatment-plant influent peaked six days before emergency department admissions rose across three winters (Wolfe, 2022).",
+    "Autosampler composite curves tracked community rise even during holiday weeks when outpatient testing clinics closed."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Infected residents shed pathogen genetic fragments into household sewage well before severe illness drives them to hospital.",
+    "bridge_lexical": "Early viral RNA shedding into sewer influent precedes emergency admissions and warns of respiratory outbreak waves.",
+    "grounds_only": "Refrigerated peristaltic autosamplers draw flow-proportional aliquots over twenty-four-hour cycles.",
+    "claim_only": "Early warning of respiratory outbreak waves helps hospital matrons schedule surge nursing shifts.",
+    "unrelated": "Glacial erratic boulders mark the maximum extent of Pleistocene ice sheets.",
+    "inverted_bridge": "Infected residents shed pathogen genetic fragments into household sewage long after hospital recovery ends."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     " Asymptomatic household carriers contributed detectable sewer signals before anyone sought clinical swabs.",
+     "Neighbourhood trunk-line spikes pinpointed affected districts ahead of ambulance dispatch increases."
+    ],
+    "background": "Clinical case reporting slowed after home antigen kits replaced central laboratory PCR testing.",
+    "method_admin": "Duplicate droplet digital assays ran alongside negative buffer blanks on every plate.",
+    "implication": "Public health dashboards should integrate sewershed trends into weekly hospital preparedness briefings."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Heavy storm runoff dilutes domestic sewage and washes industrial inhibitors into trunk pipes, masking incipient pathogen rises.",
+    "on_topic_lexical": "Unless storm dilution is normalised in combined sewers, wastewater viral surveillance can miss early outbreak peaks.",
+    "adjacent_drift": "Although cold-chain vaccine vials carry thermochromic stickers, rural clinic freezers still suffer power brownouts.",
+    "unrelated": "Unless kiln glazes vitrify evenly, stoneware vessels seep water."
+   }
+  },
+  {
+   "id": "ho_04_education",
+   "field": "educational psychology",
+   "claim": "Low-stakes retrieval quizzes reduce exam-week cramming in introductory biology.",
+   "grounds": [
+    "Learning-management clickstreams from 890 students showed steady Tuesday and Friday study sessions in sections with brief weekly recall prompts, whereas control sections logged 68% of page views on the night before midterms (Khanna, 2020).",
+    "End-of-week self-reports showed quiz students reviewing lecture gaps immediately after seeing missed items."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Frequent ungraded memory checks expose forgotten concepts early and encourage learners to space their studying across the term.",
+    "bridge_lexical": "Brief weekly recall prompts reveal lecture gaps early so students distribute study sessions instead of cramming before midterms.",
+    "grounds_only": "Learning-management servers record browser timestamps whenever enrolled users open module pages.",
+    "claim_only": "Reducing exam-week cramming lowers undergraduate sleep deprivation and academic burnout during finals.",
+    "unrelated": "Submarine hydrothermal vents precipitate polymetallic sulphide chimneys along mid-ocean ridges.",
+    "inverted_bridge": "Frequent ungraded memory checks conceal forgotten concepts until learners postpone all studying to the eve of finals."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Library reserve desk borrowing spread evenly across all ten teaching weeks in the prompted cohorts.",
+     "Office-hour questions shifted from panicked pre-test pleas to regular weekly clarifications."
+    ],
+    "background": "Large gateway science lectures often rely on two high-weight examinations for course marks.",
+    "method_admin": "Registrar staff linked anonymised student tokens across sections before releasing clickstream tables.",
+    "implication": "Introductory lecture syllabi should embed five-minute recall checks at the close of Friday classes."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "If weekly memory checks count heavily toward final marks, anxious learners binge-memorise notes the night before every Friday class.",
+    "on_topic_lexical": "Unless quizzes stay genuinely low-stakes, frequent testing merely shifts cramming to every Friday night.",
+    "adjacent_drift": "Critics note that lecture-hall laptop bans penalise students who rely on screen-reader assistive software.",
+    "unrelated": "Critics argue that pine beetle salvage logging compacts subalpine soils."
+   }
+  },
+  {
+   "id": "ho_05_atmosphere",
+   "field": "atmospheric chemistry",
+   "claim": "Weekend heavy-truck declines paradoxically raise afternoon ozone in VOC-saturated city cores.",
+   "grounds": [
+    "Urban air-quality stations logged 38% lower Sunday nitric oxide alongside 14 ppb higher mid-afternoon O3 across sixteen basin monitors (Marr, 2002).",
+    "Photochemical chamber runs confirmed that fresh diesel NO scavenges ozone molecules and consumes hydroxyl radicals on weekdays."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "When hydrocarbon-heavy downtown air loses freight tailpipe nitrogen emissions, fewer reactive sinks remain and sunlight builds extra oxidant smog.",
+    "bridge_lexical": "Lower Sunday diesel nitric oxide weakens ozone titration in VOC-rich air, raising afternoon O3.",
+    "grounds_only": "Ultraviolet absorption analysers zero their optical cells through activated charcoal scrubbers every midnight.",
+    "claim_only": "Elevated afternoon smog in city cores inflames airway epithelium and triggers paediatric asthma visits.",
+    "unrelated": "Medieval manorial courts record customary tenant fines on parchment rolls.",
+    "inverted_bridge": "When hydrocarbon-heavy downtown air loses freight tailpipe nitrogen emissions, extra reactive sinks form and sunlight destroys oxidant smog."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Downwind suburban plumes where exhaust had already dispersed showed the opposite Sunday pattern.",
+     "Holiday freight shutdowns reproduced the exact midday oxidant jump seen on ordinary Sundays."
+    ],
+    "background": "Metropolitan transport agencies track tailpipe emissions across freight corridors and ring roads.",
+    "method_admin": "Station technicians audited gas flow controllers against NIST traceable standards each quarter.",
+    "implication": "Clean-air rules in basin cities must cut solvent and petrol vapour hydrocarbons alongside diesel exhaust."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Once solvent and fuel-vapour controls make downtown air nitrogen-limited, cutting freight exhaust lowers photochemical smog on every day of the week.",
+    "on_topic_lexical": "Once fleet and solvent rules move a city out of VOC saturation, weekend truck declines lower afternoon ozone instead.",
+    "adjacent_drift": "Although stratospheric polar vortex splits warm high latitudes, halogen catalytic cycles still thin spring polar column layers.",
+    "unrelated": "Although sourdough starters ferment maltose, high salt slows yeast budding."
+   }
+  },
+  {
+   "id": "ho_06_economics",
+   "field": "labour economics",
+   "claim": "Employer commuter-rail passes expand female labour-force participation in outer suburbs.",
+   "grounds": [
+    "Difference-in-differences estimates across 42 metropolitan rings found a 4.8 percentage-point rise in married mothers' full-time employment after firms subsidised regional train fares (Black, 2014).",
+    "Time-use diaries showed one-car households assigning the family automobile to one spouse while the second commuted to central-district jobs by rail."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Affordable public transit into downtown offices removes the travel barrier keeping dual-earner partners in single-vehicle homes out of salaried occupations.",
+    "bridge_lexical": "Subsidised regional train fares let spouses in one-car suburban households reach central jobs and enter full-time employment.",
+    "grounds_only": "Metropolitan time-use surveys sample household members across staggered weekday and weekend diary windows.",
+    "claim_only": "Higher female labour-force participation raises personal savings and municipal income-tax receipts.",
+    "unrelated": "Granitic plutons crystallise coarse quartz and feldspar phenocrysts deep within continental crust.",
+    "inverted_bridge": "Affordable public transit into downtown offices locks dual-earner partners in single-vehicle homes out of salaried occupations."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Job applications to downtown hospitals and ministries surged from postcodes within walking distance of suburban stations.",
+     "Two-car households in the same outer postcodes showed minimal employment change after the fare subsidy."
+    ],
+    "background": "Suburban housing growth often outpaces motorway capacity around major employment hubs.",
+    "method_admin": "Standard errors were clustered by commuting zone across all panel regressions.",
+    "implication": "Tax codes should treat transit passes on par with employer-paid parking stalls."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Where outlying nurseries close before evening trains return, cheaper downtown travel alone will not let mothers accept full-time posts.",
+    "on_topic_lexical": "Unless outer suburbs also offer extended-hour childcare, commuter-rail passes have muted effects on mothers' employment.",
+    "adjacent_drift": "Critics note that minimum-wage indexing compresses teen summer hiring in seasonal boardwalk cafés.",
+    "unrelated": "Critics note that optical tweezers heat biological specimens at infrared wavelengths."
+   }
+  },
+  {
+   "id": "ho_07_forestry",
+   "field": "forestry",
+   "claim": "Cool-season prescribed burns prevent crown-fire mortality in ponderosa pine stands.",
+   "grounds": [
+    "Low-intensity autumn underburns removed 71% of surface needle litter and sapling ladder fuels across 36 Sierra plots without scorching mature bark (Stephens, 2009).",
+    "When wildfire swept the ridge two summers later, 89% of canopy pines survived in burned-understory blocks versus 18% in untreated thickets."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Clearing ground kindling and low branches keeps subsequent dry-season flames on the woodland floor instead of climbing into the treetops.",
+    "bridge_lexical": "Removing surface litter and sapling ladder fuels stops flames from reaching the canopy and prevents pine crown-fire mortality.",
+    "grounds_only": "Fuel-load transects count woody pieces by diameter class along planar intersect tapes.",
+    "claim_only": "Preventing crown-fire mortality preserves old-growth seed trees and montane watershed snowpack shade.",
+    "unrelated": "Phonological working memory spans lengthen steadily between ages four and nine.",
+    "inverted_bridge": "Clearing ground kindling and low branches drives subsequent dry-season flames straight up into the treetops."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Char marks on surviving trunks stopped below two metres across the treated ridges.",
+     "Untreated neighbouring gullies carried continuous resinous saplings right up into lower mature boughs."
+    ],
+    "background": "A century of total fire exclusion allowed dense shade-tolerant thickets to accumulate across dry western forests.",
+    "method_admin": "Burn bosses verified fuel-moisture readings and smoke-dispersion forecasts before lighting drip torches.",
+    "implication": "Forest agencies need multi-year autumn burn windows rather than emergency suppression budgets alone."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Under extreme gale-force winds, windborne embers leap kilometres across treetops and ignite upper foliage regardless of cleared forest floors.",
+    "on_topic_lexical": "Under extreme plume-driven winds, long-range spotting can ignite ponderosa crowns even in prescribed-burn stands.",
+    "adjacent_drift": "Although nursery mycorrhizal inoculation boosts Douglas-fir seedling root mass, deer browsing still clips terminal buds.",
+    "unrelated": "Although copper busbars conduct high current, thermal expansion loosens bolted lugs."
+   }
+  },
+  {
+   "id": "ho_08_surgery",
+   "field": "perioperative medicine",
+   "claim": "Forced-air intraoperative warming cuts surgical-site infections in colorectal resections.",
+   "grounds": [
+    "Randomised patients kept at 36.6 °C with warm-air blankets developed wound infections in 6% of cases compared with 19% in routine-care controls cooled to 34.7 °C (Kurz, 1996).",
+    "Subcutaneous oxygen tension beside the incision was 28 mmHg higher and neutrophil oxidative killing was faster in normothermic patients."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Maintaining core body heat prevents cold-induced skin vasoconstriction so white blood cells can destroy bacteria along sutured tissue.",
+    "bridge_lexical": "Keeping surgical patients warm preserves subcutaneous oxygen tension and neutrophil killing, cutting wound infections.",
+    "grounds_only": "Clark polarographic microelectrodes measure tissue oxygen tension inside saline-filled silastic tonometers.",
+    "claim_only": "Cutting surgical-site sepsis shortens hospital length of stay and lowers postoperative readmission costs.",
+    "unrelated": "Alluvial fan stratigraphy records episodic debris flows along arid fault scarps.",
+    "inverted_bridge": "Maintaining core body heat triggers cold-induced skin vasoconstriction and stops white blood cells from destroying bacteria along sutured tissue."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Peripheral finger-tip perfusion stayed brisk throughout closure in the warmed theatre group.",
+     "Collagen deposition along incisional biopsies progressed faster when core temperature never dipped."
+    ],
+    "background": "General anaesthetic agents impair hypothalamic thermoregulation while cold operating theatres accelerate heat loss.",
+    "method_admin": "Ward nurses assessing incisions at two weeks were masked to intraoperative blanket assignment.",
+    "implication": "Anaesthesia checklists should trigger active warming before skin prep begins."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Critics caution that blower cabinet hoses harbouring ward dust can waft stray microbes near sterile drapes if ultra-clean filters are neglected.",
+    "on_topic_lexical": "Unless blower filters are maintained, forced-air warming exhaust could disturb sterile airflow around orthopaedic implants.",
+    "adjacent_drift": "Although preoperative carbohydrate drinks curb postoperative nausea, delayed gastric emptying complicates diabetic dosing.",
+    "unrelated": "Critics warn that monoculture cacao shade removal reduces migratory warbler diversity."
+   }
+  },
+  {
+   "id": "ho_09_devling",
+   "field": "developmental psychology",
+   "claim": "Infant index-finger pointing at twelve months accelerates expressive vocabulary growth.",
+   "grounds": [
+    "Home video corpora of 54 dyads showed that objects infants pointed to at 12 months entered spoken speech three months earlier than equally visible unpointed toys ( Colonnesi, 2010).",
+    "Mothers supplied contingent object labels within four seconds after 79% of infant declarative points versus 22% of undirected reaches."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Deictic gestures elicit timely adult naming right when a baby's attention is locked on a referent, making word-object mapping effortless.",
+    "bridge_lexical": "Infant pointing prompts mothers to supply immediate object labels, which speeds those words into expressive vocabulary.",
+    "grounds_only": "Synchronised dual-angle home recordings are coded frame by frame in ELAN annotation timelines.",
+    "claim_only": "Early expressive vocabulary growth predicts reading comprehension and classroom readiness at school entry.",
+    "unrelated": "Perovskite solar films degrade when ambient moisture penetrates grain boundaries.",
+    "inverted_bridge": "Deictic gestures block adult naming when a baby looks at a referent and prevent word-object mapping."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Toddlers who gestured frequently acquired words for household items long before mastering motor grasp of them.",
+     "Caregiver replies naming the exact target occurred overwhelmingly when babies looked back to check shared gaze."
+    ],
+    "background": "Preverbal communication emerges during the final quarter of the first year of life.",
+    "method_admin": "Two independent coders scored twenty percent of video sessions to verify inter-rater kappa.",
+    "implication": "Parent coaching programmes should encourage caregivers to name whatever catches an infant's outstretched finger."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "In cultures where caregivers address babies primarily through directive action routines rather than object naming, early word learning proceeds without frequent finger gestures.",
+    "on_topic_lexical": "Although infant pointing predicts vocabulary in Western dyads, children in communities with less object-labelling speech still acquire words on schedule.",
+    "adjacent_drift": "Unless bilingual storybook studies match socioeconomic background, executive-control Stroop tasks confound home literacy.",
+    "unrelated": "Unless concrete bridge decks seal expansion joints, de-icing brines rust rebar."
+   }
+  },
+  {
+   "id": "ho_10_astro",
+   "field": "astrophysics",
+   "claim": "Periodic transit-timing variations reveal unseen outer resonant planets.",
+   "grounds": [
+    "Kepler photometry of Kepler-19b clocked eclipses arriving up to five minutes early and late on a regular 316-day sinusoidal cycle (Ballard, 2011).",
+    "Stellar radial-velocity jitter and starspot crossings stayed flat and could not produce a smooth five-minute orbital phase oscillation."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Gravitational pulls from a neighbouring companion tug an inner world slightly ahead of and behind a strictly uniform timetable.",
+    "bridge_lexical": "An unseen outer resonant planet perturbs the inner orbit, producing periodic sinusoidal transit-timing variations.",
+    "grounds_only": "Spaceborne CCD photometers detrend spacecraft roll drift using cotrending basis vectors.",
+    "claim_only": "Detecting outer resonant planets constrains protoplanetary disc migration models around sun-like stars.",
+    "unrelated": "Intestinal goblet cells secrete mucin glycoproteins that line the colonic epithelium.",
+    "inverted_bridge": "Gravitational pulls from a neighbouring companion lock an inner world onto a strictly constant unvarying schedule."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Dynamical orbital integrations reproduced the exact oscillation amplitude only when a Neptune-mass companion orbited farther out.",
+     "Consecutive eclipse durations stayed constant, ruling out stellar oblateness or instrumental clock drift."
+    ],
+    "background": "Wide-field space telescopes monitor hundreds of thousands of stars for faint brightness dips.",
+    "method_admin": "Barycentric Julian timestamps corrected all light curves for Earth's orbital light-travel time.",
+    "implication": "Follow-up spectrographs should target systems showing cyclic eclipse offsets first."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "An unresolved bound exomoon circling the eclipsing world itself can wobble eclipse midpoints back and forth without a distant companion.",
+    "on_topic_lexical": "Unless mass-eccentricity degeneracies or an exomoon are ruled out, transit-timing variations alone do not uniquely pinpoint one outer planet.",
+    "adjacent_drift": "Although transmission spectroscopy detects sodium doublets in hot-Jupiter atmospheres, high-altitude silicate clouds mute water bands.",
+    "unrelated": "Although terraced rice paddies trap monsoon silt, steep stone bunds need yearly repair."
+   }
+  },
+  {
+   "id": "ho_11_soil",
+   "field": "soil microbiology",
+   "claim": "Overwinter cereal-rye cover crops boost mycorrhizal colonisation of subsequent maize.",
+   "grounds": [
+    "Root staining at the V6 stage showed 58% arbuscular hyphal occupancy in maize planted after living rye versus 27% after bare winter fallow across 24 plots (Kabir, 1998).",
+    "Soil core extractions in April counted triple the viable Glomus spore and hyphal network length where winter roots stayed alive."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Keeping active host greenery in the ground through cold months sustains obligate fungal symbionts ready to infect spring seedlings.",
+    "bridge_lexical": "Living overwinter rye maintains viable hyphal networks so subsequent maize roots gain higher mycorrhizal colonisation.",
+    "grounds_only": "Trypan-blue root clearing requires gentle potassium hydroxide heating before gridline microscope intersection counts.",
+    "claim_only": "Higher mycorrhizal colonisation helps young corn crops scavenge immobile phosphorus during early summer dry spells.",
+    "unrelated": "Appellate panels review summary-judgment rulings de novo without deference to trial courts.",
+    "inverted_bridge": "Keeping active host greenery in the ground through cold months starves obligate fungal symbionts before spring seedlings emerge."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Bare-fallow plots lost intact fungal filaments during March freeze-thaw cycles for lack of a living plant partner.",
+     "Spring seedlings sown into terminated green turf tapped established fungal threads within days of germination."
+    ],
+    "background": "Conventional autumn mouldboard ploughing leaves temperate grain fields bare for five months each year.",
+    "method_admin": "Plot borders were buffered by four guard rows to prevent tractor wheel compaction.",
+    "implication": "Agronomists should replace non-host brassica winter covers with grass mixes ahead of phosphorus-hungry grain."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "Heavy spring mouldboard tillage shreds fragile underground fungal threads before planting, erasing the winter host advantage.",
+    "on_topic_lexical": "Unless farmers use no-till planting, spring ploughing breaks the hyphal network built by cereal-rye cover crops.",
+    "adjacent_drift": "Critics note that slow-release polymer-coated urea leaves microplastic shells in irrigated vegetable beds.",
+    "unrelated": "Critics note that baroque gut strings go sharp when concert-hall air dries out."
+   }
+  },
+  {
+   "id": "ho_12_finance",
+   "field": "public finance",
+   "claim": "Timely audited municipal financial statements lower local-government borrowing spreads.",
+   "grounds": [
+    "Counties filing audited annual reports within 120 days paid 18 basis points less in true interest cost on general-obligation bonds than late-filing peers (Edmonds, 2017).",
+    "Secondary-market dealer bid-ask quotes narrowed by 11 cents per $100 par once overdue county ledgers posted to the EMMA repository."
+   ],
+   "warrants": {
+    "bridge_paraphrase": "Prompt independent accounting reduces investor uncertainty over hidden fiscal deficits, so lenders demand a smaller risk premium.",
+    "bridge_lexical": "Filing audited reports on time narrows dealer uncertainty and lowers interest spreads on municipal bonds.",
+    "grounds_only": "Fixed-income securities dealers report secondary customer trades to MSRB feeds within fifteen minutes of execution.",
+    "claim_only": "Lower local-government borrowing spreads save taxpayer funds on school and water-main capital projects.",
+    "unrelated": "Alpine marmots hibernate in communal burrows for up to seven months each winter.",
+    "inverted_bridge": "Prompt independent accounting heightens investor uncertainty over hidden fiscal deficits, so lenders demand a larger risk premium."
+   },
+   "draft_extra": {
+    "planted_grounds": [
+     "Underwriter syndicates submitted more competing bids whenever county comptrollers released current balance sheets ahead of sale.",
+     "Credit analysts lifted negative watch flags shortly after delinquent towns cleared their reporting backlog."
+    ],
+    "background": "Unlike corporate issuers, local governments face few federal penalties for late annual accounting disclosures.",
+    "method_admin": "Bond yield regressions controlled for call provisions, maturity length and state tax exemption status.",
+    "implication": "State treasurers should fund shared audit pools for small rural townships."
+   },
+   "rebuttals": {
+    "on_topic_paraphrase": "When prompt accounting uncovers an insolvency crisis or unfunded pension hole, revealing the books widens credit yields immediately.",
+    "on_topic_lexical": "When timely audited statements reveal severe pension deficits, borrowing spreads widen rather than fall.",
+    "adjacent_drift": "Although tax-increment financing districts fund downtown streetscapes, overlapping school boards lose property-valuation growth.",
+    "unrelated": "Although mangrove prop roots trap coastal sediment, oil slicks clog lenticel pores."
+   }
+  }
+ ]
+}

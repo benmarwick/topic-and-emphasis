@@ -4,7 +4,7 @@
    "key": "overview",
    "name": "Overview",
    "group": "Overview",
-   "reads": "Every open note from every lens, underlined. Tap a sentence to open it for rewriting. Pick a lens to see the whole structure it reads, including the parts that are working. The guided pass walks you through the notes one at a time.",
+   "reads": "Every open note from every lens, underlined in one place. Tap a sentence to rewrite it, run a guided or timed pass, or press Surprise me. Panels below show four portraits of the draft, what is already working, the research profile and ranges from A-graded student papers.",
    "to_revise": null,
    "marks": [],
    "research_measure": null,
@@ -16,12 +16,12 @@
    "key": "load",
    "name": "Load map",
    "group": "Overview",
-   "reads": "The whole draft on one screen, sentence by sentence. Six small strips show how long each sentence is, how long it makes the reader wait for the verb, how densely it packs content, how many long words it uses, how much of it is new, and how many of its actions sit in nouns. Five more strips show where the open notes, the words of your claim, named evidence, strong wording and hedges sit. A second picture places every sentence by its length and its density. A table gives each paragraph a line of its own.",
-   "to_revise": "Read down the columns, not along the rows. One tall bar is ordinary. A sentence that is tall in three or four strips at once is carrying too much, and is the one to open first. Tap any column, dot or row to open the sentence behind it.",
+   "reads": "The whole draft on one screen, sentence by sentence. Eleven strips track sentence length, pre-verb wait, density, long words, new words, nominalisations, open notes, claim words, named evidence, strong wording and hedges. Further views plot length against density, show where length sits around the main verb, facet by paragraph, and set the text itself by word measures.",
+   "to_revise": "Read down the columns rather than along the rows. Open any sentence that rises tall in three or four strips at once.",
    "marks": [],
    "research_measure": null,
-   "with_meaning_model": null,
-   "limits": "Every strip is a count made by the rules of the other lenses, so it inherits their mistakes. The coloured bars are the tallest fifth of this draft, whatever its level: a draft of short, plain sentences still has a tallest fifth. Lexical density is counted without a part-of-speech tagger, so it is not comparable with published figures. The strips say where to look. They do not say the sentence is wrong.",
+   "with_meaning_model": "Adds two rows to Where the load falls (Jump in meaning from the previous sentence, and Far from your claim) plus a Closeness to your claim option inside the Typographic view.",
+   "limits": "Every strip reuses counts from the other lenses and inherits their misreadings. Highlighted bars mark the top fifth of this draft regardless of overall level, so even a crisp draft has a top fifth. Lexical density uses a function-word list rather than a tagger. Treat tall bars as places to inspect rather than automatic faults.",
    "sources": [
     {
      "citation": "Tufte, E. R. (1983). The Visual Display of Quantitative Information. Cheshire, CT: Graphics Press. [Small multiples, the range-frame and the dot-dash-plot.]",
@@ -104,8 +104,8 @@
     "what_the_research_found": "Coh-Metrix counts the words before the main verb as a measure of syntactic complexity (McNamara et al. 2014). Holding a subject in mind until its verb arrives costs working memory (Gibson 1998). In 120 student essays this was the strongest of three measures that separated the higher-rated from the lower-rated, and the better essays had more words before the main verb: 4.9 on average against 4.1 (McNamara et al. 2010). A long wait is a cost to weigh against what the opening does. It is not an error.",
     "how_this_count_differs": "The main verb is found by rules, not by a parser, so an unusual sentence can be misread. Open the sentence and check which verb is marked."
    },
-   "with_meaning_model": null,
-   "limits": "The subject and the main verb are found by rules, not by a parser. A long or unusual sentence can be misread, so check which words are marked before acting on a note. The hardest case is a word that can be a noun or a verb (“results”, “support”, “report”). The rules settle it by what stands on either side, and they know about 600 verbs, so a verb outside that list with no ending to give it away (“ignore”, “force”) can be missed.",
+   "with_meaning_model": "In Trunk view, compares each sentence with the version left when an opener, interruption or aside is removed (up to 250 sentences). Spans that barely change sentence meaning fade lighter, spans that alter meaning stay dark, and sentences whose trunk alone loses meaning are listed.",
+   "limits": "Rules rather than a full syntactic parser find the subject and main verb, so unusual clauses can be misread. Words that double as nouns and verbs (“results”, “support”, “report”) are the hardest cases. Surrounding words settle most of them across a built-in list of about 600 verbs, though an unlisted base verb (“ignore”, “force”) can still be missed.",
    "sources": [
     {
      "citation": "Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. American Scientist, 78(6), 550–558.",
@@ -212,7 +212,7 @@
    "key": "flow",
    "name": "Old → new",
    "group": "Gopen & Swan’s principles",
-   "reads": "A sentence reads easily when it starts from what the reader already holds and travels toward what is new. News delivered before its context has nothing to attach to.",
+   "reads": "A sentence reads easily when it starts from familiar material and moves toward new information. News delivered before its context has nothing to attach to. Below the text, a link ladder traces repeated words and a pointer ledger checks sentences that open with “this”, “it”, “they” or “such”.",
    "to_revise": "Reorder so familiar terms come first and new ones last. A passive verb is often the right tool for the job.",
    "marks": [
     {
@@ -228,7 +228,7 @@
     "what_the_research_found": "Crossley, Kyle & McNamara call this givenness: how much of each sentence the reader can recover from what came before. It is the idea behind putting old information before new (Haviland & Clark 1974). In their study, essays with a higher ratio of pronouns to nouns were rated lower in quality (Crossley et al. 2016). A pronoun is given information only if the reader can tell what it points to.",
     "how_this_count_differs": "This page has no part-of-speech tagger, so it cannot count nouns. It reports pronouns per 100 words where the study used pronouns per noun, and it counts only I, we, you, he, she, it, they and their object forms."
    },
-   "with_meaning_model": "A ribbon picture of each paragraph. Every sentence is divided at its main verb into an opening and a close, and the opening is compared with the close and the opening of the sentence before: a ribbon where it picks up the last close, a dashed line where it keeps the last opening, an amber line where it reaches further back, and an open circle for a fresh start.",
+   "with_meaning_model": "Draws a ribbon picture for each paragraph by splitting every sentence at its main verb into an opening and a close. Each opening is compared with the close and opening of the sentence before. Solid violet ribbons show a chain from the previous close, dashed violet lines show a shared topic, amber lines reach further back, and open circles mark fresh starts.",
    "limits": "“Old” means a word used in an earlier sentence, matched by its stem. A synonym or a pronoun counts as new.",
    "sources": [
     {
@@ -332,13 +332,13 @@
    "name": "Reverse outline",
    "group": "Is the argument clear?",
    "reads": "Only the first and last sentence of each paragraph are shown. Read them straight through. A reader who skims sees roughly this, so your argument should survive it.",
-   "to_revise": "If the outline does not hold, rewrite the openings and closes so each paragraph states its issue first and its point last.",
+   "to_revise": "If the outline breaks down, rewrite the openings and closes so each paragraph states its issue first and its point last.",
    "marks": [],
    "research_measure": {
     "what_the_research_found": "In the interactive textbooks studied by Morris et al. (2025), readers write a summary in their own words at the end of each section. The same move works on your own draft. Say what a paragraph is for, then check that the paragraph says it where readers look: at its opening or its close (Gopen & Swan 1990).",
     "how_this_count_differs": "In that study trained language models score each summary. Here a fixed rule checks only whether at least half of your point’s content words appear in the first sentence or in the last. Nothing judges whether the point is a good one."
    },
-   "with_meaning_model": "Each paragraph shows which sentence is closest in meaning to the rest, whether that sentence sits at an edge, and which sentence is furthest from the rest. A strip of dots ranks every sentence of the draft by how far it sits below its own paragraph. If you typed the paragraph’s point, it shows which sentence carries that point best.",
+   "with_meaning_model": "Each paragraph names the sentence closest in meaning to the rest, notes whether it sits at an edge, and flags the sentence furthest away. A dot strip ranks every sentence by how far it sits from its paragraph. When you type a paragraph’s point, it marks the sentence that matches that point best.",
    "limits": "It shows first and last sentences and checks the words of the point you type. It does not judge whether the point is a good one.",
    "sources": [
     {
@@ -435,7 +435,7 @@
    "marks": [],
    "research_measure": null,
    "with_meaning_model": null,
-   "limits": "Sections are found from headings alone, by their usual names, and you can correct each one. A draft with no headings has no sections until you say what the excerpt is. The published counts come from medical and science journals and are not targets; fields differ. Of the expectations stated here, this page has checked the figures of Millar et al. (2013) and Leong (2014) against their abstracts; the rest follow the general account in Swales (1990) and are worded as questions.",
+   "limits": "Headings alone identify sections by their usual names, and you can relabel any section. Without headings, sections appear only once you choose what kind of excerpt this is. Published journal counts come from medical and science articles rather than universal rules, so fields differ. Figures from Millar et al. (2013) and Leong (2014) were checked against their abstracts; the remaining questions follow Swales (1990).",
    "sources": [
     {
      "citation": "Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. American Scientist, 78(6), 550–558.",
@@ -473,7 +473,7 @@
    "key": "tracer",
    "name": "Claim tracer",
    "group": "Is the argument clear?",
-   "reads": "Write your central claim in one sentence. Its key terms are traced through the draft, so you can see which paragraphs carry the claim and which never touch it. Add your title and its words are traced as well. The panel also lists the sentences the draft is built around, to set beside your claim.",
+   "reads": "Write your central claim in one sentence to trace its key terms across every paragraph, and add your title to trace title words too. Use the Argument board to label each paragraph’s role, and build a six-part Toulmin layout (grounds, qualifier, claim, warrant, backing, rebuttal). Surface cues ask questions about missing parts, joins and unanswered rebuttals, and copy out with your responses for a tutor.",
    "to_revise": "Bring the claim’s own words into the paragraphs that support it, and into your opening and your close.",
    "marks": [
     {
@@ -482,8 +482,8 @@
     }
    ],
    "research_measure": null,
-   "with_meaning_model": "It names the sentence that states your claim most directly, in your words or in others, and shows how close each paragraph is to the claim. In the Toulmin layout it finds the sentence nearest to a warrant, backing or rebuttal you type. With the entailment model loaded as well, every sentence close to the claim is read against it and those that read as contradicting it are listed, and each rebuttal is read against the sentence you named as its answer.",
-   "limits": "Claim words are matched by their stems, so a claim restated in other words is not seen unless the meaning model is on.",
+   "with_meaning_model": "Finds the sentence that states your claim most directly, even in different words, and measures each paragraph’s closeness to your claim. Inside the Toulmin layout it finds the draft sentence nearest any warrant, backing or rebuttal you type. Loading the entailment model checks close sentences for contradiction against your claim and checks whether each named answer opposes its rebuttal.",
+   "limits": "Claim words match by stem, so a claim restated in different words needs the meaning model. In the Toulmin layout, cues check surface features (figures, citations, tense, hedges, contrast words and shared stems), so a sound warrant or rebuttal written without cue words raises a question you can settle with “I checked this”.",
    "sources": [
     {
      "citation": "Toulmin, S. E. (2003). The uses of argument (updated ed.). Cambridge University Press.",
@@ -651,7 +651,7 @@
     "what_the_research_found": "In 313 student essays, word overlap between neighbouring paragraphs went with higher ratings of coherence and of overall quality. Overlap between neighbouring sentences did not (Crossley, Kyle & McNamara 2016). In an earlier study of 120 essays, none of thirteen measures of overlap between sentences separated the higher-rated from the lower-rated (McNamara, Crossley & McCarthy 2010). So read the paragraph figure first. The line above each paragraph in the text names the words it carries over.",
     "how_this_count_differs": "Words are matched by their stems. There is no lemmatiser, no synonym list and no model of meaning. The published measures also use latent semantic analysis (Graesser et al. 2004) and word-vector similarity (Crossley, Kyle & Dascalu 2019)."
    },
-   "with_meaning_model": "Sentences the rules label “no link” are relabelled “meaning only” when they are close in meaning to the sentence before. The line above each paragraph adds how close it is to the paragraph before, and marks the weakest join in the draft. A picture sets each sentence’s closeness to the one before against the level that three-quarters of all pairs in the draft fall below, so a sentence that steps away from its neighbour stands out.",
+   "with_meaning_model": "Sentences that the rules label “no link” become “meaning only” when they sit close in meaning to the sentence before. Each paragraph header adds its closeness to the previous paragraph and marks the weakest join. A chart plots neighbour closeness against the seventy-fifth percentile of all pairs in the draft so abrupt shifts stand out.",
    "limits": "Links are judged by repeated words, matched by stem. Two sentences can be tightly connected and share no word.",
    "sources": [
     {
@@ -842,12 +842,12 @@
    "key": "mviews",
    "name": "Meaning views",
    "group": "Does it flow?",
-   "reads": "Pictures of the whole draft, drawn by the optional meaning model: a thread showing where the subject jumps, a quilt of every sentence against every other, the draft’s topics as a band of colour, a map, a place to try a new order of paragraphs, a search of your own text, and two drills.",
-   "to_revise": "Each view is a way of seeing where the draft holds together and where it does not. Tap any dot, square or bar to open the sentence behind it.",
+   "reads": "Eight pictures of the whole draft drawn by the optional meaning model: Thread, Quilt, Topics, Map, Reorder, Ask, Abstract & ending, and Drills. Together they show where adjacent sentences jump in subject, how topics group, and whether your ending answers your opening.",
+   "to_revise": "Tap any dot, square or bar to open the sentence behind it.",
    "marks": [],
    "research_measure": null,
-   "with_meaning_model": "Eight views. Thread: closeness of each sentence to the one before, and to your claim. Quilt: every sentence against every other. Topics: the model’s grouping of sentences, drawn as the share of each topic in each sentence along the draft, since a sentence is seldom about one thing. Map: sentences as dots on a flat map made by principal component analysis, with dot size for length and colour for closeness to your claim. Reorder: move paragraphs and watch the joins. Ask: find the sentences closest to a question. Abstract & ending: which opening sentences the last paragraph takes up and what is new at the end, whether the ending returns to the opening, and what the abstract covers; the entailment model, when loaded, reads the ending against the opening sentences. Drills: two exercises built from your draft.",
-   "limits": "Everything in this lens comes from the model, which does not see negation or logic, and whose scores only rank things inside one draft.",
+   "with_meaning_model": "Eight views. Thread tracks closeness to the previous sentence and to your claim. Quilt plots every sentence against every other. Topics shows topic shares across the draft. Map places sentences by principal components, sized by length and coloured by claim closeness. Reorder tests paragraph moves, Ask searches by meaning, Abstract & ending compares your ending and abstract against your opening (with entailment checks when loaded), and Drills builds two ordering exercises from your draft.",
+   "limits": "Every view relies on the meaning model, which is blind to negation and logic and ranks sentences only within this draft.",
    "sources": [
     {
      "citation": "Kjell, O., Giorgi, S., & Schwartz, H. A. (2023). The text-package: An R-package for analyzing and visualizing human language using natural language processing and transformers. Psychological Methods, 28(6), 1478–1498.",
@@ -1081,7 +1081,7 @@
    ],
    "research_measure": {
     "what_the_research_found": "Coh-Metrix counts agentless passives as a measure of their own (McNamara et al. 2014). Gopen and Swan do not object to the passive, which is often the way to put old information first. The question for each one is whether the reader needs to know who acted. Where the actor is you, the first person names it in one word: “we measured”.",
-    "how_this_count_differs": "A passive is found from a form of “be” followed by a participle, and an agent from a “by” phrase after it. A passive whose participle the rules do not know is missed. An adjective that only looks like a participle is set aside: a state of mind (“were interested in”), a standing relation (“is related to”, “is based on”), a word with a degree before it (“is very limited”) or one beginning with un-. The list is short, so some states are still counted as passives, and “was restricted to” is treated as a state even where someone did the restricting."
+    "how_this_count_differs": "A passive is found from a form of “be” followed by a participle, and an agent from a “by” phrase after it. A passive whose participle the rules do not know is missed. Adjectives that look like participles are set aside, including states of mind (“were interested in”), relations (“is related to”, “is based on”), degree phrases (“is very limited”) and words beginning with un-. The list is short, so some states still count as passives, and “was restricted to” counts as a state even where someone acted."
    },
    "with_meaning_model": null,
    "limits": "A passive is found from a form of “be” and a participle. A participle the rules do not know is missed. Adjectives that look like participles (“interested”, “related to”, “based on”) are set aside from a short list, so some are still counted as passives.",
@@ -1112,7 +1112,7 @@
    "key": "clutter",
    "name": "Clutter",
    "group": "Is each sentence easy to read?",
-   "reads": "Words that carry nothing. Stock phrases spend the reader’s attention and push your real subject or your news further from where the reader looks for it. Empty openers (“There is”, “It is … that”, a bare “This”) fill the topic position without naming a topic.",
+   "reads": "Empty phrases spend the reader’s attention and push your real subject or your news away from where the reader looks for it. Empty openers (“There is”, “It is … that”, a bare “This”) fill the topic position without naming a topic.",
    "to_revise": "Replace the phrase with the short word, or delete it. Start the sentence with its real subject, and give a bare “this” its noun.",
    "marks": [
     {
@@ -1124,7 +1124,7 @@
     "what_the_research_found": "Coh-Metrix reports negation density among its measures of syntax (McNamara et al. 2014). One negative is plain enough. Two in a clause make the reader reverse the meaning twice, and those are the ones this lens puts a note on.",
     "how_this_count_differs": "It counts not, no, never, neither, none, nothing, without, cannot and contractions in n’t. Negative prefixes such as un- and in- are seen only in a fixed list of pairs like “not uncommon”."
    },
-   "with_meaning_model": "The pairs of sentences that are not neighbours and are closest in meaning, as candidates for a point made twice. The model scores a statement and its denial as close, so each pair needs reading. With the entailment model loaded as well, each pair is read both ways and labelled as saying the same, contradicting, or neither.",
+   "with_meaning_model": "Lists non-adjacent sentence pairs that are closest in meaning as candidates for a point made twice, and compares each paragraph’s closing sentence against its opening. Because the model places a statement and its denial close together, read each pair before cutting. Loading the entailment model labels each pair as saying the same thing, contradicting, or neither.",
    "limits": "Stock phrases come from a fixed list. A phrase on the list is sometimes the right one.",
    "sources": [
     {
@@ -1221,7 +1221,7 @@
    "key": "vocab",
    "name": "Vocabulary level",
    "group": "Are the words well chosen?",
-   "reads": "Every content word is looked up in two open word lists by Browne, Culligan and Phillips: the New General Service List, 2,809 of the most useful everyday English words, and the New Academic Word List, 957 words that are common across academic writing and are not on the first list. A word on neither list is a specialist term or a rare word, and each one is a small cost to a reader outside your specialty. The panels below also count the words of the Academic Keyword List (Paquot 2010), which is built in, and the Academic Word List (Coxhead 2000), which can be loaded as optional data.",
+   "reads": "Every content word is checked against two open lists by Browne, Culligan and Phillips: the New General Service List (2,809 everyday words) and the New Academic Word List (957 cross-disciplinary academic words). Words outside both lists are specialist or rare terms that add a small cost for non-specialist readers. Panels below also count the built-in Academic Keyword List (Paquot 2010), the optional Academic Word List (Coxhead 2000) and optional word norms.",
    "to_revise": "Define specialist terms at first use, and prefer the listed word where it says the same thing.",
    "marks": [
     {
@@ -1238,7 +1238,7 @@
     "how_this_count_differs": "Counted on word forms, not lemmas, so “study” and “studies” are two words. A count made on lemmas would come out a little lower."
    },
    "with_meaning_model": null,
-   "limits": "The two word lists, the New General Service List and the New Academic Word List, cover everyday English and the academic words that every field shares. Every field has ordinary terms outside them, so an unlisted word is not an error.",
+   "limits": "The New General Service List and New Academic Word List cover everyday English and shared academic vocabulary. Every discipline uses ordinary specialist terms outside both lists, so an unlisted word is normal.",
    "sources": [
     {
      "citation": "Browne, C., Culligan, B., & Phillips, J. (2013). The New General Service List (version 1.2) and The New Academic Word List (version 1.2). Both lists are included in this page under a Creative Commons Attribution-ShareAlike 4.0 licence.",
@@ -1318,7 +1318,7 @@
     "what_the_research_found": "Essays with a higher type-token ratio (more different words, fewer repeated ones) were rated lower in quality (Crossley, Kyle & McNamara 2016). A term that comes back keeps its topic in view. A term used once is a detail, or it is a second name for something you have already named.",
     "how_this_count_differs": "Counted on the stems of all content words, while the lists below cover nouns only. The type-token ratio itself is not shown, because it falls as any text gets longer."
    },
-   "with_meaning_model": "The closest pairs in meaning among your terms, as candidates for two names for one thing. The model judges single words less well than sentences, so treat the list as a prompt.",
+   "with_meaning_model": "Suggests recurring term pairs that sit close in meaning as candidates for two names for one thing. Single-word vectors are noisier than sentence vectors, so treat the list as a prompt.",
    "limits": "Terms are nouns found by rule and matched by stem. The lens cannot know that two different words name one thing until you tell it.",
    "sources": [
     {
@@ -1447,7 +1447,7 @@
    "key": "stats",
    "name": "Statistics reporting",
    "group": "Is it polished?",
-   "reads": "Reported test results are checked by arithmetic. Each p value is recomputed from its test statistic and degrees of freedom, percentages are recomputed from their counts, a mean is checked against the sample size beside it, and the wording around a result is checked against the numbers.",
+   "reads": "Arithmetic checks recompute each p value from its test statistic and degrees of freedom, verify percentages against counts, and test whole-number means against sample size (GRIM). Rules also flag size words such as “strongly” beside small correlations, causal verbs beside unhedged correlations, and sentences packed with digits.",
    "to_revise": "Correct the number that is wrong, and report an effect size and an exact p with every test.",
    "marks": [
     {
@@ -1461,7 +1461,7 @@
    ],
    "research_measure": null,
    "with_meaning_model": null,
-   "limits": "Only results reported in the usual form, such as t(28) = 2.20, p = .036, are rechecked. A result written another way is not checked. The check on means (GRIM) holds only for whole-number scores, such as counts or single rating items. Numbers are found by their form, so a year or a page number can be counted as a number.",
+   "limits": "Only results in standard notation, such as t(28) = 2.20, p = .036, are recomputed. Results written in prose or unusual layouts are skipped. GRIM applies only to means of whole numbers such as counts or Likert items. “Where the numbers are” skips citation years, reference brackets and table or figure labels, while counting standalone dates in prose.",
    "sources": [
     {
      "citation": "Nuijten, M. B., Hartgerink, C. H. J., van Assen, M. A. L. M., Epskamp, S., & Wicherts, J. M. (2016). The prevalence of statistical reporting errors in psychology (1985–2013). Behavior Research Methods, 48(4), 1205–1226.",
@@ -1514,7 +1514,7 @@
    "key": "checks",
    "name": "Mechanical checks",
    "group": "Is it polished?",
-   "reads": "Figures and tables cited out of order or not at all, earlier work mentioned with no citation, “significant” with no statistic, a sentence that opens with a numeral, and tense that switches back and forth within a paragraph.",
+   "reads": "Checks figure and table order, unattributed claims about earlier work, “significant” without a statistic, sentences that open with a numeral, and tense shifts within a paragraph. It also checks brackets of five or more sources, compares in-text citations against your reference list, and maps where each source is cited.",
    "to_revise": "Each of these is a small promise to the reader that the text has not kept.",
    "marks": [
     {
@@ -1531,7 +1531,7 @@
     "how_this_count_differs": "Tense is read from the main verb by rule, and aspect is not read. A verb the rules cannot read shows as “?”."
    },
    "with_meaning_model": null,
-   "limits": "Fixed patterns only. No mark does not mean no problem.",
+   "limits": "Fixed patterns only. An unmarked passage can still contain an error.",
    "sources": [
     {
      "citation": "Wasserstein, R. L., & Lazar, N. A. (2016). The ASA’s statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133.",
@@ -1569,7 +1569,7 @@
    "key": "slips",
    "name": "Typing slips",
    "group": "Is it polished?",
-   "reads": "Small errors of typing and word choice that survive proofreading, because the eye skips them or because both words are real: a doubled word, a space before a comma, “a” where “an” belongs, a bracket never closed, “casual” for “causal”.",
+   "reads": "Small typing and word-choice slips that survive proofreading because the eye skips them or both words are real. Rules catch doubled words, spaces before commas, “a” where “an” belongs, unclosed brackets, and pairs such as “casual” for “causal”.",
    "to_revise": "Each note offers the correction where there is one. Preview it, then accept it or mark the note as checked.",
    "marks": [
     {
@@ -1582,7 +1582,7 @@
     "how_this_count_differs": "These are about two dozen fixed patterns, chosen so that a flag is nearly always right. There is no dictionary, so misspellings are not found, and no grammar is parsed."
    },
    "with_meaning_model": null,
-   "limits": "About two dozen patterns, chosen to be nearly always right. The rules have no dictionary, so they find no misspellings. Harper, a second checker that you can load in this lens, does check spelling and grammar. It lists places to look and makes no note, and it will query names and terms it does not know.",
+   "limits": "About two dozen fixed patterns target high-certainty slips without a spelling dictionary. Loading Harper in this lens adds rule-based grammar and spelling suggestions that make no note and may query unfamiliar names or technical terms.",
    "sources": [
     {
      "citation": "Crossley, S. A., Bradfield, F., & Bustamante, A. (2019). Using human judgments to examine the validity of automated grammar, syntax, and mechanical errors in writing. Journal of Writing Research, 11(2), 251–270.",
@@ -1600,8 +1600,8 @@
    "key": "source",
    "name": "Source overlap",
    "group": "Is it polished?",
-   "reads": "For a summary, a review, or any passage that leans on one text. Paste that text below and the lens marks every run of five or more words your draft shares with it, and shows which of its key terms you kept.",
-   "to_revise": "A matching run is either a quotation, which needs quotation marks and a citation, or wording to make your own. Put the source away and rewrite those sentences from what you remember.",
+   "reads": "For a summary, a review, or any passage that draws on one text. Paste that text below and the lens marks every run of five or more words your draft shares with it, and shows which of its key terms you kept.",
+   "to_revise": "A matching run is either a quotation, which needs quotation marks and a citation, or wording to make your own. Put the source away and rewrite those sentences from memory.",
    "marks": [
     {
      "label": "words matching the source",
@@ -1613,8 +1613,8 @@
     }
    ],
    "research_measure": null,
-   "with_meaning_model": "A table of your sentences closest in meaning to a source sentence, including restatements that share no run of words, and the parts of the source your draft says least about. With the entailment model loaded as well, your closest sentences are read against the source sentences for contradiction.",
-   "limits": "It compares exact words. A close paraphrase is not seen unless the meaning model is on, and this is not a plagiarism check.",
+   "with_meaning_model": "Lists your sentences closest in meaning to sentences of a pasted source, catching paraphrases that share no five-word run, alongside the source sentences your draft covers least. Loading the entailment model checks those closest pairs for contradiction.",
+   "limits": "Exact word runs only unless the meaning model is on, and never a plagiarism check.",
    "sources": [
     {
      "citation": "Crossley, S., Kyle, K., Davenport, J., & McNamara, D. S. (2016). Automatic assessment of constructed response data in a chemistry tutor. In Proceedings of the 9th International Conference on Educational Data Mining (pp. 336–340).",
@@ -1627,11 +1627,11 @@
    "key": "compare",
    "name": "Before & after",
    "group": "Your progress",
-   "reads": "A receipt of the revising you have done, then the text you started from against the text as it stands, with the number of open notes in each lens before and now.",
+   "reads": "A receipt of your revision so far, followed by your starting text beside the current draft and the open-note counts before and now. Panels below build a full revision portfolio and export the draft as plain text or Word with open notes as margin comments.",
    "to_revise": null,
    "marks": [],
    "research_measure": null,
-   "with_meaning_model": "A table of rewritten sentences with how close each is to the one it replaced, lowest first. It can show drift. It cannot confirm that a meaning was kept. With the entailment model loaded as well, each rewrite is read against the sentence it replaced: does the new one still follow from the old, and the old from the new.",
+   "with_meaning_model": "Lists rewritten sentences by how far each moved in meaning from the starting sentence, biggest shifts first. Loading the entailment model checks both directions to see whether the new sentence still implies the old one.",
    "limits": "The receipt counts notes by rule. A rewrite counts only when it keeps at least four in ten of the sentence’s content words.",
    "sources": [
     {
@@ -1655,7 +1655,7 @@
    "marks": [],
    "research_measure": null,
    "with_meaning_model": null,
-   "limits": "The drills have fixed answers for the built-in sentences. Drills built from your own draft use the lenses’ rules, with their limits.",
+   "limits": "Built-in drills have fixed answers; drills generated from your draft inherit the rule engine’s limits.",
    "sources": [
     {
      "citation": "Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. American Scientist, 78(6), 550–558.",

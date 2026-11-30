@@ -1,0 +1,876 @@
+{
+ "note": "A second set of diagrams for the cues of stage 1 of docs/toulmin-feedback-plan.md, to test the cues as they were reworked after trial 11. Everything above \"diagrams\" was fixed, and the cue code was fixed at the hash given here, before any diagram of this set was written. The diagrams were written to the brief of the first set, word for word, by a writer that was given no cue word and no name of a question and was told to open no file, with one line added that names the 34 subjects of the first set as taken. Each faulty diagram has one planted fault. Invented diagrams can fail the cues and cannot pass them.",
+ "cue_code_sha256": "d8280a26d40402136f33aff575f5b60835d4d2617a77451003b4873fae87bfcb",
+ "cue_code": "src/ui.js between TOULMIN-START and TOULMIN-END. The engine and the number code it calls are as at commit 37a591c.",
+ "judged": [
+  "warrant_is_evidence",
+  "rebuttal_restates"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "each of the two judged faults",
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "quiet_marks": {
+  "sound_layouts_with_no_question": {
+   "at_least": 6,
+   "of": 8,
+   "what_is_counted": "sound diagrams of which the cues ask no question at all"
+  },
+  "real_rebuttals_asked_whether_they_restate": {
+   "at_most": 3,
+   "of": 28,
+   "what_is_counted": "diagrams whose rebuttal was not written as a restatement and that are asked the question that belongs to a restatement"
+  },
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "not_expected_to_be_found": {
+  "grounds_off_topic": "The rework does not try to find grounds that bear on a neighbouring claim. Such grounds share the words of the claim, and trial 11 showed that shared words do not tell them from sound grounds. The question is counted and has no mark. It is still asked of grounds that share no term with the claim or with a warrant that joins the claim."
+ },
+ "reported_apart": {
+  "warrant_not_about_grounds": "The reworked cues ask no question about the joins of a warrant. They show an observation that asks for no answer. It is counted on the four planted diagrams and on the diagrams whose warrant is sound.",
+  "rebuttal_unanswered": "The code for this question was not changed."
+ },
+ "if_a_diagram_fails_the_check_by_rule": "The writer is asked once to write that diagram again, and is told only what the check found. A diagram that still fails is left out, and the mark that counts its kind is then missed.",
+ "the_question_that_belongs_to_each_fault": {
+  "warrant_is_evidence": {
+   "id": "w:evid",
+   "question": "Is this warrant a general rule, or a second piece of evidence?"
+  },
+  "grounds_off_topic": {
+   "id": "g:join",
+   "question": "Do these grounds bear on this claim, or on a neighbouring one?"
+  },
+  "rebuttal_restates": {
+   "id": "r:rest",
+   "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+  },
+  "warrant_not_about_grounds": {
+   "id": "w:join",
+   "kind": "note",
+   "question": "What in your grounds does this rule apply to?",
+   "counts": "the observation on the joins of the warrant, with either of its two questions"
+  },
+  "rebuttal_unanswered": {
+   "id": "r:ans",
+   "question": "Where do you answer this?"
+  }
+ },
+ "diagrams": [
+  {
+   "id": "clean-01",
+   "kind": "clean",
+   "subject": "Alpine plant ranges",
+   "draft": "Plant species in the European Alps appear to be shifting their ranges uphill as summers warm. Repeat surveys of summit floras show that the number of species on most peaks has risen since the early twentieth century. The new arrivals are mostly lowland species that were absent from the oldest records. When a species is limited by cold at its upper edge, warming lets it establish at heights where it previously could not survive. This follows from the long tradition of physiological ecology, which ties the upper limits of alpine plants to the length and warmth of the growing season. A critic could argue that the summits have simply been searched more thoroughly in recent surveys. However, the resurveys followed the original routes and time spent on each peak, so differences in effort are unlikely to explain the pattern. The shift therefore looks like a response to climate, although its pace varies from range to range.",
+   "claim": "Plant species in the European Alps appear to be shifting their ranges uphill as summers warm.",
+   "qualifier": "",
+   "grounds": [
+    "Repeat surveys of summit floras show that the number of species on most peaks has risen since the early twentieth century.",
+    "The new arrivals are mostly lowland species that were absent from the oldest records."
+   ],
+   "warrant": [
+    "When a species is limited by cold at its upper edge, warming lets it establish at heights where it previously could not survive."
+   ],
+   "backing": [
+    "This follows from the long tradition of physiological ecology, which ties the upper limits of alpine plants to the length and warmth of the growing season."
+   ],
+   "rebuttal": [
+    "A critic could argue that the summits have simply been searched more thoroughly in recent surveys."
+   ],
+   "answers": {
+    "A critic could argue that the summits have simply been searched more thoroughly in recent surveys.": "However, the resurveys followed the original routes and time spent on each peak, so differences in effort are unlikely to explain the pattern."
+   }
+  },
+  {
+   "id": "clean-02",
+   "kind": "clean",
+   "subject": "Black Death wages",
+   "draft": "In England the labour shortage after the Black Death probably raised the real wages of rural workers for several generations. Manorial accounts record that payments to harvest labourers roughly doubled in the decades after 1349. Over the same period the price of grain fell back once the immediate crisis had passed. Where workers become scarce and the demand for their labour stays steady, employers have to offer more to secure them. Economic historians have applied this basic logic of supply and demand to labour markets across many preindustrial societies. Yet the Statute of Labourers was passed precisely to freeze wages at their old levels. Prosecutions under the statute were frequent but the fines were small, which suggests that lords who needed their fields harvested paid what workers asked regardless.",
+   "claim": "In England the labour shortage after the Black Death probably raised the real wages of rural workers for several generations.",
+   "qualifier": "",
+   "grounds": [
+    "Manorial accounts record that payments to harvest labourers roughly doubled in the decades after 1349.",
+    "Over the same period the price of grain fell back once the immediate crisis had passed."
+   ],
+   "warrant": [
+    "Where workers become scarce and the demand for their labour stays steady, employers have to offer more to secure them."
+   ],
+   "backing": [
+    "Economic historians have applied this basic logic of supply and demand to labour markets across many preindustrial societies."
+   ],
+   "rebuttal": [
+    "Yet the Statute of Labourers was passed precisely to freeze wages at their old levels."
+   ],
+   "answers": {
+    "Yet the Statute of Labourers was passed precisely to freeze wages at their old levels.": "Prosecutions under the statute were frequent but the fines were small, which suggests that lords who needed their fields harvested paid what workers asked regardless."
+   }
+  },
+  {
+   "id": "clean-03",
+   "kind": "clean",
+   "subject": "Class size",
+   "draft": "Smaller classes in the first years of school seem to improve the reading of young pupils, at least when the reduction is large. In a large American experiment, children randomly placed in classes of about fifteen scored higher on reading tests than those in classes of about twenty five. The gap was still visible when the same children were tested several years later. A teacher with fewer pupils can give each child more individual attention, and individual attention speeds early reading. Classroom observation studies consistently find that teachers of small classes spend more time on individual feedback and less on managing behaviour. One objection is that cutting class sizes across a whole country forces schools to hire less experienced teachers. This is a real cost, but it mainly limits how quickly a reduction can be introduced and does not cancel the benefit where qualified staff are available. Policy makers should therefore phase in smaller classes rather than abandon the idea.",
+   "claim": "Smaller classes in the first years of school seem to improve the reading of young pupils, at least when the reduction is large.",
+   "qualifier": "",
+   "grounds": [
+    "In a large American experiment, children randomly placed in classes of about fifteen scored higher on reading tests than those in classes of about twenty five.",
+    "The gap was still visible when the same children were tested several years later."
+   ],
+   "warrant": [
+    "A teacher with fewer pupils can give each child more individual attention, and individual attention speeds early reading."
+   ],
+   "backing": [
+    "Classroom observation studies consistently find that teachers of small classes spend more time on individual feedback and less on managing behaviour."
+   ],
+   "rebuttal": [
+    "One objection is that cutting class sizes across a whole country forces schools to hire less experienced teachers."
+   ],
+   "answers": {
+    "One objection is that cutting class sizes across a whole country forces schools to hire less experienced teachers.": "This is a real cost, but it mainly limits how quickly a reduction can be introduced and does not cancel the benefit where qualified staff are available."
+   }
+  },
+  {
+   "id": "clean-04",
+   "kind": "clean",
+   "subject": "Bedside hand rub",
+   "draft": "Alcohol hand rub stations placed at the bedside are likely to reduce infections acquired in hospital. After one teaching hospital installed rub dispensers at every bed, staff cleaned their hands on far more occasions than before. In the following year the rate of bloodstream infections on its wards fell by about a third. Germs that cause many hospital infections travel from patient to patient on the hands of staff, so anything that makes hand cleaning easier should cut transmission. This rests on microbiological work dating back to the nineteenth century showing that hands convey pathogens between patients. Other changes made in the same year, such as new rules for inserting catheters, might account for the fall instead. The hospital's records show that the catheter rules came into force only in the final quarter, after most of the decline had already happened.",
+   "claim": "Alcohol hand rub stations placed at the bedside are likely to reduce infections acquired in hospital.",
+   "qualifier": "",
+   "grounds": [
+    "After one teaching hospital installed rub dispensers at every bed, staff cleaned their hands on far more occasions than before.",
+    "In the following year the rate of bloodstream infections on its wards fell by about a third."
+   ],
+   "warrant": [
+    "Germs that cause many hospital infections travel from patient to patient on the hands of staff, so anything that makes hand cleaning easier should cut transmission."
+   ],
+   "backing": [
+    "This rests on microbiological work dating back to the nineteenth century showing that hands convey pathogens between patients."
+   ],
+   "rebuttal": [
+    "Other changes made in the same year, such as new rules for inserting catheters, might account for the fall instead."
+   ],
+   "answers": {
+    "Other changes made in the same year, such as new rules for inserting catheters, might account for the fall instead.": "The hospital's records show that the catheter rules came into force only in the final quarter, after most of the decline had already happened."
+   }
+  },
+  {
+   "id": "clean-05",
+   "kind": "clean",
+   "subject": "Bridge cable dehumidification",
+   "draft": "Regular dehumidification of the main cables would extend the life of older suspension bridges in most coastal climates. Inspections of opened cables on several older bridges found broken wires concentrated where moisture had collected inside the cable. Cables on bridges fitted with dry air systems showed little further loss of strength over a decade of monitoring. Steel corrodes only where water is present, so keeping the inside of a cable dry removes the main condition for wire breaks. Electrochemistry has long shown that the rusting of steel requires both oxygen and an electrolyte such as water. A sceptic might point out that wires already weakened by corrosion will not recover once the air is dried. That is true, but the aim of dehumidification is to stop further damage, and the remaining strength of a cable can be checked before the system is installed.",
+   "claim": "Regular dehumidification of the main cables would extend the life of older suspension bridges in most coastal climates.",
+   "qualifier": "",
+   "grounds": [
+    "Inspections of opened cables on several older bridges found broken wires concentrated where moisture had collected inside the cable.",
+    "Cables on bridges fitted with dry air systems showed little further loss of strength over a decade of monitoring."
+   ],
+   "warrant": [
+    "Steel corrodes only where water is present, so keeping the inside of a cable dry removes the main condition for wire breaks."
+   ],
+   "backing": [
+    "Electrochemistry has long shown that the rusting of steel requires both oxygen and an electrolyte such as water."
+   ],
+   "rebuttal": [
+    "A sceptic might point out that wires already weakened by corrosion will not recover once the air is dried."
+   ],
+   "answers": {
+    "A sceptic might point out that wires already weakened by corrosion will not recover once the air is dried.": "That is true, but the aim of dehumidification is to stop further damage, and the remaining strength of a cable can be checked before the system is installed."
+   }
+  },
+  {
+   "id": "clean-06",
+   "kind": "clean",
+   "subject": "Dialect levelling",
+   "draft": "Regional accents in new towns tend to level out within two or three generations. Recordings made in a postwar new town found that children used far fewer local vowel forms than their parents, who had arrived from many different regions. The grandchildren of the first settlers spoke a fairly uniform variety that differed from every accent their grandparents had brought. When speakers from many dialects mix, the features that are rare or strongly marked tend to drop out and the common ones survive. This pattern is a central finding of research on dialect contact, which has traced it in settings as different as colonial towns and modern housing estates. Some local features did survive, which could suggest that levelling is far from complete. The surviving forms were ones shared by a majority of the original settlers, which is what the levelling account predicts.",
+   "claim": "Regional accents in new towns tend to level out within two or three generations.",
+   "qualifier": "",
+   "grounds": [
+    "Recordings made in a postwar new town found that children used far fewer local vowel forms than their parents, who had arrived from many different regions.",
+    "The grandchildren of the first settlers spoke a fairly uniform variety that differed from every accent their grandparents had brought."
+   ],
+   "warrant": [
+    "When speakers from many dialects mix, the features that are rare or strongly marked tend to drop out and the common ones survive."
+   ],
+   "backing": [
+    "This pattern is a central finding of research on dialect contact, which has traced it in settings as different as colonial towns and modern housing estates."
+   ],
+   "rebuttal": [
+    "Some local features did survive, which could suggest that levelling is far from complete."
+   ],
+   "answers": {
+    "Some local features did survive, which could suggest that levelling is far from complete.": "The surviving forms were ones shared by a majority of the original settlers, which is what the levelling account predicts."
+   }
+  },
+  {
+   "id": "clean-07",
+   "kind": "clean",
+   "subject": "Impressionist pigments",
+   "draft": "The arrival of cheap synthetic pigments helped the Impressionists paint with brighter colour than earlier landscape painters. Technical analysis of French landscapes from the 1870s finds new pigments such as chrome yellow and synthetic ultramarine across much of the work of Monet and Renoir. Landscapes from the previous generation rely mainly on earth colours and show a narrower range of saturated hues. Painters tend to use the materials that are affordable and available to them, so a change in what can be bought changes what appears on the canvas. Art historians who study workshop practice have repeatedly linked shifts in style to shifts in the trade in materials. It could be objected that brightness was a deliberate aesthetic choice and that the pigments merely followed it. Choice and supply are not exclusive, and without the new tubes and colours the bright palette the painters wanted would have been far harder to achieve.",
+   "claim": "The arrival of cheap synthetic pigments helped the Impressionists paint with brighter colour than earlier landscape painters.",
+   "qualifier": "in part",
+   "grounds": [
+    "Technical analysis of French landscapes from the 1870s finds new pigments such as chrome yellow and synthetic ultramarine across much of the work of Monet and Renoir.",
+    "Landscapes from the previous generation rely mainly on earth colours and show a narrower range of saturated hues."
+   ],
+   "warrant": [
+    "Painters tend to use the materials that are affordable and available to them, so a change in what can be bought changes what appears on the canvas."
+   ],
+   "backing": [
+    "Art historians who study workshop practice have repeatedly linked shifts in style to shifts in the trade in materials."
+   ],
+   "rebuttal": [
+    "It could be objected that brightness was a deliberate aesthetic choice and that the pigments merely followed it."
+   ],
+   "answers": {
+    "It could be objected that brightness was a deliberate aesthetic choice and that the pigments merely followed it.": "Choice and supply are not exclusive, and without the new tubes and colours the bright palette the painters wanted would have been far harder to achieve."
+   }
+  },
+  {
+   "id": "clean-08",
+   "kind": "clean",
+   "subject": "Neonicotinoids and bumblebees",
+   "draft": "Seed treatments with neonicotinoid insecticides probably harm wild bumblebee colonies near treated fields. In field trials, colonies placed beside treated oilseed rape produced far fewer new queens than colonies beside untreated crops. Pollen collected by the bees near treated fields contained measurable traces of the insecticide. A chemical that damages insect nervous systems will tend to weaken any insect that takes it in repeatedly, even at low doses. Laboratory toxicology shows that neonicotinoids bind to receptors in the insect brain and impair foraging and navigation at doses well below those that kill. Honeybee hives in some of the same trials showed little harm, which seems to cut against the claim. Honeybee colonies are far larger and can absorb the loss of many workers, whereas a bumblebee colony of a few hundred insects cannot.",
+   "claim": "Seed treatments with neonicotinoid insecticides probably harm wild bumblebee colonies near treated fields.",
+   "qualifier": "",
+   "grounds": [
+    "In field trials, colonies placed beside treated oilseed rape produced far fewer new queens than colonies beside untreated crops.",
+    "Pollen collected by the bees near treated fields contained measurable traces of the insecticide."
+   ],
+   "warrant": [
+    "A chemical that damages insect nervous systems will tend to weaken any insect that takes it in repeatedly, even at low doses."
+   ],
+   "backing": [
+    "Laboratory toxicology shows that neonicotinoids bind to receptors in the insect brain and impair foraging and navigation at doses well below those that kill."
+   ],
+   "rebuttal": [
+    "Honeybee hives in some of the same trials showed little harm, which seems to cut against the claim."
+   ],
+   "answers": {
+    "Honeybee hives in some of the same trials showed little harm, which seems to cut against the claim.": "Honeybee colonies are far larger and can absorb the loss of many workers, whereas a bumblebee colony of a few hundred insects cannot."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-01",
+   "kind": "warrant_is_evidence",
+   "subject": "Hybrid work retention",
+   "draft": "Allowing staff to work from home two days a week appears to reduce how many of them quit. In a randomised trial at a large travel company, employees offered hybrid work were about a third less likely to resign over two years. Their performance reviews and promotion rates did not differ from those of colleagues who stayed in the office. A survey of software firms found that staff with flexible schedules reported higher job satisfaction than staff without them. Research on job turnover has long found that people stay longer in jobs that give them control over how and where they work. The firm in the trial may be unusual, since its staff already had long commutes into a crowded city. Long commutes are common in many large cities, so the result should apply to a wide range of urban employers.",
+   "claim": "Hybrid working reduces staff turnover.",
+   "qualifier": "appears to",
+   "grounds": [
+    "In a randomised trial at a large travel company, employees offered hybrid work were about a third less likely to resign over two years.",
+    "Their performance reviews and promotion rates did not differ from those of colleagues who stayed in the office."
+   ],
+   "warrant": [
+    "A survey of software firms found that staff with flexible schedules reported higher job satisfaction than staff without them."
+   ],
+   "backing": [
+    "Research on job turnover has long found that people stay longer in jobs that give them control over how and where they work."
+   ],
+   "rebuttal": [
+    "The firm in the trial may be unusual, since its staff already had long commutes into a crowded city."
+   ],
+   "answers": {
+    "The firm in the trial may be unusual, since its staff already had long commutes into a crowded city.": "Long commutes are common in many large cities, so the result should apply to a wide range of urban employers."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-02",
+   "kind": "warrant_is_evidence",
+   "subject": "Delayed antibiotic prescriptions",
+   "draft": "Giving patients with chest infections a delayed prescription is likely to cut antibiotic use without making them more ill. In one trial of family practices, only about a third of patients given a prescription to collect later actually took antibiotics. Their symptoms lasted no longer than those of patients who were given antibiotics at once. A similar study of sore throats found that most patients with delayed prescriptions recovered before they felt any need to collect them. Clinical guidance on respiratory infections rests on the well established finding that most such illnesses are viral and clear up on their own. Some patients might return to the surgery more often if they are not given antibiotics straight away. Repeat consultations in the trial were no more common in the delayed group than in the group treated at once.",
+   "claim": "Giving patients with chest infections a delayed prescription is likely to cut antibiotic use without making them more ill.",
+   "qualifier": "",
+   "grounds": [
+    "In one trial of family practices, only about a third of patients given a prescription to collect later actually took antibiotics.",
+    "Their symptoms lasted no longer than those of patients who were given antibiotics at once."
+   ],
+   "warrant": [
+    "A similar study of sore throats found that most patients with delayed prescriptions recovered before they felt any need to collect them."
+   ],
+   "backing": [
+    "Clinical guidance on respiratory infections rests on the well established finding that most such illnesses are viral and clear up on their own."
+   ],
+   "rebuttal": [
+    "Some patients might return to the surgery more often if they are not given antibiotics straight away."
+   ],
+   "answers": {
+    "Some patients might return to the surgery more often if they are not given antibiotics straight away.": "Repeat consultations in the trial were no more common in the delayed group than in the group treated at once."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-03",
+   "kind": "warrant_is_evidence",
+   "subject": "Enclosure and migration",
+   "draft": "Parliamentary enclosure in the late eighteenth century pushed many English villagers into the growing industrial towns. Parish registers from enclosed villages in the Midlands show a sharp fall in the number of baptisms in the twenty years after enclosure. Settlement records in nearby manufacturing towns list many newcomers from those same parishes. In Lancashire, the population of several mill towns more than doubled between 1780 and 1800. Historians of migration have shown that people leave the countryside when they lose access to land that once supplemented their wages. Some historians argue that enclosure actually created work in hedging and draining, which would have kept labourers in the village. That work lasted only a few years, while the loss of common grazing was permanent.",
+   "claim": "Parliamentary enclosure in the late eighteenth century pushed many English villagers into the growing industrial towns.",
+   "qualifier": "",
+   "grounds": [
+    "Parish registers from enclosed villages in the Midlands show a sharp fall in the number of baptisms in the twenty years after enclosure.",
+    "Settlement records in nearby manufacturing towns list many newcomers from those same parishes."
+   ],
+   "warrant": [
+    "In Lancashire, the population of several mill towns more than doubled between 1780 and 1800."
+   ],
+   "backing": [
+    "Historians of migration have shown that people leave the countryside when they lose access to land that once supplemented their wages."
+   ],
+   "rebuttal": [
+    "Some historians argue that enclosure actually created work in hedging and draining, which would have kept labourers in the village."
+   ],
+   "answers": {
+    "Some historians argue that enclosure actually created work in hedging and draining, which would have kept labourers in the village.": "That work lasted only a few years, while the loss of common grazing was permanent."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-04",
+   "kind": "warrant_is_evidence",
+   "subject": "Norman meat words",
+   "draft": "Most of the English words for cooked meat probably entered the language through contact with Norman French. Beef, pork, mutton and veal all have French sources, while the names of the living animals, such as cow, pig and sheep, come from Old English. The French forms first appear in English texts in the two centuries after the Norman Conquest. Legal vocabulary from the same period, including words such as jury and verdict, also comes largely from French. Historical linguists have documented the same pattern of borrowing in many languages that came under the rule of foreign elites. Some of these words, such as mutton, might have been borrowed later through trade rather than through Norman rule. The earliest recorded uses of the meat terms cluster in documents from aristocratic households, which points to the Norman elite rather than to later merchants.",
+   "claim": "Most of the English words for cooked meat probably entered the language through contact with Norman French.",
+   "qualifier": "",
+   "grounds": [
+    "Beef, pork, mutton and veal all have French sources, while the names of the living animals, such as cow, pig and sheep, come from Old English.",
+    "The French forms first appear in English texts in the two centuries after the Norman Conquest."
+   ],
+   "warrant": [
+    "Legal vocabulary from the same period, including words such as jury and verdict, also comes largely from French."
+   ],
+   "backing": [
+    "Historical linguists have documented the same pattern of borrowing in many languages that came under the rule of foreign elites."
+   ],
+   "rebuttal": [
+    "Some of these words, such as mutton, might have been borrowed later through trade rather than through Norman rule."
+   ],
+   "answers": {
+    "Some of these words, such as mutton, might have been borrowed later through trade rather than through Norman rule.": "The earliest recorded uses of the meat terms cluster in documents from aristocratic households, which points to the Norman elite rather than to later merchants."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-05",
+   "kind": "warrant_is_evidence",
+   "subject": "Peatland drainage",
+   "draft": "Draining upland peat for grazing turns it from a store of carbon into a source of it. Measurements on a drained blanket bog in northern England recorded a steady loss of carbon dioxide over three years. The surface of the bog sank by several centimetres over the same period. A nearby undrained bog took up a small amount of carbon each year. Soil science has shown for decades that waterlogging slows the decay of plant matter by cutting off the oxygen that microbes need. Peat that is drained in a wet climate may stay damp enough for decay to remain slow. The site was in one of the wettest parts of the country, yet the losses were still large.",
+   "claim": "Draining upland peat for grazing turns it from a store of carbon into a source of it.",
+   "qualifier": "in most upland settings",
+   "grounds": [
+    "Measurements on a drained blanket bog in northern England recorded a steady loss of carbon dioxide over three years.",
+    "The surface of the bog sank by several centimetres over the same period."
+   ],
+   "warrant": [
+    "A nearby undrained bog took up a small amount of carbon each year."
+   ],
+   "backing": [
+    "Soil science has shown for decades that waterlogging slows the decay of plant matter by cutting off the oxygen that microbes need."
+   ],
+   "rebuttal": [
+    "Peat that is drained in a wet climate may stay damp enough for decay to remain slow."
+   ],
+   "answers": {
+    "Peat that is drained in a wet climate may stay damp enough for decay to remain slow.": "The site was in one of the wettest parts of the country, yet the losses were still large."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-06",
+   "kind": "warrant_is_evidence",
+   "subject": "Primary school homework",
+   "draft": "Homework seems to do little for the attainment of children under about ten. Reviews of school data find almost no link between time spent on homework and test results in the primary years. The link becomes much stronger among secondary pupils. In one national survey, primary pupils who did no homework scored about the same in mathematics as those who did an hour a night. Developmental psychologists have found that younger children are still learning to manage their own study and depend heavily on adult guidance. Teachers often argue that homework builds study habits that pay off only later, so it should not be judged by results at the time. If that were true, children who did more homework in primary school should do better in secondary school, and the few studies that followed pupils over time have not found that effect.",
+   "claim": "Homework seems to do little for the attainment of children under about ten.",
+   "qualifier": "",
+   "grounds": [
+    "Reviews of school data find almost no link between time spent on homework and test results in the primary years.",
+    "The link becomes much stronger among secondary pupils."
+   ],
+   "warrant": [
+    "In one national survey, primary pupils who did no homework scored about the same in mathematics as those who did an hour a night."
+   ],
+   "backing": [
+    "Developmental psychologists have found that younger children are still learning to manage their own study and depend heavily on adult guidance."
+   ],
+   "rebuttal": [
+    "Teachers often argue that homework builds study habits that pay off only later, so it should not be judged by results at the time."
+   ],
+   "answers": {
+    "Teachers often argue that homework builds study habits that pay off only later, so it should not be judged by results at the time.": "If that were true, children who did more homework in primary school should do better in secondary school, and the few studies that followed pupils over time have not found that effect."
+   }
+  },
+  {
+   "id": "grounds_off_topic-01",
+   "kind": "grounds_off_topic",
+   "subject": "Sugary drinks tax",
+   "draft": "A tax on sugary drinks is likely to reduce how much sugar people take in from them. In the first year after the levy was introduced in the United Kingdom, it raised hundreds of millions of pounds for school sport. Polls taken at the time found that most adults supported the tax. When the price of a product rises, people generally buy less of it. The law of demand is one of the most consistently confirmed regularities in economics. Shoppers might switch to cheaper brands of the same drinks and keep their sugar intake unchanged. Because the levy applied to every brand above a set sugar level, switching brands offered no way around it.",
+   "claim": "A tax on sugary drinks is likely to reduce how much sugar people take in from them.",
+   "qualifier": "",
+   "grounds": [
+    "In the first year after the levy was introduced in the United Kingdom, it raised hundreds of millions of pounds for school sport.",
+    "Polls taken at the time found that most adults supported the tax."
+   ],
+   "warrant": [
+    "When the price of a product rises, people generally buy less of it."
+   ],
+   "backing": [
+    "The law of demand is one of the most consistently confirmed regularities in economics."
+   ],
+   "rebuttal": [
+    "Shoppers might switch to cheaper brands of the same drinks and keep their sugar intake unchanged."
+   ],
+   "answers": {
+    "Shoppers might switch to cheaper brands of the same drinks and keep their sugar intake unchanged.": "Because the levy applied to every brand above a set sugar level, switching brands offered no way around it."
+   }
+  },
+  {
+   "id": "grounds_off_topic-02",
+   "kind": "grounds_off_topic",
+   "subject": "Night lighting and moths",
+   "draft": "Artificial light at night is probably contributing to the decline of moths in suburban areas. Volunteers counting dead birds below lit office towers during migration found many more casualties on nights when the lights stayed on. Seabird chicks leaving their burrows are often drawn inland by the glow of coastal towns. Any insect that is drawn to lamps and circles them until exhausted spends less of the night feeding and breeding. Studies of insect behaviour have long described how many night flying insects orient by bright light sources and become trapped around artificial ones. Moth declines are also seen in rural areas with no street lights, which suggests that other causes are at work. Other causes such as pesticides and habitat loss can act alongside lighting, and the claim is only that lighting adds to the decline in places where it is common.",
+   "claim": "Artificial light at night is probably contributing to the decline of moths in suburban areas.",
+   "qualifier": "",
+   "grounds": [
+    "Volunteers counting dead birds below lit office towers during migration found many more casualties on nights when the lights stayed on.",
+    "Seabird chicks leaving their burrows are often drawn inland by the glow of coastal towns."
+   ],
+   "warrant": [
+    "Any insect that is drawn to lamps and circles them until exhausted spends less of the night feeding and breeding."
+   ],
+   "backing": [
+    "Studies of insect behaviour have long described how many night flying insects orient by bright light sources and become trapped around artificial ones."
+   ],
+   "rebuttal": [
+    "Moth declines are also seen in rural areas with no street lights, which suggests that other causes are at work."
+   ],
+   "answers": {
+    "Moth declines are also seen in rural areas with no street lights, which suggests that other causes are at work.": "Other causes such as pesticides and habitat loss can act alongside lighting, and the claim is only that lighting adds to the decline in places where it is common."
+   }
+  },
+  {
+   "id": "grounds_off_topic-03",
+   "kind": "grounds_off_topic",
+   "subject": "Monastic schools",
+   "draft": "In twelfth century England, schools attached to monasteries probably taught a good share of the laymen who could read. Monastic scriptoria copied many of the classical texts that later reached university libraries. Several large abbeys built up collections of hundreds of books during the century. Where few other schools exist, the institutions that do offer teaching will educate most of those who learn to read. Historians of education have found this pattern in many societies before the spread of town and parish schools. Many monasteries reserved their teaching for boys who were going to become monks. Charters and letters show that some abbeys also took in the sons of local landholders who had no intention of entering the order.",
+   "claim": "In twelfth century England, schools attached to monasteries probably taught a good share of the laymen who could read.",
+   "qualifier": "",
+   "grounds": [
+    "Monastic scriptoria copied many of the classical texts that later reached university libraries.",
+    "Several large abbeys built up collections of hundreds of books during the century."
+   ],
+   "warrant": [
+    "Where few other schools exist, the institutions that do offer teaching will educate most of those who learn to read."
+   ],
+   "backing": [
+    "Historians of education have found this pattern in many societies before the spread of town and parish schools."
+   ],
+   "rebuttal": [
+    "Many monasteries reserved their teaching for boys who were going to become monks."
+   ],
+   "answers": {
+    "Many monasteries reserved their teaching for boys who were going to become monks.": "Charters and letters show that some abbeys also took in the sons of local landholders who had no intention of entering the order."
+   }
+  },
+  {
+   "id": "grounds_off_topic-04",
+   "kind": "grounds_off_topic",
+   "subject": "Peer tutoring",
+   "draft": "Acting as a peer tutor appears to improve the mathematics of the older pupils who do the tutoring. In a programme where twelve year olds tutored eight year olds, the younger children gained several months in arithmetic over a term. The younger children also reported liking mathematics more by the end of the programme. Explaining a method to someone else forces the explainer to organise and check their own understanding. Work in cognitive psychology on self explanation shows that learners who prepare to teach material remember it better than those who prepare only for a test. Tutors who are weak in mathematics themselves might pass on their mistakes and gain nothing. Most programmes train tutors with scripted materials and checked answers, which limits the spread of errors and still leaves the tutors doing the explaining.",
+   "claim": "Acting as a peer tutor appears to improve the mathematics of the older pupils who do the tutoring.",
+   "qualifier": "",
+   "grounds": [
+    "In a programme where twelve year olds tutored eight year olds, the younger children gained several months in arithmetic over a term.",
+    "The younger children also reported liking mathematics more by the end of the programme."
+   ],
+   "warrant": [
+    "Explaining a method to someone else forces the explainer to organise and check their own understanding."
+   ],
+   "backing": [
+    "Work in cognitive psychology on self explanation shows that learners who prepare to teach material remember it better than those who prepare only for a test."
+   ],
+   "rebuttal": [
+    "Tutors who are weak in mathematics themselves might pass on their mistakes and gain nothing."
+   ],
+   "answers": {
+    "Tutors who are weak in mathematics themselves might pass on their mistakes and gain nothing.": "Most programmes train tutors with scripted materials and checked answers, which limits the spread of errors and still leaves the tutors doing the explaining."
+   }
+  },
+  {
+   "id": "grounds_off_topic-05",
+   "kind": "grounds_off_topic",
+   "subject": "Roundabout safety",
+   "draft": "Converting signal controlled junctions into roundabouts usually reduces crashes that cause serious injury. After a city replaced ten signalled junctions with roundabouts, average waiting times at those junctions fell by nearly half. Queues at peak hours also became shorter and cleared more quickly. Junction designs that force vehicles to slow down and meet at shallow angles lower the force of any collision that does occur. Crash physics and decades of injury research show that the severity of injuries rises steeply with impact speed, and that side impacts at right angles are among the most dangerous. Cyclists may be at greater risk on roundabouts than at traffic lights. Designs with a single narrow lane keep cars slow enough for cyclists to share the circle, and separate cycle paths can be added on larger roundabouts.",
+   "claim": "Converting signal controlled junctions into roundabouts usually reduces crashes that cause serious injury.",
+   "qualifier": "",
+   "grounds": [
+    "After a city replaced ten signalled junctions with roundabouts, average waiting times at those junctions fell by nearly half.",
+    "Queues at peak hours also became shorter and cleared more quickly."
+   ],
+   "warrant": [
+    "Junction designs that force vehicles to slow down and meet at shallow angles lower the force of any collision that does occur."
+   ],
+   "backing": [
+    "Crash physics and decades of injury research show that the severity of injuries rises steeply with impact speed, and that side impacts at right angles are among the most dangerous."
+   ],
+   "rebuttal": [
+    "Cyclists may be at greater risk on roundabouts than at traffic lights."
+   ],
+   "answers": {
+    "Cyclists may be at greater risk on roundabouts than at traffic lights.": "Designs with a single narrow lane keep cars slow enough for cyclists to share the circle, and separate cycle paths can be added on larger roundabouts."
+   }
+  },
+  {
+   "id": "grounds_off_topic-06",
+   "kind": "grounds_off_topic",
+   "subject": "Opera surtitles",
+   "draft": "Projected surtitles have probably helped opera houses attract people who have never been to an opera before. Since surtitles became common in the 1980s, the share of productions at major houses sung in their original language has risen sharply. Companies that once performed everything in translation now rarely do so. People are more willing to try an unfamiliar art form when they can follow what is happening on stage. Audience research across theatre, dance and music repeatedly finds that fear of not understanding is one of the main reasons people give for staying away. Lower ticket prices and outreach schemes introduced in the same years could explain any rise in new attendance. Houses that did not change their prices or run outreach schemes still reported more first time bookers once surtitles were installed.",
+   "claim": "Projected surtitles have probably helped opera houses attract people who have never been to an opera before.",
+   "qualifier": "",
+   "grounds": [
+    "Since surtitles became common in the 1980s, the share of productions at major houses sung in their original language has risen sharply.",
+    "Companies that once performed everything in translation now rarely do so."
+   ],
+   "warrant": [
+    "People are more willing to try an unfamiliar art form when they can follow what is happening on stage."
+   ],
+   "backing": [
+    "Audience research across theatre, dance and music repeatedly finds that fear of not understanding is one of the main reasons people give for staying away."
+   ],
+   "rebuttal": [
+    "Lower ticket prices and outreach schemes introduced in the same years could explain any rise in new attendance."
+   ],
+   "answers": {
+    "Lower ticket prices and outreach schemes introduced in the same years could explain any rise in new attendance.": "Houses that did not change their prices or run outreach schemes still reported more first time bookers once surtitles were installed."
+   }
+  },
+  {
+   "id": "rebuttal_restates-01",
+   "kind": "rebuttal_restates",
+   "subject": "Congestion charging",
+   "draft": "A daily charge for driving into a city centre is likely to reduce traffic there. In the first year of the London scheme, the number of cars entering the zone fell by about a fifth. Bus journeys into the centre rose over the same period. Many trips are made by car only because driving is cheap, and adding a cost leads drivers to drop or shift the least valuable ones. Transport economists have described this response to road pricing since the 1960s, and it follows from the wider principle that demand falls as cost rises. Of course, once drivers have to pay, many of them will choose not to drive into the centre at all. Traffic counts confirm this pattern, with flows inside the zone staying below their old level for several years.",
+   "claim": "A daily charge for driving into a city centre is likely to reduce traffic there.",
+   "qualifier": "",
+   "grounds": [
+    "In the first year of the London scheme, the number of cars entering the zone fell by about a fifth.",
+    "Bus journeys into the centre rose over the same period."
+   ],
+   "warrant": [
+    "Many trips are made by car only because driving is cheap, and adding a cost leads drivers to drop or shift the least valuable ones."
+   ],
+   "backing": [
+    "Transport economists have described this response to road pricing since the 1960s, and it follows from the wider principle that demand falls as cost rises."
+   ],
+   "rebuttal": [
+    "Of course, once drivers have to pay, many of them will choose not to drive into the centre at all."
+   ],
+   "answers": {
+    "Of course, once drivers have to pay, many of them will choose not to drive into the centre at all.": "Traffic counts confirm this pattern, with flows inside the zone staying below their old level for several years."
+   }
+  },
+  {
+   "id": "rebuttal_restates-02",
+   "kind": "rebuttal_restates",
+   "subject": "Vaccination text reminders",
+   "draft": "Text message reminders sent by family practices probably raise the uptake of flu vaccination among older patients. In a trial across several practices, patients who received a text were more likely to be vaccinated than those who received only the usual letter. The difference was largest among patients who had missed the vaccine the year before. People often intend to act on health advice but forget, and a timely prompt turns more of those intentions into action. Behavioural research on reminders, from bill payments to medical appointments, shows that a short prompt at the right moment reliably increases follow through. In other words, a short message on the phone can be enough to get more older people to their flu jab. The cost of each message is tiny, so even a small rise in uptake makes the scheme worthwhile for a practice.",
+   "claim": "Text message reminders sent by family practices probably raise the uptake of flu vaccination among older patients.",
+   "qualifier": "",
+   "grounds": [
+    "In a trial across several practices, patients who received a text were more likely to be vaccinated than those who received only the usual letter.",
+    "The difference was largest among patients who had missed the vaccine the year before."
+   ],
+   "warrant": [
+    "People often intend to act on health advice but forget, and a timely prompt turns more of those intentions into action."
+   ],
+   "backing": [
+    "Behavioural research on reminders, from bill payments to medical appointments, shows that a short prompt at the right moment reliably increases follow through."
+   ],
+   "rebuttal": [
+    "In other words, a short message on the phone can be enough to get more older people to their flu jab."
+   ],
+   "answers": {
+    "In other words, a short message on the phone can be enough to get more older people to their flu jab.": "The cost of each message is tiny, so even a small rise in uptake makes the scheme worthwhile for a practice."
+   }
+  },
+  {
+   "id": "rebuttal_restates-03",
+   "kind": "rebuttal_restates",
+   "subject": "Tambora and 1816",
+   "draft": "The eruption of Tambora in 1815 was the main cause of the failed harvests of 1816 in western Europe. Temperature records from several European cities show that the summer of 1816 was among the coldest of the century. Ice cores from both poles contain a large layer of volcanic sulphate dated to the year of the eruption. Large amounts of sulphate in the upper atmosphere reflect sunlight and cool the surface for a year or two after an eruption. Measurements taken after modern eruptions, such as Pinatubo in 1991, have confirmed this cooling effect directly. Without Tambora, Europe would not have suffered the disastrous harvests that it did in 1816. Grain prices across the continent reached their highest level in decades during the following winter, which shows how severe the failure was.",
+   "claim": "The eruption of Tambora in 1815 was the main cause of the failed harvests of 1816 in western Europe.",
+   "qualifier": "most likely",
+   "grounds": [
+    "Temperature records from several European cities show that the summer of 1816 was among the coldest of the century.",
+    "Ice cores from both poles contain a large layer of volcanic sulphate dated to the year of the eruption."
+   ],
+   "warrant": [
+    "Large amounts of sulphate in the upper atmosphere reflect sunlight and cool the surface for a year or two after an eruption."
+   ],
+   "backing": [
+    "Measurements taken after modern eruptions, such as Pinatubo in 1991, have confirmed this cooling effect directly."
+   ],
+   "rebuttal": [
+    "Without Tambora, Europe would not have suffered the disastrous harvests that it did in 1816."
+   ],
+   "answers": {
+    "Without Tambora, Europe would not have suffered the disastrous harvests that it did in 1816.": "Grain prices across the continent reached their highest level in decades during the following winter, which shows how severe the failure was."
+   }
+  },
+  {
+   "id": "rebuttal_restates-04",
+   "kind": "rebuttal_restates",
+   "subject": "Free museum entry",
+   "draft": "Ending admission charges at national museums tends to bring in more visitors, though not always new kinds of visitor. Visits to the national museums that dropped their charges in 2001 rose by about half in the following year. Museums that kept charging saw little change over the same period. When a cost that deters casual visits is removed, people who live or work nearby begin dropping in more often. Research on leisure spending shows that even small fixed charges sharply reduce spontaneous visits to parks, galleries and libraries. Abolishing the charge simply means that more people are willing to come through the doors. Visitor surveys show that much of the rise came from repeat visits by people who already went to museums.",
+   "claim": "Ending admission charges at national museums tends to bring in more visitors, though not always new kinds of visitor.",
+   "qualifier": "",
+   "grounds": [
+    "Visits to the national museums that dropped their charges in 2001 rose by about half in the following year.",
+    "Museums that kept charging saw little change over the same period."
+   ],
+   "warrant": [
+    "When a cost that deters casual visits is removed, people who live or work nearby begin dropping in more often."
+   ],
+   "backing": [
+    "Research on leisure spending shows that even small fixed charges sharply reduce spontaneous visits to parks, galleries and libraries."
+   ],
+   "rebuttal": [
+    "Abolishing the charge simply means that more people are willing to come through the doors."
+   ],
+   "answers": {
+    "Abolishing the charge simply means that more people are willing to come through the doors.": "Visitor surveys show that much of the rise came from repeat visits by people who already went to museums."
+   }
+  },
+  {
+   "id": "rebuttal_restates-05",
+   "kind": "rebuttal_restates",
+   "subject": "Accent bias",
+   "draft": "Job applicants with strong regional accents are often judged less competent at interview than applicants with standard accents. In one experiment, recruiters listened to the same interview answer read by speakers with different accents and rated the regional speakers lower for competence. The gap was largest for accents from industrial cities. Listeners commonly transfer the social reputation of an accent onto the individual who speaks with it. Decades of research on language attitudes, using recordings of the same speaker in different guises, have found this transfer in many countries. Put differently, an applicant who sounds regional may lose out to one who sounds standard even when their answers are equally good. Interview panels that score answers against written criteria before discussing candidates appear to reduce this effect.",
+   "claim": "Job applicants with strong regional accents are often judged less competent at interview than applicants with standard accents.",
+   "qualifier": "",
+   "grounds": [
+    "In one experiment, recruiters listened to the same interview answer read by speakers with different accents and rated the regional speakers lower for competence.",
+    "The gap was largest for accents from industrial cities."
+   ],
+   "warrant": [
+    "Listeners commonly transfer the social reputation of an accent onto the individual who speaks with it."
+   ],
+   "backing": [
+    "Decades of research on language attitudes, using recordings of the same speaker in different guises, have found this transfer in many countries."
+   ],
+   "rebuttal": [
+    "Put differently, an applicant who sounds regional may lose out to one who sounds standard even when their answers are equally good."
+   ],
+   "answers": {
+    "Put differently, an applicant who sounds regional may lose out to one who sounds standard even when their answers are equally good.": "Interview panels that score answers against written criteria before discussing candidates appear to reduce this effect."
+   }
+  },
+  {
+   "id": "rebuttal_restates-06",
+   "kind": "rebuttal_restates",
+   "subject": "Grade retention",
+   "draft": "Making pupils repeat a year rarely helps them catch up in the long run. Pupils held back in one large school district gained briefly in the year they repeated but fell behind again within two years. By the end of secondary school they were more likely to leave without qualifications than similar pupils who had been promoted. Repeating the same content at the same pace does little for a pupil whose difficulties come from gaps that the original teaching did not address. Studies of remedial teaching show that targeted help aimed at specific gaps produces larger gains than general repetition of a curriculum. Keeping a struggling child back for a year is unlikely to leave them better off as they grow older. Schools would do better to spend the cost of an extra year on targeted tutoring during the normal course of study.",
+   "claim": "Making pupils repeat a year rarely helps them catch up in the long run.",
+   "qualifier": "",
+   "grounds": [
+    "Pupils held back in one large school district gained briefly in the year they repeated but fell behind again within two years.",
+    "By the end of secondary school they were more likely to leave without qualifications than similar pupils who had been promoted."
+   ],
+   "warrant": [
+    "Repeating the same content at the same pace does little for a pupil whose difficulties come from gaps that the original teaching did not address."
+   ],
+   "backing": [
+    "Studies of remedial teaching show that targeted help aimed at specific gaps produces larger gains than general repetition of a curriculum."
+   ],
+   "rebuttal": [
+    "Keeping a struggling child back for a year is unlikely to leave them better off as they grow older."
+   ],
+   "answers": {
+    "Keeping a struggling child back for a year is unlikely to leave them better off as they grow older.": "Schools would do better to spend the cost of an extra year on targeted tutoring during the normal course of study."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-01",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Signal crayfish",
+   "draft": "The spread of the American signal crayfish is probably the main reason for the decline of the native white clawed crayfish in British rivers. Surveys of one river system found that native crayfish disappeared from each stretch within a few years of signal crayfish arriving there. Native crayfish taken from those stretches tested positive for crayfish plague, a disease that the American species tolerates. Species that reproduce quickly and mature early tend to recover faster from pollution events than slow breeding species. Population models in freshwater ecology show that short generation times allow numbers to rebuild quickly once conditions improve. Pollution and low summer flows have also damaged many rivers where the native species once lived. The native crayfish vanished even from clean, well watered stretches, which pollution and drought cannot explain.",
+   "claim": "The spread of the American signal crayfish is probably the main reason for the decline of the native white clawed crayfish in British rivers.",
+   "qualifier": "",
+   "grounds": [
+    "Surveys of one river system found that native crayfish disappeared from each stretch within a few years of signal crayfish arriving there.",
+    "Native crayfish taken from those stretches tested positive for crayfish plague, a disease that the American species tolerates."
+   ],
+   "warrant": [
+    "Species that reproduce quickly and mature early tend to recover faster from pollution events than slow breeding species."
+   ],
+   "backing": [
+    "Population models in freshwater ecology show that short generation times allow numbers to rebuild quickly once conditions improve."
+   ],
+   "rebuttal": [
+    "Pollution and low summer flows have also damaged many rivers where the native species once lived."
+   ],
+   "answers": {
+    "Pollution and low summer flows have also damaged many rivers where the native species once lived.": "The native crayfish vanished even from clean, well watered stretches, which pollution and drought cannot explain."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-02",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Lancashire cotton famine",
+   "draft": "The Lancashire cotton famine of the early 1860s was caused mainly by the collapse of cotton imports from the American South during the Civil War. Imports of raw cotton from the United States fell by more than nine tenths between 1861 and 1862. Over the same months about half of the mills in the county stopped work or moved to short time. Workers who share a trade and a neighbourhood are more likely to organise for relief than scattered workers. Labour historians have found this pattern in mining villages and textile districts alike, where dense communities supported strong unions and friendly societies. Some economic historians argue that the mills had overproduced in 1860 and would have cut output anyway. Warehouse stocks of finished cloth were indeed high in 1861, but they were sold off within a year, while the shortage of raw cotton lasted until 1864.",
+   "claim": "The Lancashire cotton famine of the early 1860s was caused mainly by the collapse of cotton imports from the American South during the Civil War.",
+   "qualifier": "",
+   "grounds": [
+    "Imports of raw cotton from the United States fell by more than nine tenths between 1861 and 1862.",
+    "Over the same months about half of the mills in the county stopped work or moved to short time."
+   ],
+   "warrant": [
+    "Workers who share a trade and a neighbourhood are more likely to organise for relief than scattered workers."
+   ],
+   "backing": [
+    "Labour historians have found this pattern in mining villages and textile districts alike, where dense communities supported strong unions and friendly societies."
+   ],
+   "rebuttal": [
+    "Some economic historians argue that the mills had overproduced in 1860 and would have cut output anyway."
+   ],
+   "answers": {
+    "Some economic historians argue that the mills had overproduced in 1860 and would have cut output anyway.": "Warehouse stocks of finished cloth were indeed high in 1861, but they were sold off within a year, while the shortage of raw cotton lasted until 1864."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-03",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Four day week",
+   "draft": "Moving office staff to a four day week without cutting pay can keep output steady in many firms. In a six month trial involving about sixty British companies, most firms reported that revenue stayed level or rose. Nearly all of the firms chose to keep the shorter week after the trial ended. Higher wages attract more applicants, so firms that pay above the market rate can choose from a larger pool of candidates. Efficiency wage theory in labour economics explains why employers who pay well find hiring easier. Firms that volunteered for the trial were probably those most confident that a shorter week would suit them. That selection is real, but the firms came from many sectors and sizes, and those that left the trial early were few.",
+   "claim": "Moving office staff to a four day week without cutting pay can keep output steady in many firms.",
+   "qualifier": "",
+   "grounds": [
+    "In a six month trial involving about sixty British companies, most firms reported that revenue stayed level or rose.",
+    "Nearly all of the firms chose to keep the shorter week after the trial ended."
+   ],
+   "warrant": [
+    "Higher wages attract more applicants, so firms that pay above the market rate can choose from a larger pool of candidates."
+   ],
+   "backing": [
+    "Efficiency wage theory in labour economics explains why employers who pay well find hiring easier."
+   ],
+   "rebuttal": [
+    "Firms that volunteered for the trial were probably those most confident that a shorter week would suit them."
+   ],
+   "answers": {
+    "Firms that volunteered for the trial were probably those most confident that a shorter week would suit them.": "That selection is real, but the firms came from many sectors and sizes, and those that left the trial early were few."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-04",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Hospital base isolation",
+   "draft": "Mounting hospitals on base isolators is likely to keep them working after strong earthquakes. During a major earthquake in Japan, an isolated hospital recorded floor accelerations about a quarter of those in a conventional building nearby. Its operating theatres and equipment were back in use within hours, while the neighbouring building had to be evacuated. Reinforced concrete gains strength as it cures, so older concrete structures are often stronger than their design values. Long term tests on concrete cylinders show that compressive strength keeps rising for years after casting. Isolators can amplify motion in earthquakes with long slow shaking, such as those felt on soft ground far from the source. Designers can check a site for this risk and add dampers that limit how far the building moves.",
+   "claim": "Mounting hospitals on base isolators is likely to keep them working after strong earthquakes.",
+   "qualifier": "",
+   "grounds": [
+    "During a major earthquake in Japan, an isolated hospital recorded floor accelerations about a quarter of those in a conventional building nearby.",
+    "Its operating theatres and equipment were back in use within hours, while the neighbouring building had to be evacuated."
+   ],
+   "warrant": [
+    "Reinforced concrete gains strength as it cures, so older concrete structures are often stronger than their design values."
+   ],
+   "backing": [
+    "Long term tests on concrete cylinders show that compressive strength keeps rising for years after casting."
+   ],
+   "rebuttal": [
+    "Isolators can amplify motion in earthquakes with long slow shaking, such as those felt on soft ground far from the source."
+   ],
+   "answers": {
+    "Isolators can amplify motion in earthquakes with long slow shaking, such as those felt on soft ground far from the source.": "Designers can check a site for this risk and add dampers that limit how far the building moves."
+   }
+  },
+  {
+   "id": "rebuttal_unanswered-01",
+   "kind": "rebuttal_unanswered",
+   "subject": "Hearing aids and dementia",
+   "draft": "Treating hearing loss in later life may lower the risk of dementia. In a large cohort of older adults, those with untreated hearing loss developed dementia at a higher rate over ten years than those with normal hearing. Among people with hearing loss, those who used hearing aids had rates closer to the normal hearing group. When the brain receives less stimulation and a person withdraws from conversation, cognitive decline tends to speed up. Research on cognitive reserve suggests that mental and social activity throughout life helps the brain cope with damage. People who choose to wear hearing aids may be wealthier and healthier in other ways, which could explain their lower risk. Audiologists and doctors should therefore ask older patients about their hearing during routine checks.",
+   "claim": "Treating hearing loss in later life may lower the risk of dementia.",
+   "qualifier": "",
+   "grounds": [
+    "In a large cohort of older adults, those with untreated hearing loss developed dementia at a higher rate over ten years than those with normal hearing.",
+    "Among people with hearing loss, those who used hearing aids had rates closer to the normal hearing group."
+   ],
+   "warrant": [
+    "When the brain receives less stimulation and a person withdraws from conversation, cognitive decline tends to speed up."
+   ],
+   "backing": [
+    "Research on cognitive reserve suggests that mental and social activity throughout life helps the brain cope with damage."
+   ],
+   "rebuttal": [
+    "People who choose to wear hearing aids may be wealthier and healthier in other ways, which could explain their lower risk."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-02",
+   "kind": "rebuttal_unanswered",
+   "subject": "Early jazz records",
+   "draft": "The three minute limit of early records probably encouraged jazz musicians to shorten and tighten their solos. Solos on jazz recordings from the 1920s rarely last longer than a chorus or two. Musicians who heard these bands live described performances in which the same tunes ran for ten minutes or more. Performers adapt their work to the format through which most listeners will meet it. Studies of popular music show the same adjustment when the single, the album and the streaming service each changed the typical length of a track. The shorter solos may reflect the taste of record companies, who chose which takes to release, rather than any change in how musicians played. Recording technology thus left a clear mark on the shape of early jazz.",
+   "claim": "The three minute limit of early records probably encouraged jazz musicians to shorten and tighten their solos.",
+   "qualifier": "",
+   "grounds": [
+    "Solos on jazz recordings from the 1920s rarely last longer than a chorus or two.",
+    "Musicians who heard these bands live described performances in which the same tunes ran for ten minutes or more."
+   ],
+   "warrant": [
+    "Performers adapt their work to the format through which most listeners will meet it."
+   ],
+   "backing": [
+    "Studies of popular music show the same adjustment when the single, the album and the streaming service each changed the typical length of a track."
+   ],
+   "rebuttal": [
+    "The shorter solos may reflect the taste of record companies, who chose which takes to release, rather than any change in how musicians played."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-03",
+   "kind": "rebuttal_unanswered",
+   "subject": "Housing First",
+   "draft": "Giving homeless people with complex needs a permanent flat without preconditions keeps most of them housed. In a large Canadian trial, about three quarters of participants given immediate housing were still housed two years later. Only about a third of those offered the usual services, which required treatment first, were housed at the same point. People find it easier to deal with addiction and mental illness once they have a stable place to live. Research on the social causes of health has shown that secure housing improves the uptake and success of medical treatment. The scheme may cost far more than the shelters and outreach it replaces. Several cities in Europe have since adopted the model for their own services.",
+   "claim": "Giving homeless people with complex needs a permanent flat without preconditions keeps most of them housed.",
+   "qualifier": "",
+   "grounds": [
+    "In a large Canadian trial, about three quarters of participants given immediate housing were still housed two years later.",
+    "Only about a third of those offered the usual services, which required treatment first, were housed at the same point."
+   ],
+   "warrant": [
+    "People find it easier to deal with addiction and mental illness once they have a stable place to live."
+   ],
+   "backing": [
+    "Research on the social causes of health has shown that secure housing improves the uptake and success of medical treatment."
+   ],
+   "rebuttal": [
+    "The scheme may cost far more than the shelters and outreach it replaces."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-04",
+   "kind": "rebuttal_unanswered",
+   "subject": "Welsh medium schools",
+   "draft": "Welsh medium schooling has probably helped to slow the decline of Welsh among young people. Census returns show that the share of children aged five to fifteen who can speak Welsh rose between 1981 and 2001, while it kept falling among older age groups. The rise was steepest in areas where Welsh medium schools had opened in the previous decades. A minority language survives when it is passed to the next generation, and schools can take the place of families that no longer use it at home. Research on language revival, from Hebrew to Maori, shows that schooling in the language has been central to most cases where the number of young speakers has grown. Children who learn Welsh at school may stop using it once they leave, so the census figures could overstate how many people actually speak it. Further growth will depend on whether parents continue to choose Welsh medium education for their children.",
+   "claim": "Welsh medium schooling has probably helped to slow the decline of Welsh among young people.",
+   "qualifier": "",
+   "grounds": [
+    "Census returns show that the share of children aged five to fifteen who can speak Welsh rose between 1981 and 2001, while it kept falling among older age groups.",
+    "The rise was steepest in areas where Welsh medium schools had opened in the previous decades."
+   ],
+   "warrant": [
+    "A minority language survives when it is passed to the next generation, and schools can take the place of families that no longer use it at home."
+   ],
+   "backing": [
+    "Research on language revival, from Hebrew to Maori, shows that schooling in the language has been central to most cases where the number of young speakers has grown."
+   ],
+   "rebuttal": [
+    "Children who learn Welsh at school may stop using it once they leave, so the census figures could overstate how many people actually speak it."
+   ],
+   "answers": {}
+  }
+ ],
+ "what_the_writer_said_of_its_method": "I opened the brief and no other file, and used no other tool.",
+ "tools_in_the_record_of_the_writers_run": [
+  "Read",
+  "SubagentHandback"
+ ],
+ "what_those_tools_were": "Read is the one read of the brief, which was handed to the writer as a file. SubagentHandback is how a writer started this way returns its final message."
+}

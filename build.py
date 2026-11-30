@@ -5,7 +5,7 @@
     python3 build.py --fragment F    also writes F, the same page without the outer
                                      <html>, <head> and <body> tags, for hosts that add their own
 """
-import argparse, io, json, os
+import argparse, io, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -73,7 +73,7 @@ def guide_shots():
 
 
 def app_meta():
-    """The version and release date, read from CITATION.cff, for the information box."""
+    """The version, release date, and dynamic repository counts for the Guide and information box."""
     v = d = ''
     p = os.path.join(ROOT, 'CITATION.cff')
     if os.path.exists(p):
@@ -83,7 +83,52 @@ def app_meta():
                     v = line.split(':', 1)[1].strip().strip('"')
                 elif line.startswith('date-released:'):
                     d = line.split(':', 1)[1].strip().strip('"')
-    return json.dumps({'v': v, 'date': d})
+    def jload(*rel):
+        fp = os.path.join(ROOT, *rel)
+        if not os.path.exists(fp):
+            return None
+        with io.open(fp, encoding='utf-8') as f:
+            return json.load(f)
+    def fmb(*rel):
+        fp = os.path.join(ROOT, *rel)
+        return round(os.path.getsize(fp) / 1e6) if os.path.exists(fp) else 0
+    phr = jload('data', 'phrases', 'academic-phrases.json') or {'cats': []}
+    awl = jload('data', 'lists', 'awl.json') or {'sublists': {}}
+    afl = jload('data', 'lists', 'afl.json') or {'formulas': []}
+    md = jload('data', 'lists', 'metadiscourse_hyland2005.json') or {}
+    pw = jload('data', 'lists', 'plain_words.json') or {'simple': [], 'hidden': []}
+    cn = jload('data', 'lists', 'connectives_en_dimlex.json') or {'items': []}
+    sh = jload('data', 'lists', 'shell_nouns.json') or {'items': []}
+    brill_p = os.path.join(ROOT, 'data', 'pos', 'brill-lexicon.txt')
+    brill_n = sum(1 for l in io.open(brill_p, encoding='utf-8') if l.strip() and not l.startswith('#')) if os.path.exists(brill_p) else 0
+    vad_p = os.path.join(ROOT, 'data', 'norms', 'vad_Warriner_et_al_2013.tsv')
+    vad_n = (sum(1 for l in io.open(vad_p, encoding='utf-8') if l.strip() and not l.startswith('#')) - 1) if os.path.exists(vad_p) else 0
+    tdir = os.path.join(ROOT, 'tests')
+    tests_n = len([f for f in os.listdir(tdir) if f.endswith('.js')]) if os.path.isdir(tdir) else 0
+    mcp_p = os.path.join(ROOT, 'mcp', 'server.js')
+    mcp_n = len(re.findall(r"\{\s*name:\s*'[a-z_]+',\s*description:", io.open(mcp_p, encoding='utf-8').read())) if os.path.exists(mcp_p) else 0
+    return json.dumps({
+        'v': v, 'date': d,
+        'tests': tests_n, 'mcp': mcp_n,
+        'ngsl': len(read('ngsl.txt').split()),
+        'nawl': len(read('nawl.txt').split()),
+        'syl': len(read('syllables.txt').split()),
+        'phr': sum(len(c['items']) for c in phr['cats']),
+        'phrCats': len(phr['cats']),
+        'awl': sum(len(x) for x in awl['sublists'].values()),
+        'afl': len(afl['formulas']),
+        'md': sum(len(x) for g in ('interactive', 'interactional') for x in md.get(g, {}).values()),
+        'mdKinds': sum(len(md.get(g, {})) for g in ('interactive', 'interactional')),
+        'plain': len(pw['simple']),
+        'hidden': len(pw['hidden']),
+        'conn': len(cn['items']),
+        'shell': len(sh['items']),
+        'brill': brill_n,
+        'vad': vad_n,
+        'meanQ8Mb': fmb('model', 'all-MiniLM-L6-v2', 'onnx', 'model_quantized.onnx'),
+        'meanFp16Mb': fmb('model', 'all-MiniLM-L6-v2', 'onnx', 'model_fp16.onnx'),
+        'nliMb': fmb('model', 'nli-deberta-v3-xsmall', 'onnx', 'model_quantized.onnx'),
+    }, separators=(',', ':'))
 
 
 # What a bare page needs that an embedding host would otherwise supply.

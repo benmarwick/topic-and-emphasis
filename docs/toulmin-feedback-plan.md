@@ -1,6 +1,6 @@
 # Plan: feedback on a writer's Toulmin diagram
 
-A proposal for discussion. Stage 1 has since been built, on 29 November 2026: the Claim tracer now sets the sentences a writer places beside what fixed cues see in them, and asks a question where the two differ. Stages 2 and 3 have not been built.
+A proposal for discussion. Stage 1 has since been built, on 29 November 2026: the Claim tracer now sets the sentences a writer places beside what fixed cues see in them, and asks a question where the two differ. Stage 2 has been tried and not built, and stage 3 has not been started. The last section says what the trials found.
 
 ## Where the page is now
 
@@ -71,4 +71,10 @@ Build A, then B, and test D on paper before deciding anything about it.
 
 ## Decisions
 
-Stage 1 was built on 29 November 2026, and `tests/toulmin.test.js` covers it on constructed diagrams. Its cues were then run on 34 diagrams written without sight of them ([trial 11](trials/RESULTS.md)). They found a warrant that is really evidence in 6 of 6, grounds about the wrong thing in 0 of 6 and a rebuttal that restates the claim in 1 of 6, and they asked a question of 7 of 8 sound layouts. Those 34 diagrams are now spent: a change to the cues made in the light of that trial needs a new set, written without sight of the cues, to test it. Still to decide: what to do about the checks that compare terms, and whether to build stage 2.
+Stage 1 was built on 29 November 2026, and `tests/toulmin.test.js` covers it on constructed diagrams. Its cues were then run on 34 diagrams written without sight of them ([trial 11](trials/RESULTS.md)). They found a warrant that is really evidence in 6 of 6, grounds about the wrong thing in 0 of 6 and a rebuttal that restates the claim in 1 of 6, and they asked a question of 7 of 8 sound layouts. Those 34 diagrams are now spent: a change to the cues made in the light of that trial needs a new set, written without sight of the cues, to test it.
+
+The author then asked for the checks that compare terms to be reworked. The joins of the warrant and of the backing became observations that ask for no answer, and the two questions about the wording of a rebuttal became one, asked when the rebuttal has no word of objection, doubt, exception or denial. On a second set of 34 diagrams by another writer ([trial 12](trials/RESULTS.md)) the rework met one mark of four: it asked about 3 of 6 restated rebuttals and about 4 of 28 real ones, and no sound layout of 8 went without a question, mostly because the cue for grounds, which was not changed, asks whenever a grounds sentence names no figure, source or observation. The rework is in the page as it was tested and has not passed its test. It asked 57 questions of that set where the first build asked 101.
+
+Stage 2 was tried and not built ([trial 13](trials/RESULTS.md)). The bridge score for the warrant, the unplaced sentences nearest the grounds, and closeness as a sign of grounds on a neighbouring claim or of a restated rebuttal each missed a mark. The flag for a rebuttal far from the claim has not failed, and what it was seen to find is a rebuttal on another subject altogether.
+
+Still to decide: whether the page keeps the rework, goes back to the first build, or stops asking about the wording of a rebuttal; what the cue for grounds should do when a writer places several grounds sentences; and whether the flag for a far rebuttal is worth a place in the page.

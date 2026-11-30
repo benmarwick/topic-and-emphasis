@@ -1,8 +1,8 @@
 # Trials of the optional models
 
-What was tried, what it showed, and what was decided. The numbers for trials 1 to 3 are in [results.json](results.json) and come from `tools/trials/run_trials.py`, which drives the page itself with the two models it ships: the meaning model (all-MiniLM-L6-v2, 8-bit) and the entailment model (nli-deberta-v3-xsmall, 8-bit). Trials 4 to 10 try models that the page does not ship, and trial 11 tries the cues of the Toulmin layout, which use no model. Each has results files of its own, which its section names. Most of the cases are invented texts in the case files of `tools/trials/` (`cases.json`, `embed_cases.json`, `llm_cases.json`, `scale_cases.json` and `toulmin_stage1_cases.json`). They are small sets, written to answer one question each, and they show what a model can and cannot do here. They are not benchmarks. Trials 3, 7 and 8 also read published corpora, which are kept outside the repository.
+What was tried, what it showed, and what was decided. The numbers for trials 1 to 3 are in [results.json](results.json) and come from `tools/trials/run_trials.py`, which drives the page itself with the two models it ships: the meaning model (all-MiniLM-L6-v2, 8-bit) and the entailment model (nli-deberta-v3-xsmall, 8-bit). Trials 4 to 10 try models that the page does not ship. Trials 11 and 12 try the cues of the Toulmin layout, which use no model, and trial 13 tries the shipped meaning model on that layout. Each has results files of its own, which its section names. Most of the cases are invented texts in the case files of `tools/trials/` (`cases.json`, `embed_cases.json`, `llm_cases.json`, `scale_cases.json`, `toulmin_stage1_cases.json`, `toulmin_stage1_cases_2.json` and `toulmin_stage2_cases.json`). They are small sets, written to answer one question each, and they show what a model can and cannot do here. They are not benchmarks. Trials 3, 7 and 8 also read published corpora, which are kept outside the repository.
 
-Run on 29 November 2026 with version 0.50.0. Trials 4 to 11 were run the same day, on a computer that could download their models.
+Run on 29 November 2026 with version 0.50.0. Trials 4 to 13 were run the same day, on a computer that could download their models.
 
 ## 1. Can the meaning model see a link that arrives after the verb?
 
@@ -446,7 +446,176 @@ Of the 8 sound diagrams, 1 drew no question. The other 7 drew 16 between them: t
 
 **What it does not show.** These are 34 invented diagrams from one writer, and that writer is a language model. They can fail the cues and cannot pass them. Whether each sound diagram is sound, and each fault a real one, is the writer's judgement, checked by one reading after the run and by no second person. The diagrams are now spent: if the cues are changed in the light of this trial, these 34 become cases the cues were tuned on, and a new set written without sight of the cues is needed to test the change. The trial cannot show whether a question asked of a sound layout helps a student or gets in the way. The page lets the writer answer it with a reason or with "I checked this".
 
-**Decision: for the author.** The cues met the mark on one of the three judged faults. Stage 1 is in the page as it was built, and this trial changed nothing in it.
+**Decision: for the author.** The cues met the mark on one of the three judged faults. Stage 1 is in the page as it was built, and this trial changed nothing in it. The author then asked for the checks that compare terms to be reworked, and trial 12 tests that rework.
+
+## 12. Do the reworked cues of the Toulmin layout pass on a second set of diagrams?
+
+**The idea.** Trial 11 found that the checks that compare terms did not separate a planted fault from a sound layout. The author asked for those checks to be reworked. The rework was made in the light of trial 11, so the 34 diagrams of that trial became cases it was tuned on. This trial runs the reworked cues once on a second set, written without sight of any cue.
+
+**What was reworked.**
+
+- **The joins of the warrant and of the backing.** A warrant that shares no content term with the grounds or with the claim, and backing that shares none with the warrant, drew three questions. They now draw an observation. It says what was seen and that it can happen in a sound layout, it keeps the question, and it asks for no answer. It is not counted among the open questions.
+- **The wording of the rebuttal.** Two questions became one. The first build asked whether a rebuttal restates the claim when the two shared half of their terms, and asked a second question of a rebuttal with no word of condition, concession or objection. The rework asks "Does the rebuttal name a condition under which the claim fails, or restate the claim?" of a rebuttal that has no word of objection, doubt, exception or denial. It adds "could", "might", "may" and "would", words of denial such as "not", and verbs of saying to the words it reads, and it no longer takes a bare "if", "when" or "where" for an exception. This goes past the comparing of terms, because the list of words changed too.
+- **Left as it was.** The question about grounds that share no term with the claim. It asked nothing in trial 11 and still catches grounds on another subject. Every other cue was left as well.
+
+On the 34 diagrams of trial 11 the reworked cues ask the rebuttal's question of 6 of 6 restatements and of 0 of 28 real rebuttals, and 7 of the 8 sound layouts draw no question ([results-toulmin-stage1-rework-tuning.json](results-toulmin-stage1-rework-tuning.json)). That is a record of tuning and not a test.
+
+**The cases.** 34 diagrams in `tools/trials/toulmin_stage1_cases_2.json`, on 34 subjects that the first set did not use, in the same six kinds and the same numbers of each. The writer was a language model started for this one job, and a different model from the writer of the first set. It read the brief of the first set, word for word, with one paragraph added that names the 34 subjects already taken (`tools/trials/toulmin_stage1_brief_2.md`). The first writer had its brief as its whole prompt and used no tool. This writer was handed the brief as a file, and the record of its run shows one use of a tool, the read of that file. All 34 diagrams passed the check by rule, so none was sent back and none was left out. Before the run, whoever ran the trial saw the first diagram, at the top of the writer's message, and the list of the 34 subjects. The cue code was already fixed by its sha256, and nothing else of the set was read.
+
+**Fixed before the diagrams were written.** All of it is in the head of the case file, with the sha256 of the cue code. The results file records that the code that ran is the code that was fixed.
+
+- **Judged.** Two faults, six diagrams each, with a mark of 5 of 6: a warrant that is really evidence, whose code the rework did not change, and a rebuttal that restates the claim.
+- **Two marks on staying quiet.** At least 6 of the 8 sound layouts draw no question at all. At most 3 of the 28 diagrams whose rebuttal is a real one are asked the question that belongs to a restatement. Trial 11 had no mark of this kind.
+- **Not expected.** Grounds that bear on a neighbouring claim. The rework does not try to find them, and the case file said so before the run. The count has no mark.
+- **Reported apart.** A warrant that applies to nothing in the grounds, which now draws an observation and no question, and a rebuttal that the draft never answers, whose code was not changed.
+- **Who set the marks.** Whoever ran the trial. The author has not confirmed them.
+
+**The result.** A figure in bold misses its mark. The counts and every question asked are in [results-toulmin-stage1-set2.json](results-toulmin-stage1-set2.json), from `tools/trials/toulmin_stage1_trial.js`.
+
+| What was counted | Mark | Reworked cues |
+|---|---|---|
+| A warrant that is really evidence is asked "Is this warrant a general rule, or a second piece of evidence?" (judged) | at least 5 of 6 | 5 of 6 |
+| A rebuttal that restates the claim is asked "Does the rebuttal name a condition under which the claim fails, or restate the claim?" (judged) | at least 5 of 6 | **3 of 6** |
+| Sound layouts that draw no question | at least 6 of 8 | **0 of 8** |
+| Real rebuttals that are asked the question that belongs to a restatement | at most 3 of 28 | **4 of 28** |
+| Grounds about the wrong thing are asked "Do these grounds bear on this claim, or on a neighbouring one?" | none | 4 of 6 |
+| A warrant that applies to nothing in the grounds draws the observation on its joins | none | 3 of 4 |
+| A rebuttal that the draft never answers is asked "Where do you answer this?" | none | 4 of 4 |
+
+The 8 sound layouts drew 9 questions between them: a grounds sentence names no figure, source or observation (6), the grounds share no term with the claim (1), the claim has no qualifier (1), and the rebuttal has no word of objection or doubt (1).
+
+**Beside the cues of trial 11, on the same diagrams.** This comparison was not planned before the run. It was made after it, from a kept copy of the cue code that trial 11 ran (`tools/trials/toulmin_stage1_cues_trial11.js`). That code had not been run on these diagrams either. Its counts are in [results-toulmin-stage1-set2-cues-of-trial-11.json](results-toulmin-stage1-set2-cues-of-trial-11.json).
+
+| On the 34 diagrams of the second set | Cues of trial 11 | Reworked cues |
+|---|---|---|
+| Questions asked in all | 101 | 57 |
+| Restatements asked the question that belongs to them | 0 of 6 | 3 of 6 |
+| Restatements asked any question about the wording of the rebuttal | 5 of 6 | 3 of 6 |
+| Real rebuttals asked a question about their wording | 19 of 28 | 4 of 28 |
+| Sound warrants asked about their joins | 9 of 24 | 0 of 24 |
+| Diagrams asked about the join of the backing | 9 of 34 | 0 of 34 |
+| Diagrams asked about a figure, source or observation in the grounds | 29 of 34 | 29 of 34 |
+| Sound layouts that draw no question | 0 of 8 | 0 of 8 |
+
+**What it shows.**
+
+- **The reworked cues met one of their four marks.** The mark they met is on code the rework did not change.
+- **A list of words does not find a restated rebuttal.** Three of the six restatements have a word that the cue reads as doubt, exception or denial, among them "not", "would not" and "may". Four real rebuttals were asked the question. Each states its objection flatly, as another cause, an exception or a finding that points the other way, with no such word. `tests/toulmin.test.js` had pinned both limits before the run, on sentences made up for it.
+- **A restated rebuttal has now been missed in three ways.** By shared terms: 1 of 6 in trial 11, and 0 of 6 on this set with the same code. By a list of words: 3 of 6 here. By closeness in meaning: 3 of 6 and then 1 of 6 at the page's line of 0.72 ([trial 13](#13-does-the-meaning-model-see-the-joins-of-a-toulmin-layout)).
+- **Half of the questions on this set come from a cue the rework did not touch.** The cue for grounds asks when a grounds sentence names no figure, source or observation. It asked nothing on the first set, and it asked 29 of the 34 diagrams here, 6 of the 8 sound ones among them. The two sets differ in how their grounds were written. Every diagram of the first set places one grounds sentence, and all 34 cite a source. Every diagram of the second places two, and none of the 68 cites one. The cue sees a figure or an observation in 30 of the 68. With that one question left out, 5 of the 8 sound layouts would draw none. That count was made after the run and is not a mark.
+- **The question about grounds on another subject is no find.** It was asked of 4 of the 6 diagrams whose grounds are about the wrong thing, and of 4 of the 28 others. It asks of each grounds sentence apart, and this set has two in every diagram.
+- **The observation on the warrant is shown on sound warrants too.** It was shown on 3 of the 4 planted rules about something else and on 9 of the 24 sound warrants. Four planted diagrams are too few to say that it tells the two apart.
+- **The rework asks fewer questions than the cues it replaces.** On the same 34 diagrams it asked 57 against 101, and it asked 4 of 28 real rebuttals about their wording against 19 of 28. The cues of trial 11 asked 5 of 6 restatements some question about their wording, while asking 19 of 28 real rebuttals one as well.
+
+**A read after the run.** Whoever ran the trial then read the six restatements, the four real rebuttals that were asked, and the one warrant that is evidence and was missed. In that one reading each is what its label says. The missed warrant is a second finding stated in the present tense with no figure and no source, so the cue saw a general rule. Nothing was reworded and nothing was counted again.
+
+**What it does not show.**
+
+- These are 34 invented diagrams from one writer, and that writer is a language model. They can fail the cues and cannot pass them. Whether each fault is the fault it is meant to be is the writer's judgement, checked for eleven diagrams by one reading and by no second person.
+- The two sets differ in more than their subjects. Another model wrote the second, it was handed its brief as a file and not as its prompt, and it placed two grounds sentences where the first placed one. The fall from the first set to the second cannot be put down to the rework alone. Part of it is that the rework was tuned on the first writer's habits, which is what a second set is for.
+- The mark on sound layouts counted every question, and it was set after a first set on which the cue for grounds never asked. The trial cannot say what the rework alone did to sound layouts beyond the count given above.
+- The second set is now spent as well. A further change to the cues needs a third.
+- The trial cannot show whether an observation that asks for no answer helps a student, or whether a question asked of a sound layout gets in the way.
+
+**Decision: for the author.** The reworked cues met one of their four marks, on code that was not changed, so the rework has not passed its test. It is in the page as it was tested. The cues it replaced missed their marks in trial 11 and ask more questions of the same diagrams. Three things are now known and are the author's to act on: no rule or model tried here finds a restated rebuttal, the checks that compare terms are no sign of a fault, and the cue for grounds asks of nearly every layout once a writer places two grounds sentences without a citation. The choices are to keep the rework, to go back to the first build, or to stop asking about the wording of a rebuttal.
+
+## 13. Does the meaning model see the joins of a Toulmin layout?
+
+**The idea.** Stage 2 of the [Toulmin plan](../toulmin-feedback-plan.md) adds the meaning model's view of a layout, as an optional layer labelled as AI. The plan names three ideas. Trial 11 suggested two more, and both were written down before any model was run on them.
+
+1. A bridge score for the warrant: is it close in meaning to both the grounds and the claim, or to one only?
+2. The sentences a writer did not choose that are nearest the chosen grounds, as sentences that might be grounds too.
+3. A flag when the rebuttal is far from the claim.
+4. From trial 11: are grounds that bear on a neighbouring claim further from the claim than sound grounds are?
+5. From trial 11: is a rebuttal that restates the claim closer to it than a real rebuttal is?
+
+Nothing was built into the page. The model is the one the page ships, `all-MiniLM-L6-v2`, embedded inside the built page in batches of eight, as `meanEmbed` does it.
+
+**Two runs.** The ideas were tried twice, on different cases.
+
+- **An earlier run on constructed cases.** Another worker left `tools/trials/toulmin_stage2_cases.json`, `tools/trials/toulmin_stage2_trial.py` and four results files on 29 November 2026, with no write-up. There are 8 tuning cases and 12 held-out cases. Each has a claim and two grounds. Each has six warrants: a bridge in other words, a bridge in the same words, a rule about the grounds only, a rule about the claim only, an unrelated rule, and the bridge turned round to say the opposite. Each has two planted grounds with no figure and no source among six unchosen sentences. Each has four rebuttals: on the point in other words, on the point in the same words, on a neighbouring matter, and unrelated. The same worker wrote the cases, the formulas and the marks, so the cases were not written blind. The run is reported here as it was made.
+- **A run on diagrams written without sight of any code.** Set 1 is the 34 diagrams of trial 11 (`tools/trials/toulmin_stage1_cases.json`). Set 2 is the second set, written to the same brief on other subjects for trial 12 (`tools/trials/toulmin_stage1_cases_2.json`). Its diagrams did not exist when the marks and the formulas were fixed, and it was read once, after the lines chosen on set 1 had been written into the marks file. The runner is `tools/trials/toulmin_stage2_blind.py`.
+
+**What could be checked of the earlier run.**
+
+- A re-run of its runner gave every closeness score of the four results files again, with a largest difference of 0.0, and the same formulas, lines and verdicts.
+- The marks are in the case file. That file was last changed at 21:57, about three minutes before the first results file was written. The order of events rests on those file times and on nothing else.
+- The tuning results were written by a slightly earlier state of the runner. They lack one comparison block that the runner now writes. Every number is the same.
+- A check by rule (`tools/trials/toulmin_stage2_check_cases.js`) agrees with what the case file says of its cases. In all 20 cases the bridge in other words shares no stem with the grounds or the claim. All 40 planted grounds have no figure and no source. In 2 of the 12 held-out cases the rule about the grounds only shares no stem with the grounds.
+- The held-out set has been read at least twice, once for each of two models. It is spent for any change to a formula.
+
+**Fixed before the run on the blind diagrams.** All of it is in `tools/trials/toulmin_stage2_marks.json`, with the sha256 of the runner. Whoever ran the trial set the marks, and the author has not confirmed them.
+
+- **The formulas and lines.** Taken unchanged from the earlier tuning run, one set for each model file. For the quantised file the warrant is a bridge when its lower closeness is at least 0.23 and its two closenesses differ by at most 0.10, and a rebuttal is far below 0.24. For the half-precision file the bridge test uses partial closeness (a floor of 0.32 and a partial closeness of at least 0.12), and a rebuttal is far below 0.26.
+- **The file that decides.** The quantised file, because the page loads it unless the writer asks for the graphics processor. The half-precision file is reported beside it.
+- **Idea 1.** Sound warrants are those of the sound diagrams and of the diagrams whose only fault is in the rebuttal (18 a set). Marks: at least 14 of 18 accepted as a bridge, at most 1 of the 4 planted rules about something else accepted, and at most 1 of 34 swapped warrants accepted.
+- **Idea 3.** Marks: at most 3 of the 28 real rebuttals flagged as far, and at least 31 of 34 swapped rebuttals flagged.
+- **Swapped pairs.** Each diagram is given the warrant, and the rebuttal, of the diagram 17 places on in the file. Every diagram has a subject of its own, so the swapped sentence is on another subject. Nobody chose a pair by reading it.
+- **Idea 4.** One statistic, the closeness of the grounds to the claim, flagged below a line. The line is chosen on set 1 by a rule and tested on set 2. Marks: at least 5 of 6 grounds about the wrong thing flagged, and at most 3 of 28 sound grounds flagged. If the line misses those marks on set 1, where it was chosen, the idea has failed.
+- **Idea 5.** The closeness of the rebuttal to the claim, flagged at or above a line. Line a is the page's own 0.72 (`MTWICE`), set before either set existed. Line b is chosen on set 1 by the same rule and tested on set 2. Marks: at least 5 of 6 restatements flagged, and at most 3 of 28 real rebuttals flagged.
+- **Idea 2 was not run on the blind sets.** Every diagram of set 1 has one grounds sentence and one sentence left unplaced, so there is nothing to rank, and set 2 was written to the same brief.
+- **A verdict.** An idea fails if it misses a mark in the earlier held-out run, or on either blind set, in the file that decides. Otherwise it has not failed. A blind set cannot lift an idea that the earlier run failed. The blind sets have no warrant about the claim only or the grounds only, and no rebuttal on a neighbouring matter, so they test less than the earlier run did.
+
+**The result of the earlier run, on its 12 held-out cases.** A figure in bold misses its mark. From [results-toulmin-stage2-all-MiniLM-L6-v2.json](results-toulmin-stage2-all-MiniLM-L6-v2.json).
+
+| Idea | What was counted | Mark | Quantised file | Half-precision file |
+|---|---|---|---|---|
+| 1. Bridge | The bridge in other words scores above the three rules that are no bridge | at least 10 of 12 | **5** | **5** |
+| | The bridge in other words is accepted | at least 9 of 12 | **8** | 9 |
+| | The bridge in the same words is accepted | at least 10 of 12 | **5** | 12 |
+| | A rule about the grounds only is accepted | at most 2 of 12 | 1 | 0 |
+| | A rule about the claim only is accepted | at most 2 of 12 | **4** | **10** |
+| | An unrelated rule is accepted | 0 of 12 | 0 | 0 |
+| 2. Unchosen sentences | Cases with a planted ground among the two nearest of six | at least 10 of 12 | **6** | **5** |
+| | Planted grounds among the two nearest | at least 16 of 24 | **6** | **5** |
+| 3. Rebuttal far from the claim | An unrelated rebuttal is flagged | 12 of 12 | 12 | 12 |
+| | A rebuttal on a neighbouring matter is flagged | at least 8 of 12 | 8 | 8 |
+| | A rebuttal on the point, in other words, is flagged | at most 2 of 12 | 0 | 0 |
+| | A rebuttal on the point, in the same words, is flagged | at most 1 of 12 | 0 | 0 |
+
+The bridge turned round to say the opposite was accepted in 6 of 12 by the quantised file and in 9 of 12 by the half-precision file. It had no mark.
+
+**The result on the blind diagrams.** A figure in bold misses its mark. From [results-toulmin-stage2-blind-set1.json](results-toulmin-stage2-blind-set1.json) and [results-toulmin-stage2-blind-set2.json](results-toulmin-stage2-blind-set2.json).
+
+| Idea | What was counted | Mark | Set 1, quantised | Set 1, half precision | Set 2, quantised | Set 2, half precision |
+|---|---|---|---|---|---|---|
+| 1. Bridge | Sound warrants accepted | at least 14 of 18 | **6** | **5** | **9** | **10** |
+| | Planted rules about something else accepted | at most 1 of 4 | **2** | 0 | 0 | 0 |
+| | Swapped warrants accepted | at most 1 of 34 | 1 | 0 | **2** | 1 |
+| 3. Rebuttal far from the claim | Real rebuttals flagged | at most 3 of 28 | 0 | 0 | 3 | **4** |
+| | Swapped rebuttals flagged | at least 31 of 34 | 33 | 33 | 31 | 31 |
+| 4. Grounds on a neighbouring claim | Grounds about the wrong thing flagged, at the line chosen on set 1 (0.49 and 0.51) | at least 5 of 6 | 5 | 5 | **4** | **4** |
+| | Sound grounds flagged | at most 3 of 28 | **5** | **6** | **11** | **11** |
+| 5. Rebuttal that restates the claim | Restatements flagged at the page's line of 0.72 | at least 5 of 6 | **3** | **3** | **1** | **0** |
+| | Real rebuttals flagged at 0.72 | at most 3 of 28 | 3 | 3 | 1 | 1 |
+| | Restatements flagged at the line chosen on set 1 (0.69 and 0.70) | at least 5 of 6 | **4** | **4** | **2** | **2** |
+| | Real rebuttals flagged at that line | at most 3 of 28 | 3 | 3 | 1 | 1 |
+
+Reported apart, with the quantised file. On set 1, 4 of the 6 warrants that are really evidence were accepted as a bridge, and none of the 6 warrants in the diagrams whose grounds are about the wrong thing. On set 2 it was 5 of 6 and none of 6. None of the 6 restatements of either set was flagged as far from the claim.
+
+**What it shows.**
+
+- **The bridge score fails, in both runs.** In the earlier run a rule about the claim only was accepted in 4 of 12 by the quantised file and in 10 of 12 by the half-precision file, and the bridge in other words scored highest in 5 of 12. On set 1 the frozen formula accepted 6 of 18 sound warrants and 2 of the 4 planted rules about something else. On set 2 it accepted 9 of 18 sound warrants and 2 of 34 swapped ones.
+- **A sound warrant is closer to the claim than to the grounds.** In 17 of the 18 sound diagrams of set 1 the warrant is closer to the claim than to the grounds: 0.44 against 0.31 on average. A score that asks for closeness to both, in balance, turns most sound warrants away: 11 of the 18 fail the balance test. One reading, not tested here, is that a general rule is worded like the claim it licenses and unlike the particular finding it applies to.
+- **The nearest unchosen sentences are mostly not the planted grounds.** In the earlier run a planted ground was among the two nearest of six in 6 of 12 cases, against a mark of 10. In the other 6 both places went to a rebuttal, a sentence of background, an implication or a note on method. The rebuttal on the point was the nearest sentence of all in 6 of the 12.
+- **The flag for a far rebuttal has not failed, and it met three marks with nothing to spare.** In the earlier run it met its four marks, one of them exactly: 8 of 12 rebuttals on a neighbouring matter, against a mark of 8. Four of those 8 scored within 0.04 below the line of 0.24, and the quantised file moved a score by up to 0.038 with its batch (see below). In another order of sentences the count could fall under the mark. On set 1 no real rebuttal was flagged (0 of 28) and 33 of 34 swapped rebuttals were. The lowest real rebuttal scored 0.29, which is 0.05 above the line. The swapped rebuttal that was not flagged came from a diagram on a subject close to its claim's (community gardens and neighbourhood ties). On set 2 the quantised file met both marks exactly: it flagged 3 of 28 real rebuttals, against a mark of at most 3, and 31 of 34 swapped ones, against a mark of at least 31. The lowest real rebuttal of set 2 scored 0.15. The half-precision file flagged 4 of the 28 real rebuttals there and missed that mark. It is not the file that decides.
+- **Closeness does not find grounds that bear on a neighbouring claim.** Such grounds are a little further from the claim on average (0.45 against 0.58 for sound grounds). Of the 168 pairs of one ground about the wrong thing and one sound ground, the wrong one is the further in 139. The ranges overlap from 0.34 to 0.58. No line meets both marks on set 1: any line that flags 5 of the 6 also flags at least 5 of the 28 sound grounds (6 with the half-precision file), from the rows of the results file. On set 2 the line chosen on set 1 flagged 4 of the 6, and 11 of the 28 sound grounds.
+- **Closeness does not find a rebuttal that restates the claim.** The six restatements score from 0.45 to 0.86, and three real rebuttals score 0.79 or more. One reading, not tested here, is that a real objection to a claim uses the claim's words. The page's line of 0.72 flags 3 of 6 restatements. No line meets both marks on set 1: a line that flags at most 3 real rebuttals flags at most 4 of the 6 restatements, and a line that flags 5 of the 6 flags 10 of the 28 real rebuttals (8 with the half-precision file). On set 2 the page's line flagged 1 of the 6 restatements and the line chosen on set 1 flagged 2.
+- **A score from the quantised file moves with the batch a sentence is in.** On the 8 tuning cases, embedding one sentence at a time and not in eights moved 24 of 136 closeness scores by more than 0.02, and the largest move was 0.038 ([results-toulmin-stage2-all-MiniLM-L6-v2-batching.json](results-toulmin-stage2-all-MiniLM-L6-v2-batching.json)). The tuning rule then picked another bridge formula. The half-precision file moved by 0.0001 at most. A line set to two decimal places on the quantised file is finer than the file can give.
+
+**What it does not show.**
+
+- These are invented cases. They can fail an idea and cannot pass it. "Has not failed" for the far rebuttal is not a pass.
+- What the far-rebuttal flag was seen to find on the blind diagrams is a rebuttal on another subject altogether, made by swapping. That is the easy case. The blind sets have no rebuttal on a neighbouring matter, and the only test of that is the earlier run, at exactly its mark. The trial cannot show whether a student ever places such a rebuttal, or whether the flag would help.
+- The words of set 1 had been read, for trial 11, before the marks for this run were set. No model had been run on them.
+- Four planted rules about something else are a weak count. The mark of 14 of 18 lets nearly one sound warrant in four be turned away.
+- The unchosen-sentences idea had no blind test. The earlier run planted grounds with no figure and no source, which is the hard case and the one where the meaning model would add to the cues of stage 1.
+- The half-precision file was run on WebAssembly. The page runs it on the graphics processor, where a score can differ in the second decimal place.
+- Both blind runs embedded their sentences in the page as it was built with the reworked cues of trial 12 in it. The rework changed the cue code of the Toulmin layout and nothing of the meaning model. Each results file records the sha256 of the built page.
+- The two blind sets were written by different models, and set 2 places two grounds sentences in every diagram where set 1 places one. A difference between the sets cannot be put down to the subjects alone.
+- One model. The earlier worker also ran `bge-small-en-v1.5` (results-toulmin-stage2-bge-small-en-v1.5.json), and a re-run gave the same numbers. In its held-out run all three ideas missed a mark, the far rebuttal among them (10 of 12 unrelated and 3 of 12 on a neighbouring matter flagged). The choice of model is paused, and nothing here bears on it.
+
+**Decision: for the author.** The bridge score, the nearest unchosen sentences, closeness as a sign of grounds about the wrong thing, and closeness as a sign of a restated rebuttal each missed a mark, and are not to be built as they are. The flag for a rebuttal far from the claim has not failed. It met its marks in the earlier run and on both blind sets with the file that decides. Three were met with nothing to spare: the mark on a rebuttal about a neighbouring matter in the earlier run (8 of 12 against a mark of 8), with half of the flagged cases inside the noise of the quantised file, and both marks on set 2 (3 of 28 against at most 3, and 31 of 34 against at least 31). The half-precision file missed one mark on set 2. Whether a flag that has only been seen to find a rebuttal on another subject is worth a place in the page is for the author to decide. This trial changed nothing in the page.
 
 ## Not run when the marks were set
 
@@ -490,3 +659,5 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 10. A strong language model, asked only to pick, placed late links and found the point of a paragraph on constructed cases (trial 9). For the news of a sentence it missed a mark on a first set whose cases were at fault, and met both on a second. Cases written by a language model cannot settle any of this, so the natural sets decide.
 11. Resetting the page's fixed cosine lines for `bge-small-en-v1.5` on tuning cases failed Gate 4 on held-out cases, and its half-precision WebGPU file drifted by up to 0.388 under native 16-bit shader execution (trial 10). Ranking slightly better on average does not help when a compressed cosine scale removes the gap around a cutoff, so `all-MiniLM-L6-v2` stays in place.
 12. Cues that compare terms did not separate a planted fault from a sound layout (trial 11). On diagrams written without sight of them, the Claim tracer's cues found a warrant that is really evidence in 6 of 6 and grounds about the wrong thing in 0 of 6, and they asked a question of 7 of 8 sound layouts.
+13. A rule tuned on one writer's diagrams did not pass on another's (trial 12). The cues of the Claim tracer, reworked after trial 11, met every mark on the 34 diagrams they were reworked on and one mark of four on a second set from another model: a restated rebuttal was asked about in 3 of 6, and no sound layout of 8 went without a question. They asked 57 questions of that set where the cues they replaced asked 101.
+14. The meaning model does not see the joins of a Toulmin layout (trial 13). A bridge score for the warrant accepted 6 and then 9 of 18 sound warrants. Closeness did not find grounds on a neighbouring claim or a rebuttal that restates the claim. Only the flag for a rebuttal far from the claim has not failed, and what it was seen to find is a rebuttal on another subject. With trials 11 and 12, a restated rebuttal has been missed by shared terms, by a list of words and by closeness.

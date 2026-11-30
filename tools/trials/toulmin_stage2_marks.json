@@ -1,0 +1,147 @@
+{
+ "note": "The marks, the scoring and the frozen formulas for the run of stage 2 of docs/toulmin-feedback-plan.md on diagrams written without sight of any code (tools/trials/toulmin_stage2_blind.py). Written before any model was run on those diagrams.",
+ "set_by": "whoever ran the trial, for the author to confirm",
+ "fixed_on": "2026-11-29",
+ "what_had_been_seen_when_this_was_fixed": "The earlier run on constructed cases (tools/trials/toulmin_stage2_cases.json) and its results. The words of the 34 diagrams of set 1, which trial 11 had already read for the rule-based cues. No closeness score of any sentence of set 1 or set 2. Nothing of set 2.",
+ "the_sets": {
+  "set_1": "tools/trials/toulmin_stage1_cases.json, the 34 diagrams of trial 11.",
+  "set_2": "tools/trials/toulmin_stage1_cases_2.json, a second set to the same brief on other subjects. It did not exist when this was fixed. It is read once, after the lines chosen on set 1 are written into this file."
+ },
+ "the_file_that_decides": "q8",
+ "why": "The page loads the quantised file on the processor unless the writer asks for the graphics processor. The half-precision file is reported beside it. It is run here on WebAssembly, and the page runs it on WebGPU, where a score can differ in the second decimal place.",
+ "how_a_verdict_is_made": "An idea fails if it misses a mark in the earlier held-out run on constructed cases, or on either blind set, in the file that decides. Otherwise it has not failed. A blind set cannot lift an idea that the earlier run failed. The blind sets hold no warrant that is about the claim only or the grounds only, and no rebuttal on a neighbouring matter, so they test less than the earlier run did. Constructed cases can fail an idea and cannot pass it.",
+ "frozen_from_the_earlier_tuning_set": {
+  "from": "docs/trials/results-toulmin-stage2-all-MiniLM-L6-v2-tuning.json, chosen there on 8 constructed cases",
+  "q8": {
+   "warrant_bridge": {
+    "formula": "balanced_min",
+    "tau": 0.23,
+    "max_gap": 0.1
+   },
+   "rebuttal_far_below": 0.24
+  },
+  "fp16": {
+   "warrant_bridge": {
+    "formula": "partial_cos",
+    "tau_floor": 0.32,
+    "gamma": 0.12
+   },
+   "rebuttal_far_below": 0.26
+  }
+ },
+ "the_page_line_for_saying_the_same_thing": 0.72,
+ "kinds": [
+  "clean",
+  "warrant_is_evidence",
+  "grounds_off_topic",
+  "rebuttal_restates",
+  "warrant_not_about_grounds",
+  "rebuttal_unanswered"
+ ],
+ "a_kind_not_named_here": "is left out of every marked count and listed apart. Swapped pairs use every diagram.",
+ "swapped_pairs": "Diagram i, in the order of the file, is given the warrant, and the rebuttal, of diagram (i + n // 2) mod n. Every diagram has a subject of its own, so the swapped sentence is on another subject. Nobody chose a pair by reading it.",
+ "a_part_with_more_than_one_sentence": "is scored by the mean of its sentence vectors, made unit length, as the earlier runner scores grounds.",
+ "ideas": {
+  "1_bridge": {
+   "what": "The frozen formula says whether the warrant is close in meaning to both the grounds and the claim.",
+   "sound": [
+    "clean",
+    "rebuttal_restates",
+    "rebuttal_unanswered"
+   ],
+   "planted": [
+    "warrant_not_about_grounds"
+   ],
+   "reported_apart": [
+    "warrant_is_evidence",
+    "grounds_off_topic"
+   ],
+   "marks": {
+    "sound_warrants_accepted_at_least": 0.75,
+    "planted_rules_about_something_else_accepted_at_most": 0.25,
+    "swapped_warrants_accepted_at_most": 0.03
+   },
+   "for_a_set_of_34": "at least 14 of 18 sound, at most 1 of 4 planted, at most 1 of 34 swapped"
+  },
+  "2_unchosen_sentences": {
+   "what": "Not run on the blind sets. Every diagram of set 1 has one grounds sentence and one sentence left unplaced, so there is nothing to rank. The earlier run on constructed cases is the only test."
+  },
+  "3_rebuttal_far": {
+   "what": "A rebuttal whose closeness to the claim is below the frozen line is flagged as far from the claim.",
+   "real": [
+    "clean",
+    "warrant_is_evidence",
+    "grounds_off_topic",
+    "warrant_not_about_grounds",
+    "rebuttal_unanswered"
+   ],
+   "reported_apart": [
+    "rebuttal_restates"
+   ],
+   "marks": {
+    "real_rebuttals_flagged_at_most": 0.11,
+    "swapped_rebuttals_flagged_at_least": 0.91
+   },
+   "for_a_set_of_34": "at most 3 of 28 real, at least 31 of 34 swapped"
+  },
+  "4_neighbouring_grounds": {
+   "what": "New, from trial 11. Grounds whose closeness to the claim is below a line are flagged as bearing on a neighbouring claim. One statistic, and no second one if it fails.",
+   "planted": [
+    "grounds_off_topic"
+   ],
+   "sound": [
+    "clean",
+    "warrant_is_evidence",
+    "rebuttal_restates",
+    "warrant_not_about_grounds",
+    "rebuttal_unanswered"
+   ],
+   "line": "chosen on set 1 by the rule below, then tested on set 2. If the line cannot meet the marks on set 1, where it was chosen, the idea has failed. Set 2 is still run for the record.",
+   "marks": {
+    "off_topic_grounds_flagged_at_least": 0.83,
+    "sound_grounds_flagged_at_most": 0.11
+   },
+   "for_a_set_of_34": "at least 5 of 6 off topic, at most 3 of 28 sound"
+  },
+  "5_restated_rebuttal": {
+   "what": "New, from trial 11. A rebuttal whose closeness to the claim is at or above a line is flagged as a restatement of the claim.",
+   "planted": [
+    "rebuttal_restates"
+   ],
+   "real": [
+    "clean",
+    "warrant_is_evidence",
+    "grounds_off_topic",
+    "warrant_not_about_grounds",
+    "rebuttal_unanswered"
+   ],
+   "lines": {
+    "a": "the page's own line of 0.72, set in the page before either set existed, so both sets are unseen for it",
+    "b": "chosen on set 1 by the rule below, then tested on set 2"
+   },
+   "marks": {
+    "restatements_flagged_at_least": 0.83,
+    "real_rebuttals_flagged_at_most": 0.11
+   },
+   "for_a_set_of_34": "at least 5 of 6 restatements, at most 3 of 28 real"
+  }
+ },
+ "how_a_share_becomes_a_count": "at least: the share times the number in the group, rounded up. at most: rounded down.",
+ "how_a_line_is_chosen_on_set_1": "Lines from 0.05 to 0.95 in steps of 0.01. For each, the share of planted cases flagged less the share of the others flagged. The line with the highest figure is taken. Where several tie, the middle of the longest unbroken run of them.",
+ "runner_sha256": "230c2afaa08f2c958c07592164cff337f38204d42b2ca1385fa54c0e900793c8",
+ "lines_chosen_on_set_1": {
+  "from": "docs/trials/results-toulmin-stage2-blind-set1.json",
+  "results_sha256": "442eb36291ee96548e86235adcb712b60b80c02150ab894e22199789ab613ece",
+  "written": "2026-11-29 23:25",
+  "by_file": {
+   "q8": {
+    "4_neighbouring_grounds_below": 0.49,
+    "5_restated_rebuttal_at_or_above": 0.69
+   },
+   "fp16": {
+    "4_neighbouring_grounds_below": 0.51,
+    "5_restated_rebuttal_at_or_above": 0.7
+   }
+  }
+ }
+}

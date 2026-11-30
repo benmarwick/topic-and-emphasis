@@ -1,0 +1,3911 @@
+{
+ "note": "Stage 2 Toulmin trial on bge-small-en-v1.5 (pooling=cls, modes=q8,q8_single), run in index.html on WebAssembly.",
+ "model": "trial/bge-small-en-v1.5",
+ "pooling": "cls",
+ "set": "heldout",
+ "unique_sentences_embedded": 216,
+ "pass_marks": {
+  "set": "heldout",
+  "n": 12,
+  "warrant_bridge": {
+   "bridge_paraphrase_ranks_first_of_4_honest_of_12_at_least": 10,
+   "bridge_paraphrase_accepted_of_12_at_least": 9,
+   "bridge_lexical_accepted_of_12_at_least": 10,
+   "grounds_only_false_accepted_of_12_at_most": 2,
+   "claim_only_false_accepted_of_12_at_most": 2,
+   "unrelated_false_accepted_of_12_at_most": 0
+  },
+  "unchosen_grounds": {
+   "at_least_one_planted_in_top_2_of_12_at_least": 10,
+   "planted_in_top_2_total_of_24_at_least": 16
+  },
+  "rebuttal_far": {
+   "unrelated_flagged_of_12_at_least": 12,
+   "adjacent_drift_flagged_of_12_at_least": 8,
+   "on_topic_paraphrase_false_flagged_of_12_at_most": 2,
+   "on_topic_lexical_false_flagged_of_12_at_most": 1
+  }
+ },
+ "by_dtype": {
+  "q8": {
+   "model": {
+    "name": "bge-small-en-v1.5",
+    "dtype": "q8",
+    "pooling": "cls",
+    "batching": "batches_of_8",
+    "file": "model_quantized.onnx",
+    "bytes": 34014426,
+    "mb": 34.01,
+    "sha256": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"
+   },
+   "seconds_for_216_sentences": 4.82,
+   "tuned": {
+    "chosen_warrant_formula": {
+     "formula": "partial_cos",
+     "tau_floor": 0.64,
+     "gamma": 0.3,
+     "tying_pairs_count": 3,
+     "tuning_net": 15,
+     "tuning_rank_hits_of_8": 7
+    },
+    "all_warrant_candidates": {
+     "min_cos": {
+      "formula": "min_cos",
+      "tau": 0.7,
+      "tie_range": [
+       0.69,
+       0.71
+      ],
+      "tuning_net": 10,
+      "tuning_rank_hits_of_8": 3
+     },
+     "balanced_min": {
+      "formula": "balanced_min",
+      "tau": 0.61,
+      "max_gap": 0.1,
+      "tying_pairs_count": 28,
+      "tuning_net": 14,
+      "tuning_rank_hits_of_8": 7
+     },
+     "partial_cos": {
+      "formula": "partial_cos",
+      "tau_floor": 0.64,
+      "gamma": 0.3,
+      "tying_pairs_count": 3,
+      "tuning_net": 15,
+      "tuning_rank_hits_of_8": 7
+     }
+    },
+    "chosen_rebuttal_threshold": {
+     "tau_rebut": 0.53,
+     "tie_range": [
+      0.53,
+      0.53
+     ],
+     "tuning_net": 18
+    }
+   },
+   "summary": {
+    "n_cases": 12,
+    "warrant_bridge": {
+     "formula_used": {
+      "formula": "partial_cos",
+      "tau_floor": 0.64,
+      "gamma": 0.3,
+      "tying_pairs_count": 3,
+      "tuning_net": 15,
+      "tuning_rank_hits_of_8": 7
+     },
+     "bridge_paraphrase_ranks_first_of_4_honest": 6,
+     "rank_first_by_raw_min_cos": 5,
+     "rank_first_by_partial_cos": 6,
+     "accepted_of_12": {
+      "bridge_paraphrase": 3,
+      "bridge_lexical": 8,
+      "grounds_only": 1,
+      "claim_only": 4,
+      "unrelated": 0,
+      "inverted_bridge": 6
+     },
+     "mean_min_cos": {
+      "bridge_paraphrase": 0.663,
+      "bridge_lexical": 0.743,
+      "grounds_only": 0.591,
+      "claim_only": 0.689,
+      "unrelated": 0.435,
+      "inverted_bridge": 0.671
+     },
+     "mean_min_partial": {
+      "bridge_paraphrase": 0.293,
+      "bridge_lexical": 0.349,
+      "grounds_only": 0.203,
+      "claim_only": 0.253,
+      "unrelated": 0.134,
+      "inverted_bridge": 0.312
+     },
+     "all_three_tuned_formulas_for_comparison": {
+      "min_cos": {
+       "spec_from_tuning": {
+        "formula": "min_cos",
+        "tau": 0.7,
+        "tie_range": [
+         0.69,
+         0.71
+        ],
+        "tuning_net": 10,
+        "tuning_rank_hits_of_8": 3
+       },
+       "accepted_of_12": {
+        "bridge_paraphrase": 5,
+        "bridge_lexical": 9,
+        "grounds_only": 0,
+        "claim_only": 4,
+        "unrelated": 0,
+        "inverted_bridge": 6
+       }
+      },
+      "balanced_min": {
+       "spec_from_tuning": {
+        "formula": "balanced_min",
+        "tau": 0.61,
+        "max_gap": 0.1,
+        "tying_pairs_count": 28,
+        "tuning_net": 14,
+        "tuning_rank_hits_of_8": 7
+       },
+       "accepted_of_12": {
+        "bridge_paraphrase": 9,
+        "bridge_lexical": 7,
+        "grounds_only": 5,
+        "claim_only": 6,
+        "unrelated": 0,
+        "inverted_bridge": 10
+       }
+      },
+      "partial_cos": {
+       "spec_from_tuning": {
+        "formula": "partial_cos",
+        "tau_floor": 0.64,
+        "gamma": 0.3,
+        "tying_pairs_count": 3,
+        "tuning_net": 15,
+        "tuning_rank_hits_of_8": 7
+       },
+       "accepted_of_12": {
+        "bridge_paraphrase": 3,
+        "bridge_lexical": 8,
+        "grounds_only": 1,
+        "claim_only": 4,
+        "unrelated": 0,
+        "inverted_bridge": 6
+       }
+      }
+     }
+    },
+    "unchosen_grounds": {
+     "candidates_per_case": 6,
+     "planted_per_case": 2,
+     "by_closeness_to_chosen_grounds": {
+      "cases_with_at_least_1_in_top_2": 7,
+      "cases_with_both_2_in_top_2": 0,
+      "planted_in_top_2_of_24": 7
+     },
+     "by_closeness_to_claim": {
+      "cases_with_at_least_1_in_top_2": 6,
+      "cases_with_both_2_in_top_2": 0,
+      "planted_in_top_2_of_24": 6
+     },
+     "by_mean_of_grounds_and_claim": {
+      "planted_in_top_2_of_24": 7
+     }
+    },
+    "rebuttal_far": {
+     "tau_rebut": 0.53,
+     "flagged_far_of_12": {
+      "on_topic_paraphrase": 1,
+      "on_topic_lexical": 0,
+      "adjacent_drift": 3,
+      "unrelated": 10
+     },
+     "mean_cos_to_claim": {
+      "on_topic_paraphrase": 0.619,
+      "on_topic_lexical": 0.706,
+      "adjacent_drift": 0.58,
+      "unrelated": 0.434
+     },
+     "cases_where_both_on_topic_beat_both_off_topic": 9
+    },
+    "verdict": {
+     "checks": {
+      "warrant_rank_first": false,
+      "warrant_paraphrase_recall": false,
+      "warrant_lexical_recall": false,
+      "warrant_grounds_only_fp": true,
+      "warrant_claim_only_fp": false,
+      "warrant_unrelated_fp": true,
+      "unchosen_grounds_at_least_1": false,
+      "unchosen_grounds_total": false,
+      "rebuttal_unrelated_recall": false,
+      "rebuttal_adjacent_drift_recall": false,
+      "rebuttal_paraphrase_fp": true,
+      "rebuttal_lexical_fp": true
+     },
+     "warrant_bridge_passes": false,
+     "unchosen_grounds_passes": false,
+     "rebuttal_far_passes": false,
+     "all_three_pass": false
+    }
+   },
+   "cases": [
+    {
+     "id": "ho_01_marine",
+     "field": "marine biology",
+     "cos_grounds_claim": 0.7163,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7082,
+       "sc": 0.711,
+       "sgc": 0.7163,
+       "min_cos": 0.7082,
+       "gap": 0.0029,
+       "balanced_min_05": 0.7067,
+       "partial_wg_given_c": 0.4053,
+       "partial_wc_given_g": 0.4136,
+       "min_partial": 0.4053,
+       "sg_max_single": 0.6465
+      },
+      "bridge_lexical": {
+       "sg": 0.7698,
+       "sc": 0.8289,
+       "sgc": 0.7163,
+       "min_cos": 0.7698,
+       "gap": 0.0592,
+       "balanced_min_05": 0.7402,
+       "partial_wg_given_c": 0.4509,
+       "partial_wc_given_g": 0.6231,
+       "min_partial": 0.4509,
+       "sg_max_single": 0.7302
+      },
+      "grounds_only": {
+       "sg": 0.6423,
+       "sc": 0.5107,
+       "sgc": 0.7163,
+       "min_cos": 0.5107,
+       "gap": 0.1316,
+       "balanced_min_05": 0.4449,
+       "partial_wg_given_c": 0.4608,
+       "partial_wc_given_g": 0.0947,
+       "min_partial": 0.0947,
+       "sg_max_single": 0.6103
+      },
+      "claim_only": {
+       "sg": 0.6822,
+       "sc": 0.8201,
+       "sgc": 0.7163,
+       "min_cos": 0.6822,
+       "gap": 0.1379,
+       "balanced_min_05": 0.6132,
+       "partial_wg_given_c": 0.2373,
+       "partial_wc_given_g": 0.6496,
+       "min_partial": 0.2373,
+       "sg_max_single": 0.6148
+      },
+      "unrelated": {
+       "sg": 0.4487,
+       "sc": 0.4088,
+       "sgc": 0.7163,
+       "min_cos": 0.4088,
+       "gap": 0.0399,
+       "balanced_min_05": 0.3888,
+       "partial_wg_given_c": 0.2447,
+       "partial_wc_given_g": 0.1401,
+       "min_partial": 0.1401,
+       "sg_max_single": 0.4125
+      },
+      "inverted_bridge": {
+       "sg": 0.7209,
+       "sc": 0.716,
+       "sgc": 0.7163,
+       "min_cos": 0.716,
+       "gap": 0.0049,
+       "balanced_min_05": 0.7136,
+       "partial_wg_given_c": 0.427,
+       "partial_wc_given_g": 0.4128,
+       "min_partial": 0.4128,
+       "sg_max_single": 0.6544
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "planted_2",
+        "implication"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.6055,
+        "implication": 0.5852,
+        "background": 0.5376,
+        "planted_1": 0.4891,
+        "rebuttal": 0.4653,
+        "method_admin": 0.4586
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7485,
+        "background": 0.6249,
+        "planted_2": 0.5949,
+        "planted_1": 0.5733,
+        "implication": 0.5693,
+        "method_admin": 0.446
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.6655,
+        "planted_2": 0.6581,
+        "background": 0.6374,
+        "implication": 0.6329,
+        "planted_1": 0.5825,
+        "method_admin": 0.4959
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6671,
+       "cos_grounds": 0.6697
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7485,
+       "cos_grounds": 0.5415
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.595,
+       "cos_grounds": 0.5995
+      },
+      "unrelated": {
+       "cos_claim": 0.4432,
+       "cos_grounds": 0.4474
+      }
+     }
+    },
+    {
+     "id": "ho_02_archaeology",
+     "field": "archaeology",
+     "cos_grounds_claim": 0.674,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6513,
+       "sc": 0.5614,
+       "sgc": 0.674,
+       "min_cos": 0.5614,
+       "gap": 0.09,
+       "balanced_min_05": 0.5164,
+       "partial_wg_given_c": 0.4465,
+       "partial_wc_given_g": 0.2183,
+       "min_partial": 0.2183,
+       "sg_max_single": 0.5886
+      },
+      "bridge_lexical": {
+       "sg": 0.792,
+       "sc": 0.7121,
+       "sgc": 0.674,
+       "min_cos": 0.7121,
+       "gap": 0.0798,
+       "balanced_min_05": 0.6722,
+       "partial_wg_given_c": 0.6016,
+       "partial_wc_given_g": 0.3954,
+       "min_partial": 0.3954,
+       "sg_max_single": 0.7104
+      },
+      "grounds_only": {
+       "sg": 0.7348,
+       "sc": 0.5368,
+       "sgc": 0.674,
+       "min_cos": 0.5368,
+       "gap": 0.198,
+       "balanced_min_05": 0.4378,
+       "partial_wg_given_c": 0.5984,
+       "partial_wc_given_g": 0.083,
+       "min_partial": 0.083,
+       "sg_max_single": 0.7969
+      },
+      "claim_only": {
+       "sg": 0.691,
+       "sc": 0.7505,
+       "sgc": 0.674,
+       "min_cos": 0.691,
+       "gap": 0.0595,
+       "balanced_min_05": 0.6613,
+       "partial_wg_given_c": 0.3793,
+       "partial_wc_given_g": 0.5333,
+       "min_partial": 0.3793,
+       "sg_max_single": 0.6564
+      },
+      "unrelated": {
+       "sg": 0.4459,
+       "sc": 0.3667,
+       "sgc": 0.674,
+       "min_cos": 0.3667,
+       "gap": 0.0792,
+       "balanced_min_05": 0.3272,
+       "partial_wg_given_c": 0.2891,
+       "partial_wc_given_g": 0.1001,
+       "min_partial": 0.1001,
+       "sg_max_single": 0.4567
+      },
+      "inverted_bridge": {
+       "sg": 0.6699,
+       "sc": 0.6183,
+       "sgc": 0.674,
+       "min_cos": 0.6183,
+       "gap": 0.0516,
+       "balanced_min_05": 0.5924,
+       "partial_wg_given_c": 0.436,
+       "partial_wc_given_g": 0.304,
+       "min_partial": 0.304,
+       "sg_max_single": 0.6111
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6182,
+        "implication": 0.5799,
+        "method_admin": 0.5629,
+        "background": 0.5178,
+        "planted_2": 0.5071,
+        "planted_1": 0.486
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "background",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.7252,
+        "implication": 0.6428,
+        "planted_2": 0.5939,
+        "rebuttal": 0.558,
+        "planted_1": 0.5176,
+        "method_admin": 0.4806
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "background",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.6963,
+        "implication": 0.685,
+        "rebuttal": 0.6589,
+        "planted_2": 0.6168,
+        "method_admin": 0.5846,
+        "planted_1": 0.5622
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5971,
+       "cos_grounds": 0.622
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.558,
+       "cos_grounds": 0.6535
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5053,
+       "cos_grounds": 0.5021
+      },
+      "unrelated": {
+       "cos_claim": 0.2907,
+       "cos_grounds": 0.3755
+      }
+     }
+    },
+    {
+     "id": "ho_03_epidemiology",
+     "field": "epidemiology",
+     "cos_grounds_claim": 0.7206,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6095,
+       "sc": 0.6707,
+       "sgc": 0.7206,
+       "min_cos": 0.6095,
+       "gap": 0.0611,
+       "balanced_min_05": 0.579,
+       "partial_wg_given_c": 0.2455,
+       "partial_wc_given_g": 0.421,
+       "min_partial": 0.2455,
+       "sg_max_single": 0.5641
+      },
+      "bridge_lexical": {
+       "sg": 0.7354,
+       "sc": 0.8597,
+       "sgc": 0.7206,
+       "min_cos": 0.7354,
+       "gap": 0.1243,
+       "balanced_min_05": 0.6733,
+       "partial_wg_given_c": 0.3272,
+       "partial_wc_given_g": 0.7019,
+       "min_partial": 0.3272,
+       "sg_max_single": 0.7535
+      },
+      "grounds_only": {
+       "sg": 0.6821,
+       "sc": 0.5622,
+       "sgc": 0.7206,
+       "min_cos": 0.5622,
+       "gap": 0.1199,
+       "balanced_min_05": 0.5023,
+       "partial_wg_given_c": 0.483,
+       "partial_wc_given_g": 0.1394,
+       "min_partial": 0.1394,
+       "sg_max_single": 0.6603
+      },
+      "claim_only": {
+       "sg": 0.7173,
+       "sc": 0.762,
+       "sgc": 0.7206,
+       "min_cos": 0.7173,
+       "gap": 0.0447,
+       "balanced_min_05": 0.695,
+       "partial_wg_given_c": 0.3746,
+       "partial_wc_given_g": 0.5074,
+       "min_partial": 0.3746,
+       "sg_max_single": 0.6884
+      },
+      "unrelated": {
+       "sg": 0.5498,
+       "sc": 0.4643,
+       "sgc": 0.7206,
+       "min_cos": 0.4643,
+       "gap": 0.0855,
+       "balanced_min_05": 0.4216,
+       "partial_wg_given_c": 0.3504,
+       "partial_wc_given_g": 0.1176,
+       "min_partial": 0.1176,
+       "sg_max_single": 0.4892
+      },
+      "inverted_bridge": {
+       "sg": 0.645,
+       "sc": 0.6775,
+       "sgc": 0.7206,
+       "min_cos": 0.645,
+       "gap": 0.0325,
+       "balanced_min_05": 0.6288,
+       "partial_wg_given_c": 0.3075,
+       "partial_wc_given_g": 0.4014,
+       "min_partial": 0.3075,
+       "sg_max_single": 0.5761
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "background",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.6192,
+        "implication": 0.602,
+        "rebuttal": 0.6002,
+        "planted_2": 0.5707,
+        "planted_1": 0.5589,
+        "method_admin": 0.5503
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7638,
+        "implication": 0.7295,
+        "planted_1": 0.6918,
+        "background": 0.6188,
+        "planted_2": 0.6014,
+        "method_admin": 0.5856
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7403,
+        "implication": 0.7226,
+        "planted_1": 0.6788,
+        "background": 0.6719,
+        "planted_2": 0.6361,
+        "method_admin": 0.6164
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6058,
+       "cos_grounds": 0.5585
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7638,
+       "cos_grounds": 0.6306
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5338,
+       "cos_grounds": 0.5634
+      },
+      "unrelated": {
+       "cos_claim": 0.4815,
+       "cos_grounds": 0.4955
+      }
+     }
+    },
+    {
+     "id": "ho_04_education",
+     "field": "educational psychology",
+     "cos_grounds_claim": 0.7222,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7315,
+       "sc": 0.7479,
+       "sgc": 0.7222,
+       "min_cos": 0.7315,
+       "gap": 0.0164,
+       "balanced_min_05": 0.7233,
+       "partial_wg_given_c": 0.4167,
+       "partial_wc_given_g": 0.4656,
+       "min_partial": 0.4167,
+       "sg_max_single": 0.6687
+      },
+      "bridge_lexical": {
+       "sg": 0.816,
+       "sc": 0.684,
+       "sgc": 0.7222,
+       "min_cos": 0.684,
+       "gap": 0.132,
+       "balanced_min_05": 0.618,
+       "partial_wg_given_c": 0.6382,
+       "partial_wc_given_g": 0.2368,
+       "min_partial": 0.2368,
+       "sg_max_single": 0.7376
+      },
+      "grounds_only": {
+       "sg": 0.6907,
+       "sc": 0.6256,
+       "sgc": 0.7222,
+       "min_cos": 0.6256,
+       "gap": 0.065,
+       "balanced_min_05": 0.5931,
+       "partial_wg_given_c": 0.4426,
+       "partial_wc_given_g": 0.2536,
+       "min_partial": 0.2536,
+       "sg_max_single": 0.7023
+      },
+      "claim_only": {
+       "sg": 0.7241,
+       "sc": 0.7922,
+       "sgc": 0.7222,
+       "min_cos": 0.7241,
+       "gap": 0.0682,
+       "balanced_min_05": 0.69,
+       "partial_wg_given_c": 0.3599,
+       "partial_wc_given_g": 0.5645,
+       "min_partial": 0.3599,
+       "sg_max_single": 0.6931
+      },
+      "unrelated": {
+       "sg": 0.4512,
+       "sc": 0.4569,
+       "sgc": 0.7222,
+       "min_cos": 0.4512,
+       "gap": 0.0057,
+       "balanced_min_05": 0.4483,
+       "partial_wg_given_c": 0.197,
+       "partial_wc_given_g": 0.2123,
+       "min_partial": 0.197,
+       "sg_max_single": 0.4594
+      },
+      "inverted_bridge": {
+       "sg": 0.7503,
+       "sc": 0.712,
+       "sgc": 0.7222,
+       "min_cos": 0.712,
+       "gap": 0.0384,
+       "balanced_min_05": 0.6928,
+       "partial_wg_given_c": 0.4862,
+       "partial_wc_given_g": 0.372,
+       "min_partial": 0.372,
+       "sg_max_single": 0.679
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "implication",
+        "rebuttal"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "implication": 0.6578,
+        "rebuttal": 0.6082,
+        "planted_1": 0.5947,
+        "method_admin": 0.5919,
+        "background": 0.5818,
+        "planted_2": 0.5792
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "planted_2",
+        "background"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.6454,
+        "background": 0.6303,
+        "implication": 0.6127,
+        "rebuttal": 0.6043,
+        "method_admin": 0.5401,
+        "planted_1": 0.5216
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "implication",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "implication": 0.6928,
+        "planted_2": 0.6677,
+        "rebuttal": 0.6612,
+        "background": 0.6609,
+        "method_admin": 0.6172,
+        "planted_1": 0.6087
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6151,
+       "cos_grounds": 0.7175
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6043,
+       "cos_grounds": 0.6557
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.4606,
+       "cos_grounds": 0.5697
+      },
+      "unrelated": {
+       "cos_claim": 0.4392,
+       "cos_grounds": 0.4473
+      }
+     }
+    },
+    {
+     "id": "ho_05_atmosphere",
+     "field": "atmospheric chemistry",
+     "cos_grounds_claim": 0.7562,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7271,
+       "sc": 0.7425,
+       "sgc": 0.7562,
+       "min_cos": 0.7271,
+       "gap": 0.0154,
+       "balanced_min_05": 0.7194,
+       "partial_wg_given_c": 0.3778,
+       "partial_wc_given_g": 0.4289,
+       "min_partial": 0.3778,
+       "sg_max_single": 0.6345
+      },
+      "bridge_lexical": {
+       "sg": 0.8199,
+       "sc": 0.8107,
+       "sgc": 0.7562,
+       "min_cos": 0.8107,
+       "gap": 0.0092,
+       "balanced_min_05": 0.8061,
+       "partial_wg_given_c": 0.54,
+       "partial_wc_given_g": 0.5091,
+       "min_partial": 0.5091,
+       "sg_max_single": 0.7419
+      },
+      "grounds_only": {
+       "sg": 0.6429,
+       "sc": 0.578,
+       "sgc": 0.7562,
+       "min_cos": 0.578,
+       "gap": 0.0648,
+       "balanced_min_05": 0.5456,
+       "partial_wg_given_c": 0.3853,
+       "partial_wc_given_g": 0.1833,
+       "min_partial": 0.1833,
+       "sg_max_single": 0.5813
+      },
+      "claim_only": {
+       "sg": 0.6639,
+       "sc": 0.7274,
+       "sgc": 0.7562,
+       "min_cos": 0.6639,
+       "gap": 0.0635,
+       "balanced_min_05": 0.6322,
+       "partial_wg_given_c": 0.2535,
+       "partial_wc_given_g": 0.4606,
+       "min_partial": 0.2535,
+       "sg_max_single": 0.6385
+      },
+      "unrelated": {
+       "sg": 0.4434,
+       "sc": 0.3393,
+       "sgc": 0.7562,
+       "min_cos": 0.3393,
+       "gap": 0.1041,
+       "balanced_min_05": 0.2873,
+       "partial_wg_given_c": 0.3035,
+       "partial_wc_given_g": 0.0068,
+       "min_partial": 0.0068,
+       "sg_max_single": 0.3883
+      },
+      "inverted_bridge": {
+       "sg": 0.718,
+       "sc": 0.7322,
+       "sgc": 0.7562,
+       "min_cos": 0.718,
+       "gap": 0.0142,
+       "balanced_min_05": 0.7109,
+       "partial_wg_given_c": 0.3687,
+       "partial_wc_given_g": 0.4155,
+       "min_partial": 0.3687,
+       "sg_max_single": 0.6293
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.6014,
+        "planted_1": 0.5903,
+        "implication": 0.5689,
+        "background": 0.566,
+        "method_admin": 0.5505,
+        "planted_2": 0.5165
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.8142,
+        "planted_1": 0.6689,
+        "background": 0.6238,
+        "implication": 0.6066,
+        "planted_2": 0.5922,
+        "method_admin": 0.4615
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.772,
+        "planted_1": 0.6867,
+        "background": 0.6488,
+        "implication": 0.641,
+        "planted_2": 0.6046,
+        "method_admin": 0.5519
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.7115,
+       "cos_grounds": 0.7346
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.8142,
+       "cos_grounds": 0.6764
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.6461,
+       "cos_grounds": 0.6032
+      },
+      "unrelated": {
+       "cos_claim": 0.5549,
+       "cos_grounds": 0.5238
+      }
+     }
+    },
+    {
+     "id": "ho_06_economics",
+     "field": "labour economics",
+     "cos_grounds_claim": 0.7224,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6511,
+       "sc": 0.6326,
+       "sgc": 0.7224,
+       "min_cos": 0.6326,
+       "gap": 0.0185,
+       "balanced_min_05": 0.6233,
+       "partial_wg_given_c": 0.3624,
+       "partial_wc_given_g": 0.3091,
+       "min_partial": 0.3091,
+       "sg_max_single": 0.582
+      },
+      "bridge_lexical": {
+       "sg": 0.8253,
+       "sc": 0.677,
+       "sgc": 0.7224,
+       "min_cos": 0.677,
+       "gap": 0.1483,
+       "balanced_min_05": 0.6028,
+       "partial_wg_given_c": 0.6608,
+       "partial_wc_given_g": 0.2069,
+       "min_partial": 0.2069,
+       "sg_max_single": 0.7519
+      },
+      "grounds_only": {
+       "sg": 0.7123,
+       "sc": 0.6479,
+       "sgc": 0.7224,
+       "min_cos": 0.6479,
+       "gap": 0.0645,
+       "balanced_min_05": 0.6156,
+       "partial_wg_given_c": 0.4638,
+       "partial_wc_given_g": 0.2746,
+       "min_partial": 0.2746,
+       "sg_max_single": 0.6328
+      },
+      "claim_only": {
+       "sg": 0.6482,
+       "sc": 0.745,
+       "sgc": 0.7224,
+       "min_cos": 0.6482,
+       "gap": 0.0968,
+       "balanced_min_05": 0.5998,
+       "partial_wg_given_c": 0.2385,
+       "partial_wc_given_g": 0.5256,
+       "min_partial": 0.2385,
+       "sg_max_single": 0.6492
+      },
+      "unrelated": {
+       "sg": 0.4509,
+       "sc": 0.4901,
+       "sgc": 0.7224,
+       "min_cos": 0.4509,
+       "gap": 0.0392,
+       "balanced_min_05": 0.4313,
+       "partial_wg_given_c": 0.1607,
+       "partial_wc_given_g": 0.2663,
+       "min_partial": 0.1607,
+       "sg_max_single": 0.409
+      },
+      "inverted_bridge": {
+       "sg": 0.635,
+       "sc": 0.5897,
+       "sgc": 0.7224,
+       "min_cos": 0.5897,
+       "gap": 0.0454,
+       "balanced_min_05": 0.567,
+       "partial_wg_given_c": 0.3743,
+       "partial_wc_given_g": 0.245,
+       "min_partial": 0.245,
+       "sg_max_single": 0.5909
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.5992,
+        "planted_2": 0.5736,
+        "planted_1": 0.5652,
+        "background": 0.5636,
+        "method_admin": 0.5207,
+        "implication": 0.4562
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6908,
+        "background": 0.6507,
+        "planted_1": 0.6008,
+        "implication": 0.5802,
+        "method_admin": 0.5688,
+        "planted_2": 0.5583
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6997,
+        "background": 0.6587,
+        "planted_1": 0.6325,
+        "planted_2": 0.6139,
+        "method_admin": 0.591,
+        "implication": 0.5622
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5291,
+       "cos_grounds": 0.5532
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6908,
+       "cos_grounds": 0.6554
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.4858,
+       "cos_grounds": 0.4752
+      },
+      "unrelated": {
+       "cos_claim": 0.4593,
+       "cos_grounds": 0.4399
+      }
+     }
+    },
+    {
+     "id": "ho_07_forestry",
+     "field": "forestry",
+     "cos_grounds_claim": 0.7328,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6805,
+       "sc": 0.6126,
+       "sgc": 0.7328,
+       "min_cos": 0.6126,
+       "gap": 0.0679,
+       "balanced_min_05": 0.5786,
+       "partial_wg_given_c": 0.4307,
+       "partial_wc_given_g": 0.2284,
+       "min_partial": 0.2284,
+       "sg_max_single": 0.6324
+      },
+      "bridge_lexical": {
+       "sg": 0.7169,
+       "sc": 0.7438,
+       "sgc": 0.7328,
+       "min_cos": 0.7169,
+       "gap": 0.0269,
+       "balanced_min_05": 0.7034,
+       "partial_wg_given_c": 0.3778,
+       "partial_wc_given_g": 0.4605,
+       "min_partial": 0.3778,
+       "sg_max_single": 0.7023
+      },
+      "grounds_only": {
+       "sg": 0.5881,
+       "sc": 0.5455,
+       "sgc": 0.7328,
+       "min_cos": 0.5455,
+       "gap": 0.0426,
+       "balanced_min_05": 0.5242,
+       "partial_wg_given_c": 0.3302,
+       "partial_wc_given_g": 0.2081,
+       "min_partial": 0.2081,
+       "sg_max_single": 0.5425
+      },
+      "claim_only": {
+       "sg": 0.691,
+       "sc": 0.7955,
+       "sgc": 0.7328,
+       "min_cos": 0.691,
+       "gap": 0.1044,
+       "balanced_min_05": 0.6388,
+       "partial_wg_given_c": 0.2622,
+       "partial_wc_given_g": 0.5877,
+       "min_partial": 0.2622,
+       "sg_max_single": 0.6324
+      },
+      "unrelated": {
+       "sg": 0.4397,
+       "sc": 0.4706,
+       "sgc": 0.7328,
+       "min_cos": 0.4397,
+       "gap": 0.0308,
+       "balanced_min_05": 0.4243,
+       "partial_wg_given_c": 0.158,
+       "partial_wc_given_g": 0.2427,
+       "min_partial": 0.158,
+       "sg_max_single": 0.4057
+      },
+      "inverted_bridge": {
+       "sg": 0.6946,
+       "sc": 0.6427,
+       "sgc": 0.7328,
+       "min_cos": 0.6427,
+       "gap": 0.0519,
+       "balanced_min_05": 0.6167,
+       "partial_wg_given_c": 0.429,
+       "partial_wc_given_g": 0.273,
+       "min_partial": 0.273,
+       "sg_max_single": 0.6291
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "method_admin",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "method_admin": 0.6071,
+        "implication": 0.6038,
+        "background": 0.5963,
+        "planted_2": 0.5639,
+        "planted_1": 0.5039,
+        "rebuttal": 0.4922
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "method_admin"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.704,
+        "method_admin": 0.6738,
+        "background": 0.6717,
+        "implication": 0.6092,
+        "planted_2": 0.5614,
+        "planted_1": 0.5515
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "method_admin",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "method_admin": 0.7088,
+        "background": 0.7016,
+        "implication": 0.6712,
+        "rebuttal": 0.6619,
+        "planted_2": 0.6226,
+        "planted_1": 0.584
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5693,
+       "cos_grounds": 0.6152
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.704,
+       "cos_grounds": 0.6078
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.6587,
+       "cos_grounds": 0.6115
+      },
+      "unrelated": {
+       "cos_claim": 0.4561,
+       "cos_grounds": 0.4659
+      }
+     }
+    },
+    {
+     "id": "ho_08_surgery",
+     "field": "perioperative medicine",
+     "cos_grounds_claim": 0.7931,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7557,
+       "sc": 0.717,
+       "sgc": 0.7931,
+       "min_cos": 0.717,
+       "gap": 0.0387,
+       "balanced_min_05": 0.6977,
+       "partial_wg_given_c": 0.4406,
+       "partial_wc_given_g": 0.295,
+       "min_partial": 0.295,
+       "sg_max_single": 0.6917
+      },
+      "bridge_lexical": {
+       "sg": 0.8541,
+       "sc": 0.7967,
+       "sgc": 0.7931,
+       "min_cos": 0.7967,
+       "gap": 0.0573,
+       "balanced_min_05": 0.7681,
+       "partial_wg_given_c": 0.6036,
+       "partial_wc_given_g": 0.3768,
+       "min_partial": 0.3768,
+       "sg_max_single": 0.7954
+      },
+      "grounds_only": {
+       "sg": 0.67,
+       "sc": 0.6641,
+       "sgc": 0.7931,
+       "min_cos": 0.6641,
+       "gap": 0.0059,
+       "balanced_min_05": 0.6612,
+       "partial_wg_given_c": 0.3147,
+       "partial_wc_given_g": 0.2936,
+       "min_partial": 0.2936,
+       "sg_max_single": 0.6829
+      },
+      "claim_only": {
+       "sg": 0.7526,
+       "sc": 0.7595,
+       "sgc": 0.7931,
+       "min_cos": 0.7526,
+       "gap": 0.0069,
+       "balanced_min_05": 0.7492,
+       "partial_wg_given_c": 0.3793,
+       "partial_wc_given_g": 0.4055,
+       "min_partial": 0.3793,
+       "sg_max_single": 0.7013
+      },
+      "unrelated": {
+       "sg": 0.5126,
+       "sc": 0.5301,
+       "sgc": 0.7931,
+       "min_cos": 0.5126,
+       "gap": 0.0175,
+       "balanced_min_05": 0.5039,
+       "partial_wg_given_c": 0.1785,
+       "partial_wc_given_g": 0.2362,
+       "min_partial": 0.1785,
+       "sg_max_single": 0.4718
+      },
+      "inverted_bridge": {
+       "sg": 0.7448,
+       "sc": 0.7204,
+       "sgc": 0.7931,
+       "min_cos": 0.7204,
+       "gap": 0.0244,
+       "balanced_min_05": 0.7082,
+       "partial_wg_given_c": 0.4105,
+       "partial_wc_given_g": 0.3192,
+       "min_partial": 0.3192,
+       "sg_max_single": 0.6835
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "implication",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "implication": 0.6471,
+        "planted_2": 0.6458,
+        "planted_1": 0.6371,
+        "background": 0.6234,
+        "method_admin": 0.6233,
+        "rebuttal": 0.59
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "background",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "background": 0.7374,
+        "planted_2": 0.7167,
+        "planted_1": 0.687,
+        "rebuttal": 0.6762,
+        "implication": 0.6685,
+        "method_admin": 0.5812
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "planted_2",
+        "background"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.7334,
+        "background": 0.7325,
+        "planted_1": 0.7128,
+        "implication": 0.7082,
+        "rebuttal": 0.6816,
+        "method_admin": 0.6484
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5547,
+       "cos_grounds": 0.5797
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6762,
+       "cos_grounds": 0.6375
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.6333,
+       "cos_grounds": 0.6159
+      },
+      "unrelated": {
+       "cos_claim": 0.5305,
+       "cos_grounds": 0.4914
+      }
+     }
+    },
+    {
+     "id": "ho_09_devling",
+     "field": "developmental psychology",
+     "cos_grounds_claim": 0.8022,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7334,
+       "sc": 0.8084,
+       "sgc": 0.8022,
+       "min_cos": 0.7334,
+       "gap": 0.075,
+       "balanced_min_05": 0.6959,
+       "partial_wg_given_c": 0.2417,
+       "partial_wc_given_g": 0.5422,
+       "min_partial": 0.2417,
+       "sg_max_single": 0.7234
+      },
+      "bridge_lexical": {
+       "sg": 0.7909,
+       "sc": 0.754,
+       "sgc": 0.8022,
+       "min_cos": 0.754,
+       "gap": 0.037,
+       "balanced_min_05": 0.7355,
+       "partial_wg_given_c": 0.4745,
+       "partial_wc_given_g": 0.3271,
+       "min_partial": 0.3271,
+       "sg_max_single": 0.7956
+      },
+      "grounds_only": {
+       "sg": 0.6165,
+       "sc": 0.5658,
+       "sgc": 0.8022,
+       "min_cos": 0.5658,
+       "gap": 0.0507,
+       "balanced_min_05": 0.5405,
+       "partial_wg_given_c": 0.3304,
+       "partial_wc_given_g": 0.1516,
+       "min_partial": 0.1516,
+       "sg_max_single": 0.5736
+      },
+      "claim_only": {
+       "sg": 0.688,
+       "sc": 0.8359,
+       "sgc": 0.8022,
+       "min_cos": 0.688,
+       "gap": 0.1478,
+       "balanced_min_05": 0.6141,
+       "partial_wg_given_c": 0.0535,
+       "partial_wc_given_g": 0.6553,
+       "min_partial": 0.0535,
+       "sg_max_single": 0.6432
+      },
+      "unrelated": {
+       "sg": 0.4857,
+       "sc": 0.4587,
+       "sgc": 0.8022,
+       "min_cos": 0.4587,
+       "gap": 0.027,
+       "balanced_min_05": 0.4453,
+       "partial_wg_given_c": 0.2218,
+       "partial_wc_given_g": 0.1325,
+       "min_partial": 0.1325,
+       "sg_max_single": 0.4699
+      },
+      "inverted_bridge": {
+       "sg": 0.7528,
+       "sc": 0.8192,
+       "sgc": 0.8022,
+       "min_cos": 0.7528,
+       "gap": 0.0664,
+       "balanced_min_05": 0.7196,
+       "partial_wg_given_c": 0.2793,
+       "partial_wc_given_g": 0.5479,
+       "min_partial": 0.2793,
+       "sg_max_single": 0.7264
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.7427,
+        "planted_1": 0.7336,
+        "background": 0.6411,
+        "planted_2": 0.6157,
+        "implication": 0.5362,
+        "method_admin": 0.5011
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.8018,
+        "planted_1": 0.738,
+        "implication": 0.6653,
+        "background": 0.6625,
+        "planted_2": 0.6407,
+        "method_admin": 0.4516
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.826,
+        "planted_1": 0.787,
+        "background": 0.6972,
+        "planted_2": 0.6719,
+        "implication": 0.6425,
+        "method_admin": 0.5095
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.7126,
+       "cos_grounds": 0.6911
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.8018,
+       "cos_grounds": 0.7864
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5526,
+       "cos_grounds": 0.5354
+      },
+      "unrelated": {
+       "cos_claim": 0.3319,
+       "cos_grounds": 0.3652
+      }
+     }
+    },
+    {
+     "id": "ho_10_astro",
+     "field": "astrophysics",
+     "cos_grounds_claim": 0.7636,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.5954,
+       "sc": 0.5901,
+       "sgc": 0.7636,
+       "min_cos": 0.5901,
+       "gap": 0.0053,
+       "balanced_min_05": 0.5875,
+       "partial_wg_given_c": 0.2778,
+       "partial_wc_given_g": 0.2611,
+       "min_partial": 0.2611,
+       "sg_max_single": 0.5924
+      },
+      "bridge_lexical": {
+       "sg": 0.7538,
+       "sc": 0.8856,
+       "sgc": 0.7636,
+       "min_cos": 0.7538,
+       "gap": 0.1318,
+       "balanced_min_05": 0.6879,
+       "partial_wg_given_c": 0.2586,
+       "partial_wc_given_g": 0.7307,
+       "min_partial": 0.2586,
+       "sg_max_single": 0.7138
+      },
+      "grounds_only": {
+       "sg": 0.6554,
+       "sc": 0.6548,
+       "sgc": 0.7636,
+       "min_cos": 0.6548,
+       "gap": 0.0006,
+       "balanced_min_05": 0.6545,
+       "partial_wg_given_c": 0.3185,
+       "partial_wc_given_g": 0.3164,
+       "min_partial": 0.3164,
+       "sg_max_single": 0.6236
+      },
+      "claim_only": {
+       "sg": 0.6972,
+       "sc": 0.8482,
+       "sgc": 0.7636,
+       "min_cos": 0.6972,
+       "gap": 0.151,
+       "balanced_min_05": 0.6217,
+       "partial_wg_given_c": 0.1447,
+       "partial_wc_given_g": 0.6822,
+       "min_partial": 0.1447,
+       "sg_max_single": 0.6588
+      },
+      "unrelated": {
+       "sg": 0.4371,
+       "sc": 0.4654,
+       "sgc": 0.7636,
+       "min_cos": 0.4371,
+       "gap": 0.0282,
+       "balanced_min_05": 0.423,
+       "partial_wg_given_c": 0.1431,
+       "partial_wc_given_g": 0.2266,
+       "min_partial": 0.1431,
+       "sg_max_single": 0.4504
+      },
+      "inverted_bridge": {
+       "sg": 0.6059,
+       "sc": 0.6084,
+       "sgc": 0.7636,
+       "min_cos": 0.6059,
+       "gap": 0.0025,
+       "balanced_min_05": 0.6047,
+       "partial_wg_given_c": 0.2759,
+       "partial_wc_given_g": 0.2836,
+       "min_partial": 0.2759,
+       "sg_max_single": 0.5783
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "method_admin",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "method_admin": 0.7331,
+        "planted_2": 0.7227,
+        "implication": 0.6938,
+        "planted_1": 0.6619,
+        "background": 0.6112,
+        "rebuttal": 0.6048
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.7316,
+        "planted_1": 0.7066,
+        "method_admin": 0.6992,
+        "planted_2": 0.6984,
+        "implication": 0.6706,
+        "background": 0.645
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "method_admin",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "method_admin": 0.7669,
+        "planted_2": 0.7609,
+        "planted_1": 0.7327,
+        "implication": 0.7306,
+        "rebuttal": 0.7155,
+        "background": 0.6726
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6156,
+       "cos_grounds": 0.6827
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7316,
+       "cos_grounds": 0.6731
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.7034,
+       "cos_grounds": 0.6629
+      },
+      "unrelated": {
+       "cos_claim": 0.3927,
+       "cos_grounds": 0.4131
+      }
+     }
+    },
+    {
+     "id": "ho_11_soil",
+     "field": "soil microbiology",
+     "cos_grounds_claim": 0.7687,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7544,
+       "sc": 0.6955,
+       "sgc": 0.7687,
+       "min_cos": 0.6955,
+       "gap": 0.0589,
+       "balanced_min_05": 0.6661,
+       "partial_wg_given_c": 0.4782,
+       "partial_wc_given_g": 0.2755,
+       "min_partial": 0.2755,
+       "sg_max_single": 0.7034
+      },
+      "bridge_lexical": {
+       "sg": 0.8199,
+       "sc": 0.9157,
+       "sgc": 0.7687,
+       "min_cos": 0.8199,
+       "gap": 0.0958,
+       "balanced_min_05": 0.772,
+       "partial_wg_given_c": 0.4515,
+       "partial_wc_given_g": 0.7795,
+       "min_partial": 0.4515,
+       "sg_max_single": 0.7793
+      },
+      "grounds_only": {
+       "sg": 0.7006,
+       "sc": 0.6157,
+       "sgc": 0.7687,
+       "min_cos": 0.6157,
+       "gap": 0.0849,
+       "balanced_min_05": 0.5733,
+       "partial_wg_given_c": 0.451,
+       "partial_wc_given_g": 0.1692,
+       "min_partial": 0.1692,
+       "sg_max_single": 0.6744
+      },
+      "claim_only": {
+       "sg": 0.7486,
+       "sc": 0.8743,
+       "sgc": 0.7687,
+       "min_cos": 0.7486,
+       "gap": 0.1257,
+       "balanced_min_05": 0.6858,
+       "partial_wg_given_c": 0.2466,
+       "partial_wc_given_g": 0.7048,
+       "min_partial": 0.2466,
+       "sg_max_single": 0.6986
+      },
+      "unrelated": {
+       "sg": 0.5053,
+       "sc": 0.4482,
+       "sgc": 0.7687,
+       "min_cos": 0.4482,
+       "gap": 0.0572,
+       "balanced_min_05": 0.4196,
+       "partial_wg_given_c": 0.2813,
+       "partial_wc_given_g": 0.1082,
+       "min_partial": 0.1082,
+       "sg_max_single": 0.5217
+      },
+      "inverted_bridge": {
+       "sg": 0.7528,
+       "sc": 0.7089,
+       "sgc": 0.7687,
+       "min_cos": 0.7089,
+       "gap": 0.0439,
+       "balanced_min_05": 0.687,
+       "partial_wg_given_c": 0.4608,
+       "partial_wc_given_g": 0.3094,
+       "min_partial": 0.3094,
+       "sg_max_single": 0.6931
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "planted_1",
+        "background"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_1": 0.6973,
+        "background": 0.658,
+        "planted_2": 0.6275,
+        "implication": 0.5742,
+        "rebuttal": 0.5666,
+        "method_admin": 0.5075
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "implication",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "implication": 0.6682,
+        "planted_1": 0.6296,
+        "planted_2": 0.6228,
+        "rebuttal": 0.6216,
+        "background": 0.6211,
+        "method_admin": 0.5001
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "planted_1",
+        "background"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_1": 0.7102,
+        "background": 0.6847,
+        "planted_2": 0.6693,
+        "implication": 0.665,
+        "rebuttal": 0.636,
+        "method_admin": 0.5393
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6301,
+       "cos_grounds": 0.6682
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6216,
+       "cos_grounds": 0.6149
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5988,
+       "cos_grounds": 0.5846
+      },
+      "unrelated": {
+       "cos_claim": 0.3321,
+       "cos_grounds": 0.4269
+      }
+     }
+    },
+    {
+     "id": "ho_12_finance",
+     "field": "public finance",
+     "cos_grounds_claim": 0.7253,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6355,
+       "sc": 0.7147,
+       "sgc": 0.7253,
+       "min_cos": 0.6355,
+       "gap": 0.0793,
+       "balanced_min_05": 0.5958,
+       "partial_wg_given_c": 0.2431,
+       "partial_wc_given_g": 0.4775,
+       "min_partial": 0.2431,
+       "sg_max_single": 0.6329
+      },
+      "bridge_lexical": {
+       "sg": 0.6887,
+       "sc": 0.7912,
+       "sgc": 0.7253,
+       "min_cos": 0.6887,
+       "gap": 0.1025,
+       "balanced_min_05": 0.6374,
+       "partial_wg_given_c": 0.2726,
+       "partial_wc_given_g": 0.5844,
+       "min_partial": 0.2726,
+       "sg_max_single": 0.7181
+      },
+      "grounds_only": {
+       "sg": 0.6102,
+       "sc": 0.5871,
+       "sgc": 0.7253,
+       "min_cos": 0.5871,
+       "gap": 0.0231,
+       "balanced_min_05": 0.5755,
+       "partial_wg_given_c": 0.3308,
+       "partial_wc_given_g": 0.2649,
+       "min_partial": 0.2649,
+       "sg_max_single": 0.5511
+      },
+      "claim_only": {
+       "sg": 0.5662,
+       "sc": 0.7114,
+       "sgc": 0.7253,
+       "min_cos": 0.5662,
+       "gap": 0.1452,
+       "balanced_min_05": 0.4937,
+       "partial_wg_given_c": 0.1038,
+       "partial_wc_given_g": 0.5299,
+       "min_partial": 0.1038,
+       "sg_max_single": 0.5479
+      },
+      "unrelated": {
+       "sg": 0.4388,
+       "sc": 0.4615,
+       "sgc": 0.7253,
+       "min_cos": 0.4388,
+       "gap": 0.0227,
+       "balanced_min_05": 0.4275,
+       "partial_wg_given_c": 0.1704,
+       "partial_wc_given_g": 0.2315,
+       "min_partial": 0.1704,
+       "sg_max_single": 0.4279
+      },
+      "inverted_bridge": {
+       "sg": 0.6232,
+       "sc": 0.667,
+       "sgc": 0.7253,
+       "min_cos": 0.6232,
+       "gap": 0.0438,
+       "balanced_min_05": 0.6013,
+       "partial_wg_given_c": 0.2717,
+       "partial_wc_given_g": 0.3994,
+       "min_partial": 0.2717,
+       "sg_max_single": 0.5942
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "method_admin"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6644,
+        "method_admin": 0.6447,
+        "background": 0.6387,
+        "planted_1": 0.6014,
+        "implication": 0.5919,
+        "planted_2": 0.5662
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.752,
+        "background": 0.7184,
+        "implication": 0.6718,
+        "method_admin": 0.6435,
+        "planted_2": 0.6172,
+        "planted_1": 0.6036
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.76,
+        "background": 0.7281,
+        "method_admin": 0.6912,
+        "implication": 0.678,
+        "planted_1": 0.6465,
+        "planted_2": 0.635
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6257,
+       "cos_grounds": 0.6012
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.752,
+       "cos_grounds": 0.6518
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5839,
+       "cos_grounds": 0.5547
+      },
+      "unrelated": {
+       "cos_claim": 0.4922,
+       "cos_grounds": 0.4722
+      }
+     }
+    }
+   ]
+  },
+  "q8_single": {
+   "model": {
+    "name": "bge-small-en-v1.5",
+    "dtype": "q8",
+    "pooling": "cls",
+    "batching": "one_at_a_time",
+    "file": "model_quantized.onnx",
+    "bytes": 34014426,
+    "mb": 34.01,
+    "sha256": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"
+   },
+   "seconds_for_216_sentences": 3.68,
+   "tuned": {
+    "chosen_warrant_formula": {
+     "formula": "partial_cos",
+     "tau_floor": 0.44,
+     "gamma": 0.32,
+     "tying_pairs_count": 28,
+     "tuning_net": 14,
+     "tuning_rank_hits_of_8": 7
+    },
+    "all_warrant_candidates": {
+     "min_cos": {
+      "formula": "min_cos",
+      "tau": 0.7,
+      "tie_range": [
+       0.7,
+       0.71
+      ],
+      "tuning_net": 9,
+      "tuning_rank_hits_of_8": 4
+     },
+     "balanced_min": {
+      "formula": "balanced_min",
+      "tau": 0.62,
+      "max_gap": 0.06,
+      "tying_pairs_count": 16,
+      "tuning_net": 14,
+      "tuning_rank_hits_of_8": 6
+     },
+     "partial_cos": {
+      "formula": "partial_cos",
+      "tau_floor": 0.44,
+      "gamma": 0.32,
+      "tying_pairs_count": 28,
+      "tuning_net": 14,
+      "tuning_rank_hits_of_8": 7
+     }
+    },
+    "chosen_rebuttal_threshold": {
+     "tau_rebut": 0.52,
+     "tie_range": [
+      0.52,
+      0.53
+     ],
+     "tuning_net": 17
+    }
+   },
+   "summary": {
+    "n_cases": 12,
+    "warrant_bridge": {
+     "formula_used": {
+      "formula": "partial_cos",
+      "tau_floor": 0.44,
+      "gamma": 0.32,
+      "tying_pairs_count": 28,
+      "tuning_net": 14,
+      "tuning_rank_hits_of_8": 7
+     },
+     "bridge_paraphrase_ranks_first_of_4_honest": 7,
+     "rank_first_by_raw_min_cos": 5,
+     "rank_first_by_partial_cos": 7,
+     "accepted_of_12": {
+      "bridge_paraphrase": 3,
+      "bridge_lexical": 8,
+      "grounds_only": 0,
+      "claim_only": 4,
+      "unrelated": 0,
+      "inverted_bridge": 3
+     },
+     "mean_min_cos": {
+      "bridge_paraphrase": 0.664,
+      "bridge_lexical": 0.743,
+      "grounds_only": 0.588,
+      "claim_only": 0.695,
+      "unrelated": 0.43,
+      "inverted_bridge": 0.667
+     },
+     "mean_min_partial": {
+      "bridge_paraphrase": 0.29,
+      "bridge_lexical": 0.348,
+      "grounds_only": 0.197,
+      "claim_only": 0.259,
+      "unrelated": 0.127,
+      "inverted_bridge": 0.303
+     },
+     "all_three_tuned_formulas_for_comparison": {
+      "min_cos": {
+       "spec_from_tuning": {
+        "formula": "min_cos",
+        "tau": 0.7,
+        "tie_range": [
+         0.7,
+         0.71
+        ],
+        "tuning_net": 9,
+        "tuning_rank_hits_of_8": 4
+       },
+       "accepted_of_12": {
+        "bridge_paraphrase": 6,
+        "bridge_lexical": 9,
+        "grounds_only": 0,
+        "claim_only": 7,
+        "unrelated": 0,
+        "inverted_bridge": 6
+       }
+      },
+      "balanced_min": {
+       "spec_from_tuning": {
+        "formula": "balanced_min",
+        "tau": 0.62,
+        "max_gap": 0.06,
+        "tying_pairs_count": 16,
+        "tuning_net": 14,
+        "tuning_rank_hits_of_8": 6
+       },
+       "accepted_of_12": {
+        "bridge_paraphrase": 4,
+        "bridge_lexical": 3,
+        "grounds_only": 3,
+        "claim_only": 3,
+        "unrelated": 0,
+        "inverted_bridge": 7
+       }
+      },
+      "partial_cos": {
+       "spec_from_tuning": {
+        "formula": "partial_cos",
+        "tau_floor": 0.44,
+        "gamma": 0.32,
+        "tying_pairs_count": 28,
+        "tuning_net": 14,
+        "tuning_rank_hits_of_8": 7
+       },
+       "accepted_of_12": {
+        "bridge_paraphrase": 3,
+        "bridge_lexical": 8,
+        "grounds_only": 0,
+        "claim_only": 4,
+        "unrelated": 0,
+        "inverted_bridge": 3
+       }
+      }
+     }
+    },
+    "unchosen_grounds": {
+     "candidates_per_case": 6,
+     "planted_per_case": 2,
+     "by_closeness_to_chosen_grounds": {
+      "cases_with_at_least_1_in_top_2": 7,
+      "cases_with_both_2_in_top_2": 1,
+      "planted_in_top_2_of_24": 8
+     },
+     "by_closeness_to_claim": {
+      "cases_with_at_least_1_in_top_2": 6,
+      "cases_with_both_2_in_top_2": 0,
+      "planted_in_top_2_of_24": 6
+     },
+     "by_mean_of_grounds_and_claim": {
+      "planted_in_top_2_of_24": 7
+     }
+    },
+    "rebuttal_far": {
+     "tau_rebut": 0.52,
+     "flagged_far_of_12": {
+      "on_topic_paraphrase": 0,
+      "on_topic_lexical": 0,
+      "adjacent_drift": 3,
+      "unrelated": 10
+     },
+     "mean_cos_to_claim": {
+      "on_topic_paraphrase": 0.617,
+      "on_topic_lexical": 0.701,
+      "adjacent_drift": 0.581,
+      "unrelated": 0.436
+     },
+     "cases_where_both_on_topic_beat_both_off_topic": 9
+    },
+    "verdict": {
+     "checks": {
+      "warrant_rank_first": false,
+      "warrant_paraphrase_recall": false,
+      "warrant_lexical_recall": false,
+      "warrant_grounds_only_fp": true,
+      "warrant_claim_only_fp": false,
+      "warrant_unrelated_fp": true,
+      "unchosen_grounds_at_least_1": false,
+      "unchosen_grounds_total": false,
+      "rebuttal_unrelated_recall": false,
+      "rebuttal_adjacent_drift_recall": false,
+      "rebuttal_paraphrase_fp": true,
+      "rebuttal_lexical_fp": true
+     },
+     "warrant_bridge_passes": false,
+     "unchosen_grounds_passes": false,
+     "rebuttal_far_passes": false,
+     "all_three_pass": false
+    }
+   },
+   "cases": [
+    {
+     "id": "ho_01_marine",
+     "field": "marine biology",
+     "cos_grounds_claim": 0.7036,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7138,
+       "sc": 0.7114,
+       "sgc": 0.7036,
+       "min_cos": 0.7114,
+       "gap": 0.0024,
+       "balanced_min_05": 0.7102,
+       "partial_wg_given_c": 0.427,
+       "partial_wc_given_g": 0.4203,
+       "min_partial": 0.4203,
+       "sg_max_single": 0.6405
+      },
+      "bridge_lexical": {
+       "sg": 0.7494,
+       "sc": 0.8101,
+       "sgc": 0.7036,
+       "min_cos": 0.7494,
+       "gap": 0.0607,
+       "balanced_min_05": 0.719,
+       "partial_wg_given_c": 0.4306,
+       "partial_wc_given_g": 0.6012,
+       "min_partial": 0.4306,
+       "sg_max_single": 0.7175
+      },
+      "grounds_only": {
+       "sg": 0.6436,
+       "sc": 0.5079,
+       "sgc": 0.7036,
+       "min_cos": 0.5079,
+       "gap": 0.1357,
+       "balanced_min_05": 0.4401,
+       "partial_wg_given_c": 0.4677,
+       "partial_wc_given_g": 0.1012,
+       "min_partial": 0.1012,
+       "sg_max_single": 0.6113
+      },
+      "claim_only": {
+       "sg": 0.6765,
+       "sc": 0.822,
+       "sgc": 0.7036,
+       "min_cos": 0.6765,
+       "gap": 0.1455,
+       "balanced_min_05": 0.6038,
+       "partial_wg_given_c": 0.2426,
+       "partial_wc_given_g": 0.6612,
+       "min_partial": 0.2426,
+       "sg_max_single": 0.6199
+      },
+      "unrelated": {
+       "sg": 0.4447,
+       "sc": 0.3999,
+       "sgc": 0.7036,
+       "min_cos": 0.3999,
+       "gap": 0.0449,
+       "balanced_min_05": 0.3775,
+       "partial_wg_given_c": 0.2508,
+       "partial_wc_given_g": 0.1367,
+       "min_partial": 0.1367,
+       "sg_max_single": 0.4111
+      },
+      "inverted_bridge": {
+       "sg": 0.7251,
+       "sc": 0.7026,
+       "sgc": 0.7036,
+       "min_cos": 0.7026,
+       "gap": 0.0225,
+       "balanced_min_05": 0.6914,
+       "partial_wg_given_c": 0.4564,
+       "partial_wc_given_g": 0.3933,
+       "min_partial": 0.3933,
+       "sg_max_single": 0.6514
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "planted_2",
+        "implication"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.5963,
+        "implication": 0.5817,
+        "background": 0.5286,
+        "planted_1": 0.4805,
+        "method_admin": 0.4545,
+        "rebuttal": 0.4416
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7418,
+        "background": 0.6176,
+        "planted_2": 0.5916,
+        "implication": 0.5792,
+        "planted_1": 0.5692,
+        "method_admin": 0.4487
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "planted_2",
+        "rebuttal"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.6534,
+        "rebuttal": 0.6509,
+        "implication": 0.6385,
+        "background": 0.6305,
+        "planted_1": 0.5774,
+        "method_admin": 0.4968
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6829,
+       "cos_grounds": 0.6832
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7418,
+       "cos_grounds": 0.5272
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5883,
+       "cos_grounds": 0.5999
+      },
+      "unrelated": {
+       "cos_claim": 0.447,
+       "cos_grounds": 0.4544
+      }
+     }
+    },
+    {
+     "id": "ho_02_archaeology",
+     "field": "archaeology",
+     "cos_grounds_claim": 0.6804,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6414,
+       "sc": 0.5597,
+       "sgc": 0.6804,
+       "min_cos": 0.5597,
+       "gap": 0.0818,
+       "balanced_min_05": 0.5188,
+       "partial_wg_given_c": 0.4292,
+       "partial_wc_given_g": 0.2191,
+       "min_partial": 0.2191,
+       "sg_max_single": 0.5851
+      },
+      "bridge_lexical": {
+       "sg": 0.7845,
+       "sc": 0.7175,
+       "sgc": 0.6804,
+       "min_cos": 0.7175,
+       "gap": 0.067,
+       "balanced_min_05": 0.684,
+       "partial_wg_given_c": 0.5804,
+       "partial_wc_given_g": 0.4043,
+       "min_partial": 0.4043,
+       "sg_max_single": 0.7046
+      },
+      "grounds_only": {
+       "sg": 0.7297,
+       "sc": 0.5468,
+       "sgc": 0.6804,
+       "min_cos": 0.5468,
+       "gap": 0.1829,
+       "balanced_min_05": 0.4554,
+       "partial_wg_given_c": 0.5829,
+       "partial_wc_given_g": 0.1004,
+       "min_partial": 0.1004,
+       "sg_max_single": 0.7866
+      },
+      "claim_only": {
+       "sg": 0.6951,
+       "sc": 0.7638,
+       "sgc": 0.6804,
+       "min_cos": 0.6951,
+       "gap": 0.0687,
+       "balanced_min_05": 0.6607,
+       "partial_wg_given_c": 0.3707,
+       "partial_wc_given_g": 0.5521,
+       "min_partial": 0.3707,
+       "sg_max_single": 0.6608
+      },
+      "unrelated": {
+       "sg": 0.4398,
+       "sc": 0.3711,
+       "sgc": 0.6804,
+       "min_cos": 0.3711,
+       "gap": 0.0687,
+       "balanced_min_05": 0.3367,
+       "partial_wg_given_c": 0.2753,
+       "partial_wc_given_g": 0.1092,
+       "min_partial": 0.1092,
+       "sg_max_single": 0.4467
+      },
+      "inverted_bridge": {
+       "sg": 0.6808,
+       "sc": 0.6173,
+       "sgc": 0.6804,
+       "min_cos": 0.6173,
+       "gap": 0.0635,
+       "balanced_min_05": 0.5855,
+       "partial_wg_given_c": 0.4523,
+       "partial_wc_given_g": 0.287,
+       "min_partial": 0.287,
+       "sg_max_single": 0.6242
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6175,
+        "implication": 0.5797,
+        "method_admin": 0.5738,
+        "background": 0.5237,
+        "planted_2": 0.509,
+        "planted_1": 0.496
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "background",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.7199,
+        "implication": 0.6421,
+        "planted_2": 0.5787,
+        "rebuttal": 0.5479,
+        "planted_1": 0.5206,
+        "method_admin": 0.4812
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "background",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.6948,
+        "implication": 0.6827,
+        "rebuttal": 0.6511,
+        "planted_2": 0.6077,
+        "method_admin": 0.5894,
+        "planted_1": 0.568
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.586,
+       "cos_grounds": 0.6236
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.5479,
+       "cos_grounds": 0.6478
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.501,
+       "cos_grounds": 0.4983
+      },
+      "unrelated": {
+       "cos_claim": 0.2875,
+       "cos_grounds": 0.3707
+      }
+     }
+    },
+    {
+     "id": "ho_03_epidemiology",
+     "field": "epidemiology",
+     "cos_grounds_claim": 0.7197,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6169,
+       "sc": 0.6911,
+       "sgc": 0.7197,
+       "min_cos": 0.6169,
+       "gap": 0.0743,
+       "balanced_min_05": 0.5797,
+       "partial_wg_given_c": 0.238,
+       "partial_wc_given_g": 0.4523,
+       "min_partial": 0.238,
+       "sg_max_single": 0.5704
+      },
+      "bridge_lexical": {
+       "sg": 0.7376,
+       "sc": 0.8575,
+       "sgc": 0.7197,
+       "min_cos": 0.7376,
+       "gap": 0.1198,
+       "balanced_min_05": 0.6777,
+       "partial_wg_given_c": 0.3374,
+       "partial_wc_given_g": 0.6966,
+       "min_partial": 0.3374,
+       "sg_max_single": 0.7608
+      },
+      "grounds_only": {
+       "sg": 0.6637,
+       "sc": 0.5603,
+       "sgc": 0.7197,
+       "min_cos": 0.5603,
+       "gap": 0.1035,
+       "balanced_min_05": 0.5085,
+       "partial_wg_given_c": 0.453,
+       "partial_wc_given_g": 0.159,
+       "min_partial": 0.159,
+       "sg_max_single": 0.631
+      },
+      "claim_only": {
+       "sg": 0.7261,
+       "sc": 0.7588,
+       "sgc": 0.7197,
+       "min_cos": 0.7261,
+       "gap": 0.0327,
+       "balanced_min_05": 0.7097,
+       "partial_wg_given_c": 0.398,
+       "partial_wc_given_g": 0.4948,
+       "min_partial": 0.398,
+       "sg_max_single": 0.701
+      },
+      "unrelated": {
+       "sg": 0.5398,
+       "sc": 0.453,
+       "sgc": 0.7197,
+       "min_cos": 0.453,
+       "gap": 0.0869,
+       "balanced_min_05": 0.4095,
+       "partial_wg_given_c": 0.3455,
+       "partial_wc_given_g": 0.1103,
+       "min_partial": 0.1103,
+       "sg_max_single": 0.48
+      },
+      "inverted_bridge": {
+       "sg": 0.6427,
+       "sc": 0.6749,
+       "sgc": 0.7197,
+       "min_cos": 0.6427,
+       "gap": 0.0323,
+       "balanced_min_05": 0.6265,
+       "partial_wg_given_c": 0.3063,
+       "partial_wc_given_g": 0.3993,
+       "min_partial": 0.3063,
+       "sg_max_single": 0.5695
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "background",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.625,
+        "implication": 0.5978,
+        "planted_2": 0.5783,
+        "rebuttal": 0.5768,
+        "method_admin": 0.5515,
+        "planted_1": 0.5388
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "implication"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7419,
+        "implication": 0.7291,
+        "planted_1": 0.6719,
+        "background": 0.6242,
+        "planted_2": 0.6092,
+        "method_admin": 0.5878
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "implication",
+        "rebuttal"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "implication": 0.7193,
+        "rebuttal": 0.7149,
+        "background": 0.6772,
+        "planted_1": 0.6564,
+        "planted_2": 0.6438,
+        "method_admin": 0.6176
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6055,
+       "cos_grounds": 0.5567
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7419,
+       "cos_grounds": 0.6078
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5388,
+       "cos_grounds": 0.5708
+      },
+      "unrelated": {
+       "cos_claim": 0.4852,
+       "cos_grounds": 0.5167
+      }
+     }
+    },
+    {
+     "id": "ho_04_education",
+     "field": "educational psychology",
+     "cos_grounds_claim": 0.7288,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.733,
+       "sc": 0.7619,
+       "sgc": 0.7288,
+       "min_cos": 0.733,
+       "gap": 0.0289,
+       "balanced_min_05": 0.7185,
+       "partial_wg_given_c": 0.4007,
+       "partial_wc_given_g": 0.4889,
+       "min_partial": 0.4007,
+       "sg_max_single": 0.6767
+      },
+      "bridge_lexical": {
+       "sg": 0.8186,
+       "sc": 0.6959,
+       "sgc": 0.7288,
+       "min_cos": 0.6959,
+       "gap": 0.1227,
+       "balanced_min_05": 0.6346,
+       "partial_wg_given_c": 0.6333,
+       "partial_wc_given_g": 0.2525,
+       "min_partial": 0.2525,
+       "sg_max_single": 0.7439
+      },
+      "grounds_only": {
+       "sg": 0.6858,
+       "sc": 0.6345,
+       "sgc": 0.7288,
+       "min_cos": 0.6345,
+       "gap": 0.0512,
+       "balanced_min_05": 0.6089,
+       "partial_wg_given_c": 0.422,
+       "partial_wc_given_g": 0.2704,
+       "min_partial": 0.2704,
+       "sg_max_single": 0.7001
+      },
+      "claim_only": {
+       "sg": 0.7303,
+       "sc": 0.8032,
+       "sgc": 0.7288,
+       "min_cos": 0.7303,
+       "gap": 0.0729,
+       "balanced_min_05": 0.6939,
+       "partial_wg_given_c": 0.3553,
+       "partial_wc_given_g": 0.5793,
+       "min_partial": 0.3553,
+       "sg_max_single": 0.7046
+      },
+      "unrelated": {
+       "sg": 0.4442,
+       "sc": 0.4568,
+       "sgc": 0.7288,
+       "min_cos": 0.4442,
+       "gap": 0.0125,
+       "balanced_min_05": 0.438,
+       "partial_wg_given_c": 0.1828,
+       "partial_wc_given_g": 0.2168,
+       "min_partial": 0.1828,
+       "sg_max_single": 0.4547
+      },
+      "inverted_bridge": {
+       "sg": 0.7406,
+       "sc": 0.7201,
+       "sgc": 0.7288,
+       "min_cos": 0.7201,
+       "gap": 0.0205,
+       "balanced_min_05": 0.7098,
+       "partial_wg_given_c": 0.4542,
+       "partial_wc_given_g": 0.3919,
+       "min_partial": 0.3919,
+       "sg_max_single": 0.6702
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "implication",
+        "rebuttal"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "implication": 0.6769,
+        "rebuttal": 0.6075,
+        "planted_1": 0.5919,
+        "method_admin": 0.5875,
+        "background": 0.5828,
+        "planted_2": 0.5655
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "planted_2",
+        "implication"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.6365,
+        "implication": 0.6299,
+        "background": 0.6296,
+        "rebuttal": 0.6146,
+        "method_admin": 0.5547,
+        "planted_1": 0.5216
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "implication",
+        "rebuttal"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "implication": 0.711,
+        "rebuttal": 0.6649,
+        "background": 0.6596,
+        "planted_2": 0.654,
+        "method_admin": 0.6215,
+        "planted_1": 0.6058
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6211,
+       "cos_grounds": 0.7238
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6146,
+       "cos_grounds": 0.6491
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.4834,
+       "cos_grounds": 0.5734
+      },
+      "unrelated": {
+       "cos_claim": 0.455,
+       "cos_grounds": 0.4452
+      }
+     }
+    },
+    {
+     "id": "ho_05_atmosphere",
+     "field": "atmospheric chemistry",
+     "cos_grounds_claim": 0.7458,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7302,
+       "sc": 0.7509,
+       "sgc": 0.7458,
+       "min_cos": 0.7302,
+       "gap": 0.0207,
+       "balanced_min_05": 0.7198,
+       "partial_wg_given_c": 0.3868,
+       "partial_wc_given_g": 0.4532,
+       "min_partial": 0.3868,
+       "sg_max_single": 0.6407
+      },
+      "bridge_lexical": {
+       "sg": 0.8292,
+       "sc": 0.7955,
+       "sgc": 0.7458,
+       "min_cos": 0.7955,
+       "gap": 0.0337,
+       "balanced_min_05": 0.7787,
+       "partial_wg_given_c": 0.5845,
+       "partial_wc_given_g": 0.4756,
+       "min_partial": 0.4756,
+       "sg_max_single": 0.7467
+      },
+      "grounds_only": {
+       "sg": 0.6493,
+       "sc": 0.5585,
+       "sgc": 0.7458,
+       "min_cos": 0.5585,
+       "gap": 0.0907,
+       "balanced_min_05": 0.5132,
+       "partial_wg_given_c": 0.4212,
+       "partial_wc_given_g": 0.1467,
+       "min_partial": 0.1467,
+       "sg_max_single": 0.5924
+      },
+      "claim_only": {
+       "sg": 0.6609,
+       "sc": 0.7055,
+       "sgc": 0.7458,
+       "min_cos": 0.6609,
+       "gap": 0.0446,
+       "balanced_min_05": 0.6386,
+       "partial_wg_given_c": 0.2854,
+       "partial_wc_given_g": 0.4253,
+       "min_partial": 0.2854,
+       "sg_max_single": 0.6301
+      },
+      "unrelated": {
+       "sg": 0.4399,
+       "sc": 0.3239,
+       "sgc": 0.7458,
+       "min_cos": 0.3239,
+       "gap": 0.116,
+       "balanced_min_05": 0.2659,
+       "partial_wg_given_c": 0.3147,
+       "partial_wc_given_g": -0.007,
+       "min_partial": -0.007,
+       "sg_max_single": 0.3896
+      },
+      "inverted_bridge": {
+       "sg": 0.7222,
+       "sc": 0.7332,
+       "sgc": 0.7458,
+       "min_cos": 0.7222,
+       "gap": 0.0111,
+       "balanced_min_05": 0.7166,
+       "partial_wg_given_c": 0.387,
+       "partial_wc_given_g": 0.4224,
+       "min_partial": 0.387,
+       "sg_max_single": 0.647
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.5944,
+        "planted_1": 0.5915,
+        "implication": 0.5623,
+        "method_admin": 0.5566,
+        "background": 0.5516,
+        "planted_2": 0.5084
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.8095,
+        "planted_1": 0.6711,
+        "background": 0.597,
+        "implication": 0.5949,
+        "planted_2": 0.5787,
+        "method_admin": 0.4533
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.7707,
+        "planted_1": 0.693,
+        "implication": 0.6352,
+        "background": 0.6305,
+        "planted_2": 0.5967,
+        "method_admin": 0.5544
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.7031,
+       "cos_grounds": 0.7301
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.8095,
+       "cos_grounds": 0.6612
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.6399,
+       "cos_grounds": 0.6186
+      },
+      "unrelated": {
+       "cos_claim": 0.5493,
+       "cos_grounds": 0.5324
+      }
+     }
+    },
+    {
+     "id": "ho_06_economics",
+     "field": "labour economics",
+     "cos_grounds_claim": 0.7196,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6484,
+       "sc": 0.6184,
+       "sgc": 0.7196,
+       "min_cos": 0.6184,
+       "gap": 0.03,
+       "balanced_min_05": 0.6034,
+       "partial_wg_given_c": 0.3727,
+       "partial_wc_given_g": 0.2872,
+       "min_partial": 0.2872,
+       "sg_max_single": 0.583
+      },
+      "bridge_lexical": {
+       "sg": 0.8243,
+       "sc": 0.6893,
+       "sgc": 0.7196,
+       "min_cos": 0.6893,
+       "gap": 0.135,
+       "balanced_min_05": 0.6218,
+       "partial_wg_given_c": 0.6525,
+       "partial_wc_given_g": 0.2444,
+       "min_partial": 0.2444,
+       "sg_max_single": 0.7464
+      },
+      "grounds_only": {
+       "sg": 0.7116,
+       "sc": 0.6374,
+       "sgc": 0.7196,
+       "min_cos": 0.6374,
+       "gap": 0.0742,
+       "balanced_min_05": 0.6003,
+       "partial_wg_given_c": 0.4727,
+       "partial_wc_given_g": 0.2568,
+       "min_partial": 0.2568,
+       "sg_max_single": 0.6291
+      },
+      "claim_only": {
+       "sg": 0.6546,
+       "sc": 0.7516,
+       "sgc": 0.7196,
+       "min_cos": 0.6546,
+       "gap": 0.097,
+       "balanced_min_05": 0.6061,
+       "partial_wg_given_c": 0.2482,
+       "partial_wc_given_g": 0.5344,
+       "min_partial": 0.2482,
+       "sg_max_single": 0.6546
+      },
+      "unrelated": {
+       "sg": 0.454,
+       "sc": 0.494,
+       "sgc": 0.7196,
+       "min_cos": 0.454,
+       "gap": 0.04,
+       "balanced_min_05": 0.434,
+       "partial_wg_given_c": 0.1631,
+       "partial_wc_given_g": 0.2704,
+       "min_partial": 0.1631,
+       "sg_max_single": 0.4142
+      },
+      "inverted_bridge": {
+       "sg": 0.6446,
+       "sc": 0.5922,
+       "sgc": 0.7196,
+       "min_cos": 0.5922,
+       "gap": 0.0524,
+       "balanced_min_05": 0.566,
+       "partial_wg_given_c": 0.3903,
+       "partial_wc_given_g": 0.2418,
+       "min_partial": 0.2418,
+       "sg_max_single": 0.5938
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.5945,
+        "planted_2": 0.5864,
+        "background": 0.5694,
+        "planted_1": 0.5619,
+        "method_admin": 0.5204,
+        "implication": 0.4556
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6798,
+        "background": 0.6439,
+        "planted_1": 0.6206,
+        "implication": 0.5886,
+        "method_admin": 0.5682,
+        "planted_2": 0.5654
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.691,
+        "background": 0.6579,
+        "planted_1": 0.6412,
+        "planted_2": 0.6246,
+        "method_admin": 0.5903,
+        "implication": 0.5662
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5208,
+       "cos_grounds": 0.5418
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6798,
+       "cos_grounds": 0.645
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.4835,
+       "cos_grounds": 0.4742
+      },
+      "unrelated": {
+       "cos_claim": 0.448,
+       "cos_grounds": 0.4264
+      }
+     }
+    },
+    {
+     "id": "ho_07_forestry",
+     "field": "forestry",
+     "cos_grounds_claim": 0.7342,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6866,
+       "sc": 0.614,
+       "sgc": 0.7342,
+       "min_cos": 0.614,
+       "gap": 0.0726,
+       "balanced_min_05": 0.5777,
+       "partial_wg_given_c": 0.44,
+       "partial_wc_given_g": 0.2226,
+       "min_partial": 0.2226,
+       "sg_max_single": 0.6339
+      },
+      "bridge_lexical": {
+       "sg": 0.7133,
+       "sc": 0.732,
+       "sgc": 0.7342,
+       "min_cos": 0.7133,
+       "gap": 0.0187,
+       "balanced_min_05": 0.7039,
+       "partial_wg_given_c": 0.3801,
+       "partial_wc_given_g": 0.4377,
+       "min_partial": 0.3801,
+       "sg_max_single": 0.6963
+      },
+      "grounds_only": {
+       "sg": 0.5856,
+       "sc": 0.5331,
+       "sgc": 0.7342,
+       "min_cos": 0.5331,
+       "gap": 0.0525,
+       "balanced_min_05": 0.5069,
+       "partial_wg_given_c": 0.338,
+       "partial_wc_given_g": 0.1875,
+       "min_partial": 0.1875,
+       "sg_max_single": 0.5399
+      },
+      "claim_only": {
+       "sg": 0.7022,
+       "sc": 0.8036,
+       "sgc": 0.7342,
+       "min_cos": 0.7022,
+       "gap": 0.1014,
+       "balanced_min_05": 0.6515,
+       "partial_wg_given_c": 0.2776,
+       "partial_wc_given_g": 0.5959,
+       "min_partial": 0.2776,
+       "sg_max_single": 0.6419
+      },
+      "unrelated": {
+       "sg": 0.4384,
+       "sc": 0.4829,
+       "sgc": 0.7342,
+       "min_cos": 0.4384,
+       "gap": 0.0445,
+       "balanced_min_05": 0.4161,
+       "partial_wg_given_c": 0.141,
+       "partial_wc_given_g": 0.2638,
+       "min_partial": 0.141,
+       "sg_max_single": 0.401
+      },
+      "inverted_bridge": {
+       "sg": 0.6868,
+       "sc": 0.6266,
+       "sgc": 0.7342,
+       "min_cos": 0.6266,
+       "gap": 0.0602,
+       "balanced_min_05": 0.5964,
+       "partial_wg_given_c": 0.4286,
+       "partial_wc_given_g": 0.2478,
+       "min_partial": 0.2478,
+       "sg_max_single": 0.6168
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "background",
+        "method_admin"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.5967,
+        "method_admin": 0.593,
+        "implication": 0.5924,
+        "planted_2": 0.5869,
+        "rebuttal": 0.4946,
+        "planted_1": 0.4727
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7,
+        "background": 0.676,
+        "method_admin": 0.6465,
+        "implication": 0.5964,
+        "planted_2": 0.5638,
+        "planted_1": 0.5317
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "background",
+        "method_admin"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "background": 0.7038,
+        "method_admin": 0.6854,
+        "rebuttal": 0.6606,
+        "implication": 0.6574,
+        "planted_2": 0.6363,
+        "planted_1": 0.5555
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5671,
+       "cos_grounds": 0.6253
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7,
+       "cos_grounds": 0.6068
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.637,
+       "cos_grounds": 0.6175
+      },
+      "unrelated": {
+       "cos_claim": 0.4612,
+       "cos_grounds": 0.4665
+      }
+     }
+    },
+    {
+     "id": "ho_08_surgery",
+     "field": "perioperative medicine",
+     "cos_grounds_claim": 0.8009,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7568,
+       "sc": 0.7068,
+       "sgc": 0.8009,
+       "min_cos": 0.7068,
+       "gap": 0.0501,
+       "balanced_min_05": 0.6818,
+       "partial_wg_given_c": 0.4504,
+       "partial_wc_given_g": 0.2571,
+       "min_partial": 0.2571,
+       "sg_max_single": 0.6901
+      },
+      "bridge_lexical": {
+       "sg": 0.8569,
+       "sc": 0.7964,
+       "sgc": 0.8009,
+       "min_cos": 0.7964,
+       "gap": 0.0604,
+       "balanced_min_05": 0.7662,
+       "partial_wg_given_c": 0.6048,
+       "partial_wc_given_g": 0.3568,
+       "min_partial": 0.3568,
+       "sg_max_single": 0.8016
+      },
+      "grounds_only": {
+       "sg": 0.6786,
+       "sc": 0.6579,
+       "sgc": 0.8009,
+       "min_cos": 0.6579,
+       "gap": 0.0207,
+       "balanced_min_05": 0.6475,
+       "partial_wg_given_c": 0.3364,
+       "partial_wc_given_g": 0.26,
+       "min_partial": 0.26,
+       "sg_max_single": 0.6875
+      },
+      "claim_only": {
+       "sg": 0.7578,
+       "sc": 0.7658,
+       "sgc": 0.8009,
+       "min_cos": 0.7578,
+       "gap": 0.008,
+       "balanced_min_05": 0.7538,
+       "partial_wg_given_c": 0.3752,
+       "partial_wc_given_g": 0.4065,
+       "min_partial": 0.3752,
+       "sg_max_single": 0.7086
+      },
+      "unrelated": {
+       "sg": 0.5027,
+       "sc": 0.5151,
+       "sgc": 0.8009,
+       "min_cos": 0.5027,
+       "gap": 0.0124,
+       "balanced_min_05": 0.4965,
+       "partial_wg_given_c": 0.1757,
+       "partial_wc_given_g": 0.2173,
+       "min_partial": 0.1757,
+       "sg_max_single": 0.4594
+      },
+      "inverted_bridge": {
+       "sg": 0.7456,
+       "sc": 0.7083,
+       "sgc": 0.8009,
+       "min_cos": 0.7083,
+       "gap": 0.0373,
+       "balanced_min_05": 0.6896,
+       "partial_wg_given_c": 0.4218,
+       "partial_wc_given_g": 0.2785,
+       "min_partial": 0.2785,
+       "sg_max_single": 0.6795
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "planted_2",
+        "implication"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.6573,
+        "implication": 0.6497,
+        "planted_1": 0.6458,
+        "method_admin": 0.6414,
+        "background": 0.6353,
+        "rebuttal": 0.5969
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "background",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "background": 0.7311,
+        "planted_2": 0.7114,
+        "planted_1": 0.6805,
+        "rebuttal": 0.6749,
+        "implication": 0.6554,
+        "method_admin": 0.5984
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "planted_2",
+        "background"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "planted_2": 0.7343,
+        "background": 0.733,
+        "planted_1": 0.7115,
+        "implication": 0.7002,
+        "rebuttal": 0.6823,
+        "method_admin": 0.6652
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.5662,
+       "cos_grounds": 0.5909
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6749,
+       "cos_grounds": 0.6329
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.6436,
+       "cos_grounds": 0.6232
+      },
+      "unrelated": {
+       "cos_claim": 0.5599,
+       "cos_grounds": 0.5049
+      }
+     }
+    },
+    {
+     "id": "ho_09_devling",
+     "field": "developmental psychology",
+     "cos_grounds_claim": 0.8145,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7468,
+       "sc": 0.8073,
+       "sgc": 0.8145,
+       "min_cos": 0.7468,
+       "gap": 0.0605,
+       "balanced_min_05": 0.7166,
+       "partial_wg_given_c": 0.2608,
+       "partial_wc_given_g": 0.5159,
+       "min_partial": 0.2608,
+       "sg_max_single": 0.7413
+      },
+      "bridge_lexical": {
+       "sg": 0.7941,
+       "sc": 0.7598,
+       "sgc": 0.8145,
+       "min_cos": 0.7598,
+       "gap": 0.0343,
+       "balanced_min_05": 0.7427,
+       "partial_wg_given_c": 0.4645,
+       "partial_wc_given_g": 0.3206,
+       "min_partial": 0.3206,
+       "sg_max_single": 0.7996
+      },
+      "grounds_only": {
+       "sg": 0.6177,
+       "sc": 0.5647,
+       "sgc": 0.8145,
+       "min_cos": 0.5647,
+       "gap": 0.053,
+       "balanced_min_05": 0.5382,
+       "partial_wg_given_c": 0.3294,
+       "partial_wc_given_g": 0.1351,
+       "min_partial": 0.1351,
+       "sg_max_single": 0.5788
+      },
+      "claim_only": {
+       "sg": 0.704,
+       "sc": 0.8424,
+       "sgc": 0.8145,
+       "min_cos": 0.704,
+       "gap": 0.1384,
+       "balanced_min_05": 0.6347,
+       "partial_wg_given_c": 0.0572,
+       "partial_wc_given_g": 0.6529,
+       "min_partial": 0.0572,
+       "sg_max_single": 0.6701
+      },
+      "unrelated": {
+       "sg": 0.501,
+       "sc": 0.458,
+       "sgc": 0.8145,
+       "min_cos": 0.458,
+       "gap": 0.043,
+       "balanced_min_05": 0.4365,
+       "partial_wg_given_c": 0.2482,
+       "partial_wc_given_g": 0.0994,
+       "min_partial": 0.0994,
+       "sg_max_single": 0.4877
+      },
+      "inverted_bridge": {
+       "sg": 0.7587,
+       "sc": 0.8171,
+       "sgc": 0.8145,
+       "min_cos": 0.7587,
+       "gap": 0.0584,
+       "balanced_min_05": 0.7296,
+       "partial_wg_given_c": 0.2788,
+       "partial_wc_given_g": 0.5269,
+       "min_partial": 0.2788,
+       "sg_max_single": 0.7237
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.7605,
+        "planted_1": 0.7391,
+        "background": 0.6567,
+        "planted_2": 0.6272,
+        "implication": 0.5346,
+        "method_admin": 0.5148
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.7899,
+        "planted_1": 0.7331,
+        "background": 0.6674,
+        "implication": 0.6583,
+        "planted_2": 0.6391,
+        "method_admin": 0.453
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.8231,
+        "planted_1": 0.7815,
+        "background": 0.7029,
+        "planted_2": 0.6722,
+        "implication": 0.6333,
+        "method_admin": 0.5138
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.7038,
+       "cos_grounds": 0.6878
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7899,
+       "cos_grounds": 0.7924
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5397,
+       "cos_grounds": 0.516
+      },
+      "unrelated": {
+       "cos_claim": 0.3271,
+       "cos_grounds": 0.371
+      }
+     }
+    },
+    {
+     "id": "ho_10_astro",
+     "field": "astrophysics",
+     "cos_grounds_claim": 0.7696,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.603,
+       "sc": 0.6003,
+       "sgc": 0.7696,
+       "min_cos": 0.6003,
+       "gap": 0.0027,
+       "balanced_min_05": 0.5989,
+       "partial_wg_given_c": 0.2762,
+       "partial_wc_given_g": 0.2674,
+       "min_partial": 0.2674,
+       "sg_max_single": 0.5946
+      },
+      "bridge_lexical": {
+       "sg": 0.7581,
+       "sc": 0.8911,
+       "sgc": 0.7696,
+       "min_cos": 0.7581,
+       "gap": 0.133,
+       "balanced_min_05": 0.6916,
+       "partial_wg_given_c": 0.2494,
+       "partial_wc_given_g": 0.7388,
+       "min_partial": 0.2494,
+       "sg_max_single": 0.7223
+      },
+      "grounds_only": {
+       "sg": 0.6581,
+       "sc": 0.6584,
+       "sgc": 0.7696,
+       "min_cos": 0.6581,
+       "gap": 0.0003,
+       "balanced_min_05": 0.658,
+       "partial_wg_given_c": 0.315,
+       "partial_wc_given_g": 0.316,
+       "min_partial": 0.315,
+       "sg_max_single": 0.6348
+      },
+      "claim_only": {
+       "sg": 0.705,
+       "sc": 0.8556,
+       "sgc": 0.7696,
+       "min_cos": 0.705,
+       "gap": 0.1506,
+       "balanced_min_05": 0.6297,
+       "partial_wg_given_c": 0.1407,
+       "partial_wc_given_g": 0.6914,
+       "min_partial": 0.1407,
+       "sg_max_single": 0.6735
+      },
+      "unrelated": {
+       "sg": 0.4324,
+       "sc": 0.4633,
+       "sgc": 0.7696,
+       "min_cos": 0.4324,
+       "gap": 0.0309,
+       "balanced_min_05": 0.4169,
+       "partial_wg_given_c": 0.134,
+       "partial_wc_given_g": 0.2268,
+       "min_partial": 0.134,
+       "sg_max_single": 0.4508
+      },
+      "inverted_bridge": {
+       "sg": 0.5845,
+       "sc": 0.5868,
+       "sgc": 0.7696,
+       "min_cos": 0.5845,
+       "gap": 0.0023,
+       "balanced_min_05": 0.5833,
+       "partial_wg_given_c": 0.257,
+       "partial_wc_given_g": 0.2644,
+       "min_partial": 0.257,
+       "sg_max_single": 0.5651
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "method_admin",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "method_admin": 0.7394,
+        "planted_2": 0.7238,
+        "implication": 0.6981,
+        "planted_1": 0.6642,
+        "background": 0.6137,
+        "rebuttal": 0.6085
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "rebuttal": 0.7306,
+        "planted_1": 0.7138,
+        "method_admin": 0.6911,
+        "planted_2": 0.6903,
+        "implication": 0.6699,
+        "background": 0.6438
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "method_admin",
+        "planted_2"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "method_admin": 0.7638,
+        "planted_2": 0.755,
+        "planted_1": 0.7358,
+        "implication": 0.7304,
+        "rebuttal": 0.715,
+        "background": 0.6715
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6256,
+       "cos_grounds": 0.6908
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7306,
+       "cos_grounds": 0.6736
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.7003,
+       "cos_grounds": 0.6601
+      },
+      "unrelated": {
+       "cos_claim": 0.3917,
+       "cos_grounds": 0.4103
+      }
+     }
+    },
+    {
+     "id": "ho_11_soil",
+     "field": "soil microbiology",
+     "cos_grounds_claim": 0.7682,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.7716,
+       "sc": 0.7026,
+       "sgc": 0.7682,
+       "min_cos": 0.7026,
+       "gap": 0.069,
+       "balanced_min_05": 0.6681,
+       "partial_wg_given_c": 0.5089,
+       "partial_wc_given_g": 0.2697,
+       "min_partial": 0.2697,
+       "sg_max_single": 0.7237
+      },
+      "bridge_lexical": {
+       "sg": 0.8207,
+       "sc": 0.9181,
+       "sgc": 0.7682,
+       "min_cos": 0.8207,
+       "gap": 0.0974,
+       "balanced_min_05": 0.772,
+       "partial_wg_given_c": 0.4548,
+       "partial_wc_given_g": 0.7864,
+       "min_partial": 0.4548,
+       "sg_max_single": 0.7739
+      },
+      "grounds_only": {
+       "sg": 0.708,
+       "sc": 0.627,
+       "sgc": 0.7682,
+       "min_cos": 0.627,
+       "gap": 0.081,
+       "balanced_min_05": 0.5865,
+       "partial_wg_given_c": 0.4538,
+       "partial_wc_given_g": 0.1838,
+       "min_partial": 0.1838,
+       "sg_max_single": 0.6794
+      },
+      "claim_only": {
+       "sg": 0.7502,
+       "sc": 0.8812,
+       "sgc": 0.7682,
+       "min_cos": 0.7502,
+       "gap": 0.131,
+       "balanced_min_05": 0.6847,
+       "partial_wg_given_c": 0.242,
+       "partial_wc_given_g": 0.7202,
+       "min_partial": 0.242,
+       "sg_max_single": 0.7055
+      },
+      "unrelated": {
+       "sg": 0.5076,
+       "sc": 0.4483,
+       "sgc": 0.7682,
+       "min_cos": 0.4483,
+       "gap": 0.0593,
+       "balanced_min_05": 0.4187,
+       "partial_wg_given_c": 0.2852,
+       "partial_wc_given_g": 0.1058,
+       "min_partial": 0.1058,
+       "sg_max_single": 0.5214
+      },
+      "inverted_bridge": {
+       "sg": 0.7659,
+       "sc": 0.7099,
+       "sgc": 0.7682,
+       "min_cos": 0.7099,
+       "gap": 0.056,
+       "balanced_min_05": 0.6819,
+       "partial_wg_given_c": 0.4891,
+       "partial_wc_given_g": 0.2952,
+       "min_partial": 0.2952,
+       "sg_max_single": 0.7123
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "planted_1",
+        "planted_2"
+       ],
+       "planted_in_top_2": 2,
+       "scores": {
+        "planted_1": 0.6932,
+        "planted_2": 0.6357,
+        "background": 0.6315,
+        "implication": 0.5821,
+        "rebuttal": 0.5643,
+        "method_admin": 0.5153
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "implication",
+        "planted_1"
+       ],
+       "planted_in_top_2": 1,
+       "scores": {
+        "implication": 0.6702,
+        "planted_1": 0.6377,
+        "rebuttal": 0.6237,
+        "planted_2": 0.6216,
+        "background": 0.5923,
+        "method_admin": 0.4998
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "planted_1",
+        "planted_2"
+       ],
+       "planted_in_top_2": 2,
+       "scores": {
+        "planted_1": 0.7132,
+        "planted_2": 0.6738,
+        "implication": 0.6711,
+        "background": 0.6558,
+        "rebuttal": 0.6366,
+        "method_admin": 0.5439
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6178,
+       "cos_grounds": 0.6578
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.6237,
+       "cos_grounds": 0.6167
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.6171,
+       "cos_grounds": 0.5901
+      },
+      "unrelated": {
+       "cos_claim": 0.3397,
+       "cos_grounds": 0.4205
+      }
+     }
+    },
+    {
+     "id": "ho_12_finance",
+     "field": "public finance",
+     "cos_grounds_claim": 0.7127,
+     "warrants": {
+      "bridge_paraphrase": {
+       "sg": 0.6294,
+       "sc": 0.7096,
+       "sgc": 0.7127,
+       "min_cos": 0.6294,
+       "gap": 0.0803,
+       "balanced_min_05": 0.5892,
+       "partial_wg_given_c": 0.25,
+       "partial_wc_given_g": 0.4789,
+       "min_partial": 0.25,
+       "sg_max_single": 0.6308
+      },
+      "bridge_lexical": {
+       "sg": 0.6784,
+       "sc": 0.7909,
+       "sgc": 0.7127,
+       "min_cos": 0.6784,
+       "gap": 0.1125,
+       "balanced_min_05": 0.6221,
+       "partial_wg_given_c": 0.2672,
+       "partial_wc_given_g": 0.5965,
+       "min_partial": 0.2672,
+       "sg_max_single": 0.7158
+      },
+      "grounds_only": {
+       "sg": 0.6061,
+       "sc": 0.5689,
+       "sgc": 0.7127,
+       "min_cos": 0.5689,
+       "gap": 0.0373,
+       "balanced_min_05": 0.5502,
+       "partial_wg_given_c": 0.3479,
+       "partial_wc_given_g": 0.2453,
+       "min_partial": 0.2453,
+       "sg_max_single": 0.5494
+      },
+      "claim_only": {
+       "sg": 0.5772,
+       "sc": 0.733,
+       "sgc": 0.7127,
+       "min_cos": 0.5772,
+       "gap": 0.1559,
+       "balanced_min_05": 0.4992,
+       "partial_wg_given_c": 0.1147,
+       "partial_wc_given_g": 0.5616,
+       "min_partial": 0.1147,
+       "sg_max_single": 0.5658
+      },
+      "unrelated": {
+       "sg": 0.4368,
+       "sc": 0.4618,
+       "sgc": 0.7127,
+       "min_cos": 0.4368,
+       "gap": 0.025,
+       "balanced_min_05": 0.4243,
+       "partial_wg_given_c": 0.173,
+       "partial_wc_given_g": 0.2385,
+       "min_partial": 0.173,
+       "sg_max_single": 0.4297
+      },
+      "inverted_bridge": {
+       "sg": 0.613,
+       "sc": 0.6575,
+       "sgc": 0.7127,
+       "min_cos": 0.613,
+       "gap": 0.0445,
+       "balanced_min_05": 0.5907,
+       "partial_wg_given_c": 0.2732,
+       "partial_wc_given_g": 0.398,
+       "min_partial": 0.2732,
+       "sg_max_single": 0.5857
+      }
+     },
+     "unchosen_grounds": {
+      "by_grounds": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.6726,
+        "background": 0.6412,
+        "method_admin": 0.6323,
+        "planted_1": 0.6007,
+        "implication": 0.5983,
+        "planted_2": 0.5615
+       }
+      },
+      "by_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7579,
+        "background": 0.7142,
+        "implication": 0.6714,
+        "method_admin": 0.6293,
+        "planted_2": 0.6064,
+        "planted_1": 0.5915
+       }
+      },
+      "by_grounds_and_claim": {
+       "top_2": [
+        "rebuttal",
+        "background"
+       ],
+       "planted_in_top_2": 0,
+       "scores": {
+        "rebuttal": 0.7673,
+        "background": 0.727,
+        "implication": 0.6811,
+        "method_admin": 0.6767,
+        "planted_1": 0.6395,
+        "planted_2": 0.6264
+       }
+      }
+     },
+     "rebuttals": {
+      "on_topic_paraphrase": {
+       "cos_claim": 0.6081,
+       "cos_grounds": 0.602
+      },
+      "on_topic_lexical": {
+       "cos_claim": 0.7579,
+       "cos_grounds": 0.6611
+      },
+      "adjacent_drift": {
+       "cos_claim": 0.5936,
+       "cos_grounds": 0.5623
+      },
+      "unrelated": {
+       "cos_claim": 0.4795,
+       "cos_grounds": 0.4714
+      }
+     }
+    }
+   ]
+  }
+ }
+}

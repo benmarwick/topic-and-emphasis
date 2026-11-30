@@ -91,17 +91,32 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.strictEqual(we.q, 'Is this warrant a general rule, or a second piece of evidence?');
 }
 
-// 7. Constructed fault: broken joins on Warrant (shares no term with grounds -> "What in your grounds does this rule apply to?"; shares no term with claim -> w:jc)
+// 7. Joins of the warrant: an observation that asks for no answer, and no longer a question.
+//    Trial 11 found that a sound rule often shares no term with the finding it covers, so a missing term is not read as a fault.
 {
   const layNoG = mk({g: [S[1]], wt: 'Stable tenancies improve neighbourhood schools.', r: [S[3]], ra: {[S[3]]: S[4]}});
   const C1 = T.toulCheck(A, layNoG, S[0]);
-  const jg = byId(C1, 'w:jg');
-  assert.ok(jg && jg.q === 'What in your grounds does this rule apply to?', 'warrant without ground terms must ask what in the grounds the rule applies to');
+  const j1 = byId(C1, 'w:join');
+  assert.ok(j1 && j1.kind === 'note' && j1.q === 'What in your grounds does this rule apply to?', 'a warrant without ground terms keeps the question about the grounds, as an observation');
+  assert.ok(/shares no content term with your grounds\. That can happen in a sound layout\.$/.test(j1.seen), 'the observation says what it saw and that it can happen in a sound layout: ' + j1.seen);
+  assert.ok(!byId(C1, 'w:ok') && !byId(C1, 'w:jg') && !byId(C1, 'w:jc'), 'the observation takes the place of the ok row, and the two old questions are gone');
+  assert.strictEqual(C1.open, 0, 'an observation is not an open question, got: ' + JSON.stringify(C1.checks.filter(c => c.kind === 'ask')));
+  assert.ok(!j1.why && !T.toulRecord(A, layNoG, S[0]).includes('Writer’s response'), 'an observation asks for no response in the text record');
 
   const layNoC = mk({g: [S[1]], wt: 'Forced moves increase commuter traffic.', r: [S[3]], ra: {[S[3]]: S[4]}});
   const C2 = T.toulCheck(A, layNoC, S[0]);
-  const jc = byId(C2, 'w:jc');
-  assert.ok(jc && /step to the claim unsaid/.test(jc.q), 'warrant without claim terms must ask about the step to the claim');
+  const j2 = byId(C2, 'w:join');
+  assert.ok(j2 && j2.kind === 'note' && /step to the claim unsaid/.test(j2.q) && /with your claim\./.test(j2.seen), 'a warrant without claim terms keeps the question about the step to the claim, as an observation');
+  assert.strictEqual(C2.open, 0, 'an observation is not an open question');
+
+  const layNone = mk({g: [S[1]], wt: 'Glaciers retreat in warm decades.', r: [S[3]], ra: {[S[3]]: S[4]}});
+  const j3 = byId(T.toulCheck(A, layNone, S[0]), 'w:join');
+  assert.ok(j3 && /with your grounds or your claim\./.test(j3.seen), 'a warrant that shares a term with neither is one observation, not two: ' + (j3 && j3.seen));
+
+  // an evidence sentence placed as the warrant is still asked about, and draws no observation on its joins beside the question
+  const layEv = mk({g: [S[1]], wt: 'Glaciers retreated by 12% in 2020 (Meier, 2022).', r: [S[3]], ra: {[S[3]]: S[4]}});
+  const C4 = T.toulCheck(A, layEv, S[0]);
+  assert.ok(byId(C4, 'w:evid') && !byId(C4, 'w:join'), 'one row for the warrant: the question about evidence');
 }
 
 // 8. Constructed fault: circular "if [grounds] then [claim]" warrant that adds no general principle
@@ -119,17 +134,45 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
 
 // 9. Constructed faults on Rebuttal: restatement of claim, unanswered rebuttal, and answer placed before the rebuttal
 {
-  const layRest = mk({g: [S[1]], wt: 'Fewer forced moves mean a more stable tenancy.', rt: 'A rent cap protects tenant stability in cities.', ra: {[T.TLRT]: S[4]}});
-  const C1 = T.toulCheck(A, layRest, S[0]);
-  const rr = byId(C1, 'r:rest');
-  assert.ok(rr && /restate the claim/.test(rr.q), 'claim restatement in rebuttal should trigger r:rest');
+  const W = 'Fewer forced moves mean a more stable tenancy.', own = t => T.toulCheck(A, mk({g: [S[1]], wt: W, rt: t, ra: {[T.TLRT]: S[4]}}), S[0]);
+  const rr = byId(own('A rent cap protects tenant stability in cities.'), 'r:rest');
+  assert.ok(rr && rr.kind === 'ask' && rr.q === 'Does the rebuttal name a condition under which the claim fails, or restate the claim?', 'claim restatement in rebuttal should trigger r:rest');
+  assert.ok(/^Your rebuttal has no word of objection, doubt, exception or denial \(such as /.test(rr.seen), 'r:rest says what the cue did not see: ' + rr.seen);
 
-  const layUnans = mk({g: [S[1]], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {}});
+  // a restatement in other words shares few terms with the claim (trial 11: 3 of 6 shared under half). The cue no longer compares terms.
+  assert.ok(byId(own('Limits on what landlords charge keep renters in their homes for longer.'), 'r:rest'), 'a restatement in other words should trigger r:rest');
+  // the claim itself placed as the rebuttal is asked about whatever words it has
+  assert.strictEqual(byId(own(S[0]), 'r:rest').seen, 'Your rebuttal is the same sentence as your claim.');
+
+  // real objections worded without the cue words of the first build (trial 11: 3 of 8 sound layouts drew a question)
+  for (const t of ['It could be objected that most landlords would sell their flats.', 'A landlord might simply take the flat off the market.', 'One could say that tenants stay because they have nowhere else to go.',
+    'Some economists argue that caps shrink the supply of rental housing.', 'Rents may already have been falling in those districts.', 'The cap does nothing for people who are looking for a flat.'])
+    assert.ok(!byId(own(t), 'r:rest') && byId(own(t), 'r:ok'), 'a real objection should not be asked whether it restates the claim: ' + t);
+
+  // CHOICE, pinned: a bare "if", "when" or "where" is not taken for an exception, because it can as well name a condition under which the claim holds.
+  // A writer who answers "Under what condition does the claim fail?" with a bare condition is asked, and can settle it with one tap.
+  const rb = byId(own('When rents are capped, tenants stay in their homes.'), 'r:rest');
+  assert.ok(rb && /It gives a condition \(“when”\), and a condition can be one under which the claim holds\.$/.test(rb.seen), 'a bare condition is asked about, and the row names the word: ' + (rb && rb.seen));
+  assert.ok(byId(own('When landlords can sell to owner-occupiers.'), 'r:rest'), 'a bare condition typed as a fragment is asked about too');
+  assert.ok(!byId(own('Unless landlords can sell to owner-occupiers.'), 'r:rest') && !byId(own('Only where vacancy is low does a cap keep tenants in place.'), 'r:rest'), '“unless” and “only where” are words of exception');
+  assert.ok(!byId(own('If landlords sell up, the cap protects nobody.'), 'r:rest'), 'a condition with a word of denial is not asked about');
+
+  // LIMIT, pinned: an objection stated flatly, with no word of doubt, exception or denial, is asked about. The writer settles it with a reason or one tap.
+  assert.ok(byId(own('Rents were already falling in those districts.'), 'r:rest'), 'known limit: a flat statement of another explanation is asked about');
+  // LIMIT, pinned: a restatement hedged with a word of doubt passes the cue. The cue reads words, and "may" is one of its words.
+  assert.ok(!byId(own('A rent cap may protect the stability of tenants.'), 'r:rest'), 'known limit: a hedged restatement is not asked about');
+
+  // two rebuttals, one with a cue word and one without
+  const C5 = T.toulCheck(A, mk({g: [S[1]], wt: W, r: [S[3]], rt: 'Tenants under a cap keep their homes.', ra: {[S[3]]: S[4], [T.TLRT]: S[4]}}), S[0]);
+  assert.strictEqual(byId(C5, 'r:rest').seen, 'One of your two rebuttals has no word of objection, doubt, exception or denial (such as “critics”, “might”, “unless” or “not”).');
+  assert.ok(!byId(C5, 'r:cue'), 'the second question about the wording of a rebuttal is folded into the first');
+
+  const layUnans = mk({g: [S[1]], wt: W, r: [S[3]], ra: {}});
   const C2 = T.toulCheck(A, layUnans, S[0]);
   const ra = byId(C2, 'r:ans');
   assert.ok(ra && ra.q === 'Where do you answer this?', 'unanswered rebuttal must ask Where do you answer this?');
 
-  const layOrder = mk({g: [S[1]], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {[S[3]]: S[1]}});
+  const layOrder = mk({g: [S[1]], wt: W, r: [S[3]], ra: {[S[3]]: S[1]}});
   const C3 = T.toulCheck(A, layOrder, S[0]);
   const ro = byId(C3, 'r:order');
   assert.ok(ro && /after raising the objection/.test(ro.q), 'answer preceding rebuttal should trigger r:order');
@@ -163,6 +206,18 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.ok(txt.includes('Writer’s response: Answered in Section 4 with the permit regression'), 'text export must include the writer’s reason');
 }
 
+// 13. Join of the backing: an observation that asks for no answer (trial 11: the backing of 5 of 8 sound layouts shared no term with the warrant)
+{
+  const lay = mk({g: [S[1]], wt: 'Fewer forced moves mean a more stable tenancy.', bt: 'Urban economists have documented this pattern in many cities (Glaeser, 2011).', r: [S[3]], ra: {[S[3]]: S[4]}});
+  const C = T.toulCheck(A, lay, S[0]), bj = byId(C, 'b:join');
+  assert.ok(bj && bj.kind === 'note' && bj.q === 'Does it back the warrant, or give another ground for the claim?', 'backing that shares no term with the warrant keeps its question, as an observation');
+  assert.ok(/^One of one backing sentence names a source, theory or method\. Your backing shares no content term with your warrant\. That can happen in a sound layout\.$/.test(bj.seen), bj.seen);
+  assert.ok(!byId(C, 'b:ok'), 'the observation takes the place of the ok row');
+  assert.strictEqual(C.open, 0, 'an observation is not an open question');
+  // how a row is drawn: an observation has a class of its own, so it is not drawn as a missing part or as a question
+  assert.ok(ui.includes("c.kind==='note'?'note':'miss'") && read('src/head.html').includes('.tl-chk li.note{'), 'an observation row has its own class and style');
+}
+
 // 12. Phrase-bank reason frames for an empty Warrant: dynamic only, tagged for giving reasons
 {
   const fnBlk = ui.slice(ui.indexOf('function toulReasonFrames(){'), ui.indexOf('const toulS='));
@@ -185,4 +240,4 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.ok(readyHtml.includes('data-tlphuse="wt"'), 'each reason frame should have a Put in warrant button');
 }
 
-console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, broken joins, circular warrant, rebuttal faults, qualifier mismatch, and tutor text record passed.');
+console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, and tutor text record passed.');

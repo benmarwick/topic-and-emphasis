@@ -844,6 +844,11 @@ span.tool{font:500 11px/1.4 var(--f-mono);letter-spacing:.02em;color:var(--viole
 .gdoc ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:13px;color:var(--ink2);max-width:74ch}
 .gdoc ul.gmarks{list-style:none;padding-left:0}
 .gdoc ul.grefs a{color:var(--blue);overflow-wrap:anywhere}
+.gnav{display:grid;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--chip) 35%,transparent)}
+.gnav-r{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center}
+.gnav-l{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);margin-right:4px}
+.gdoc .gtbl{max-width:74ch;margin:2px 0 4px}.gdoc .gtbl td,.gdoc .gtbl th{padding:5px 8px;font-size:13px;vertical-align:top}.gdoc .gtbl td:first-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.gdoc kbd{font:500 11.5px var(--f-mono);padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--sheet);color:var(--ink)}
 
 /* 0.23.0 meaning-model pictures: given-new ribbon, opening-to-ending echo, sentences furthest from their paragraph */
 .gn-r{fill:none;stroke:var(--violet);stroke-linecap:round}.gn-c{stroke-dasharray:2.5 2.5}.gn-b{stroke:var(--amber);stroke-opacity:.75;stroke-dasharray:2.5 2.5}.gn-o{fill:var(--sheet);stroke:var(--amber);stroke-width:1.2}
@@ -1033,6 +1038,7 @@ details.panel{display:block}details.panel.fold>summary.cap{cursor:pointer;displa
 .tl-chk{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:6px;font-size:13px;color:var(--ink2)}
 .tl-chk li{padding:7px 10px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--chip) 45%,transparent);border-radius:0 4px 4px 0;display:grid;gap:4px}
 .tl-chk li.ask{border-left-color:var(--amber)}.tl-chk li.ok{border-left-color:var(--teal);background:transparent;padding:3px 10px}.tl-chk li.settled{border-left-color:var(--ink3);opacity:.88}
+.tl-chk li.note{background:transparent;padding:3px 10px}
 .tl-chk .tl-el{font:600 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-right:6px}
 .tl-chk .tl-q2{color:var(--ink);font-weight:500}
 .tl-why{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
