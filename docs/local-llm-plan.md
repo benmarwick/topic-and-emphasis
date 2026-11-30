@@ -21,7 +21,7 @@ It takes as given what the question assumed: the writer's device has the bandwid
 
 ## How this sits with the earlier plans
 
-The [trial results](trials/RESULTS.md) show what the page's two small models cannot do: place a link that arrives late, weigh support that has to be worked out from figures, or label what a sentence is doing. Trial 4 has since shown that a larger encoder does not close the second gap either. The same write-up set Qwen3-1.7B aside because it writes text and many classroom devices cannot run it. The [Toulmin plan](toulmin-feedback-plan.md) listed a small generative model, held to choosing a label, as option E, and did not recommend it: heavy, and at odds with the rule that the page does not generate text. This plan removes the weight by assumption. On the rule, it takes a pick or a label to be within it, because nothing the model wrote is shown as prose. That reading is the first decision listed at the end. One job below (job 7) would have the model write a question. It is ranked low and needs a decision of its own.
+The [trial results](trials/RESULTS.md) show what the page's two small models cannot do: place a link that arrives late, weigh support that has to be worked out from figures, or label what a sentence is doing. Trial 4 has since shown that a larger encoder trades one fault for another: ModernBERT-base-nli found the support and lost the contradictions. The same write-up set Qwen3-1.7B aside because it writes text and many classroom devices cannot run it. The [Toulmin plan](toulmin-feedback-plan.md) listed a small generative model, held to choosing a label, as option E, and did not recommend it: heavy, and at odds with the rule that the page does not generate text. This plan removes the weight by assumption. On the rule, it takes a pick or a label to be within it, because nothing the model wrote is shown as prose. That reading is the first decision listed at the end. One job below (job 7) would have the model write a question. It is ranked low and needs a decision of its own.
 
 ## What prior work measured
 
@@ -40,7 +40,7 @@ What is known about students:
 
 - Unguarded help can harm learning. School pupils with plain GPT-4 did 48% better in practice and 17% worse on a later test without it; a tutor version with safeguards largely avoided the loss (Bastani et al. 2025).
 - Wording a comment with a model made it clearer and no more correct. Across 144,790 comments on 20,255 drafts, model-written comments said what was wrong and why far more often than templates did (0.98 to 0.99 against 0.28), and were right about as often (0.92 to 0.96), because the errors came from the detection step that fed all of them. Half of the students never opened the comments (Coyne et al. 2026, preprint).
-- Limited help may keep the work the writer's own. Of students held to three prompts and short answers, five in eight said they would hand the essay in as their own work, against two in eight with unlimited use (Christenson et al. 2026; 24 students, and no reliable difference in marks).
+- Limited help may keep the work the writer's own. Of students held to three prompts and short answers, 62.5% said they would hand the essay in as their own work, against 25% of those with unlimited use (Christenson et al. 2026; 24 students in three groups, and no reliable difference in marks).
 - Questions that wait for the writer's answer have been built and not yet tested (Bi, Wei & Zhou 2026, preprint).
 
 **What this adds up to.** Give a small model picking and labelling, not commenting. Give it what the rules found. Check what comes back, by rule where that is possible. Build it so that each part can be removed and measured. Expect it to stay silent often, which costs nothing here because the rule's note stands.
@@ -115,7 +115,7 @@ page                    →  a mark and a question, labelled AI; or nothing
 ```
 
 - **The shape is fixed.** The answer is a small JSON object. Chrome's built-in model accepts a schema as a constraint. Whether the other routes can be held to one is for gate 4 to find out, and a rule checks the shape in any case.
-- **Asked more than once.** An answer that changes from one run to the next is less likely to be right (Manakul, Liusie & Gales 2023), so the same answer has to come back.
+- **Asked three times.** With sampling on, an answer the model is unsure of tends to change from one run to the next (Manakul, Liusie & Gales 2023). The model is asked three times, and an answer is kept only if it comes back each time. This triples the work, so arm D of the trial has to show that it earns its cost.
 - **Silence is the fallback.** An answer that fails a check is not shown. The lens reads as it does today.
 - **The answer is kept.** It is stored against a hash of the text, the prompt and the model file, so the writer sees the same mark on a second look. A sentence that changes is asked again.
 - **It runs apart from the page.** In a worker, a paragraph at a time, and only for the lens that is open.
@@ -145,7 +145,7 @@ page                    →  a mark and a question, labelled AI; or nothing
 
 ### The gates, in order
 
-1. **Ceiling.** Run the job with the strongest model the trial computer can run, or with a hosted model, since the cases hold no student's draft. If a strong model fails the marks, no small one will pass. The job is dropped and written up.
+1. **Ceiling.** Run the job with the strongest model the trial computer can run, or with a hosted model, since the cases hold no student's draft. If a strong model fails the marks, a small one is unlikely to pass. The job is dropped and written up.
 2. **Size.** Run the same cases with models a browser could hold: the browser's own model, one of about 4 billion parameters at 4 bits, and one near 2 billion to find the floor. A pass goes on to gate 3. A fail sends the job to the teacher route (job 4), where the classifier must pass the same marks.
 3. **Parts.** Run the four arms. Keep only the parts that help.
 4. **Device.** Run it in the page on two machines.
@@ -168,12 +168,12 @@ page                    →  a mark and a question, labelled AI; or nothing
 
 ### The four arms
 
-| Arm | The model is given |
+| Arm | What it has |
 |---|---|
-| A | The sentence, its neighbours and the task |
+| A | The model is given the sentence, its neighbours and the task |
 | B | A, and what the rules found |
 | C | B, and what the small models found |
-| D | C, and the checks after the answer: exact copy, number in range, the same answer on three runs |
+| D | C, and the checks after the answer: exact copy, number in range, and the same answer on three sampled runs |
 
 A part stays only if the held-out figures are better with it than without it, or the false alarms fewer. All four arms are reported. If arm A does as well as arm D, the pairing has added nothing for that job, and the write-up says so.
 
@@ -182,7 +182,7 @@ A part stays only if the held-out figures are better with it than without it, or
 Run in the page, in a worker, on the trial computer and on a laptop with 8 GB of memory and no separate graphics card. Working values, the page's own:
 
 - One job on the Guide's example of 24 sentences finishes in under 60 seconds, and the page answers the writer throughout.
-- On one device, three runs give the same answer for at least 95 of 100 items.
+- On one device, three passes over the same text show the same mark for at least 95 of 100 items.
 - Agreement between the two devices is reported. No mark is set for it.
 - If the second machine cannot run the model, the page has to say so before it offers the download.
 
