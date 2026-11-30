@@ -1,0 +1,813 @@
+{
+ "note": "Diagrams for a trial of the cues of stage 1 of docs/toulmin-feedback-plan.md. They were written by a separate writer that worked only from the plan's description of the layout and of each fault. It was given no cue word and no name of a question, and was told to open no file. Each faulty diagram has one planted fault. The fault-to-question table and the mark below were fixed before any diagram was written or run. The three judged faults are the ones the plan names for stage 1. The other two come from its line on checking the joins and are reported apart. Sound diagrams are counted for the questions they draw and have no mark.",
+ "judged": [
+  "warrant_is_evidence",
+  "grounds_off_topic",
+  "rebuttal_restates"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "each of the three judged faults",
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "the_question_that_belongs_to_each_fault": {
+  "warrant_is_evidence": {
+   "id": "w:evid",
+   "question": "Is this warrant a general rule, or a second piece of evidence?"
+  },
+  "grounds_off_topic": {
+   "id": "g:join",
+   "question": "Do these grounds bear on this claim, or on a neighbouring one?"
+  },
+  "rebuttal_restates": {
+   "id": "r:rest",
+   "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+  },
+  "warrant_not_about_grounds": {
+   "id": "w:jg",
+   "question": "What in your grounds does this rule apply to?"
+  },
+  "rebuttal_unanswered": {
+   "id": "r:ans",
+   "question": "Where do you answer this?"
+  }
+ },
+ "diagrams": [
+  {
+   "id": "clean-01",
+   "kind": "clean",
+   "subject": "Seawalls and beaches",
+   "draft": "Seawalls probably speed up beach loss in front of them. Repeat surveys of eleven beaches in Oregon showed sand volume falling faster at walled sites than on open stretches nearby (Lindqvist 2014). Walls that reflect wave energy instead of absorbing it scour the sand at their base. Wave tank experiments and coastal engineering manuals both describe this reflection effect (Hargreaves 2009). A sceptic could say that the walled sites were already the ones losing sand, which is why walls were built there. The surveys answer this because each beach was measured for five years before its wall went up, and the earlier loss rates matched those of the open stretches. Beach loss in front of walls therefore needs the wall as part of its explanation.",
+   "claim": "Seawalls probably speed up beach loss in front of them.",
+   "qualifier": "",
+   "grounds": [
+    "Repeat surveys of eleven beaches in Oregon showed sand volume falling faster at walled sites than on open stretches nearby (Lindqvist 2014)."
+   ],
+   "warrant": [
+    "Walls that reflect wave energy instead of absorbing it scour the sand at their base."
+   ],
+   "backing": [
+    "Wave tank experiments and coastal engineering manuals both describe this reflection effect (Hargreaves 2009)."
+   ],
+   "rebuttal": [
+    "A sceptic could say that the walled sites were already the ones losing sand, which is why walls were built there."
+   ],
+   "answers": {
+    "A sceptic could say that the walled sites were already the ones losing sand, which is why walls were built there.": "The surveys answer this because each beach was measured for five years before its wall went up, and the earlier loss rates matched those of the open stretches."
+   }
+  },
+  {
+   "id": "clean-02",
+   "kind": "clean",
+   "subject": "Sleep and exams",
+   "draft": "Sleeping well the night before an exam tends to raise a student's score. In a study of 400 first year students, those who slept seven hours or more averaged six marks higher on a statistics test than those who slept under five hours (Barros 2018). Tiredness reduces a person's ability to retrieve stored information, whatever the subject. Laboratory work on recall after sleep restriction supports this rule across many kinds of task (Nakamura 2012). One objection is that diligent students may both sleep early and study more, which would produce the same gap. The study checked this by recording weekly study hours, and the gap stayed at about five marks once those hours were taken into account. The pattern fits a direct effect of sleep on performance.",
+   "claim": "Sleeping well the night before an exam tends to raise a student's score.",
+   "qualifier": "",
+   "grounds": [
+    "In a study of 400 first year students, those who slept seven hours or more averaged six marks higher on a statistics test than those who slept under five hours (Barros 2018)."
+   ],
+   "warrant": [
+    "Tiredness reduces a person's ability to retrieve stored information, whatever the subject."
+   ],
+   "backing": [
+    "Laboratory work on recall after sleep restriction supports this rule across many kinds of task (Nakamura 2012)."
+   ],
+   "rebuttal": [
+    "One objection is that diligent students may both sleep early and study more, which would produce the same gap."
+   ],
+   "answers": {
+    "One objection is that diligent students may both sleep early and study more, which would produce the same gap.": "The study checked this by recording weekly study hours, and the gap stayed at about five marks once those hours were taken into account."
+   }
+  },
+  {
+   "id": "clean-03",
+   "kind": "clean",
+   "subject": "Minimum wage",
+   "draft": "In most cases a moderate rise in the minimum wage does not reduce teenage employment. Researchers who compared counties on the border between two American states, one that raised its wage and one that did not, found no fall in teenage employment in the raising state (Aldana 2010). When employers have enough market power to set wages below the competitive level, a higher wage floor can raise employment instead of lowering it. Models of monopsony in labour markets set out this rule, and many industries have tested it (Fenwick 2005). A critic could point out that a very large increase would push wages above what firms can pay. The claim is therefore limited to moderate rises, and the border counties studied raised their wage by less than a tenth. Much larger increases need separate evidence.",
+   "claim": "In most cases a moderate rise in the minimum wage does not reduce teenage employment.",
+   "qualifier": "",
+   "grounds": [
+    "Researchers who compared counties on the border between two American states, one that raised its wage and one that did not, found no fall in teenage employment in the raising state (Aldana 2010)."
+   ],
+   "warrant": [
+    "When employers have enough market power to set wages below the competitive level, a higher wage floor can raise employment instead of lowering it."
+   ],
+   "backing": [
+    "Models of monopsony in labour markets set out this rule, and many industries have tested it (Fenwick 2005)."
+   ],
+   "rebuttal": [
+    "A critic could point out that a very large increase would push wages above what firms can pay."
+   ],
+   "answers": {
+    "A critic could point out that a very large increase would push wages above what firms can pay.": "The claim is therefore limited to moderate rises, and the border counties studied raised their wage by less than a tenth."
+   }
+  },
+  {
+   "id": "clean-04",
+   "kind": "clean",
+   "subject": "Printed pamphlets",
+   "draft": "The spread of cheap printed pamphlets probably widened political debate in seventeenth century England. The number of surviving pamphlet titles rose from a few hundred a decade before 1620 to many thousands in the 1640s (Whitcombe 1997). When people can buy arguments cheaply, more of them join in to answer those arguments. Historians of print culture have documented this pattern for the Reformation as well as for this period (Sorensen 2003). It could be objected that most people could not read, so pamphlets reached only a narrow elite. Contemporary diaries and court records describe pamphlets being read aloud in taverns and marketplaces, which brought their arguments to listeners who could not read. Debate in these years therefore reached beyond the literate.",
+   "claim": "The spread of cheap printed pamphlets probably widened political debate in seventeenth century England.",
+   "qualifier": "",
+   "grounds": [
+    "The number of surviving pamphlet titles rose from a few hundred a decade before 1620 to many thousands in the 1640s (Whitcombe 1997)."
+   ],
+   "warrant": [
+    "When people can buy arguments cheaply, more of them join in to answer those arguments."
+   ],
+   "backing": [
+    "Historians of print culture have documented this pattern for the Reformation as well as for this period (Sorensen 2003)."
+   ],
+   "rebuttal": [
+    "It could be objected that most people could not read, so pamphlets reached only a narrow elite."
+   ],
+   "answers": {
+    "It could be objected that most people could not read, so pamphlets reached only a narrow elite.": "Contemporary diaries and court records describe pamphlets being read aloud in taverns and marketplaces, which brought their arguments to listeners who could not read."
+   }
+  },
+  {
+   "id": "clean-05",
+   "kind": "clean",
+   "subject": "Fly ash concrete",
+   "draft": "Adding fly ash to concrete will usually improve its resistance to chloride attack in marine bridges. Test blocks with thirty per cent fly ash absorbed about half as much chloride after two years in seawater as plain cement blocks (Duarte 2015). A cement paste with a finer pore structure lets dissolved salts through more slowly. Fly ash reacts slowly with lime in the paste and fills pores, a process confirmed by microscope studies (Pretorius 2007). A designer might worry that fly ash concrete gains strength more slowly and could be damaged before it matures. Curing the test blocks for twenty eight days before sea exposure removed this problem. The mixes suit marine bridges if the curing time is planned into the schedule.",
+   "claim": "Adding fly ash to concrete will usually improve its resistance to chloride attack in marine bridges.",
+   "qualifier": "",
+   "grounds": [
+    "Test blocks with thirty per cent fly ash absorbed about half as much chloride after two years in seawater as plain cement blocks (Duarte 2015)."
+   ],
+   "warrant": [
+    "A cement paste with a finer pore structure lets dissolved salts through more slowly."
+   ],
+   "backing": [
+    "Fly ash reacts slowly with lime in the paste and fills pores, a process confirmed by microscope studies (Pretorius 2007)."
+   ],
+   "rebuttal": [
+    "A designer might worry that fly ash concrete gains strength more slowly and could be damaged before it matures."
+   ],
+   "answers": {
+    "A designer might worry that fly ash concrete gains strength more slowly and could be damaged before it matures.": "Curing the test blocks for twenty eight days before sea exposure removed this problem."
+   }
+  },
+  {
+   "id": "clean-06",
+   "kind": "clean",
+   "subject": "Code switching",
+   "draft": "Bilingual teenagers switch languages during a conversation mainly to signal closeness to their listener. In recordings of thirty teenagers who spoke Punjabi and English in Birmingham, switches into Punjabi clustered in talk with close friends and dropped in talk with teachers (Haldar 2011). Speakers adjust their choice of language variety to match the social distance between themselves and the person they address. This rule comes from accommodation theory, which researchers have tested in many speech communities (Delacroix 1999). One could say that teenagers switch simply because a word comes more easily in the other language. Many switches in the recordings fell on words that the speakers used easily in both languages, which weakens that explanation. Social meaning therefore appears to drive most of the switching.",
+   "claim": "Bilingual teenagers switch languages during a conversation mainly to signal closeness to their listener.",
+   "qualifier": "",
+   "grounds": [
+    "In recordings of thirty teenagers who spoke Punjabi and English in Birmingham, switches into Punjabi clustered in talk with close friends and dropped in talk with teachers (Haldar 2011)."
+   ],
+   "warrant": [
+    "Speakers adjust their choice of language variety to match the social distance between themselves and the person they address."
+   ],
+   "backing": [
+    "This rule comes from accommodation theory, which researchers have tested in many speech communities (Delacroix 1999)."
+   ],
+   "rebuttal": [
+    "One could say that teenagers switch simply because a word comes more easily in the other language."
+   ],
+   "answers": {
+    "One could say that teenagers switch simply because a word comes more easily in the other language.": "Many switches in the recordings fell on words that the speakers used easily in both languages, which weakens that explanation."
+   }
+  },
+  {
+   "id": "clean-07",
+   "kind": "clean",
+   "subject": "Walking and depression",
+   "draft": "Regular walking probably lowers symptoms of mild depression in adults. Across eight trials of adults with mild depression, groups assigned to walk three times a week scored lower on symptom scales after twelve weeks than groups on a waiting list (Marchetti 2017). Moderate physical activity improves mood regulation in people whose low mood has no severe clinical cause. Reviews of the neurochemistry of exercise set out the mechanism behind this rule (Oyelaran 2013). Critics say that people in walking groups also gained company, which could lift mood without any effect of walking itself. Two of the trials had participants walk alone and found similar improvements. Company therefore cannot be the whole explanation.",
+   "claim": "Regular walking probably lowers symptoms of mild depression in adults.",
+   "qualifier": "",
+   "grounds": [
+    "Across eight trials of adults with mild depression, groups assigned to walk three times a week scored lower on symptom scales after twelve weeks than groups on a waiting list (Marchetti 2017)."
+   ],
+   "warrant": [
+    "Moderate physical activity improves mood regulation in people whose low mood has no severe clinical cause."
+   ],
+   "backing": [
+    "Reviews of the neurochemistry of exercise set out the mechanism behind this rule (Oyelaran 2013)."
+   ],
+   "rebuttal": [
+    "Critics say that people in walking groups also gained company, which could lift mood without any effect of walking itself."
+   ],
+   "answers": {
+    "Critics say that people in walking groups also gained company, which could lift mood without any effect of walking itself.": "Two of the trials had participants walk alone and found similar improvements."
+   }
+  },
+  {
+   "id": "clean-08",
+   "kind": "clean",
+   "subject": "Handheld documentary camerawork",
+   "draft": "Handheld camerawork usually makes a documentary scene seem more truthful to viewers. In a viewing experiment, 120 students rated the same interview as more honest when it was shot handheld than when it was shot on a tripod (Ellingsen 2016). Viewers treat visible signs of an unplanned moment as evidence that nothing has been staged. Film scholars have traced this link between rough technique and perceived authenticity through the history of direct cinema (Varga 2001). A sceptic would say that students rating a clip in a laboratory differ from cinema audiences. The same pattern appeared in a second group of 90 viewers recruited from a public screening. The effect does not seem limited to a student sample.",
+   "claim": "Handheld camerawork usually makes a documentary scene seem more truthful to viewers.",
+   "qualifier": "",
+   "grounds": [
+    "In a viewing experiment, 120 students rated the same interview as more honest when it was shot handheld than when it was shot on a tripod (Ellingsen 2016)."
+   ],
+   "warrant": [
+    "Viewers treat visible signs of an unplanned moment as evidence that nothing has been staged."
+   ],
+   "backing": [
+    "Film scholars have traced this link between rough technique and perceived authenticity through the history of direct cinema (Varga 2001)."
+   ],
+   "rebuttal": [
+    "A sceptic would say that students rating a clip in a laboratory differ from cinema audiences."
+   ],
+   "answers": {
+    "A sceptic would say that students rating a clip in a laboratory differ from cinema audiences.": "The same pattern appeared in a second group of 90 viewers recruited from a public screening."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-01",
+   "kind": "warrant_is_evidence",
+   "subject": "Cover crops",
+   "draft": "Planting winter cover crops probably reduces topsoil loss on sloping farmland. On a trial farm in Iowa, plots with rye cover lost 60 per cent less soil in spring storms than bare plots (Mbeki 2015). A second field study in Ohio found that rye plots lost half as much sediment in runoff as bare plots (Jankowski 2017). Roots and surface residue bind soil and slow the water moving over a slope, which soil physics texts explain in detail (Rao 2008). Critics may say that cover crops compete with cash crops for water in dry years. In the Iowa trial, the maize yields that followed were within two per cent of those from bare plots, so this cost was small. Cover cropping therefore looks worthwhile on slopes.",
+   "claim": "Planting winter cover crops probably reduces topsoil loss on sloping farmland.",
+   "qualifier": "",
+   "grounds": [
+    "On a trial farm in Iowa, plots with rye cover lost 60 per cent less soil in spring storms than bare plots (Mbeki 2015)."
+   ],
+   "warrant": [
+    "A second field study in Ohio found that rye plots lost half as much sediment in runoff as bare plots (Jankowski 2017)."
+   ],
+   "backing": [
+    "Roots and surface residue bind soil and slow the water moving over a slope, which soil physics texts explain in detail (Rao 2008)."
+   ],
+   "rebuttal": [
+    "Critics may say that cover crops compete with cash crops for water in dry years."
+   ],
+   "answers": {
+    "Critics may say that cover crops compete with cash crops for water in dry years.": "In the Iowa trial, the maize yields that followed were within two per cent of those from bare plots, so this cost was small."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-02",
+   "kind": "warrant_is_evidence",
+   "subject": "Neighbourhood ties",
+   "draft": "Neighbourhoods with strong social ties tend to have lower rates of violent crime. In a survey of 200 city blocks, those where residents reported knowing their neighbours had fewer assaults over three years (Hartmann 2009). In a follow up study in Stockholm, blocks with active tenant associations also recorded fewer assaults (Lindgren 2014). Collective efficacy theory sets out the mechanism, in which residents who know each other step in when they see trouble, and many cities have tested it (Brennan 2001). One difficulty is that safe blocks may let residents get to know each other, so weak ties could be a result of crime instead of a cause of it. The first survey measured ties at the start and crime afterwards, which fits the order the claim requires. Ties therefore seem to come first.",
+   "claim": "Neighbourhoods with strong social ties tend to have lower rates of violent crime.",
+   "qualifier": "",
+   "grounds": [
+    "In a survey of 200 city blocks, those where residents reported knowing their neighbours had fewer assaults over three years (Hartmann 2009)."
+   ],
+   "warrant": [
+    "In a follow up study in Stockholm, blocks with active tenant associations also recorded fewer assaults (Lindgren 2014)."
+   ],
+   "backing": [
+    "Collective efficacy theory sets out the mechanism, in which residents who know each other step in when they see trouble, and many cities have tested it (Brennan 2001)."
+   ],
+   "rebuttal": [
+    "One difficulty is that safe blocks may let residents get to know each other, so weak ties could be a result of crime instead of a cause of it."
+   ],
+   "answers": {
+    "One difficulty is that safe blocks may let residents get to know each other, so weak ties could be a result of crime instead of a cause of it.": "The first survey measured ties at the start and crime afterwards, which fits the order the claim requires."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-03",
+   "kind": "warrant_is_evidence",
+   "subject": "Roman roads",
+   "draft": "Good roads probably helped trade grow in the Roman province of Britain. Coin finds cluster along the main roads, and imported pottery becomes much rarer beyond five miles from the road network (Thorsby 2006). Excavations at one market town show that imported wine jars became common in the years just after the road to London was paved (Pelham 2011). Transport costs shape how far goods travel, and ancient economic historians have modelled this in detail (Corrigan 2002). It may be that roads were built to serve places already rich in trade, which would reverse the direction of cause. Several of the roads were laid first for army movement, before any town on them had a market. Roads therefore came before trade at many sites.",
+   "claim": "Good roads probably helped trade grow in the Roman province of Britain.",
+   "qualifier": "",
+   "grounds": [
+    "Coin finds cluster along the main roads, and imported pottery becomes much rarer beyond five miles from the road network (Thorsby 2006)."
+   ],
+   "warrant": [
+    "Excavations at one market town show that imported wine jars became common in the years just after the road to London was paved (Pelham 2011)."
+   ],
+   "backing": [
+    "Transport costs shape how far goods travel, and ancient economic historians have modelled this in detail (Corrigan 2002)."
+   ],
+   "rebuttal": [
+    "It may be that roads were built to serve places already rich in trade, which would reverse the direction of cause."
+   ],
+   "answers": {
+    "It may be that roads were built to serve places already rich in trade, which would reverse the direction of cause.": "Several of the roads were laid first for army movement, before any town on them had a market."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-04",
+   "kind": "warrant_is_evidence",
+   "subject": "Spaced revision",
+   "draft": "Spreading revision across several weeks usually gives better exam results than cramming the night before. In a class of 150 biology undergraduates, students who followed a weekly revision schedule scored eight marks higher on the final than students who crammed (Osei 2016). A separate experiment on language vocabulary found that spaced learners recalled forty per cent more words after a month (Kowalczyk 2012). Memory traces strengthen each time they are retrieved after some forgetting, a mechanism confirmed in decades of laboratory research (Vance 2004). Some students point out that spacing needs more planning and may suit only people with free time. The weekly schedule in the class study used the same total hours as cramming, so it asked for no extra time. Spaced revision is therefore open to most students.",
+   "claim": "Spreading revision across several weeks usually gives better exam results than cramming the night before.",
+   "qualifier": "",
+   "grounds": [
+    "In a class of 150 biology undergraduates, students who followed a weekly revision schedule scored eight marks higher on the final than students who crammed (Osei 2016)."
+   ],
+   "warrant": [
+    "A separate experiment on language vocabulary found that spaced learners recalled forty per cent more words after a month (Kowalczyk 2012)."
+   ],
+   "backing": [
+    "Memory traces strengthen each time they are retrieved after some forgetting, a mechanism confirmed in decades of laboratory research (Vance 2004)."
+   ],
+   "rebuttal": [
+    "Some students point out that spacing needs more planning and may suit only people with free time."
+   ],
+   "answers": {
+    "Some students point out that spacing needs more planning and may suit only people with free time.": "The weekly schedule in the class study used the same total hours as cramming, so it asked for no extra time."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-05",
+   "kind": "warrant_is_evidence",
+   "subject": "Code review",
+   "draft": "Code review before merging usually lowers the number of defects found after release. A company with sixty developers saw post release defects fall by a third in the year after it required review of every change (Tanaka 2019). A study of open source projects found that reviewed patches had half as many later bug reports as unreviewed ones (Rutledge 2015). A second reader notices errors that the author has become blind to, and cognitive research on proofreading explains why (Ibarra 2010). Reviews could delay releases and tempt teams to skip testing, which would raise defects instead. In the company, median time to merge rose by only half a day and test coverage did not change. The costs of review seem small beside its benefit.",
+   "claim": "Code review before merging usually lowers the number of defects found after release.",
+   "qualifier": "",
+   "grounds": [
+    "A company with sixty developers saw post release defects fall by a third in the year after it required review of every change (Tanaka 2019)."
+   ],
+   "warrant": [
+    "A study of open source projects found that reviewed patches had half as many later bug reports as unreviewed ones (Rutledge 2015)."
+   ],
+   "backing": [
+    "A second reader notices errors that the author has become blind to, and cognitive research on proofreading explains why (Ibarra 2010)."
+   ],
+   "rebuttal": [
+    "Reviews could delay releases and tempt teams to skip testing, which would raise defects instead."
+   ],
+   "answers": {
+    "Reviews could delay releases and tempt teams to skip testing, which would raise defects instead.": "In the company, median time to merge rose by only half a day and test coverage did not change."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-06",
+   "kind": "warrant_is_evidence",
+   "subject": "Street trees",
+   "draft": "Street trees cool city blocks by a measurable amount on hot days in most cases. Temperature loggers in Melbourne recorded afternoon air temperatures about two degrees lower on tree lined streets than on bare ones (Castellano 2018). Loggers in Singapore found that shaded pavements were about ten degrees cooler than sunlit pavements at noon (Tan 2016). Leaves shade surfaces and release water vapour, and both processes remove heat from the air, as standard urban climate texts describe (Abiodun 2011). Opponents say that trees raise humidity, which could make the heat feel worse. The Melbourne team reported that comfort indices were still better on tree lined streets because the humidity rise was small. Trees therefore help even after humidity is considered.",
+   "claim": "Street trees cool city blocks by a measurable amount on hot days in most cases.",
+   "qualifier": "",
+   "grounds": [
+    "Temperature loggers in Melbourne recorded afternoon air temperatures about two degrees lower on tree lined streets than on bare ones (Castellano 2018)."
+   ],
+   "warrant": [
+    "Loggers in Singapore found that shaded pavements were about ten degrees cooler than sunlit pavements at noon (Tan 2016)."
+   ],
+   "backing": [
+    "Leaves shade surfaces and release water vapour, and both processes remove heat from the air, as standard urban climate texts describe (Abiodun 2011)."
+   ],
+   "rebuttal": [
+    "Opponents say that trees raise humidity, which could make the heat feel worse."
+   ],
+   "answers": {
+    "Opponents say that trees raise humidity, which could make the heat feel worse.": "The Melbourne team reported that comfort indices were still better on tree lined streets because the humidity rise was small."
+   }
+  },
+  {
+   "id": "grounds_off_topic-01",
+   "kind": "grounds_off_topic",
+   "subject": "Water fluoridation",
+   "draft": "Fluoridated drinking water probably lowers the rate of tooth decay in children. Children in the district averaged three decayed teeth each by age twelve, and half of them drank sweetened drinks every day (Reyes 2013). Anything that makes enamel more resistant to acid lowers the rate at which teeth decay. Laboratory studies of enamel chemistry show how fluoride forms a harder crystal surface (Sandoval 2000). A critic could argue that children now get fluoride from toothpaste, so water adds little. Toothpaste gives a brief exposure, while water supplies fluoride at a low level all day, so the two add together. Water fluoridation therefore still seems worth its modest cost.",
+   "claim": "Fluoridated drinking water probably lowers the rate of tooth decay in children.",
+   "qualifier": "",
+   "grounds": [
+    "Children in the district averaged three decayed teeth each by age twelve, and half of them drank sweetened drinks every day (Reyes 2013)."
+   ],
+   "warrant": [
+    "Anything that makes enamel more resistant to acid lowers the rate at which teeth decay."
+   ],
+   "backing": [
+    "Laboratory studies of enamel chemistry show how fluoride forms a harder crystal surface (Sandoval 2000)."
+   ],
+   "rebuttal": [
+    "A critic could argue that children now get fluoride from toothpaste, so water adds little."
+   ],
+   "answers": {
+    "A critic could argue that children now get fluoride from toothpaste, so water adds little.": "Toothpaste gives a brief exposure, while water supplies fluoride at a low level all day, so the two add together."
+   }
+  },
+  {
+   "id": "grounds_off_topic-02",
+   "kind": "grounds_off_topic",
+   "subject": "Steel tariffs",
+   "draft": "Steel tariffs usually raise the price that buyers pay for new cars. After the tariff took effect, steel imports fell by about a fifth within a year (Vasquez 2020). When the cost of a material rises, manufacturers pass part of it on in the final price. Pricing studies across manufacturing industries show this pass through of input costs to be a regular pattern (Mallory 2008). Car makers might instead absorb the cost, because rivals abroad would undercut them if they raised prices. Even partial pass through leaves buyers paying more, and makers cannot absorb the whole cost for long without losing profit. A smaller rise is still a rise for the buyer.",
+   "claim": "Steel tariffs usually raise the price that buyers pay for new cars.",
+   "qualifier": "",
+   "grounds": [
+    "After the tariff took effect, steel imports fell by about a fifth within a year (Vasquez 2020)."
+   ],
+   "warrant": [
+    "When the cost of a material rises, manufacturers pass part of it on in the final price."
+   ],
+   "backing": [
+    "Pricing studies across manufacturing industries show this pass through of input costs to be a regular pattern (Mallory 2008)."
+   ],
+   "rebuttal": [
+    "Car makers might instead absorb the cost, because rivals abroad would undercut them if they raised prices."
+   ],
+   "answers": {
+    "Car makers might instead absorb the cost, because rivals abroad would undercut them if they raised prices.": "Even partial pass through leaves buyers paying more, and makers cannot absorb the whole cost for long without losing profit."
+   }
+  },
+  {
+   "id": "grounds_off_topic-03",
+   "kind": "grounds_off_topic",
+   "subject": "Free indirect style",
+   "draft": "Free indirect style in the novel Emma probably draws readers close to the heroine's thoughts. Emma was published in 1815, and reviewers of the period praised its realistic picture of village life (Whitlock 1990). When narration slides into a character's own idiom, readers take up her point of view without being told to. Narrative theorists have analysed this effect across many nineteenth century novels (Pemberton 1994). Some readers say that the narrator keeps an ironic distance from Emma, which would keep readers away from her thoughts. The irony works because readers first share her view and then see its limits, so closeness comes before distance. Readers therefore live inside her errors before they judge them.",
+   "claim": "Free indirect style in the novel Emma probably draws readers close to the heroine's thoughts.",
+   "qualifier": "",
+   "grounds": [
+    "Emma was published in 1815, and reviewers of the period praised its realistic picture of village life (Whitlock 1990)."
+   ],
+   "warrant": [
+    "When narration slides into a character's own idiom, readers take up her point of view without being told to."
+   ],
+   "backing": [
+    "Narrative theorists have analysed this effect across many nineteenth century novels (Pemberton 1994)."
+   ],
+   "rebuttal": [
+    "Some readers say that the narrator keeps an ironic distance from Emma, which would keep readers away from her thoughts."
+   ],
+   "answers": {
+    "Some readers say that the narrator keeps an ironic distance from Emma, which would keep readers away from her thoughts.": "The irony works because readers first share her view and then see its limits, so closeness comes before distance."
+   }
+  },
+  {
+   "id": "grounds_off_topic-04",
+   "kind": "grounds_off_topic",
+   "subject": "Turbine hub height",
+   "draft": "Raising a wind turbine's hub height generally increases its yearly power output. Average rotor diameters of new turbines rose from fifty metres to more than one hundred metres between 2000 and 2020 (Halvorsen 2021). Wind speed increases with height above the ground, and the power available in wind rises with the cube of its speed. Measurements from instrumented masts confirm the shape of this wind profile (Ostrowski 2006). Taller towers cost much more, so the extra power might not repay the extra steel. Lifetime cost calculations for sites with weak surface winds showed taller towers coming out cheaper per unit of energy. The case for height is strongest where the wind is weak near the ground.",
+   "claim": "Raising a wind turbine's hub height generally increases its yearly power output.",
+   "qualifier": "",
+   "grounds": [
+    "Average rotor diameters of new turbines rose from fifty metres to more than one hundred metres between 2000 and 2020 (Halvorsen 2021)."
+   ],
+   "warrant": [
+    "Wind speed increases with height above the ground, and the power available in wind rises with the cube of its speed."
+   ],
+   "backing": [
+    "Measurements from instrumented masts confirm the shape of this wind profile (Ostrowski 2006)."
+   ],
+   "rebuttal": [
+    "Taller towers cost much more, so the extra power might not repay the extra steel."
+   ],
+   "answers": {
+    "Taller towers cost much more, so the extra power might not repay the extra steel.": "Lifetime cost calculations for sites with weak surface winds showed taller towers coming out cheaper per unit of energy."
+   }
+  },
+  {
+   "id": "grounds_off_topic-05",
+   "kind": "grounds_off_topic",
+   "subject": "Effort praise",
+   "draft": "Praising a child's effort probably helps the child keep trying at hard tasks. In a survey of 300 primary pupils, those whose teachers praised them often said they liked school more than other pupils did (Gallagher 2014). Children who think success comes from effort treat failure as a sign to try again. Research on beliefs about ability has followed this reasoning for several decades (Eriksen 2005). Some people say that effort praise tells a child that the child lacks ability, since only weak students need to try hard. In classroom studies children heard effort praise as a sign that the teacher believed in their progress, particularly when the praise named a strategy they had used. Naming the strategy seems to protect against that worry.",
+   "claim": "Praising a child's effort probably helps the child keep trying at hard tasks.",
+   "qualifier": "",
+   "grounds": [
+    "In a survey of 300 primary pupils, those whose teachers praised them often said they liked school more than other pupils did (Gallagher 2014)."
+   ],
+   "warrant": [
+    "Children who think success comes from effort treat failure as a sign to try again."
+   ],
+   "backing": [
+    "Research on beliefs about ability has followed this reasoning for several decades (Eriksen 2005)."
+   ],
+   "rebuttal": [
+    "Some people say that effort praise tells a child that the child lacks ability, since only weak students need to try hard."
+   ],
+   "answers": {
+    "Some people say that effort praise tells a child that the child lacks ability, since only weak students need to try hard.": "In classroom studies children heard effort praise as a sign that the teacher believed in their progress, particularly when the praise named a strategy they had used."
+   }
+  },
+  {
+   "id": "grounds_off_topic-06",
+   "kind": "grounds_off_topic",
+   "subject": "School breakfast",
+   "draft": "Eating breakfast probably improves schoolchildren's concentration in morning lessons. After a free breakfast scheme started, attendance at the participating schools rose by about four per cent (Abara 2012). A long fast lowers the glucose available to the brain and so weakens attention. Trials of attention after fasting in adults and children support this link (Lindholm 2007). It could be that children who eat breakfast come from more settled homes and would concentrate well anyway. Trials that assigned breakfast at random avoided this problem and still found better attention. Home background is therefore an unlikely explanation for the gain.",
+   "claim": "Eating breakfast probably improves schoolchildren's concentration in morning lessons.",
+   "qualifier": "",
+   "grounds": [
+    "After a free breakfast scheme started, attendance at the participating schools rose by about four per cent (Abara 2012)."
+   ],
+   "warrant": [
+    "A long fast lowers the glucose available to the brain and so weakens attention."
+   ],
+   "backing": [
+    "Trials of attention after fasting in adults and children support this link (Lindholm 2007)."
+   ],
+   "rebuttal": [
+    "It could be that children who eat breakfast come from more settled homes and would concentrate well anyway."
+   ],
+   "answers": {
+    "It could be that children who eat breakfast come from more settled homes and would concentrate well anyway.": "Trials that assigned breakfast at random avoided this problem and still found better attention."
+   }
+  },
+  {
+   "id": "rebuttal_restates-01",
+   "kind": "rebuttal_restates",
+   "subject": "Wolves and willows",
+   "draft": "Reintroducing wolves to a mountain park probably allows streamside willows to recover. Willow stands along the park's streams grew taller each year after the wolves returned, according to annual plot measurements (Sutherland 2012). Predators cut the browsing pressure that grazing animals put on plants, both by killing them and by changing where they feed. Food web research describes this chain of effects in many ecosystems (Matsuda 2006). Willows come back along the streams when wolves are present in the park. Elk numbers fell by about half over the same years, which removed much of the browsing. Rainfall in those years stayed close to the long run average, so weather does not explain the recovery. Wolves therefore seem to be a main reason for the recovery.",
+   "claim": "Reintroducing wolves to a mountain park probably allows streamside willows to recover.",
+   "qualifier": "",
+   "grounds": [
+    "Willow stands along the park's streams grew taller each year after the wolves returned, according to annual plot measurements (Sutherland 2012)."
+   ],
+   "warrant": [
+    "Predators cut the browsing pressure that grazing animals put on plants, both by killing them and by changing where they feed."
+   ],
+   "backing": [
+    "Food web research describes this chain of effects in many ecosystems (Matsuda 2006)."
+   ],
+   "rebuttal": [
+    "Willows come back along the streams when wolves are present in the park."
+   ],
+   "answers": {
+    "Willows come back along the streams when wolves are present in the park.": "Rainfall in those years stayed close to the long run average, so weather does not explain the recovery."
+   }
+  },
+  {
+   "id": "rebuttal_restates-02",
+   "kind": "rebuttal_restates",
+   "subject": "Village microloans",
+   "draft": "Small loans to village shopkeepers probably raise their household income. Shopkeepers in 40 Bangladeshi villages who received loans reported average income gains of a fifth within two years (Rahman 2010). A trader with more working capital can stock more goods and so make more sales. Economists of small enterprise have documented this link between working capital and sales (Ferreira 2004). Loans of small size are followed by higher earnings for the people who run village shops. A random draw among eligible shopkeepers decided who received a loan, so the lenders' choices cannot explain the gain. The gains were largest for shops that bought the most extra stock.",
+   "claim": "Small loans to village shopkeepers probably raise their household income.",
+   "qualifier": "",
+   "grounds": [
+    "Shopkeepers in 40 Bangladeshi villages who received loans reported average income gains of a fifth within two years (Rahman 2010)."
+   ],
+   "warrant": [
+    "A trader with more working capital can stock more goods and so make more sales."
+   ],
+   "backing": [
+    "Economists of small enterprise have documented this link between working capital and sales (Ferreira 2004)."
+   ],
+   "rebuttal": [
+    "Loans of small size are followed by higher earnings for the people who run village shops."
+   ],
+   "answers": {
+    "Loans of small size are followed by higher earnings for the people who run village shops.": "A random draw among eligible shopkeepers decided who received a loan, so the lenders' choices cannot explain the gain."
+   }
+  },
+  {
+   "id": "rebuttal_restates-03",
+   "kind": "rebuttal_restates",
+   "subject": "Weimar unemployment",
+   "draft": "Mass unemployment probably increased support for extremist parties in Weimar Germany. Districts with the sharpest rise in unemployment between 1928 and 1932 showed larger gains for parties on the far right and far left in the 1932 elections (Brandt 1998). People who lose their income often turn against the existing political order and look for radical alternatives. Studies of economic crises in other countries and periods have found the same response (Hollis 2005). Hard times led voters to back extremist parties in greater numbers. Party records show that campaign spending was spread evenly across districts, which makes it unlikely that organisers alone produced the pattern. Hardship in a voter's own district therefore appears to matter.",
+   "claim": "Mass unemployment probably increased support for extremist parties in Weimar Germany.",
+   "qualifier": "",
+   "grounds": [
+    "Districts with the sharpest rise in unemployment between 1928 and 1932 showed larger gains for parties on the far right and far left in the 1932 elections (Brandt 1998)."
+   ],
+   "warrant": [
+    "People who lose their income often turn against the existing political order and look for radical alternatives."
+   ],
+   "backing": [
+    "Studies of economic crises in other countries and periods have found the same response (Hollis 2005)."
+   ],
+   "rebuttal": [
+    "Hard times led voters to back extremist parties in greater numbers."
+   ],
+   "answers": {
+    "Hard times led voters to back extremist parties in greater numbers.": "Party records show that campaign spending was spread evenly across districts, which makes it unlikely that organisers alone produced the pattern."
+   }
+  },
+  {
+   "id": "rebuttal_restates-04",
+   "kind": "rebuttal_restates",
+   "subject": "Reading aloud",
+   "draft": "Reading aloud to toddlers probably builds their vocabulary by the time they start school. In a longitudinal study of 500 families, children who were read to daily at age two knew about a quarter more words at age five (Moretti 2013). Children learn words by hearing them used in meaningful settings many times. Research on word learning in early childhood supports this repeated exposure account (Achterberg 2008). Toddlers who hear stories read to them tend to have larger vocabularies as they grow. Daily readers were compared only with families of the same income and parental education, so family background is a weaker explanation. Picture books give parents a ready source of new words to say aloud.",
+   "claim": "Reading aloud to toddlers probably builds their vocabulary by the time they start school.",
+   "qualifier": "",
+   "grounds": [
+    "In a longitudinal study of 500 families, children who were read to daily at age two knew about a quarter more words at age five (Moretti 2013)."
+   ],
+   "warrant": [
+    "Children learn words by hearing them used in meaningful settings many times."
+   ],
+   "backing": [
+    "Research on word learning in early childhood supports this repeated exposure account (Achterberg 2008)."
+   ],
+   "rebuttal": [
+    "Toddlers who hear stories read to them tend to have larger vocabularies as they grow."
+   ],
+   "answers": {
+    "Toddlers who hear stories read to them tend to have larger vocabularies as they grow.": "Daily readers were compared only with families of the same income and parental education, so family background is a weaker explanation."
+   }
+  },
+  {
+   "id": "rebuttal_restates-05",
+   "kind": "rebuttal_restates",
+   "subject": "Ocean acidification",
+   "draft": "Ocean acidification probably weakens the shells of young oysters. Hatchery oyster larvae raised in seawater with a lower pH grew thinner shells and survived less often than larvae in untreated seawater (Whitfield 2014). Shell building needs carbonate ions, and more acidic water has fewer of them available. The chemistry of carbonate in seawater is well understood and described in oceanography textbooks (Kobayashi 2000). Young oysters in more acidic water end up with weaker shells. The hatchery controlled temperature and food in both tanks, so the difference in shells cannot be put down to those factors. The chemistry predicts the same effect in the open sea, although field measurements are still few.",
+   "claim": "Ocean acidification probably weakens the shells of young oysters.",
+   "qualifier": "",
+   "grounds": [
+    "Hatchery oyster larvae raised in seawater with a lower pH grew thinner shells and survived less often than larvae in untreated seawater (Whitfield 2014)."
+   ],
+   "warrant": [
+    "Shell building needs carbonate ions, and more acidic water has fewer of them available."
+   ],
+   "backing": [
+    "The chemistry of carbonate in seawater is well understood and described in oceanography textbooks (Kobayashi 2000)."
+   ],
+   "rebuttal": [
+    "Young oysters in more acidic water end up with weaker shells."
+   ],
+   "answers": {
+    "Young oysters in more acidic water end up with weaker shells.": "The hatchery controlled temperature and food in both tanks, so the difference in shells cannot be put down to those factors."
+   }
+  },
+  {
+   "id": "rebuttal_restates-06",
+   "kind": "rebuttal_restates",
+   "subject": "Compulsory voting",
+   "draft": "Compulsory voting raises turnout in national elections in most democracies that adopt it. Turnout in Australia rose from about sixty per cent to over ninety per cent in the years after voting became compulsory in 1924 (Lindsay 2007). People respond to penalties for breaking a rule by following the rule more often. Research on legal sanctions shows that even small fines change behaviour when they are enforced (Pettersson 2011). When voting is required, a larger share of citizens go to the polls. Turnout also stayed above ninety per cent in later decades when enforcement was light, which suggests that a habit had formed. Other democracies with weaker sanctions show smaller gains.",
+   "claim": "Compulsory voting raises turnout in national elections in most democracies that adopt it.",
+   "qualifier": "",
+   "grounds": [
+    "Turnout in Australia rose from about sixty per cent to over ninety per cent in the years after voting became compulsory in 1924 (Lindsay 2007)."
+   ],
+   "warrant": [
+    "People respond to penalties for breaking a rule by following the rule more often."
+   ],
+   "backing": [
+    "Research on legal sanctions shows that even small fines change behaviour when they are enforced (Pettersson 2011)."
+   ],
+   "rebuttal": [
+    "When voting is required, a larger share of citizens go to the polls."
+   ],
+   "answers": {
+    "When voting is required, a larger share of citizens go to the polls.": "Turnout also stayed above ninety per cent in later decades when enforcement was light, which suggests that a habit had formed."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-01",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Community gardens",
+   "draft": "Community gardens probably improve access to fresh vegetables in low income neighbourhoods. Households with a garden plot in a Detroit programme ate vegetables on four more days a week than nearby households without one (Kowalski 2015). Residents who volunteer together tend to trust each other more. Studies of volunteer groups in several cities support this link between joint work and trust (Eberhardt 2009). Participating households might have been keen on vegetables before the programme began. The programme recorded vegetable use at enrolment, and the rise came after that baseline. The gain therefore follows from the garden plots.",
+   "claim": "Community gardens probably improve access to fresh vegetables in low income neighbourhoods.",
+   "qualifier": "",
+   "grounds": [
+    "Households with a garden plot in a Detroit programme ate vegetables on four more days a week than nearby households without one (Kowalski 2015)."
+   ],
+   "warrant": [
+    "Residents who volunteer together tend to trust each other more."
+   ],
+   "backing": [
+    "Studies of volunteer groups in several cities support this link between joint work and trust (Eberhardt 2009)."
+   ],
+   "rebuttal": [
+    "Participating households might have been keen on vegetables before the programme began."
+   ],
+   "answers": {
+    "Participating households might have been keen on vegetables before the programme began.": "The programme recorded vegetable use at enrolment, and the rise came after that baseline."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-02",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Double glazing",
+   "draft": "Double glazing usually cuts the heating bills of houses in cold climates. Sixty houses in northern Sweden that were fitted with double glazing used about a fifth less heating energy over the next winter than before (Nyberg 2017). Households use less energy when they are shown how their use compares with that of their neighbours. Field trials of such comparison reports in several countries have confirmed the effect (Whelan 2013). A fair objection is that the winter after fitting may simply have been milder. Heating degree day records show that the later winter was almost as cold as the earlier one. Weather therefore does not account for the fall.",
+   "claim": "Double glazing usually cuts the heating bills of houses in cold climates.",
+   "qualifier": "",
+   "grounds": [
+    "Sixty houses in northern Sweden that were fitted with double glazing used about a fifth less heating energy over the next winter than before (Nyberg 2017)."
+   ],
+   "warrant": [
+    "Households use less energy when they are shown how their use compares with that of their neighbours."
+   ],
+   "backing": [
+    "Field trials of such comparison reports in several countries have confirmed the effect (Whelan 2013)."
+   ],
+   "rebuttal": [
+    "A fair objection is that the winter after fitting may simply have been milder."
+   ],
+   "answers": {
+    "A fair objection is that the winter after fitting may simply have been milder.": "Heating degree day records show that the later winter was almost as cold as the earlier one."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-03",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Mindfulness and anxiety",
+   "draft": "Mindfulness training probably lowers anxiety before exams among university students. In a trial with 90 students, the group given an eight week mindfulness course reported lower scores on an anxiety scale before their finals than a waiting list group (Dubois 2018). Students who attend more classes tend to earn higher grades. Attendance records from several universities show this pattern clearly (Ramsay 2010). The waiting list group may have expected nothing, while the trained group may have reported less anxiety to please the researchers. The trial also recorded heart rate during a mock exam, which was lower in the trained group, and heart rate is not under conscious control. Self report bias therefore cannot account for all of the difference.",
+   "claim": "Mindfulness training probably lowers anxiety before exams among university students.",
+   "qualifier": "",
+   "grounds": [
+    "In a trial with 90 students, the group given an eight week mindfulness course reported lower scores on an anxiety scale before their finals than a waiting list group (Dubois 2018)."
+   ],
+   "warrant": [
+    "Students who attend more classes tend to earn higher grades."
+   ],
+   "backing": [
+    "Attendance records from several universities show this pattern clearly (Ramsay 2010)."
+   ],
+   "rebuttal": [
+    "The waiting list group may have expected nothing, while the trained group may have reported less anxiety to please the researchers."
+   ],
+   "answers": {
+    "The waiting list group may have expected nothing, while the trained group may have reported less anxiety to please the researchers.": "The trial also recorded heart rate during a mock exam, which was lower in the trained group, and heart rate is not under conscious control."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-04",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Railway stations",
+   "draft": "Railway stations in nineteenth century England probably raised the value of land nearby. Sale records from four counties show that plots within a mile of a new station sold for about a third more per acre than plots farther out (Hargrove 2004). Competition between firms usually lowers the prices that consumers pay. Textbooks in industrial organisation set out the argument and the evidence for it (Castellan 1999). A sceptic could say that stations were placed where land was already in demand. Company minutes show that routes were mostly chosen for gentle gradients and low purchase costs, and demand came second. Station placement therefore looks independent of earlier land demand.",
+   "claim": "Railway stations in nineteenth century England probably raised the value of land nearby.",
+   "qualifier": "",
+   "grounds": [
+    "Sale records from four counties show that plots within a mile of a new station sold for about a third more per acre than plots farther out (Hargrove 2004)."
+   ],
+   "warrant": [
+    "Competition between firms usually lowers the prices that consumers pay."
+   ],
+   "backing": [
+    "Textbooks in industrial organisation set out the argument and the evidence for it (Castellan 1999)."
+   ],
+   "rebuttal": [
+    "A sceptic could say that stations were placed where land was already in demand."
+   ],
+   "answers": {
+    "A sceptic could say that stations were placed where land was already in demand.": "Company minutes show that routes were mostly chosen for gentle gradients and low purchase costs, and demand came second."
+   }
+  },
+  {
+   "id": "rebuttal_unanswered-01",
+   "kind": "rebuttal_unanswered",
+   "subject": "School phone bans",
+   "draft": "Banning phones in secondary schools probably raises test scores, especially among lower achieving pupils. After a phone ban in four English school districts, test scores rose by about six per cent in the following year (Winslow 2015). Pupils who are not distracted by notifications spend more of each lesson on the task. Experiments on task switching show that attention returns slowly after an interruption (Albrecht 2011). It may be that schools introducing a ban were also introducing other reforms at the same time. The gains were largest for the pupils who had scored lowest before the ban. The ban therefore seems a low cost step for schools.",
+   "claim": "Banning phones in secondary schools probably raises test scores, especially among lower achieving pupils.",
+   "qualifier": "",
+   "grounds": [
+    "After a phone ban in four English school districts, test scores rose by about six per cent in the following year (Winslow 2015)."
+   ],
+   "warrant": [
+    "Pupils who are not distracted by notifications spend more of each lesson on the task."
+   ],
+   "backing": [
+    "Experiments on task switching show that attention returns slowly after an interruption (Albrecht 2011)."
+   ],
+   "rebuttal": [
+    "It may be that schools introducing a ban were also introducing other reforms at the same time."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-02",
+   "kind": "rebuttal_unanswered",
+   "subject": "Bat boxes",
+   "draft": "Installing roost boxes in managed pine forests probably increases the local number of bats. Acoustic counts rose by about half in forest blocks within three years of boxes being installed (Lundgren 2016). Animals with a limited supply of roost sites increase in number when more sites become available. Population ecology treats roost supply as a limit on bat numbers, supported by many surveys (Pascoe 2002). The rise could instead reflect bats moving in from neighbouring forests without any growth in the total population. Roost boxes need cleaning each autumn to stay in use. Forest managers in the region could add boxes at low cost.",
+   "claim": "Installing roost boxes in managed pine forests probably increases the local number of bats.",
+   "qualifier": "",
+   "grounds": [
+    "Acoustic counts rose by about half in forest blocks within three years of boxes being installed (Lundgren 2016)."
+   ],
+   "warrant": [
+    "Animals with a limited supply of roost sites increase in number when more sites become available."
+   ],
+   "backing": [
+    "Population ecology treats roost supply as a limit on bat numbers, supported by many surveys (Pascoe 2002)."
+   ],
+   "rebuttal": [
+    "The rise could instead reflect bats moving in from neighbouring forests without any growth in the total population."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-03",
+   "kind": "rebuttal_unanswered",
+   "subject": "Streaming and cinema",
+   "draft": "Streaming subscriptions probably reduce how often young adults go to the cinema. Among 800 adults aged eighteen to twenty four in a national panel, those with a streaming subscription visited a cinema half as often as those without one (Okonkwo 2020). When a close substitute becomes cheaper and easier to reach, people buy less of the original good. Substitution effects of this kind are a standard result in consumer demand theory (Bellamy 2003). One objection is that cinema fans might be the very people who subscribe, since both reflect interest in film. Cinema ticket prices rose in the same years. The same pattern may be worth testing among older adults.",
+   "claim": "Streaming subscriptions probably reduce how often young adults go to the cinema.",
+   "qualifier": "",
+   "grounds": [
+    "Among 800 adults aged eighteen to twenty four in a national panel, those with a streaming subscription visited a cinema half as often as those without one (Okonkwo 2020)."
+   ],
+   "warrant": [
+    "When a close substitute becomes cheaper and easier to reach, people buy less of the original good."
+   ],
+   "backing": [
+    "Substitution effects of this kind are a standard result in consumer demand theory (Bellamy 2003)."
+   ],
+   "rebuttal": [
+    "One objection is that cinema fans might be the very people who subscribe, since both reflect interest in film."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-04",
+   "kind": "rebuttal_unanswered",
+   "subject": "Adjustable desks",
+   "draft": "Height adjustable desks probably reduce the time office workers spend sitting. Office workers given height adjustable desks sat for about an hour and a half less per day over three months than workers with ordinary desks (Fitzgerald 2016). Workers change a habit more readily when the new option is available at their own workstation. Studies of workplace design show that convenience predicts the use of new facilities (Almeida 2009). Some workers may stand at first because the desks are new, and the habit may fade after a few months. Sitting time was measured with a worn sensor, which is more reliable than self report. The desks cost little to install.",
+   "claim": "Height adjustable desks probably reduce the time office workers spend sitting.",
+   "qualifier": "",
+   "grounds": [
+    "Office workers given height adjustable desks sat for about an hour and a half less per day over three months than workers with ordinary desks (Fitzgerald 2016)."
+   ],
+   "warrant": [
+    "Workers change a habit more readily when the new option is available at their own workstation."
+   ],
+   "backing": [
+    "Studies of workplace design show that convenience predicts the use of new facilities (Almeida 2009)."
+   ],
+   "rebuttal": [
+    "Some workers may stand at first because the desks are new, and the habit may fade after a few months."
+   ],
+   "answers": {}
+  }
+ ],
+ "what_the_writer_said_of_its_method": "I opened no file and used no tool."
+}

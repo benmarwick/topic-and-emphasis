@@ -71,4 +71,4 @@ Build A, then B, and test D on paper before deciding anything about it.
 
 ## Decisions
 
-Stage 1 was built on 29 November 2026, and `tests/toulmin.test.js` covers it on constructed diagrams. Still to decide: whether to build stage 2.
+Stage 1 was built on 29 November 2026, and `tests/toulmin.test.js` covers it on constructed diagrams. Its cues were then run on 34 diagrams written without sight of them ([trial 11](trials/RESULTS.md)). They found a warrant that is really evidence in 6 of 6, grounds about the wrong thing in 0 of 6 and a rebuttal that restates the claim in 1 of 6, and they asked a question of 7 of 8 sound layouts. Those 34 diagrams are now spent: a change to the cues made in the light of that trial needs a new set, written without sight of the cues, to test it. Still to decide: what to do about the checks that compare terms, and whether to build stage 2.

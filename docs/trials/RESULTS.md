@@ -1,8 +1,8 @@
 # Trials of the optional models
 
-What was tried, what it showed, and what was decided. The numbers for trials 1 to 3 are in [results.json](results.json) and come from `tools/trials/run_trials.py`, which drives the page itself with the two models it ships: the meaning model (all-MiniLM-L6-v2, 8-bit) and the entailment model (nli-deberta-v3-xsmall, 8-bit). Trials 4 to 10 try models that the page does not ship. Each has results files of its own, which its section names. Most of the cases are invented texts in `tools/trials/cases.json`, `embed_cases.json`, `llm_cases.json` and `scale_cases.json`. They are small sets, written to answer one question each, and they show what a model can and cannot do here. They are not benchmarks. Trials 3, 7 and 8 also read published corpora, which are kept outside the repository.
+What was tried, what it showed, and what was decided. The numbers for trials 1 to 3 are in [results.json](results.json) and come from `tools/trials/run_trials.py`, which drives the page itself with the two models it ships: the meaning model (all-MiniLM-L6-v2, 8-bit) and the entailment model (nli-deberta-v3-xsmall, 8-bit). Trials 4 to 10 try models that the page does not ship, and trial 11 tries the cues of the Toulmin layout, which use no model. Each has results files of its own, which its section names. Most of the cases are invented texts in the case files of `tools/trials/` (`cases.json`, `embed_cases.json`, `llm_cases.json`, `scale_cases.json` and `toulmin_stage1_cases.json`). They are small sets, written to answer one question each, and they show what a model can and cannot do here. They are not benchmarks. Trials 3, 7 and 8 also read published corpora, which are kept outside the repository.
 
-Run on 29 November 2026 with version 0.50.0. Trials 4 to 10 were run the same day, on a computer that could download their models.
+Run on 29 November 2026 with version 0.50.0. Trials 4 to 11 were run the same day, on a computer that could download their models.
 
 ## 1. Can the meaning model see a link that arrives after the verb?
 
@@ -408,6 +408,46 @@ The "shipped" column is all-MiniLM-L6-v2 read as the candidates were, one text a
 
 **Decision: not shipped.** `bge-small-en-v1.5` misses Gate 4 on `MPARA` and `MPAIR` at 8 bits, loses MiniLM's clean gap between source paraphrases and same-setting prose, and has no working WebGPU file under 100 MiB. `all-MiniLM-L6-v2` remains the page's meaning model, and nothing in the page was changed.
 
+## 11. Do the cues of the Toulmin layout find planted faults in diagrams they were not built on?
+
+**The idea.** Stage 1 of the [Toulmin plan](../toulmin-feedback-plan.md) is in the page. The Claim tracer says what fixed cues see in the sentences a writer places in the layout, and asks a question where the writer and the cues differ. It was tested on the diagrams it was built with (`tests/toulmin.test.js`). This trial runs the same cue code on diagrams written without sight of it.
+
+**The cases.** 34 diagrams in `tools/trials/toulmin_stage1_cases.json`, each a paragraph of a student's draft with a layout made from it, on 34 subjects. They were written by a separate writer, a language model, that worked only from the plan's description of the layout and of each fault. It was given no cue word and no name of a question, and it used no tool. Its brief is kept word for word in `tools/trials/toulmin_stage1_brief.md`. Eight diagrams are sound. Each of the others has one planted fault. All 34 passed a check by rule: every placed sentence is a sentence of its draft as the engine splits it. None was reworded and none was left out. Nobody read them to judge whether each fault is the fault it is meant to be.
+
+**Fixed before the diagrams were written.**
+
+- **Judged.** The three faults the plan names for stage 1, six diagrams each: a warrant that is really evidence, grounds about the wrong thing, and a rebuttal that restates the claim.
+- **The mark.** The question that belongs to the fault is asked in at least 5 of the 6 diagrams, for each of the three. Whoever ran the trial set it, and the author has not confirmed it.
+- **A hit.** The case file names the question for each fault. A hit is that question asked. Other questions asked of the same diagram are counted apart.
+- **Reported apart.** Two faults from the plan's line on checking the joins, four diagrams each. The eight sound diagrams are counted for the questions they draw and have no mark, because the plan expects some questions on a sound layout that is worded without cue words.
+
+**The result.** A figure in bold misses its mark. The counts and every question asked are in [results-toulmin-stage1.json](results-toulmin-stage1.json), from `tools/trials/toulmin_stage1_trial.js`.
+
+| Planted fault | The question that belongs to it | Asked | Diagrams that drew another question too |
+|---|---|---|---|
+| A warrant that is really evidence (judged) | "Is this warrant a general rule, or a second piece of evidence?" | 6 of 6 | 6 |
+| Grounds about the wrong thing (judged) | "Do these grounds bear on this claim, or on a neighbouring one?" | **0 of 6** | 4 |
+| A rebuttal that restates the claim (judged) | "Does the rebuttal name a condition under which the claim fails, or restate the claim?" | **1 of 6** | 5 |
+| A warrant that applies to nothing in the grounds | "What in your grounds does this rule apply to?" | 2 of 4 | 3 |
+| A rebuttal that the draft never answers | "Where do you answer this?" | 4 of 4 | 4 |
+
+Of the 8 sound diagrams, 1 drew no question. The other 7 drew 16 between them: the backing shares no term with the warrant (5), the warrant shares no term with the grounds (4), the warrant shares no term with the claim (3), the rebuttal has no word of condition or objection (3), and the warrant looks like evidence (1).
+
+**What it shows.**
+
+- The cues find a warrant that is really evidence, and a rebuttal with no answer. Both leave a sign on the surface: a figure, a source or the past tense in the first, and no answer named in the second.
+- They do not find grounds that bear on a neighbouring claim, which is how the writer was told to make grounds about the wrong thing. The check asks only when the grounds share no content term with the claim. In all six diagrams the grounds share one to three terms with it, because a neighbouring claim is on the same subject and uses its words. Grounds on another subject altogether were not tried here, and `tests/toulmin.test.js` has that case.
+- None of those six drew any question about its grounds. Four drew "What in your grounds does this rule apply to?". Four of the eight sound layouts drew that question too, so it is no sign that the cues saw the fault.
+- They mostly do not ask whether a rebuttal restates the claim. Two of the six restatements have a word that the cue takes for a condition or an objection. Of the other four, three share fewer than half of their terms with the claim, as a restatement in other words does. Those three drew the cues' other question about a rebuttal, "Does the rebuttal name a condition under which the claim fails?", so four of the six drew some question about the rebuttal. Three of the eight sound layouts drew that other question as well.
+- The questions about joins are asked of sound layouts. In the eight sound diagrams the warrant shares no term with the grounds in four, and the backing shares none with the warrant in five. A general rule is often worded differently from the particular finding it applies to.
+- So on these diagrams the checks that compare terms did not separate a planted fault from a sound layout. The plan said as much of cues in general: "a good warrant can be written without any of them".
+
+**A read after the run.** Whoever ran the trial then read the eleven judged diagrams that were missed and the seven sound ones that drew a question. In that one reading, each of the eleven has the fault its label names, and each of the seven is sound: the questions asked of them were asked of a general rule or a real objection that is worded without the cues' words. Nothing was reworded and nothing was counted again. What the cue code reports of each diagram, such as the terms a part shares with the claim, is in the results file.
+
+**What it does not show.** These are 34 invented diagrams from one writer, and that writer is a language model. They can fail the cues and cannot pass them. Whether each sound diagram is sound, and each fault a real one, is the writer's judgement, checked by one reading after the run and by no second person. The diagrams are now spent: if the cues are changed in the light of this trial, these 34 become cases the cues were tuned on, and a new set written without sight of the cues is needed to test the change. The trial cannot show whether a question asked of a sound layout helps a student or gets in the way. The page lets the writer answer it with a reason or with "I checked this".
+
+**Decision: for the author.** The cues met the mark on one of the three judged faults. Stage 1 is in the page as it was built, and this trial changed nothing in it.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -449,3 +489,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 9. Set beside the shipped meaning model on the jobs it already does, two of seven other models met the rank-only marks set for them, one of them at a size the page could serve (trial 8). The cases were written by a language model and the leads on the set marked by experts are within chance, so no decision was taken there.
 10. A strong language model, asked only to pick, placed late links and found the point of a paragraph on constructed cases (trial 9). For the news of a sentence it missed a mark on a first set whose cases were at fault, and met both on a second. Cases written by a language model cannot settle any of this, so the natural sets decide.
 11. Resetting the page's fixed cosine lines for `bge-small-en-v1.5` on tuning cases failed Gate 4 on held-out cases, and its half-precision WebGPU file drifted by up to 0.388 under native 16-bit shader execution (trial 10). Ranking slightly better on average does not help when a compressed cosine scale removes the gap around a cutoff, so `all-MiniLM-L6-v2` stays in place.
+12. Cues that compare terms did not separate a planted fault from a sound layout (trial 11). On diagrams written without sight of them, the Claim tracer's cues found a warrant that is really evidence in 6 of 6 and grounds about the wrong thing in 0 of 6, and they asked a question of 7 of 8 sound layouts.
