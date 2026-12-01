@@ -29,7 +29,11 @@ assert.strictEqual(T3.items.filter(i => i.answer === null).length, T3.counts.ans
 
 // the runner, on made-up probabilities: always right, and always the first letter
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dm-')), run = args => JSON.parse(cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/decision_trial.py'), ...args], { encoding: 'utf8' }).split('\nwrote')[0]);
-for (const [set, n, needed, notNeeded] of [['t1', 12, 9, 4], ['t2', 24, 18, 8]]) {
+// T2 is read without the two cases its second reading set aside: 22 cases, 10 hard, marks 17 and 7 (the shares of 18 of 24 and 8 of 12)
+assert.deepStrictEqual(T2.set_aside, ['t2-16', 't2-22']); assert.deepStrictEqual(T1.set_aside, []);
+assert.ok(T2.set_aside.every(i => T2.second_reading.cases[i].verdict === 'not settled'));
+assert.strictEqual(Object.keys(T1.second_reading.cases).length + Object.keys(T2.second_reading.cases).length, 18, 'the second reading covers every hard case');
+for (const [set, n, needed, notNeeded, subj] of [['t1', 12, 9, 4, 6], ['t2', 22, 17, 7, 12]]) {
   const shown = cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/decision_trial.py'), '--set', set, '--show', '999'], { encoding: 'utf8' });
   const blocks = shown.split('----- ').slice(1).map(b => ({ id: b.split(' answer: ')[0], ans: b.split(' answer: ')[1][0], n: b.split('\n').filter(l => /^[A-H]\. /.test(l)).length }));
   assert.strictEqual(blocks.length, n); assert.ok(blocks.every(b => /\nAnswer:$/.test(shown.split('----- ' + b.id)[1].split('\n-----')[0].trimEnd())), set + ': a prompt does not end with "Answer:"');
@@ -38,7 +42,7 @@ for (const [set, n, needed, notNeeded] of [['t1', 12, 9, 4], ['t2', 24, 18, 8]])
   fs.writeFileSync(path.join(tmp, 'p.json'), JSON.stringify(perfect)); fs.writeFileSync(path.join(tmp, 'f.json'), JSON.stringify(first));
   const P = run(['--set', set, '--backend', 'fake', '--fake', path.join(tmp, 'p.json')]), F = run(['--set', set, '--backend', 'fake', '--fake', path.join(tmp, 'f.json')]);
   assert.strictEqual(P.right, n); assert.strictEqual(P.mark.met, true); assert.strictEqual(P.mark.right_needed, needed); assert.strictEqual(P.mark.where_it_is_not_needed, notNeeded);
-  assert.strictEqual(P.rule_subject_of_the_sentence_before.right, n / 2, set + ': the subject rule is right on half by design');
+  assert.strictEqual(P.rule_subject_of_the_sentence_before.right, subj, set + ': the subject rule is right on every case where the owner is the subject before, and on no other');
   assert.ok(F.right < needed && F.mark.met === false); }
 // trial 15: the write-up says what the results files say
 { const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f)), pc = x => Math.round(100 * x) + '%'   // from the counts, not from the shares the file rounds to three places;

@@ -139,6 +139,28 @@ done
 
 Then, once each and with nothing changed, `--set t1`, `--set t2` and `--set t3 --gum model/trial/gum`, with `--out docs/trials/results-decision-NAME-SET.json` and `--save docs/trials/decision-probs-NAME-SET.json`. `--chat` is fixed for these models before any run: they are the instruct models, and the chat template is read with thinking off. `model/trial/` is ignored by git, so the GUM folder stays out of the repository. `--limit 20` times a run on 20 items first.
 
+## Job 9: a decision model, route S, training
+
+In `.venv-dm`, in the repository:
+
+```sh
+uv pip install peft pandas pyarrow
+hf download allenai/winogrande --repo-type dataset --revision refs/convert/parquet --include "winogrande_l/*" --local-dir model/trial/winogrande
+WG=$(find model/trial/winogrande -name "*.parquet" | sort)
+python tools/trials/decision_items.py train --no-gum --gum model/trial/gum --gap model/trial/gap --out model/trial/decision-data-gap
+python tools/trials/decision_items.py train --no-gum --gum model/trial/gum --gap model/trial/gap --winogrande $WG --out model/trial/decision-data-gap-wg
+python tools/trials/decision_items.py train --gum model/trial/gum --gap model/trial/gap --winogrande $WG --out model/trial/decision-data-all
+python tools/trials/decision_train.py --model Qwen/Qwen3.5-0.8B --data model/trial/decision-data-gap --limit 500 --name timing-0.8B
+```
+
+The last line is a timing run on 500 questions. It keeps no adapter and prints how long the whole run would take. Then train each mix, and read each adapter on the common development questions:
+
+```sh
+for D in gap gap-wg all; do python tools/trials/decision_train.py --model Qwen/Qwen3.5-0.8B --data model/trial/decision-data-$D --name 0.8B-$D; done
+```
+
+WinoGrande's `winogrande_l` has 10,234 training questions. The mixes are GAP alone; GAP and WinoGrande; and GAP, WinoGrande and GUM's CC BY genres. `model/trial/` is ignored by git, so the data and adapters stay out of the repository; the records of the runs go to `docs/trials/train-decision-*.json`.
+
 ## Licences to check before anything is bundled
 
 The repository is MIT, and each model it ships must allow redistribution. EmbeddingGemma is under Google's Gemma terms, which are not an open-source licence. Read a model's licence on its Hugging Face page before proposing to ship it, and record it in the write-up.

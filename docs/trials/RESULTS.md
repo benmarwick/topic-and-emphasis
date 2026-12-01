@@ -729,6 +729,26 @@ A second look by the cases' own writer is weak. The plan asks for one before any
 
 **Decision: for the author.** By the plan's stop rule, nothing is trained until the cases have had a second look, and t2-22 is mended or set aside. The results also point to the next step if the route goes on: train on GAP and WinoGrande, and see whether that moves 2B or 4B toward what 9B does as it comes.
 
+**The second reading, and the author's decision (1 December 2026).** The author asked the cases' writer for the second reading, kept the ceiling at Qwen3.5-9B, and decided to go on to training. The reading put one question to each of the 18 hard cases: does the paragraph's meaning settle whom the pronoun names, and is it the owner the key gives? The verdicts and reasons are in the two case files, under `second_reading`.
+
+- **Settled, as the key says:** 14 cases.
+- **Settled, but leaning on knowledge or on one inference:** coref-01, which needs knowing what over-fitting is, and t2-06. Both are kept.
+- **Not settled, and set aside:** t2-22 ("the firm") and t2-16. In t2-16, "He had insisted on that room, since the lender's contract forbade daylight" fits the museum's curator, who keeps to the contract, as well as the lender's. The first look missed it.
+
+T2 is now read without the two cases set aside: 22 cases, 10 of them hard. The marks keep their shares, rounded up: at least 17 of 22, and 7 of the 10 hard cases. Read again from the saved probabilities, gate 0 on T2 comes to:
+
+| T2 without t2-16 and t2-22 | Right | Hard cases |
+|---|---|---|
+| Mark | 17 of 22 | 7 of 10 |
+| Qwen3.5-9B, plain | 18 | 6 |
+| Qwen3.5-4B, chat | 12 | 5 |
+| Qwen3.5-2B, reply begun | 9 | 1 |
+| Qwen3.5-0.8B, reply begun | 8 | 2 |
+| F-coref | 13 | 1 |
+| LingMess | 11 | 0 |
+
+9B now meets the first mark on T2 and is still one short on the hard cases. On T1 nothing changes. The stop rule would still hold training back, and the author has decided to go on all the same.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.

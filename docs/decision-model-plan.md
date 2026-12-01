@@ -15,7 +15,10 @@ As of 1 December 2026. Nothing has been trained or run on a model.
 
 - **Gate 0 has been run** (trial 15 in the [trial results](trials/RESULTS.md)). No model met a mark. Qwen3.5-9B, the strongest tried, was right on 9 of 12 in T1 and 19 of 24 in T2, with 3 of 6 and 7 of 12 hard cases, and on 69% of T3's pronouns. That is below the ceiling the stop rule asks for, so nothing is trained until the cases have had a second look. One case, t2-22, is at fault.
 
-How to run gate 0 is in [LOCAL.md](trials/LOCAL.md).
+- **After gate 0 (1 December 2026).** The author asked for the second reading from the cases' writer, kept the ceiling at Qwen3.5-9B, and decided to go on to training although the stop rule was not met. The second reading set aside t2-16 and t2-22, whose meaning does not settle the pronoun. T2 is read on the 22 left, and its marks keep their shares: 17 of 22, and 7 of 10 hard cases.
+- **Training, as the author decided it.** The plan said to train 0.8B first and 2B only if 0.8B passed T1 and T2. After gate 0, where 0.8B was the weakest model and 9B the strongest, the point is to see whether training moves a small model toward 9B. So 0.8B and 2B are both trained, and 4B if there is time. The trainer is `tools/trials/decision_train.py`. Its settings are fixed before any run and written in the file. Trained models are read in the plain form they are trained in. A mix is chosen by its result on `dev-common.jsonl`, which is the same development questions for every mix. The held-out sets are read once, with the chosen adapter of each size.
+
+How to run gate 0 and training is in [LOCAL.md](trials/LOCAL.md).
 
 ## Why this route, and what it has to show
 

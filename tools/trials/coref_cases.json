@@ -1419,5 +1419,35 @@
    "planted": 4,
    "owner_is_previous_subject": true
   }
- ]
+ ],
+ "second_reading": {
+  "note": "A second reading of every case in which the owner is not the subject of the sentence before, on 1 December 2026, after trial 15, by the writer of the cases (Claude), at the author's request. Each is asked one question: does the paragraph's meaning settle whom the planted pronoun names, and is it the owner the key gives? A case that is not settled is set aside and counted in no mark.",
+  "cases": {
+   "coref-01": {
+    "verdict": "settled, with knowledge",
+    "reason": "The random forest, if the reader knows that a model which learns the noise of its training years does worse on years held back. The text supports it, through the simpler fit doing better on those years, but a reader without that knowledge of the field may not see it."
+   },
+   "coref-03": {
+    "verdict": "settled",
+    "reason": "\"Caught up\" can only be said of the group that was behind: the unaided students, who scored lower on the first test."
+   },
+   "coref-05": {
+    "verdict": "settled",
+    "reason": "A warning a year before the examination can only come from the supervisor, who read the drafts; the examiner saw only the one that was sent."
+   },
+   "coref-07": {
+    "verdict": "settled",
+    "reason": "\"Which the images had blurred\" sets the satellite map against \"It\", so \"It\" is the map made on foot."
+   },
+   "coref-09": {
+    "verdict": "settled",
+    "reason": "Only the nursery oaks were ever in pots."
+   },
+   "coref-11": {
+    "verdict": "settled",
+    "reason": "The rains and the closed roads belong to the villages and the motorbike, not to the city."
+   }
+  }
+ },
+ "set_aside": []
 }

@@ -28,7 +28,7 @@ added. The maverick path is written from its code and not yet run. --predictions
 route (a decision model, a generative model) can be scored the same way. --dump FILE writes the clusters a backend found
 in that form.
 """
-import argparse, io, json, os, re, sys, time
+import argparse, io, json, math, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap = argparse.ArgumentParser()
@@ -37,7 +37,8 @@ ap.add_argument('--set', choices=['tuning', 'heldout'], required=True); ap.add_a
 ap.add_argument('--cases', default=os.path.join(ROOT, 'tools', 'trials', 'coref_cases.json')); ap.add_argument('--out', default=''); ap.add_argument('--dump', default=''); ap.add_argument('--label', default='', help='with --predictions: the model that wrote the clusters')
 a = ap.parse_args()
 if bool(a.backend) == bool(a.predictions): sys.exit('Give one of --backend and --predictions.')
-C = json.load(io.open(a.cases, encoding='utf-8'))[a.set]
+F = json.load(io.open(a.cases, encoding='utf-8')); ASIDE = set(F.get('set_aside', [])) if a.set == 'heldout' else set()
+C = [c for c in F[a.set] if c['id'] not in ASIDE]     # a case set aside after the second reading is left out
 
 def esc(s): return re.escape(s)
 def at(sent, text, nth):
@@ -115,7 +116,9 @@ prev = sum(1 for c in C if c['owner_is_previous_subject']); n = len(C)
 # is not the subject before, for coref_cases_t2.json (T2); none for a tuning set or another file
 base = os.path.basename(a.cases); right_not = sum(1 for c, r in zip(C, rows) if not c['owner_is_previous_subject'] and r['model'] == 'right')
 if a.set == 'heldout' and base == 'coref_cases.json': MARK = {'right_needed': 9, 'met': tally['right'] >= 9}
-elif a.set == 'heldout' and base == 'coref_cases_t2.json': MARK = {'right_needed': 18, 'where_it_is_not_needed': 8, 'met': tally['right'] >= 18 and right_not >= 8}
+elif a.set == 'heldout' and base == 'coref_cases_t2.json':
+    nn = sum(1 for c in C if not c['owner_is_previous_subject']); r1, r2 = math.ceil(0.75 * n - 1e-9), math.ceil(2 / 3 * nn - 1e-9)     # 18 of 24 and 8 of 12, in shares
+    MARK = {'right_needed': r1, 'where_it_is_not_needed': r2, 'met': tally['right'] >= r1 and right_not >= r2}
 else: MARK = {'right_needed': None, 'met': None}
 OUT = {'note': 'Job 9 of docs/local-llm-plan.md, route E, on the %s set of %s, from tools/trials/coref_trial.py.' % (a.set, os.path.relpath(a.cases, ROOT)),
        'model': name, 'backend': a.backend or 'predictions', 'device': a.device if a.backend else None, 'seconds': secs, 'set': a.set, 'paragraphs': n,

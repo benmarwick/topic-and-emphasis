@@ -12,7 +12,8 @@ tuning paragraphs of trial 14), t1 (its 12 held-out paragraphs), t2 (24 paragrap
 frozen before any training, tools/trials/coref_cases_t2.json), t3 (every pronoun and pointer in GUM's 18 academic
 documents, tools/trials/coref_t3_gum_academic.json, rebuilt from a GUM folder at the commit the file names).
 
-For t1 and t2 the question is put about the planted pronoun. The options are the entities the key names before the
+For t1 and t2 the question is put about the planted pronoun, and a case the file sets aside after the second reading is
+left out. The options are the entities the key names before the
 planted sentence, each shown by its first naming, in an order shuffled by the case's id, and "none of these" last. The
 paragraph runs to the end of the planted sentence. This is stage A of the plan: the options come from the key.
 
@@ -26,6 +27,7 @@ probability that falls on the offered letters is reported too, to show whether t
 Marks, set in the plan before any run:
   t1  at least 9 of 12 right, and at least 4 of the 6 where the owner is not the subject of the sentence before
   t2  at least 18 of 24 right, and at least 8 of the 12 where it is not
+      (with cases set aside, the same shares of what is left, rounded up: 17 of 22, and 7 of 10)
   t3  of the pronouns it links (its top choice is not "none of these"), at least 85 in 100 linked as GUM links them;
       pointers right in at least two in three; and for each kind, a share right at least 15 points above the rule
       "the subject of the sentence before" and the rule "the nearest option that fits"
@@ -38,7 +40,7 @@ import decision_items as D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap = argparse.ArgumentParser()
-ap.add_argument('--set', required=True, choices=['gap-dev', 't1-tuning', 't1', 't2', 't3']); ap.add_argument('--gum', default=''); ap.add_argument('--gap', default='')
+ap.add_argument('--set', required=True, choices=['gap-dev', 'file', 't1-tuning', 't1', 't2', 't3']); ap.add_argument('--gum', default=''); ap.add_argument('--gap', default=''); ap.add_argument('--file', default='', help='with --set file: a JSONL of prompt and completion, such as dev-common.jsonl')
 ap.add_argument('--backend', choices=['hf', 'mlx', 'fake'], default=None); ap.add_argument('--model', default=''); ap.add_argument('--adapter', default='')
 ap.add_argument('--chat', action='store_true'); ap.add_argument('--prefill', action='store_true', help='with --chat: the question goes in the user turn and the reply begins with "Answer:"'); ap.add_argument('--debug', type=int, default=0, help='print the end of the first N prompts as the model reads them, and its ten likeliest next tokens'); ap.add_argument('--device', default=''); ap.add_argument('--fake', default='')
 ap.add_argument('--show', type=int, default=0); ap.add_argument('--scores', default=''); ap.add_argument('--save', default=''); ap.add_argument('--out', default='')
@@ -55,8 +57,9 @@ def at(sent, text, nth):
     return -1
 
 def case_items(path, part):
-    C = json.load(io.open(os.path.join(ROOT, path), encoding='utf-8'))[part]; out = []
+    F = json.load(io.open(os.path.join(ROOT, path), encoding='utf-8')); C = F[part]; out = []; aside = set(F.get('set_aside', [])) if part == 'heldout' else set()
     for c in C:
+        if c['id'] in aside: continue
         M = c['mentions']; p = M[c['planted']]; s = p['s']
         sents = list(c['sentences'][:s + 1]); pos = at(sents[s], p['text'], p['nth'])
         sents[s] = sents[s][:pos] + '[' + p['text'] + ']' + sents[s][pos + len(p['text']):]
@@ -91,7 +94,15 @@ def gap_items():
         out.append({'id': 'gap-validation-%d' % n, 'kind': 'pronoun', 'prompt': r['prompt'], 'eids': eids, 'answer': None if ans == D.LETTERS[k - 1] else ans, 'rule_subject_before': None})
     return out
 
-items = {'gap-dev': gap_items, 't1-tuning': lambda: case_items('tools/trials/coref_cases.json', 'tuning'), 't1': lambda: case_items('tools/trials/coref_cases.json', 'heldout'),
+def file_items():
+    out = []
+    for n, line in enumerate(io.open(a.file, encoding='utf-8')):
+        r = json.loads(line); k = sum(1 for l in r['prompt'].split('\n') if len(l) > 2 and l[1:3] == '. ' and l[0] in D.LETTERS)
+        eids = list(D.LETTERS[:k - 1]) + [None]; ans = r['completion'].strip()
+        out.append({'id': '%s-%d' % (r.get('source', 'item'), n), 'kind': r.get('source', 'item'), 'prompt': r['prompt'], 'eids': eids, 'answer': None if ans == D.LETTERS[k - 1] else ans, 'rule_subject_before': None})
+    return out
+
+items = {'file': file_items, 'gap-dev': gap_items, 't1-tuning': lambda: case_items('tools/trials/coref_cases.json', 'tuning'), 't1': lambda: case_items('tools/trials/coref_cases.json', 'heldout'),
          't2': lambda: case_items('tools/trials/coref_cases_t2.json', 'heldout'), 't3': t3_items}[a.set]()
 if a.limit: items = items[:a.limit]
 if a.show:
@@ -181,13 +192,18 @@ OUT = {'note': 'Route S of job 9 in docs/decision-model-plan.md, from tools/tria
        'device': dev, 'seconds_to_load': load_secs, 'seconds': secs if a.backend not in (None, 'fake') else None, 'items': n, 'right': right,
        'letters_chosen': {L: sum(r['chose'] == L for r in rows) for L in D.LETTERS if any(r['chose'] == L for r in rows)},
        'mean_share_of_probability_on_the_offered_letters': round(sum(r['letter_mass'] for r in rows if r['letter_mass'] is not None) / max(1, sum(r['letter_mass'] is not None for r in rows)), 3) if mass else None}
-if a.set == 'gap-dev':
+if a.set == 'file':
+    OUT['file'] = os.path.basename(a.file); OUT['by_source'] = {s: {'items': sum(1 for r in rows if r['kind'] == s), 'right': sum(r['right'] for r in rows if r['kind'] == s)} for s in sorted({r['kind'] for r in rows})}; OUT['mark'] = None
+elif a.set == 'gap-dev':
     OUT['chose_none'] = sum(r['chose_none'] for r in rows); OUT['answer_is_none'] = sum(r['answer'] == D.LETTERS[r['n_options'] - 1] for r in rows); OUT['mark'] = None
 elif a.set in ('t1-tuning', 't1', 't2'):
     ps = [r for r in rows if r['owner_is_previous_subject']]; nps = [r for r in rows if not r['owner_is_previous_subject']]
     OUT.update({'where_the_owner_is_the_subject_before': {'right': sum(r['right'] for r in ps), 'of': len(ps)}, 'where_it_is_not': {'right': sum(r['right'] for r in nps), 'of': len(nps)},
                 'chose_none': sum(r['chose_none'] for r in rows), 'rule_subject_of_the_sentence_before': {'right': sum(r['rule_subject_before_right'] for r in rows), 'of': n}})
-    need = {'t1': (9, 4), 't2': (18, 8)}.get(a.set)
+    # the plan's marks are 9 of 12 and 4 of 6 (T1), 18 of 24 and 8 of 12 (T2); with cases set aside after the second reading
+    # they keep their shares, rounded up
+    share = {'t1': (9 / 12, 4 / 6), 't2': (18 / 24, 8 / 12)}.get(a.set)
+    need = (math.ceil(share[0] * n - 1e-9), math.ceil(share[1] * len(nps) - 1e-9)) if share else None
     OUT['mark'] = {'right_needed': need[0], 'where_it_is_not_needed': need[1], 'met': right >= need[0] and OUT['where_it_is_not']['right'] >= need[1]} if need else None
 else:
     by = {}

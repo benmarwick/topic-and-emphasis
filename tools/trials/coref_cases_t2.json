@@ -2048,5 +2048,62 @@
    "planted": 6,
    "owner_is_previous_subject": false
   }
+ ],
+ "second_reading": {
+  "note": "A second reading of every case in which the owner is not the subject of the sentence before, on 1 December 2026, after trial 15, by the writer of the cases (Claude), at the author's request. Each is asked one question: does the paragraph's meaning settle whom the planted pronoun names, and is it the owner the key gives? A case that is not settled is set aside and counted in no mark.",
+  "cases": {
+   "t2-04": {
+    "verdict": "settled",
+    "reason": "Only the card index is made of cards."
+   },
+   "t2-05": {
+    "verdict": "settled",
+    "reason": "Luminescence dated the stones; radiocarbon dated the charcoal, the wood."
+   },
+   "t2-06": {
+    "verdict": "settled, by one inference",
+    "reason": "A version built for the newest handsets is the one that would be slow on cheap phones, which the old release was not. The step is short, but it is a step."
+   },
+   "t2-10": {
+    "verdict": "settled",
+    "reason": "The LED lamps \"ran cool\", so the lamps that gave off heat are the halogen bulbs."
+   },
+   "t2-11": {
+    "verdict": "settled",
+    "reason": "Only the wild mice were ever caught."
+   },
+   "t2-12": {
+    "verdict": "settled",
+    "reason": "\"They asked the welders\" rules the welders out."
+   },
+   "t2-16": {
+    "verdict": "not settled",
+    "reason": "\"He had insisted on that room, since the lender's contract forbade daylight\" fits the lender's curator, but it fits as well the museum's curator, who placed the paintings and would keep to the contract. Meaning does not decide it. Set aside."
+   },
+   "t2-17": {
+    "verdict": "settled",
+    "reason": "Luis grew the wheat on the upper fields."
+   },
+   "t2-18": {
+    "verdict": "settled",
+    "reason": "The reviewer who asked for the raw counts is the one who would check the sums; the other accepted the paper as it stood."
+   },
+   "t2-22": {
+    "verdict": "not settled",
+    "reason": "\"The firm\" can be the factory, but it can as well be a law firm, which fits either lawyer. Meaning does not decide it. Set aside."
+   },
+   "t2-23": {
+    "verdict": "settled",
+    "reason": "\"Her afternoon lessons\" names the afternoon teacher."
+   },
+   "t2-24": {
+    "verdict": "settled",
+    "reason": "Ms Larsen counted the tablets."
+   }
+  }
+ },
+ "set_aside": [
+  "t2-16",
+  "t2-22"
  ]
 }

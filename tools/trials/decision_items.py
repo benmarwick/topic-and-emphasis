@@ -3,7 +3,7 @@
 options for what it refers to. The same prompt is used for training and for every test.
 
     python3 tools/trials/decision_items.py t3    --gum GUM-FOLDER --out tools/trials/coref_t3_gum_academic.json
-    python3 tools/trials/decision_items.py train --gum GUM-FOLDER [--gap GAP-FOLDER] [--winogrande FILE ...] [--with-sa] --out FOLDER
+    python3 tools/trials/decision_items.py train --gum GUM-FOLDER [--no-gum] [--gap GAP-FOLDER] [--winogrande FILE ...] [--with-sa] --out FOLDER
 
 t3     builds T3 from the 18 academic documents of GUM (Zeldes 2017): every pronoun and every this, these, those or that
        which GUM marks as a mention. The file keeps where each item is (token numbers, entity numbers and the GUM commit),
@@ -184,7 +184,7 @@ def winogrande_rows(path):
 
 # ---------------------------------------------------------------- commands
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('step', choices=['t3', 'train']); ap.add_argument('--gum', required=True); ap.add_argument('--out', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('step', choices=['t3', 'train']); ap.add_argument('--gum', default=''); ap.add_argument('--out', required=True); ap.add_argument('--no-gum', action='store_true', help='train: leave GUM out of the training questions (dev-common.jsonl still uses its dev partition)')
     ap.add_argument('--gap', default=''); ap.add_argument('--winogrande', nargs='*', default=[]); ap.add_argument('--with-sa', action='store_true')
     a = ap.parse_args()
     if a.step == 't3':
@@ -199,19 +199,23 @@ if __name__ == '__main__':
     else:
         os.makedirs(a.out, exist_ok=True); man = {'sources': {}, 'note': 'Training questions for route S of job 9, from tools/trials/decision_items.py train. GUM academic writing is not used.'}
         sets = {'train': [], 'valid': []}
-        genres = GENRES_BY + (GENRES_SA if a.with_sa else [])
-        for g in genres:
+        genres = GENRES_BY + (GENRES_SA if a.with_sa else []); common = []
+        for g in (genres if a.gum else []):
             for d in gum_docs(a.gum, [g]):
                 part = partition(a.gum, d)
                 if part == 'test': continue
                 st = {}; its, T = gum_items(a.gum, d, st)
                 for it in its:
-                    p, eids = gum_render(T, it); sets['train' if part == 'train' else 'valid'].append({'prompt': p, 'completion': ' ' + LETTERS[eids.index(it['answer'])], 'source': 'gum-' + g})
+                    p, eids = gum_render(T, it); row = {'prompt': p, 'completion': ' ' + LETTERS[eids.index(it['answer'])], 'source': 'gum-' + g}
+                    if part != 'train': common.append(row)
+                    if not a.no_gum: sets['train' if part == 'train' else 'valid'].append(row)
         if a.gap:
             for f, part in [('gap-development.tsv', 'train'), ('gap-validation.tsv', 'valid')]:
-                for r in gap_rows(os.path.join(a.gap, f)): r['source'] = 'gap'; sets[part].append(r)
+                for r in gap_rows(os.path.join(a.gap, f)):
+                    r['source'] = 'gap'; sets[part].append(r)
+                    if part == 'valid': common.append(r)
         for f in a.winogrande:
-            part = 'valid' if re.search(r'dev|valid', os.path.basename(f)) else 'train'
+            part = 'valid' if re.search(r'dev|valid', f) else 'train'                  # the path, since the parquet files are named 0000.parquet
             for r in winogrande_rows(f): r['source'] = 'winogrande'; sets[part].append(r)
         for part, rows in sets.items():
             rows = shuffled(rows, 'mix:' + part)
@@ -219,6 +223,10 @@ if __name__ == '__main__':
                 for r in rows: fh.write(json.dumps({'prompt': r['prompt'], 'completion': r['completion']}, ensure_ascii=False) + '\n')
             man['sources'][part] = {s: sum(1 for r in rows if r['source'] == s) for s in sorted({r['source'] for r in rows})}
             man['sources'][part]['answers'] = {L: sum(1 for r in rows if r['completion'] == ' ' + L) for L in LETTERS}
-        man['gum_commit'] = gum_commit(a.gum); man['gum_genres'] = genres
+        with io.open(os.path.join(a.out, 'dev-common.jsonl'), 'w', encoding='utf-8') as fh:
+            for r in common: fh.write(json.dumps({'prompt': r['prompt'], 'completion': r['completion'], 'source': r['source']}, ensure_ascii=False) + '\n')
+        man['dev_common'] = {s: sum(1 for r in common if r['source'] == s) for s in sorted({r['source'] for r in common})}
+        man['note'] += ' dev-common.jsonl holds the same development questions for every mix (GAP validation and the dev partition of GUM\'s CC BY genres), to choose between mixes on.'
+        man['gum_commit'] = gum_commit(a.gum) if a.gum else None; man['gum_genres'] = genres if a.gum and not a.no_gum else []
         man['licences'] = {'gum-court, gum-news, gum-interview': 'text CC BY (2.5 or 4.0), annotations CC BY 4.0', 'gum-bio, gum-voyage': 'text CC BY-SA 3.0, annotations CC BY 4.0', 'gap': 'Apache 2.0', 'winogrande': 'CC BY 4.0'}
         json.dump(man, io.open(os.path.join(a.out, 'manifest.json'), 'w', encoding='utf-8'), indent=1); print(json.dumps(man['sources']))
