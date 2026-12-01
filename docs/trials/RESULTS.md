@@ -617,6 +617,55 @@ Reported apart, with the quantised file. On set 1, 4 of the 6 warrants that are 
 
 **Decision: for the author.** The bridge score, the nearest unchosen sentences, closeness as a sign of grounds about the wrong thing, and closeness as a sign of a restated rebuttal each missed a mark, and are not to be built as they are. The flag for a rebuttal far from the claim has not failed. It met its marks in the earlier run and on both blind sets with the file that decides. Three were met with nothing to spare: the mark on a rebuttal about a neighbouring matter in the earlier run (8 of 12 against a mark of 8), with half of the flagged cases inside the noise of the quantised file, and both marks on set 2 (3 of 28 against at most 3, and 31 of 34 against at least 31). The half-precision file missed one mark on set 2. Whether a flag that has only been seen to find a rebuttal on another subject is worth a place in the page is for the author to decide. This trial changed nothing in the page.
 
+## 14. Does an encoder made for coreference know whose a pronoun is?
+
+**The idea.** Job 9 of the [plan for a language model](../local-llm-plan.md), proposed on 1 December 2026: the Topic grid would follow entities and not words, so that "Mr Haddad", "the Arabic specialist" and "he" are one row. Its route E is an encoder made for coreference. The first one tried is F-coref (`biu-nlp/f-coref`; Otmazgin, Cattan & Goldberg 2022; MIT), small and fast, at 78.5 CoNLL F1 on OntoNotes as its authors report it.
+
+**The cases.** `tools/trials/coref_cases.json`: 12 held-out paragraphs and 4 for tuning, written by a language model before any model was run on them. Each has two people or things of the same kind that fit the same pronoun, and then a pronoun that grammar lets go to either and meaning gives to one. In 6 of the 12 its owner is named in the subject of the sentence before, and in 6 the other one is. So the rule "the subject of the sentence before" is right on 6 of 12 by design. Every case is checked by rule with the page's own engine (`tools/trials/coref_check_cases.js`, run by `tests/coref_cases.test.js`).
+
+**The mark,** set in the plan before the run: the planted pronoun linked to its owner in at least 9 of 12 held-out paragraphs.
+
+**How it was run.** On the trial computer, processor only, with `tools/trials/coref_trial.py --backend fcoref`. Each paragraph was given whole. The 12 held-out paragraphs took 4.1 seconds. Nothing was tuned: the tuning set was run first, and the held-out set once.
+
+**Results** ([results-coref-f-coref.json](results-coref-f-coref.json); the clusters it found are in [coref-clusters-f-coref-heldout.json](coref-clusters-f-coref-heldout.json)):
+
+| Held-out, 12 planted pronouns | F-coref | The subject of the sentence before |
+|---|---|---|
+| linked to the owner | **4** | 6 |
+| linked to the other one | 6 | 6 |
+| linked to both | 0 | 0 |
+| linked to neither | 2 | 0 |
+| where the owner is in the subject before | 4 of 6 | 6 of 6 |
+| where the other one is | **0 of 6** | 0 of 6 |
+| sided with whoever is in the subject before | 9 of 12 | 12 of 12 |
+
+**It missed the mark,** with 4 of 12 against 9, and it did worse than the rule it was meant to beat. Every pronoun it got right is one the rule gets right too. Where meaning and the subject before point different ways, it went with the subject before or linked the pronoun to something else, in all six.
+
+The two "linked to neither" are telling. In coref-09 it joined "They had spent two years in pots" to "deer", and in coref-12 it joined "They were therefore given half the dose" to "some" in "some felt dizzy". Both are the nearest plural before the pronoun.
+
+**The other links.** For every mention of the key other than the planted pronoun: is it in one cluster with the first naming of its entity?
+
+| How the mention names its entity | Held-out | Tuning |
+|---|---|---|
+| repeats a word of it ("The rapid test" after "a rapid test on a nasal swab") | 15 of 16 | 5 of 5 |
+| a pointer ("These postmarks") | 10 of 12 | 2 of 4 |
+| a synonym, sharing no stem ("The fee" for "a congestion charge") | 3 of 14 | 1 of 7 |
+| another pronoun | 2 of 7 | 6 of 7 |
+
+It joins words that repeat, and it mostly misses links made in other words. Those are the links the page's stem matching cannot see, and they are what the job is for.
+
+**Tuning set** ([results-coref-f-coref-tuning.json](results-coref-f-coref-tuning.json)): 1 of 4 right, 1 linked to both, 2 to neither.
+
+**A fault in the first scoring, mended before this write-up.** The runner first said who a cluster was by every mention in it, other pronouns included, and it matched a returned span to the first mention of the key that it overlapped. Reading the clusters showed both to be wrong. In coref-09 a second pronoun that the key gives to the owner made the link to "deer" count as right. In coref-08 the span "The city's" took the place of "The city's inspector". The first scoring gave 4 right, 5 wrong, 1 to both and 2 to neither. With both faults mended it gives 4 right, 6 wrong and 2 to neither, scored again from the same clusters. Each fault was found by reading what the model returned, not by a test, and a check of the runner on made-up clusters (12, 6 and 0 of 12 for perfect clusters, the subject rule, and none) did not catch them.
+
+**What it does not show.**
+
+- These are invented cases, written by a language model, and they can fail a model and not pass one. The planted pronouns are the hard case by design: half of them go against the subject before.
+- One model, the smallest of its kind. LingMess (the same package) and the Maverick family are larger and score higher on OntoNotes. Maverick's code and models are CC BY-NC-SA 4.0, so it can be trialled and not shipped with this page.
+- Research prose by people has not been tried. Its sheet can be drawn (`tools/trials/label_sheets_refs.py`) and has not been.
+
+**Decision: for the author.** F-coref is not to be built into the page. As tried here it adds nothing to a rule the page could write itself, and on the links in other words it found 3 of 14. Whether to try LingMess or a model of the Maverick family next, or the decision-model route, is open. No model of either was downloaded for this trial.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -661,3 +710,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 12. Cues that compare terms did not separate a planted fault from a sound layout (trial 11). On diagrams written without sight of them, the Claim tracer's cues found a warrant that is really evidence in 6 of 6 and grounds about the wrong thing in 0 of 6, and they asked a question of 7 of 8 sound layouts.
 13. A rule tuned on one writer's diagrams did not pass on another's (trial 12). The cues of the Claim tracer, reworked after trial 11, met every mark on the 34 diagrams they were reworked on and one mark of four on a second set from another model: a restated rebuttal was asked about in 3 of 6, and no sound layout of 8 went without a question. They asked 57 questions of that set where the cues they replaced asked 101.
 14. The meaning model does not see the joins of a Toulmin layout (trial 13). A bridge score for the warrant accepted 6 and then 9 of 18 sound warrants. Closeness did not find grounds on a neighbouring claim or a rebuttal that restates the claim. Only the flag for a rebuttal far from the claim has not failed, and what it was seen to find is a rebuttal on another subject. With trials 11 and 12, a restated rebuttal has been missed by shared terms, by a list of words and by closeness.
+15. An encoder made for coreference, F-coref, linked 4 of 12 planted pronouns to their owner, against a mark of 9 and below the 6 of the rule "the subject of the sentence before" (trial 14). It went with the subject before, or with the nearest plural, whenever meaning pointed the other way, and it joined 3 of 14 mentions made in other words to their entity.

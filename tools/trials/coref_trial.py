@@ -9,10 +9,12 @@
 Each paragraph of tools/trials/coref_cases.json is joined with single spaces and given to the model whole. The model
 returns clusters: lists of character spans in that text. Each span goes to the mention of the key it overlaps most, by
 characters shared over characters covered, and that mention is then in the span's cluster. For the planted pronoun:
-    right      its cluster holds a mention of its owner and none of the other entity of the pair
-    wrong      its cluster holds a mention of the other entity and none of the owner
+    right      its cluster holds a naming, synonym or pointer of its owner and none of the other entity of the pair
+    wrong      its cluster holds one of the other entity and none of the owner
     merged     its cluster holds both
-    unlinked   the pronoun is in no cluster, or in one with neither
+    unlinked   the pronoun is in no cluster, or in one with neither, such as a cluster with a thing the key does not name
+Other pronouns in the cluster do not say whose it is, since a model that puts two pronouns together has not said which
+entity they name.
 The plan's mark is on the held-out set: right on at least 9 of 12. Beside it, the rule "the subject of the sentence before"
 (right on 6 of 12 by design), and for every other mention of the key whether it sits in one cluster with the first naming of
 its entity, by how it names it (repeat, synonym, pronoun, pointer). The cases were written before any model was run on them;
@@ -32,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ap = argparse.ArgumentParser()
 ap.add_argument('--backend', choices=['fcoref', 'lingmess', 'maverick'], default=None); ap.add_argument('--predictions', default='')
 ap.add_argument('--set', choices=['tuning', 'heldout'], required=True); ap.add_argument('--device', default='cpu'); ap.add_argument('--model', default='')
-ap.add_argument('--cases', default=os.path.join(ROOT, 'tools', 'trials', 'coref_cases.json')); ap.add_argument('--out', default=''); ap.add_argument('--dump', default='')
+ap.add_argument('--cases', default=os.path.join(ROOT, 'tools', 'trials', 'coref_cases.json')); ap.add_argument('--out', default=''); ap.add_argument('--dump', default=''); ap.add_argument('--label', default='', help='with --predictions: the model that wrote the clusters')
 a = ap.parse_args()
 if bool(a.backend) == bool(a.predictions): sys.exit('Give one of --backend and --predictions.')
 C = json.load(io.open(a.cases, encoding='utf-8'))[a.set]
@@ -78,31 +80,30 @@ def run_backend(texts):
 texts, keys = zip(*[layout(c) for c in C])
 if a.backend: clusters, name, secs = run_backend(list(texts))
 else:
-    P = json.load(io.open(a.predictions, encoding='utf-8')); clusters = [P.get(c['id'], []) for c in C]; name = os.path.basename(a.predictions); secs = None
+    P = json.load(io.open(a.predictions, encoding='utf-8')); clusters = [P.get(c['id'], []) for c in C]; name = a.label or os.path.basename(a.predictions); secs = None
 if a.dump: json.dump({c['id']: cl for c, cl in zip(C, clusters)}, io.open(a.dump, 'w', encoding='utf-8'), indent=1)
 
 def jac(x, y):
     i = min(x[1], y[1]) - max(x[0], y[0])
     return i / (max(x[1], y[1]) - min(x[0], y[0])) if i > 0 else 0.0
 def assign(spans, cls):
-    """Which cluster each mention of the key is in: each span a model returns goes to the mention of the key it overlaps
-    most, by characters shared over characters covered, so that "his" and "his colleague" are told apart."""
-    got = {}
-    for k, cl in enumerate(cls):
-        for sp in cl:
-            best = max(range(len(spans)), key=lambda i: jac(spans[i], tuple(sp)), default=None)
-            if best is not None and jac(spans[best], tuple(sp)) > 0: got.setdefault(best, k)
-    return got
+    """Which cluster each mention of the key is in. A mention and a span a model returns are matched when each is the
+    other's closest, by characters shared over characters covered, so that "his" and "his colleague", or "The city's" and
+    "The city's inspector", are told apart."""
+    flat = [(k, tuple(sp)) for k, cl in enumerate(cls) for sp in cl]
+    best_span = {i: max(range(len(flat)), key=lambda f: jac(spans[i], flat[f][1])) for i in range(len(spans))} if flat else {}
+    best_key = {f: max(range(len(spans)), key=lambda i: jac(spans[i], flat[f][1])) for f in range(len(flat))}
+    return {i: flat[f][0] for i, f in best_span.items() if jac(spans[i], flat[f][1]) > 0 and best_key[f] == i}
 
 rows, how = [], {}
 tally = {'right': 0, 'wrong': 0, 'merged': 0, 'unlinked': 0}
 for c, cls, spans in zip(C, clusters, keys):
     M = c['mentions']; p = M[c['planted']]; other = 'B' if p['e'] == 'A' else 'A'; g = assign(spans, cls)
     k = g.get(c['planted'])
-    members = set() if k is None else {M[i]['e'] for i, kk in g.items() if kk == k and i != c['planted']}
+    members = set() if k is None else {M[i]['e'] for i, kk in g.items() if kk == k and M[i]['how'] != 'pronoun'}     # who a cluster is comes from its names, synonyms and pointers, not from other pronouns
     own, oth = p['e'] in members, other in members
     v = 'right' if own and not oth else 'wrong' if oth and not own else 'merged' if own and oth else 'unlinked'; tally[v] += 1
-    rows.append({'id': c['id'], 'pronoun': p['text'], 'owner_is_previous_subject': c['owner_is_previous_subject'], 'model': v, 'rule_subject_before': 'right' if c['owner_is_previous_subject'] else 'wrong', 'clusters': len(cls)})
+    rows.append({'id': c['id'], 'pronoun': p['text'], 'owner_is_previous_subject': c['owner_is_previous_subject'], 'model': v, 'with_the_subject_before': v == ('right' if c['owner_is_previous_subject'] else 'wrong'), 'rule_subject_before': 'right' if c['owner_is_previous_subject'] else 'wrong', 'clusters': len(cls)})
     # every other mention: in one cluster with the first naming of its entity?
     for i, m in enumerate(M):
         if m['how'] == 'name' or i == c['planted']: continue
@@ -116,6 +117,7 @@ OUT = {'note': 'Job 9 of docs/local-llm-plan.md, route E, on the %s set of tools
        'rule_subject_of_the_sentence_before': {'right': prev, 'of': n},
        'planted_where_the_owner_is_the_subject_before': {'right': sum(1 for r in rows if r['owner_is_previous_subject'] and r['model'] == 'right'), 'of': prev},
        'planted_where_it_is_not': {'right': sum(1 for r in rows if not r['owner_is_previous_subject'] and r['model'] == 'right'), 'of': n - prev},
+       'planted_put_with_the_entity_named_in_the_subject_before': {'n': sum(r['with_the_subject_before'] for r in rows), 'of': n},
        'other_mentions_with_their_first_naming': how, 'rows': rows}
 print(json.dumps({k: v for k, v in OUT.items() if k != 'rows'}, indent=1))
 for r in rows: print('%-9s %-5s owner is subject before: %-5s  model: %-8s' % (r['id'], r['pronoun'], r['owner_is_previous_subject'], r['model']))
