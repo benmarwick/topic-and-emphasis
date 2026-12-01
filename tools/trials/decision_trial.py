@@ -7,7 +7,8 @@
     python3 tools/trials/decision_trial.py --set t2 --show 2                       print the first two prompts, run nothing
     python3 tools/trials/decision_trial.py --set t1 --scores FILE                  score probabilities saved by --save
 
-Sets: t1-tuning (the 4 tuning paragraphs of trial 14), t1 (its 12 held-out paragraphs), t2 (24 paragraphs written and
+Sets: gap-dev (GAP's validation file, 454 questions, development data on which settings may be chosen), t1-tuning (the 4
+tuning paragraphs of trial 14), t1 (its 12 held-out paragraphs), t2 (24 paragraphs written and
 frozen before any training, tools/trials/coref_cases_t2.json), t3 (every pronoun and pointer in GUM's 18 academic
 documents, tools/trials/coref_t3_gum_academic.json, rebuilt from a GUM folder at the commit the file names).
 
@@ -17,7 +18,9 @@ paragraph runs to the end of the planted sentence. This is stage A of the plan: 
 
 The model reads the prompt once. The probabilities of the option letters at the next position are read and renormalised
 over the letters offered; nothing is generated. --chat wraps the prompt in the model's chat template, with thinking off
-where the template has a switch for it, and reads the letters without a leading space. The share of the whole next-token
+where the template has a switch for it, and reads the letters without a leading space. With --prefill as well, the
+question goes in the user's turn without 'Answer:', the model's reply is begun with 'Answer:', and the letters are read with
+a leading space, as in the plain prompt. The share of the whole next-token
 probability that falls on the offered letters is reported too, to show whether the model has taken up the format.
 
 Marks, set in the plan before any run:
@@ -35,9 +38,9 @@ import decision_items as D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap = argparse.ArgumentParser()
-ap.add_argument('--set', required=True, choices=['t1-tuning', 't1', 't2', 't3']); ap.add_argument('--gum', default='')
+ap.add_argument('--set', required=True, choices=['gap-dev', 't1-tuning', 't1', 't2', 't3']); ap.add_argument('--gum', default=''); ap.add_argument('--gap', default='')
 ap.add_argument('--backend', choices=['hf', 'mlx', 'fake'], default=None); ap.add_argument('--model', default=''); ap.add_argument('--adapter', default='')
-ap.add_argument('--chat', action='store_true'); ap.add_argument('--device', default=''); ap.add_argument('--fake', default='')
+ap.add_argument('--chat', action='store_true'); ap.add_argument('--prefill', action='store_true', help='with --chat: the question goes in the user turn and the reply begins with "Answer:"'); ap.add_argument('--debug', type=int, default=0, help='print the end of the first N prompts as the model reads them, and its ten likeliest next tokens'); ap.add_argument('--device', default=''); ap.add_argument('--fake', default='')
 ap.add_argument('--show', type=int, default=0); ap.add_argument('--scores', default=''); ap.add_argument('--save', default=''); ap.add_argument('--out', default='')
 ap.add_argument('--limit', type=int, default=0, help='only the first N items, to time a run')
 a = ap.parse_args()
@@ -79,7 +82,16 @@ def t3_items():
         out.append({'id': it['id'], 'kind': it['kind'], 'prompt': p, 'eids': eids, 'answer': it['answer'], 'rule_subject_before': it['rule_subject_before'], 'rule_nearest_that_fits': it['rule_nearest_that_fits']})
     return out
 
-items = {'t1-tuning': lambda: case_items('tools/trials/coref_cases.json', 'tuning'), 't1': lambda: case_items('tools/trials/coref_cases.json', 'heldout'),
+def gap_items():
+    if not a.gap: sys.exit('--set gap-dev needs --gap, the folder of GAP (github.com/google-research-datasets/gap-coreference)')
+    out = []
+    for n, r in enumerate(D.gap_rows(os.path.join(a.gap, 'gap-validation.tsv'))):
+        k = sum(1 for l in r['prompt'].split('\n') if len(l) > 2 and l[1:3] == '. ' and l[0] in D.LETTERS)
+        eids = list(D.LETTERS[:k - 1]) + [None]; ans = r['completion'].strip()
+        out.append({'id': 'gap-validation-%d' % n, 'kind': 'pronoun', 'prompt': r['prompt'], 'eids': eids, 'answer': None if ans == D.LETTERS[k - 1] else ans, 'rule_subject_before': None})
+    return out
+
+items = {'gap-dev': gap_items, 't1-tuning': lambda: case_items('tools/trials/coref_cases.json', 'tuning'), 't1': lambda: case_items('tools/trials/coref_cases.json', 'heldout'),
          't2': lambda: case_items('tools/trials/coref_cases_t2.json', 'heldout'), 't3': t3_items}[a.set]()
 if a.limit: items = items[:a.limit]
 if a.show:
@@ -118,15 +130,16 @@ def letters_mlx():
 
 def wrap(tok, p):
     if not a.chat: return p
+    user = p[:-len('Answer:')].rstrip() if a.prefill else p
     for kw in ({'enable_thinking': False}, {}):
-        try: return tok.apply_chat_template([{'role': 'user', 'content': p}], tokenize=False, add_generation_prompt=True, **kw)
+        try: return tok.apply_chat_template([{'role': 'user', 'content': user}], tokenize=False, add_generation_prompt=True, **kw) + ('Answer:' if a.prefill else '')
         except TypeError: continue
     sys.exit('the tokenizer has no chat template')
 
 def letter_ids(tok):
     ids = []
     for L in D.LETTERS:
-        e = tok.encode(L if a.chat else ' ' + L, add_special_tokens=False)
+        e = tok.encode(L if a.chat and not a.prefill else ' ' + L, add_special_tokens=False)
         if len(e) != 1: sys.exit('the letter %r is %d tokens for this tokenizer; the reading needs one' % (L, len(e)))
         ids.append(e[0])
     return ids
@@ -141,12 +154,19 @@ elif a.backend:
     tok, last, pick, lse, dev = (letters_hf if a.backend == 'hf' else letters_mlx)(); L = letter_ids(tok); name = a.model + (' + ' + a.adapter if a.adapter else '')
     load_secs = round(time.time() - t0, 1); t0 = time.time()
     for n, it in enumerate(items):
-        v = last(wrap(tok, it['prompt'])); xs = [pick(v, L[i]) for i in range(len(it['eids']))]
+        text = wrap(tok, it['prompt']); v = last(text); xs = [pick(v, L[i]) for i in range(len(it['eids']))]
+        if n < a.debug:
+            z = lse(v)
+            try: import torch; vals, idx = torch.topk(v, 10); top = list(zip(idx.tolist(), vals.tolist()))
+            except Exception:
+                import mlx.core as mx; idx = mx.argsort(-v)[:10].tolist(); top = [(i, v[i].item()) for i in idx]
+            print('----- %s, the end of what the model reads:' % it['id'], file=sys.stderr); print(repr(text[-160:]), file=sys.stderr)
+            print('  likeliest next tokens: ' + ', '.join('%r %.3f' % (tok.decode([i]), math.exp(x - z)) for i, x in top), file=sys.stderr)
         probs[it['id']] = softmax(xs); mass[it['id']] = math.exp(math.log(sum(math.exp(x - max(xs)) for x in xs)) + max(xs) - lse(v))
         if n % 25 == 0: print('%d of %d, %.0f s' % (n + 1, len(items), time.time() - t0), file=sys.stderr)
 else: sys.exit('Give --backend, --scores or --show.')
 secs = round(time.time() - t0, 1)
-if a.save: json.dump({'model': name, 'set': a.set, 'chat': a.chat, 'device': dev, 'probabilities': probs, 'letter_mass': mass}, io.open(a.save, 'w', encoding='utf-8'))
+if a.save: json.dump({'model': name, 'set': a.set, 'chat': a.chat, 'prefill': a.prefill, 'device': dev, 'probabilities': probs, 'letter_mass': mass}, io.open(a.save, 'w', encoding='utf-8'))
 
 # ---------------------------------------------------------------- the score
 rows = []
@@ -157,11 +177,13 @@ for it in items:
                  'owner_is_previous_subject': it.get('owner_is_previous_subject'), 'rule_subject_before_right': it['rule_subject_before'] == it['answer'],
                  'rule_nearest_that_fits_right': (it['rule_nearest_that_fits'] == it['answer']) if 'rule_nearest_that_fits' in it else None})
 n = len(rows); right = sum(r['right'] for r in rows)
-OUT = {'note': 'Route S of job 9 in docs/decision-model-plan.md, from tools/trials/decision_trial.py.', 'set': a.set, 'model': name, 'backend': a.backend or 'scores', 'chat': a.chat,
+OUT = {'note': 'Route S of job 9 in docs/decision-model-plan.md, from tools/trials/decision_trial.py.', 'set': a.set, 'model': name, 'backend': a.backend or 'scores', 'chat': a.chat, 'prefill': a.prefill,
        'device': dev, 'seconds_to_load': load_secs, 'seconds': secs if a.backend not in (None, 'fake') else None, 'items': n, 'right': right,
        'letters_chosen': {L: sum(r['chose'] == L for r in rows) for L in D.LETTERS if any(r['chose'] == L for r in rows)},
        'mean_share_of_probability_on_the_offered_letters': round(sum(r['letter_mass'] for r in rows if r['letter_mass'] is not None) / max(1, sum(r['letter_mass'] is not None for r in rows)), 3) if mass else None}
-if a.set in ('t1-tuning', 't1', 't2'):
+if a.set == 'gap-dev':
+    OUT['chose_none'] = sum(r['chose_none'] for r in rows); OUT['answer_is_none'] = sum(r['answer'] == D.LETTERS[r['n_options'] - 1] for r in rows); OUT['mark'] = None
+elif a.set in ('t1-tuning', 't1', 't2'):
     ps = [r for r in rows if r['owner_is_previous_subject']]; nps = [r for r in rows if not r['owner_is_previous_subject']]
     OUT.update({'where_the_owner_is_the_subject_before': {'right': sum(r['right'] for r in ps), 'of': len(ps)}, 'where_it_is_not': {'right': sum(r['right'] for r in nps), 'of': len(nps)},
                 'chose_none': sum(r['chose_none'] for r in rows), 'rule_subject_of_the_sentence_before': {'right': sum(r['rule_subject_before_right'] for r in rows), 'of': n}})
