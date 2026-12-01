@@ -12,3 +12,4 @@ dist/
 
 # models on trial: downloaded to try, never committed or deployed
 model/trial/
+.venv-coref/

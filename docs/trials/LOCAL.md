@@ -108,6 +108,20 @@ python3 tools/trials/run_llm_trials.py --server http://127.0.0.1:1234/v1 --model
 
 Change a prompt on the tuning set only, and read the held-out set once. Still to write: the cases for job 5, and arm C. The sheets for the two labellers of each natural set are drawn by `tools/trials/label_sheets.py draw`, which puts them in a folder outside the repository, and [LABELLING.md](LABELLING.md) says how to fill them in and what the author has to settle first. `label_sheets.py agree` counts how far the two agree. The runner has arm D (`--arms A,B,D`: three sampled runs and the checks), which belongs to the third gate and has not been run.
 
+## Job 9: coreference, route E
+
+The cases are in `tools/trials/coref_cases.json`, and `tools/trials/coref_trial.py` runs an encoder made for coreference on them. On the trial computer, in the repository:
+
+```sh
+python3 -m venv .venv-coref && source .venv-coref/bin/activate      # Python 3.11 to 3.13
+pip install "fastcoref @ git+https://github.com/shon-otmazgin/fastcoref"
+python -m spacy download en_core_web_sm
+python tools/trials/coref_trial.py --backend fcoref --set tuning  --dump docs/trials/coref-clusters-f-coref-tuning.json
+python tools/trials/coref_trial.py --backend fcoref --set heldout --dump docs/trials/coref-clusters-f-coref-heldout.json --out docs/trials/results-coref-f-coref.json
+```
+
+`--backend lingmess` runs the larger model of the same package the same way. The mark is on the held-out set: the planted pronoun right in at least 9 of 12. `.venv-coref/` is ignored by git.
+
 ## Licences to check before anything is bundled
 
 The repository is MIT, and each model it ships must allow redistribution. EmbeddingGemma is under Google's Gemma terms, which are not an open-source licence. Read a model's licence on its Hugging Face page before proposing to ship it, and record it in the write-up.
