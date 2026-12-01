@@ -11,6 +11,7 @@ As of 1 December 2026. Nothing has been trained or run on a model.
 - **The runner**, `tools/trials/decision_trial.py`, reads the letters' probabilities with Hugging Face `transformers` or MLX, and scores T1, T2 and T3 against the marks below. It has been checked on made-up probabilities only (`tests/decision.test.js`).
 - **The training questions**, `tools/trials/decision_items.py train`, are built from GUM's CC BY genres and GAP, with WinoGrande when it is downloaded. Built from GUM and GAP alone they come to 3,214 for training and 661 for checking.
 - **Settings fixed before any run:** the prompt shown below; the options shuffled by each item's id, with "none of these" last; the chat template, with thinking off, for the Qwen3.5 instruct models.
+- **A setting changed after the first reading (1 December 2026).** In the chat form only 0.5 to 8 in 100 of the next-token probability fell on the option letters, because the models would rather begin a sentence. Three readings were then compared on GAP's validation file, which is development data: plain text, the chat form, and the chat form with the reply begun as "Answer:". Qwen3.5-0.8B was right on 266, 266 and 305 of 454; Qwen3.5-4B on 382, 386 and 373. From here each model is read in the setting that was right most often on GAP's validation file: 0.8B with the reply begun, 4B in the chat form. Qwen3.5-0.8B's held-out sets had already been read once in the chat form, so they are read twice, and the write-up gives both readings.
 
 How to run gate 0 is in [LOCAL.md](trials/LOCAL.md).
 
