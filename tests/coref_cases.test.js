@@ -22,14 +22,23 @@ assert.ok(/written by a language model/.test(C.note) && /9 of 12/.test(C.note));
 { const R = JSON.parse(read('docs/trials/results-coref-f-coref.json')), T = JSON.parse(read('docs/trials/results-coref-f-coref-tuning.json')), doc = read('docs/trials/RESULTS.md'), P = R.planted;
   const has = s => assert.ok(doc.includes(s), 'RESULTS.md does not say “' + s + '”');
   assert.strictEqual(R.set, 'heldout'); assert.strictEqual(R.model, 'biu-nlp/f-coref'); assert.strictEqual(P.of, 12); assert.strictEqual(R.mark.met, P.right >= 9);
-  has('| linked to the owner | **' + P.right + '** | 6 |'); has('| linked to the other one | ' + P.wrong + ' | 6 |'); has('| linked to both | ' + P.merged + ' | 0 |'); has('| linked to neither | ' + P.unlinked + ' | 0 |');
-  has('| where the owner is in the subject before | ' + R.planted_where_the_owner_is_the_subject_before.right + ' of 6 | 6 of 6 |'); has('| where the other one is | **' + R.planted_where_it_is_not.right + ' of 6** | 0 of 6 |');
-  has('| sided with whoever is in the subject before | ' + R.planted_put_with_the_entity_named_in_the_subject_before.n + ' of 12 | 12 of 12 |');
-  const O = R.other_mentions_with_their_first_naming, U = T.other_mentions_with_their_first_naming;
-  for (const [k, w] of [['repeat', 'repeats a word of it'], ['pointer', 'a pointer'], ['synonym', 'a synonym, sharing no stem'], ['pronoun', 'another pronoun']]) assert.ok(new RegExp('\\| ' + w + '[^|]*\\| ' + O[k].with_first_naming + ' of ' + O[k].mentions + ' \\| ' + U[k].with_first_naming + ' of ' + U[k].mentions + ' \\|').test(doc), 'RESULTS.md: the row for ' + k);
-  has('1 of 4 right, 1 linked to both, 2 to neither'); assert.deepStrictEqual([T.planted.right, T.planted.merged, T.planted.unlinked], [1, 1, 2]);
+    has('F-coref 1 of 4 right, 1 linked to both, 2 to neither'); assert.deepStrictEqual([T.planted.right, T.planted.merged, T.planted.unlinked], [1, 1, 2]);
   // the clusters in the repository give these counts again
   const run = require('child_process').execFileSync('python3', [path.join(ROOT, 'tools/trials/coref_trial.py'), '--predictions', path.join(ROOT, 'docs/trials/coref-clusters-f-coref-heldout.json'), '--set', 'heldout'], { encoding: 'utf8' });
   assert.ok(run.includes('"right": ' + P.right + ',') && run.includes('"wrong": ' + P.wrong + ','), 'coref_trial.py does not give the results file again from the clusters');
-  assert.ok(!/fastcoref|f-coref/i.test(read('src/ui.js') + read('src/engine.js')), 'F-coref is in the page'); }
+  assert.ok(!/fastcoref|f-coref|lingmess/i.test(read('src/ui.js') + read('src/engine.js')), 'F-coref or LingMess is in the page'); }
+// trial 14, LingMess beside F-coref: the table's columns and the rows of the other links
+{ const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f)), F = J('results-coref-f-coref.json'), L = J('results-coref-lingmess.json'), FT = J('results-coref-f-coref-tuning.json'), LT = J('results-coref-lingmess-tuning.json');
+  const has = s => assert.ok(doc.includes(s), 'RESULTS.md does not say “' + s + '”'); assert.strictEqual(L.model, 'biu-nlp/lingmess-coref'); assert.strictEqual(L.mark.met, L.planted.right >= 9);
+  has('| linked to the owner | **' + F.planted.right + '** | **' + L.planted.right + '** | 6 |'); has('| linked to the other one | ' + F.planted.wrong + ' | ' + L.planted.wrong + ' | 6 |');
+  has('| linked to both | ' + F.planted.merged + ' | ' + L.planted.merged + ' | 0 |'); has('| linked to neither | ' + F.planted.unlinked + ' | ' + L.planted.unlinked + ' | 0 |');
+  has('| where the owner is in the subject before | ' + F.planted_where_the_owner_is_the_subject_before.right + ' of 6 | ' + L.planted_where_the_owner_is_the_subject_before.right + ' of 6 | 6 of 6 |');
+  has('| where the other one is | **' + F.planted_where_it_is_not.right + ' of 6** | **' + L.planted_where_it_is_not.right + ' of 6** | 0 of 6 |');
+  has('| sided with whoever is in the subject before | ' + F.planted_put_with_the_entity_named_in_the_subject_before.n + ' of 12 | ' + L.planted_put_with_the_entity_named_in_the_subject_before.n + ' of 12 | 12 of 12 |');
+  const c = (R, k) => R.other_mentions_with_their_first_naming[k].with_first_naming + ' of ' + R.other_mentions_with_their_first_naming[k].mentions;
+  for (const [k, w] of [['repeat', 'repeats a word of it'], ['pointer', 'a pointer'], ['synonym', 'a synonym, sharing no stem'], ['pronoun', 'another pronoun']])
+    assert.ok(doc.split('\n').some(l => l.startsWith('| ' + w) && l.endsWith('| ' + [c(F, k), c(FT, k), c(L, k), c(LT, k)].join(' | ') + ' |')), 'RESULTS.md: the row for ' + k);
+  has('LingMess 2 of 4 right, 1 wrong, 1 linked to both'); assert.deepStrictEqual([LT.planted.right, LT.planted.wrong, LT.planted.merged], [2, 1, 1]);
+  const run = require('child_process').execFileSync('python3', [path.join(ROOT, 'tools/trials/coref_trial.py'), '--predictions', path.join(ROOT, 'docs/trials/coref-clusters-lingmess-heldout.json'), '--set', 'heldout'], { encoding: 'utf8' });
+  assert.ok(run.includes('"right": ' + L.planted.right + ',') && run.includes('"wrong": ' + L.planted.wrong + ','), 'coref_trial.py does not give the LingMess results again from its clusters'); }
 console.log('coref_cases.test.js: ' + C.heldout.length + ' held-out and ' + C.tuning.length + ' tuning paragraphs for job 9; every mention is where the key puts it, and the subject of the sentence before owns half of the planted pronouns; trial 14 is written up as its results say.');

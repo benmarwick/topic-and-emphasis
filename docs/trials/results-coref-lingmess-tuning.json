@@ -1,0 +1,93 @@
+{
+ "note": "Job 9 of docs/local-llm-plan.md, route E, on the tuning set of tools/trials/coref_cases.json, from tools/trials/coref_trial.py.",
+ "model": "biu-nlp/lingmess-coref",
+ "backend": "lingmess",
+ "device": "cpu",
+ "seconds": null,
+ "set": "tuning",
+ "paragraphs": 4,
+ "planted": {
+  "right": 2,
+  "wrong": 1,
+  "merged": 1,
+  "unlinked": 0,
+  "of": 4
+ },
+ "mark": {
+  "right_needed": null,
+  "met": null
+ },
+ "rule_subject_of_the_sentence_before": {
+  "right": 2,
+  "of": 4
+ },
+ "planted_where_the_owner_is_the_subject_before": {
+  "right": 2,
+  "of": 2
+ },
+ "planted_where_it_is_not": {
+  "right": 0,
+  "of": 2
+ },
+ "planted_put_with_the_entity_named_in_the_subject_before": {
+  "n": 3,
+  "of": 4
+ },
+ "other_mentions_with_their_first_naming": {
+  "repeat": {
+   "mentions": 5,
+   "with_first_naming": 5
+  },
+  "synonym": {
+   "mentions": 7,
+   "with_first_naming": 3
+  },
+  "pronoun": {
+   "mentions": 7,
+   "with_first_naming": 5
+  },
+  "pointer": {
+   "mentions": 4,
+   "with_first_naming": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "coref-t1",
+   "pronoun": "It",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 4
+  },
+  {
+   "id": "coref-t2",
+   "pronoun": "It",
+   "owner_is_previous_subject": false,
+   "model": "merged",
+   "with_the_subject_before": false,
+   "rule_subject_before": "wrong",
+   "clusters": 2
+  },
+  {
+   "id": "coref-t3",
+   "pronoun": "She",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 4
+  },
+  {
+   "id": "coref-t4",
+   "pronoun": "They",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 3
+  }
+ ],
+ "run": "Scored from coref-clusters-lingmess-tuning.json, written by the run on the trial computer on 1 December 2026."
+}
