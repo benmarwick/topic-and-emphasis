@@ -111,9 +111,15 @@ for c, cls, spans in zip(C, clusters, keys):
         h = how.setdefault(m['how'], {'mentions': 0, 'with_first_naming': 0}); h['mentions'] += 1; h['with_first_naming'] += int(g.get(i) is not None and g.get(i) == g.get(first))
 
 prev = sum(1 for c in C if c['owner_is_previous_subject']); n = len(C)
-OUT = {'note': 'Job 9 of docs/local-llm-plan.md, route E, on the %s set of tools/trials/coref_cases.json, from tools/trials/coref_trial.py.' % a.set,
+# the marks of the plan: 9 of 12 for the held-out set of coref_cases.json (T1); 18 of 24, and 8 of the 12 where the owner
+# is not the subject before, for coref_cases_t2.json (T2); none for a tuning set or another file
+base = os.path.basename(a.cases); right_not = sum(1 for c, r in zip(C, rows) if not c['owner_is_previous_subject'] and r['model'] == 'right')
+if a.set == 'heldout' and base == 'coref_cases.json': MARK = {'right_needed': 9, 'met': tally['right'] >= 9}
+elif a.set == 'heldout' and base == 'coref_cases_t2.json': MARK = {'right_needed': 18, 'where_it_is_not_needed': 8, 'met': tally['right'] >= 18 and right_not >= 8}
+else: MARK = {'right_needed': None, 'met': None}
+OUT = {'note': 'Job 9 of docs/local-llm-plan.md, route E, on the %s set of %s, from tools/trials/coref_trial.py.' % (a.set, os.path.relpath(a.cases, ROOT)),
        'model': name, 'backend': a.backend or 'predictions', 'device': a.device if a.backend else None, 'seconds': secs, 'set': a.set, 'paragraphs': n,
-       'planted': dict(tally, of=n), 'mark': {'right_needed': 9 if a.set == 'heldout' else None, 'met': (tally['right'] >= 9) if a.set == 'heldout' else None},
+       'planted': dict(tally, of=n), 'mark': MARK,
        'rule_subject_of_the_sentence_before': {'right': prev, 'of': n},
        'planted_where_the_owner_is_the_subject_before': {'right': sum(1 for r in rows if r['owner_is_previous_subject'] and r['model'] == 'right'), 'of': prev},
        'planted_where_it_is_not': {'right': sum(1 for r in rows if not r['owner_is_previous_subject'] and r['model'] == 'right'), 'of': n - prev},
