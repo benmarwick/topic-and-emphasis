@@ -667,6 +667,68 @@ F-coref joins words that repeat, and it mostly misses links made in other words.
 
 **Decision: for the author.** Neither is to be built into the page. As tried here, neither adds anything to a rule the page could write itself for the pronouns, and a larger model of the same family was no better on them. LingMess joined links made in other words that F-coref missed, at a size the page cannot carry. Whether to try a model of the Maverick family, or the decision-model route, is open. No model of either was downloaded for this trial.
 
+## 15. Does a language model, read from one pass, know whose a pronoun is? Gate 0 of route S
+
+**The idea.** Route S of job 9 ([decision-model-plan.md](../decision-model-plan.md)). The model is given the paragraph up to the end of the sentence with the pronoun or pointer marked in brackets, and lettered options: the people or things it could refer to, then "none of these". The model reads this once. The probabilities of the option letters at the next position are read, and nothing is generated. Gate 0 asks Qwen3.5 (0.8, 2, 4 and 9 billion parameters; Apache 2.0) with no training, to find the floor that training must raise and a ceiling the cases must allow.
+
+**The sets.** T1: the 12 held-out paragraphs of trial 14. T2: 24 new paragraphs written and frozen before any run, 12 where the pronoun's owner is named in the subject of the sentence before and 12 where it is not (`tools/trials/coref_cases_t2.json`). T3: 301 questions on every pronoun (177) and pointer (124) in GUM's 18 academic documents, labelled by GUM's annotators (`tools/trials/coref_t3_gum_academic.json`). T1 and T2 were written by a language model, Claude. In all three, the options for T1 and T2 come from the key (stage A).
+
+**The marks,** set in the plan before any run. T1: at least 9 of 12, and 4 of the 6 where the owner is not the subject before. T2: at least 18 of 24, and 8 of those 12. T3: of the pronouns a model links, 85 in 100 linked as GUM links them; pointers right in two in three; and a share right 15 points above both the rule "the subject of the sentence before" and the rule "the nearest option that fits". **Gate 0's stop rule:** if the strongest model tried is right on fewer than 10 of 12 on T1, or on fewer than 5 of its 6 hard cases, the cases get a second look before any model is trained.
+
+**How it was read.** On the trial computer (Apple silicon, 48 GB, its graphics processor), with `tools/trials/decision_trial.py` and Hugging Face `transformers` from its main branch.
+
+**A first reading in the chat form, and why it was changed.** The setting fixed before any run was the chat template with thinking off. In that form little of the next-token probability fell on the option letters: 5 to 18 in 100 for Qwen3.5-0.8B, and half of one in 100 for 4B on the tuning paragraphs. The models would rather begin a sentence ("Based…", "The…", "To…"). Qwen3.5-0.8B, read that way, chose "A" for 226 of 301 T3 questions. So three readings were compared on GAP's validation file (Webster et al. 2018), which is development data and in none of the tests: plain text ending "Answer:", the chat form, and the chat form with the reply begun as "Answer:". Each model is then read in the setting that was right most often there. Qwen3.5-0.8B's held-out sets had already been read in the chat form, so they were read twice, and both readings are given.
+
+| GAP validation, 454 questions (random choice between the two names: about 43%) | Plain | Chat | Chat, reply begun |
+|---|---|---|---|
+| Qwen3.5-0.8B | 266 | 266 | **305** |
+| Qwen3.5-2B | 266 | 284 | **345** |
+| Qwen3.5-4B | 382 | **386** | 373 |
+| Qwen3.5-9B | **398** | 385 | 388 |
+
+**Results** (`results-decision-*.json` in this folder; the probabilities are in `decision-probs-*.json`):
+
+| | T1 right | T1 hard cases | T2 right | T2 hard cases | T3 pronouns right | T3 pronouns, right of those linked | T3 pointers right |
+|---|---|---|---|---|---|---|---|
+| Mark | 9 of 12 | 4 of 6 | 18 of 24 | 8 of 12 | | 85% | 67% |
+| Qwen3.5-0.8B, chat (first reading) | 3 | 0 | 4 | 1 | 23% | 23% | 20% |
+| Qwen3.5-0.8B, reply begun | 5 | 3 | 8 | 2 | 41% | 41% | 42% |
+| Qwen3.5-2B, reply begun | 3 | 0 | 9 | 1 | 53% | 53% | 53% |
+| Qwen3.5-4B, chat | 5 | 0 | 12 | 5 | 60% | 66% | 54% |
+| **Qwen3.5-9B, plain** | **9** | **3** | **19** | **7** | **69%** | **71%** | **63%** |
+| F-coref (trial 14) | 4 | 0 | 13 | 1 | | | |
+| LingMess (trial 14) | 5 | 0 | 11 | 0 | | | |
+| The subject of the sentence before | 6 | 0 | 12 | 0 | 27% | | 32% |
+| The nearest option that fits | | | | | 41% | | 24% |
+
+"Hard cases" are those where the owner is not named in the subject of the sentence before: 6 in T1, 12 in T2.
+
+**No model met a mark, and the stop rule applies.** The strongest, Qwen3.5-9B, was right on 9 of 12 in T1 with 3 of the 6 hard cases, and on 19 of 24 in T2 with 7 of the 12. That is one short of each mark for the hard cases, and short of the ceiling the stop rule asks for (10 of 12, and 5 of 6).
+
+**What it shows all the same.**
+
+- **Size helps with meaning, and the encoders show none.** On the 18 hard cases of T1 and T2 together: Qwen3.5-9B was right on 10, 4B on 5, 2B on 1, and 0.8B on 5 with the reply begun. F-coref was right on 1 and LingMess on none. The encoders of trial 14 follow the subject of the sentence before; 9B does not always.
+- **On research prose by people,** 9B beats both rules by far: 69% of pronouns right against 41% for the better rule, and 63% of pointers against 32%. 4B and 9B are the first to beat both rules by 15 points on both kinds. Both are still short of the marks of 85% and 67%.
+- **When 9B is sure, it is mostly right.** At a top probability of 0.8 or more it would answer 116 of T3's 301 questions, and 103 of those (89%) are right. 4B at 0.9 or more would answer 78, with 65 right (83%). These lines were read on T3 and are not chosen. The plan chooses the line on development data.
+- **Speed.** T3's 301 questions took 22 seconds with 0.8B, 30 with 2B, 66 with 4B and 91 with 9B. On a Mac, transformers runs Qwen3.5's new layers on a slower fallback.
+
+**A second look at the cases.** Six of the 18 hard cases were missed by every model, the encoders included: coref-01 and coref-07 of T1, and t2-06, t2-12, t2-22 and t2-23. Read again by their writer:
+
+- **t2-22 is at fault.** "She had worked for the firm for twenty years before the case" was meant for the factory's lawyer, but "the firm" can as well be a law firm, which fits either lawyer. Meaning does not decide it.
+- **coref-01 needs knowledge of the field.** "It had learned the noise of the training years along with the signal" is the random forest only if the reader knows what over-fitting is.
+- **The other four look fair.** In t2-12, "they asked the welders how to lift it" rules the welders out, and 9B still chose them. In t2-23, "her afternoon lessons" names the afternoon teacher, and 9B chose the morning teacher, the subject before. In coref-07 and t2-06 the answer follows from the sentence before by one step.
+
+A second look by the cases' own writer is weak. The plan asks for one before any model is blamed, so these six, and the other twelve, should be read by someone who did not write them.
+
+**What it does not show.**
+
+- These are models as they come. Nothing was trained, which is the point of gate 0.
+- Qwen3.5-9B is the strongest model this computer ran; it is not a strong model by the standards of the plan's ceiling. A larger model, given the same prompts, might clear the stop rule.
+- Stage A gives the options from the key. On a student's draft, the options would have to come from an encoder or the page's rules.
+- The share of probability on the letters stayed low in every setting chosen (0.2 to 5 in 100 on the held-out sets). The decision is the letter ranked highest among those offered, which is how the plan reads it, but the models were not answering in the form asked.
+
+**Decision: for the author.** By the plan's stop rule, nothing is trained until the cases have had a second look, and t2-22 is mended or set aside. The results also point to the next step if the route goes on: train on GAP and WinoGrande, and see whether that moves 2B or 4B toward what 9B does as it comes.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -712,3 +774,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 13. A rule tuned on one writer's diagrams did not pass on another's (trial 12). The cues of the Claim tracer, reworked after trial 11, met every mark on the 34 diagrams they were reworked on and one mark of four on a second set from another model: a restated rebuttal was asked about in 3 of 6, and no sound layout of 8 went without a question. They asked 57 questions of that set where the cues they replaced asked 101.
 14. The meaning model does not see the joins of a Toulmin layout (trial 13). A bridge score for the warrant accepted 6 and then 9 of 18 sound warrants. Closeness did not find grounds on a neighbouring claim or a rebuttal that restates the claim. Only the flag for a rebuttal far from the claim has not failed, and what it was seen to find is a rebuttal on another subject. With trials 11 and 12, a restated rebuttal has been missed by shared terms, by a list of words and by closeness.
 15. Two encoders made for coreference, F-coref and the larger LingMess, linked 4 and 5 of 12 planted pronouns to their owner, against a mark of 9 and below the 6 of the rule "the subject of the sentence before" (trial 14). Where meaning pointed away from the subject before, neither was right once in six. LingMess joined 9 of 14 mentions made in other words to their entity, where F-coref joined 3.
+16. Qwen3.5, read from one pass with no training, met no mark of route S (trial 15). The largest tried, 9B, was right on 10 of the 18 cases where meaning points away from the subject of the sentence before, where the encoders were right on 1 and none, and on 69% of the pronouns of GUM's academic writing, against 41% for the better rule. It fell one short of each mark for the hard cases, so by the plan's stop rule the cases get a second look before anything is trained; one of them, t2-22, is at fault.

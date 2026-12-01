@@ -1,0 +1,274 @@
+{
+ "note": "Job 9 of docs/local-llm-plan.md, route E, on the heldout set of tools/trials/coref_cases_t2.json, from tools/trials/coref_trial.py.",
+ "model": "biu-nlp/lingmess-coref",
+ "backend": "lingmess",
+ "device": "cpu",
+ "seconds": 186.1,
+ "set": "heldout",
+ "paragraphs": 24,
+ "planted": {
+  "right": 11,
+  "wrong": 10,
+  "merged": 0,
+  "unlinked": 3,
+  "of": 24
+ },
+ "mark": {
+  "right_needed": 18,
+  "where_it_is_not_needed": 8,
+  "met": false
+ },
+ "rule_subject_of_the_sentence_before": {
+  "right": 12,
+  "of": 24
+ },
+ "planted_where_the_owner_is_the_subject_before": {
+  "right": 11,
+  "of": 12
+ },
+ "planted_where_it_is_not": {
+  "right": 0,
+  "of": 12
+ },
+ "planted_put_with_the_entity_named_in_the_subject_before": {
+  "n": 20,
+  "of": 24
+ },
+ "other_mentions_with_their_first_naming": {
+  "synonym": {
+   "mentions": 26,
+   "with_first_naming": 10
+  },
+  "repeat": {
+   "mentions": 33,
+   "with_first_naming": 32
+  },
+  "pronoun": {
+   "mentions": 14,
+   "with_first_naming": 7
+  },
+  "pointer": {
+   "mentions": 24,
+   "with_first_naming": 23
+  }
+ },
+ "rows": [
+  {
+   "id": "t2-01",
+   "pronoun": "It",
+   "owner_is_previous_subject": true,
+   "model": "wrong",
+   "with_the_subject_before": false,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-02",
+   "pronoun": "It",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 4
+  },
+  {
+   "id": "t2-03",
+   "pronoun": "It",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 2
+  },
+  {
+   "id": "t2-04",
+   "pronoun": "It",
+   "owner_is_previous_subject": false,
+   "model": "unlinked",
+   "with_the_subject_before": false,
+   "rule_subject_before": "wrong",
+   "clusters": 4
+  },
+  {
+   "id": "t2-05",
+   "pronoun": "It",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 5
+  },
+  {
+   "id": "t2-06",
+   "pronoun": "It",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 3
+  },
+  {
+   "id": "t2-07",
+   "pronoun": "They",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-08",
+   "pronoun": "They",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-09",
+   "pronoun": "They",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-10",
+   "pronoun": "They",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 4
+  },
+  {
+   "id": "t2-11",
+   "pronoun": "They",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 3
+  },
+  {
+   "id": "t2-12",
+   "pronoun": "They",
+   "owner_is_previous_subject": false,
+   "model": "unlinked",
+   "with_the_subject_before": false,
+   "rule_subject_before": "wrong",
+   "clusters": 5
+  },
+  {
+   "id": "t2-13",
+   "pronoun": "He",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-14",
+   "pronoun": "He",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-15",
+   "pronoun": "He",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 4
+  },
+  {
+   "id": "t2-16",
+   "pronoun": "He",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 6
+  },
+  {
+   "id": "t2-17",
+   "pronoun": "He",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 3
+  },
+  {
+   "id": "t2-18",
+   "pronoun": "He",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 4
+  },
+  {
+   "id": "t2-19",
+   "pronoun": "She",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 4
+  },
+  {
+   "id": "t2-20",
+   "pronoun": "She",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 3
+  },
+  {
+   "id": "t2-21",
+   "pronoun": "She",
+   "owner_is_previous_subject": true,
+   "model": "right",
+   "with_the_subject_before": true,
+   "rule_subject_before": "right",
+   "clusters": 5
+  },
+  {
+   "id": "t2-22",
+   "pronoun": "She",
+   "owner_is_previous_subject": false,
+   "model": "unlinked",
+   "with_the_subject_before": false,
+   "rule_subject_before": "wrong",
+   "clusters": 7
+  },
+  {
+   "id": "t2-23",
+   "pronoun": "She",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 4
+  },
+  {
+   "id": "t2-24",
+   "pronoun": "She",
+   "owner_is_previous_subject": false,
+   "model": "wrong",
+   "with_the_subject_before": true,
+   "rule_subject_before": "wrong",
+   "clusters": 5
+  }
+ ],
+ "run": "Run on the trial computer on 1 December 2026; the mark is as mended in coref_trial.py after the run (the run itself printed T1's mark of 9 of 12). Scored again from coref-clusters-lingmess-t2.json, with the same counts."
+}

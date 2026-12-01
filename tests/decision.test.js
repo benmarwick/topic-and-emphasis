@@ -40,4 +40,16 @@ for (const [set, n, needed, notNeeded] of [['t1', 12, 9, 4], ['t2', 24, 18, 8]])
   assert.strictEqual(P.right, n); assert.strictEqual(P.mark.met, true); assert.strictEqual(P.mark.right_needed, needed); assert.strictEqual(P.mark.where_it_is_not_needed, notNeeded);
   assert.strictEqual(P.rule_subject_of_the_sentence_before.right, n / 2, set + ': the subject rule is right on half by design');
   assert.ok(F.right < needed && F.mark.met === false); }
-console.log('decision.test.js: T2 has 24 checked paragraphs, 12 each way; T3 has ' + T3.items.length + ' questions from GUM\'s academic writing (' + T3.counts.pronoun + ' pronouns, ' + T3.counts.pointer + ' pointers) and keeps no words; the runner scores made-up answers as it should.');
+// trial 15: the write-up says what the results files say
+{ const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f)), pc = x => Math.round(100 * x) + '%'   // from the counts, not from the shares the file rounds to three places;
+  const has = s => assert.ok(doc.includes(s), 'RESULTS.md does not say “' + s + '”');
+  for (const m of ['0.8B', '2B', '4B', '9B']) { const g = ['plain', 'chat', 'prefill'].map(v => J('results-decision-Qwen3.5-' + m + '-gap-dev-' + v + '.json').right), best = Math.max(...g);
+    has('| Qwen3.5-' + m + ' | ' + g.map(x => x === best ? '**' + x + '**' : x).join(' | ') + ' |'); }
+  for (const [lab, f] of [['Qwen3.5-0.8B, chat (first reading)', 'Qwen3.5-0.8B'], ['Qwen3.5-0.8B, reply begun', 'Qwen3.5-0.8B-prefill'], ['Qwen3.5-2B, reply begun', 'Qwen3.5-2B-prefill'], ['Qwen3.5-4B, chat', 'Qwen3.5-4B'], ['Qwen3.5-9B, plain', 'Qwen3.5-9B']]) {
+    const a = J('results-decision-' + f + '-t1.json'), b = J('results-decision-' + f + '-t2.json'), c = J('results-decision-' + f + '-t3.json').by_kind;
+    const cells = [a.right, a.where_it_is_not.right, b.right, b.where_it_is_not.right, pc(c.pronoun.right / c.pronoun.items), pc(c.pronoun.right_of_linked / c.pronoun.linked), pc(c.pointer.right / c.pointer.items)];
+    const row = '| ' + lab + ' | ' + cells.join(' | ') + ' |', bold = '| **' + lab + '** | ' + cells.map(x => '**' + x + '**').join(' | ') + ' |';
+    assert.ok(doc.includes(row) || doc.includes(bold), 'RESULTS.md: the row for ' + lab);
+    assert.ok(!a.mark.met && !b.mark.met && !J('results-decision-' + f + '-t3.json').mark.met, lab + ' met a mark, and the write-up says none did'); }
+  const n = J('results-decision-Qwen3.5-9B-t3.json').lines_for_silence.find(x => x.line === 0.8); has('it would answer ' + n.shown + " of T3's 301 questions, and " + n.right_of_shown + ' of those'); }
+console.log('decision.test.js: T2 has 24 checked paragraphs, 12 each way; T3 has ' + T3.items.length + ' questions from GUM\'s academic writing (' + T3.counts.pronoun + ' pronouns, ' + T3.counts.pointer + ' pointers) and keeps no words; the runner scores made-up answers as it should; trial 15 is written up as its results say.');

@@ -1,0 +1,88 @@
+{
+ "note": "Route S of job 9 in docs/decision-model-plan.md, from tools/trials/decision_trial.py.",
+ "set": "t1-tuning",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "backend": "hf",
+ "chat": true,
+ "device": "mps",
+ "seconds": 31.2,
+ "items": 4,
+ "right": 0,
+ "letters_chosen": {
+  "A": 3,
+  "B": 1
+ },
+ "mean_share_of_probability_on_the_offered_letters": 0.181,
+ "where_the_owner_is_the_subject_before": {
+  "right": 0,
+  "of": 2
+ },
+ "where_it_is_not": {
+  "right": 0,
+  "of": 2
+ },
+ "chose_none": 0,
+ "rule_subject_of_the_sentence_before": {
+  "right": 2,
+  "of": 4
+ },
+ "mark": null,
+ "rows": [
+  {
+   "id": "coref-t1",
+   "kind": "pronoun",
+   "n_options": 5,
+   "chose": "A",
+   "answer": "C",
+   "right": false,
+   "chose_none": false,
+   "p_top": 0.5811,
+   "letter_mass": 0.0097,
+   "owner_is_previous_subject": true,
+   "rule_subject_before_right": true,
+   "rule_nearest_that_fits_right": null
+  },
+  {
+   "id": "coref-t2",
+   "kind": "pronoun",
+   "n_options": 3,
+   "chose": "B",
+   "answer": "A",
+   "right": false,
+   "chose_none": false,
+   "p_top": 0.777,
+   "letter_mass": 0.3655,
+   "owner_is_previous_subject": false,
+   "rule_subject_before_right": false,
+   "rule_nearest_that_fits_right": null
+  },
+  {
+   "id": "coref-t3",
+   "kind": "pronoun",
+   "n_options": 4,
+   "chose": "A",
+   "answer": "B",
+   "right": false,
+   "chose_none": false,
+   "p_top": 0.5105,
+   "letter_mass": 0.0065,
+   "owner_is_previous_subject": true,
+   "rule_subject_before_right": true,
+   "rule_nearest_that_fits_right": null
+  },
+  {
+   "id": "coref-t4",
+   "kind": "pronoun",
+   "n_options": 3,
+   "chose": "A",
+   "answer": "B",
+   "right": false,
+   "chose_none": false,
+   "p_top": 0.6472,
+   "letter_mass": 0.3429,
+   "owner_is_previous_subject": false,
+   "rule_subject_before_right": false,
+   "rule_nearest_that_fits_right": null
+  }
+ ]
+}
