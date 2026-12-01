@@ -49,3 +49,35 @@ The plan does not say what agreement is for each job, or how a mark is counted o
 2. Both label: three sheets each, 250 items in all for each labeller.
 3. `label_sheets.py agree` counts the agreement. A job below two in three is dropped and written up.
 4. Only then is a model run on the items, by the gates of the plan.
+
+## Job 9, proposed: who each sentence is about
+
+Job 9 was added to the plan on 1 December 2026 and has not been taken up. Its sheet can be drawn, and nothing has been drawn. Drawing needs the folder of SKILL-IR-Discourse, which is on the trial computer and not in the repository:
+
+```sh
+python3 tools/trials/label_sheets_refs.py draw --skill-ir FOLDER --sheets FOLDER-OUTSIDE-THE-REPOSITORY --avoid docs/trials/natural-sets.json --out docs/trials/natural-sets-refs.json
+```
+
+- **The draw.** 30 paragraphs of four to eight sentences, the same number from each article, by rule and by a seed. No paragraph drawn for jobs 1 to 3 is drawn again.
+- **The words to read.** In each paragraph a rule finds every third-person pronoun (it, they, he, she and their other forms) and every this, these or those. When the next word is not a function word, it is read with it, as in "these samples". "That" is left out, since it is most often not a pointer. The rule only says which words are read; it decides no answer.
+- **The sheet.** One row for each of those words, in `refs-labeller-A.csv` and `refs-labeller-B.csv`. The file named by `--out` says where each item is, and keeps no words of the articles but the pronoun or pointer.
+- **Its limits.** As for jobs 1 to 3: five articles, one field, written by scholars. A mention with no pronoun or pointer, such as "the method", is not read.
+
+### How to label job 9
+
+Read the whole paragraph first. Then, for each row, find the words to read in the sentence given, and the one meant when they come more than once.
+
+- If they refer to a person or a thing that the paragraph names, copy the words where the paragraph **first** names it, and not a pronoun.
+- If what they refer to is named only before the paragraph, write "before".
+- If they point to an idea, an event or a whole sentence and not to a person or a thing, as in "This is improbable", write "idea".
+- If they refer to nothing, as in "it is clear that", or do not point back, as in "this year", write "none".
+
+### What the plan leaves open for job 9
+
+| Question | Proposal |
+|---|---|
+| When do two labellers agree? | When both write the same one of before, idea and none, or both copy words that share at least half of each one's content words. `label_sheets_refs.py agree` counts it this way. |
+| What of "idea"? | It is reported, and left out of the mark. Coreference models do not follow a pointer to an idea, and the page's pointer ledger already asks about it. |
+| What is a route right on? | On an item both labellers agree on, a route is right when it links the words to a mention of the same entity, read as the labellers' copy, or when it links nothing where both wrote before or none. |
+| Pronouns and pointers apart? | Yes. The plan sets a mark for each, so each is counted on its own. |
+

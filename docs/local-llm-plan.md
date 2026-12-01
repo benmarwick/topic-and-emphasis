@@ -242,6 +242,8 @@ The writer would see, in the Topic grid, rows that follow entities instead of wo
 | S Decision model | Qwen3.5-0.8B or 2B, fine-tuned to choose an entity for each mention | Probabilities, one pass, the shape this plan wants for its other jobs | Unproven on research prose. The demonstration used 4 billion parameters and has published no results. Has to be trained and exported. |
 | G Generative | A model held to a pick, as in jobs 1 to 3 | No training | The weakest evidence for coreference (62.9 for GPT-4 prompted). The heaviest. |
 
+**What exists (1 December 2026).** The constructed cases are written: 12 held-out paragraphs and 4 for tuning, in `tools/trials/coref_cases.json`, checked by rule with `tools/trials/coref_check_cases.js` and `tests/coref_cases.test.js`. Each planted pronoun fits both A and B, and the rule "the subject of the sentence before" owns 6 of the 12, by the page's own main verb. The sheet for the natural set can be drawn with `tools/trials/label_sheets_refs.py`, and [trials/LABELLING.md](trials/LABELLING.md) says how to label it. Nothing has been drawn, labelled or run, and no runner for the three routes is written.
+
 **Proposed cases and marks.** These are proposals. They are not part of the paused trial and would be set, and then frozen, only if this job is taken up.
 
 - **Labellers.** Two people link each pronoun and each phrase such as "this method" or "these samples" to the entity it names, or to none. If they agree on fewer than two in three, the job is too unclear to test and is dropped.

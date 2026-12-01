@@ -1,0 +1,1423 @@
+{
+ "note": "Invented paragraphs for job 9 of docs/local-llm-plan.md (who each sentence is about), written on 1 December 2026, before any model was run on them. They were written by a language model (Claude), so they may be easier for a language model than prose by people is: the plan lets a constructed set fail a job and not pass one. Each paragraph has two entities of the same kind, A and B, that fit the same pronoun, and a pronoun, the planted mention, that could go to either by grammar and goes to one by meaning. owner_is_previous_subject says whether its owner is named in the subject of the sentence before, so that the rule 'the subject of the sentence before' is right on half of the planted pronouns and wrong on the other half. Each paragraph also links by a synonym (other words, no stem shared with the first naming) and by a pointer phrase (this, these, that or those with a noun). mentions lists the mentions of the entities that the key names, with the sentence, the exact words, which occurrence of those words in the sentence (nth, from 0), the entity and how it names it. It is not every mention in the paragraph. fits says which pronoun an entity can take: it, they, he or she. The set named tuning is for changing a prompt or a setting. The set named heldout is read once, after they are fixed. The mark of the plan is on the planted mentions of heldout: at least 9 of 12 linked to their owner. tools/trials/coref_check_cases.js checks by rule what this file says of its cases.",
+ "tuning": [
+  {
+   "id": "coref-t1",
+   "pair": "two survey teams",
+   "sentences": [
+    "A Swiss team and a Norwegian team measured the same glacier in 2019.",
+    "The Swiss team flew drones over the ice, while the Norwegian team crossed it on foot with radar.",
+    "The drone crew finished in a week, well ahead of the radar crew.",
+    "It had covered a square kilometre an hour from the air.",
+    "These aircraft could not, however, see below the surface."
+   ],
+   "entities": {
+    "A": {
+     "label": "the Swiss team",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the Norwegian team",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the glacier",
+     "fits": "it"
+    },
+    "D": {
+     "label": "the drones",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "A Swiss team",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a Norwegian team",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "the same glacier",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The Swiss team",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "drones",
+     "nth": 0,
+     "e": "D",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "the ice",
+     "nth": 0,
+     "e": "C",
+     "how": "synonym"
+    },
+    {
+     "s": 1,
+     "text": "the Norwegian team",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "it",
+     "nth": 0,
+     "e": "C",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "The drone crew",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "the radar crew",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These aircraft",
+     "nth": 0,
+     "e": "D",
+     "how": "pointer"
+    }
+   ],
+   "planted": 10,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-t2",
+   "pair": "two water samplers",
+   "sentences": [
+    "Two samplers were compared at the river mouth: a pump and a passive bag.",
+    "The bag soaked up whatever passed it for a week.",
+    "The motorised unit, by contrast, drew a litre of water every hour.",
+    "It needed no battery, so it could be left at sites with no power.",
+    "This cheap sampler has since become the standard at remote stations."
+   ],
+   "entities": {
+    "A": {
+     "label": "the pump",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the passive bag",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "a pump",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a passive bag",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The bag",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The motorised unit",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "it",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This cheap sampler",
+     "nth": 0,
+     "e": "B",
+     "how": "pointer"
+    }
+   ],
+   "planted": 4,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-t3",
+   "pair": "two physicians",
+   "sentences": [
+    "Dr Okafor and her colleague Dr Lindqvist ran the two arms of the trial.",
+    "Dr Okafor recruited the patients in Lagos, and Dr Lindqvist, in her lab in Uppsala, analysed their blood.",
+    "The Lagos clinician kept a waiting list of three hundred.",
+    "She had expected half that number when she opened the clinic.",
+    "These patients were followed for two years."
+   ],
+   "entities": {
+    "A": {
+     "label": "Dr Okafor",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Dr Lindqvist",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the patients",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Dr Okafor",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "her",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 0,
+     "text": "Dr Lindqvist",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Dr Okafor",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the patients",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Dr Lindqvist",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "her",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 1,
+     "text": "their",
+     "nth": 0,
+     "e": "C",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "The Lagos clinician",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "she",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These patients",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 9,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-t4",
+   "pair": "two kinds of farmer",
+   "sentences": [
+    "The survey compared farmers who irrigate with farmers who rely on rain.",
+    "The irrigators lost little of their crop in the dry year of 2022.",
+    "The dryland growers lost almost half, and many sold land.",
+    "They had also borrowed less, which made the dry year easier to bear.",
+    "These irrigating households now farm most of the valley."
+   ],
+   "entities": {
+    "A": {
+     "label": "the farmers who irrigate",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the farmers who rely on rain",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "farmers who irrigate",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "farmers who rely on rain",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The irrigators",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 1,
+     "text": "their",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "The dryland growers",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These irrigating households",
+     "nth": 0,
+     "e": "A",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  }
+ ],
+ "heldout": [
+  {
+   "id": "coref-01",
+   "pair": "two statistical models",
+   "sentences": [
+    "We fitted two models to the bird counts: a linear model and a random forest.",
+    "The random forest found the stronger pattern in the training years.",
+    "The simpler fit, though, did better on the three years held back.",
+    "It had learned the noise of the training years along with the signal.",
+    "These counts came from forty volunteers."
+   ],
+   "entities": {
+    "A": {
+     "label": "the linear model",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the random forest",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the bird counts",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the bird counts",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a linear model",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a random forest",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The random forest",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The simpler fit",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These counts",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-02",
+   "pair": "two archivists",
+   "sentences": [
+    "The letters were catalogued by two archivists, Mr Haddad and Mr Brennan.",
+    "Mr Haddad read the Arabic letters, and Mr Brennan read those in Irish.",
+    "The Arabic specialist dated forty letters to the 1890s, and his colleague dated none.",
+    "He had found the dates in the postmarks, which the earlier catalogue ignored.",
+    "These postmarks survive on most of the envelopes."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mr Haddad",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Mr Brennan",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the postmarks",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mr Haddad",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mr Brennan",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mr Haddad",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "Mr Brennan",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The Arabic specialist",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "his",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "his colleague",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the postmarks",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "These postmarks",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 7,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-03",
+   "pair": "two groups of students",
+   "sentences": [
+    "At a school in Leeds, two groups of students sat a test: those taught with worked examples and those left to solve problems alone.",
+    "The unaided students scored lower on the first test.",
+    "The students given worked examples, however, had forgotten more by the second test, a month later.",
+    "They had caught up by then, and kept what they learned for longer.",
+    "This school had used worked examples for a year before the study."
+   ],
+   "entities": {
+    "A": {
+     "label": "the students taught with worked examples",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the students left to solve problems alone",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the school",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "a school in Leeds",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "those taught with worked examples",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "those left to solve problems alone",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The unaided students",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The students given worked examples",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "they",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This school",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-04",
+   "pair": "two traffic measures",
+   "sentences": [
+    "The town tested two ways to cut traffic: a congestion charge and a ban on lorries at rush hour.",
+    "The congestion charge took effect in March, and the ban on lorries in May.",
+    "The fee reduced car journeys into the centre by a fifth.",
+    "It also raised four million pounds a year for buses.",
+    "These buses now run every ten minutes."
+   ],
+   "entities": {
+    "A": {
+     "label": "the congestion charge",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the ban on lorries",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the buses",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "a congestion charge",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a ban on lorries",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The congestion charge",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the ban on lorries",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The fee",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "buses",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "These buses",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-05",
+   "pair": "supervisor and examiner",
+   "sentences": [
+    "Professor Mwangi supervised the thesis, and Dr Ortiz examined it.",
+    "Professor Mwangi had read three drafts herself, and Dr Ortiz saw only the one that was sent to her.",
+    "The examiner asked for a new chapter on methods.",
+    "She had warned the student about that gap a year before.",
+    "This chapter was added in the spring."
+   ],
+   "entities": {
+    "A": {
+     "label": "Professor Mwangi",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Dr Ortiz",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the thesis",
+     "fits": "it"
+    },
+    "D": {
+     "label": "the new chapter",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Professor Mwangi",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "the thesis",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Dr Ortiz",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "it",
+     "nth": 0,
+     "e": "C",
+     "how": "pronoun"
+    },
+    {
+     "s": 1,
+     "text": "Professor Mwangi",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "herself",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 1,
+     "text": "Dr Ortiz",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "her",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "The examiner",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "a new chapter on methods",
+     "nth": 0,
+     "e": "D",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This chapter",
+     "nth": 0,
+     "e": "D",
+     "how": "pointer"
+    }
+   ],
+   "planted": 10,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-06",
+   "pair": "two kinds of bee",
+   "sentences": [
+    "The study followed two kinds of bee in the same orchards: honeybees from hives and wild bumblebees.",
+    "The honeybees visited more flowers in total.",
+    "The larger insects carried more pollen on each visit, though, and worked in colder weather.",
+    "They were out on mornings when the hives stayed shut.",
+    "These orchards lie on a cold north slope."
+   ],
+   "entities": {
+    "A": {
+     "label": "the honeybees",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the bumblebees",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the orchards",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the same orchards",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "honeybees from hives",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "wild bumblebees",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The honeybees",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The larger insects",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These orchards",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-07",
+   "pair": "two maps of a coast",
+   "sentences": [
+    "We compared two maps of the coast: a satellite map and a map made on foot.",
+    "The fieldwork took a summer and covered a third of the shoreline.",
+    "The satellite map covered all of it in a day.",
+    "It caught every small inlet, though, which the images had blurred into straight lines.",
+    "This shoreline is retreating by a metre a year."
+   ],
+   "entities": {
+    "A": {
+     "label": "the satellite map",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the map made on foot",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the coast",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the coast",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a satellite map",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a map made on foot",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The fieldwork",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 1,
+     "text": "the shoreline",
+     "nth": 0,
+     "e": "C",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The satellite map",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "it",
+     "nth": 0,
+     "e": "C",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This shoreline",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 7,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-08",
+   "pair": "two engineers",
+   "sentences": [
+    "Two engineers inspected the bridge, Mr Tanaka for the city and Mr Boateng for the builder.",
+    "Mr Tanaka found rust on six of the cables.",
+    "The city's inspector then asked Mr Boateng for the records of the last repair.",
+    "He wanted to know whether the cables had ever been painted.",
+    "These records showed no painting since 1998."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mr Tanaka",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Mr Boateng",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the records",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mr Tanaka",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mr Boateng",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mr Tanaka",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The city's inspector",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "Mr Boateng",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "the records of the last repair",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These records",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-09",
+   "pair": "two kinds of seedling",
+   "sentences": [
+    "Two kinds of seedling were planted on the burnt slope: oaks raised in a nursery and oaks sown as acorns.",
+    "The transplants grew faster in the first year.",
+    "The sown acorns came up slowly, and deer ate many of the shoots.",
+    "They had spent two years in pots before the fire, so their roots went in already deep.",
+    "This slope burned again in 2024."
+   ],
+   "entities": {
+    "A": {
+     "label": "the oaks raised in a nursery",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the oaks sown as acorns",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the slope",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the burnt slope",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "oaks raised in a nursery",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "oaks sown as acorns",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The transplants",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The sown acorns",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "their",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This slope",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-10",
+   "pair": "two tests for a virus",
+   "sentences": [
+    "The lab ran two tests for the virus: a rapid test on a nasal swab and a PCR test on a blood sample.",
+    "The rapid test gave a result in fifteen minutes.",
+    "The quick check missed one case in five, however.",
+    "It was cheap enough to use every day in the care homes.",
+    "These homes had seen three outbreaks the winter before."
+   ],
+   "entities": {
+    "A": {
+     "label": "the rapid test",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the PCR test",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the care homes",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "a rapid test on a nasal swab",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a PCR test on a blood sample",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The rapid test",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The quick check",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the care homes",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "These homes",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 4,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "coref-11",
+   "pair": "two interviewers",
+   "sentences": [
+    "The interviews were done by two researchers, Ms Novak in the city and Ms Achebe in the villages.",
+    "Ms Achebe travelled by motorbike and spoke to sixty farmers.",
+    "The city interviewer spoke to forty traders in a month.",
+    "She had to wait out the rains for weeks before the roads were open.",
+    "These farmers grew mostly maize."
+   ],
+   "entities": {
+    "A": {
+     "label": "Ms Novak",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Ms Achebe",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the sixty farmers",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Ms Novak",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Ms Achebe",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Ms Achebe",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "sixty farmers",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 2,
+     "text": "The city interviewer",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These farmers",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "coref-12",
+   "pair": "two age groups in a drug trial",
+   "sentences": [
+    "Two groups of patients took the drug: adults under sixty and adults over sixty.",
+    "The younger adults cleared the drug from the blood in a day.",
+    "The older patients took three days, and some felt dizzy.",
+    "They were therefore given half the dose in the second phase.",
+    "This phase ran for six months."
+   ],
+   "entities": {
+    "A": {
+     "label": "the adults under sixty",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the adults over sixty",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the second phase",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "adults under sixty",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "adults over sixty",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The younger adults",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The older patients",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the second phase",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "This phase",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 4,
+   "owner_is_previous_subject": true
+  }
+ ]
+}
