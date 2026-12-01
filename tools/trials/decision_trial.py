@@ -131,7 +131,7 @@ def letter_ids(tok):
         ids.append(e[0])
     return ids
 
-probs, mass, t0 = {}, {}, time.time()
+probs, mass, t0, load_secs = {}, {}, time.time(), None
 if a.scores:
     S = json.load(io.open(a.scores, encoding='utf-8')); probs = S['probabilities']; mass = S.get('letter_mass', {}); name = S.get('model', os.path.basename(a.scores)); dev = S.get('device')
 elif a.backend == 'fake':
@@ -139,10 +139,11 @@ elif a.backend == 'fake':
     for it in items: probs[it['id']] = softmax(F[it['id']][:len(it['eids'])])
 elif a.backend:
     tok, last, pick, lse, dev = (letters_hf if a.backend == 'hf' else letters_mlx)(); L = letter_ids(tok); name = a.model + (' + ' + a.adapter if a.adapter else '')
+    load_secs = round(time.time() - t0, 1); t0 = time.time()
     for n, it in enumerate(items):
         v = last(wrap(tok, it['prompt'])); xs = [pick(v, L[i]) for i in range(len(it['eids']))]
         probs[it['id']] = softmax(xs); mass[it['id']] = math.exp(math.log(sum(math.exp(x - max(xs)) for x in xs)) + max(xs) - lse(v))
-        if n % 25 == 0: print('%d of %d' % (n + 1, len(items)), file=sys.stderr)
+        if n % 25 == 0: print('%d of %d, %.0f s' % (n + 1, len(items), time.time() - t0), file=sys.stderr)
 else: sys.exit('Give --backend, --scores or --show.')
 secs = round(time.time() - t0, 1)
 if a.save: json.dump({'model': name, 'set': a.set, 'chat': a.chat, 'device': dev, 'probabilities': probs, 'letter_mass': mass}, io.open(a.save, 'w', encoding='utf-8'))
@@ -157,7 +158,7 @@ for it in items:
                  'rule_nearest_that_fits_right': (it['rule_nearest_that_fits'] == it['answer']) if 'rule_nearest_that_fits' in it else None})
 n = len(rows); right = sum(r['right'] for r in rows)
 OUT = {'note': 'Route S of job 9 in docs/decision-model-plan.md, from tools/trials/decision_trial.py.', 'set': a.set, 'model': name, 'backend': a.backend or 'scores', 'chat': a.chat,
-       'device': dev, 'seconds': secs if a.backend not in (None, 'fake') else None, 'items': n, 'right': right,
+       'device': dev, 'seconds_to_load': load_secs, 'seconds': secs if a.backend not in (None, 'fake') else None, 'items': n, 'right': right,
        'letters_chosen': {L: sum(r['chose'] == L for r in rows) for L in D.LETTERS if any(r['chose'] == L for r in rows)},
        'mean_share_of_probability_on_the_offered_letters': round(sum(r['letter_mass'] for r in rows if r['letter_mass'] is not None) / max(1, sum(r['letter_mass'] is not None for r in rows)), 3) if mass else None}
 if a.set in ('t1-tuning', 't1', 't2'):
