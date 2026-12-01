@@ -1,0 +1,2052 @@
+{
+ "note": "T2 of docs/decision-model-plan.md: 24 invented paragraphs for job 9, written on 1 December 2026 and frozen before any training, to the brief of tools/trials/coref_cases.json. They were written by a language model (Claude), the same that wrote the cases of trial 14 and has read how two encoders failed on them; no training data had been chosen or read when they were written. In 12 the owner of the planted pronoun is named in the subject of the sentence before, and in 12 the other entity of the pair is; each pronoun (it, they, he, she) is planted six times, three each way. The format and the meaning of each field are those of tools/trials/coref_cases.json. The mark of the plan is on the planted mentions: at least 18 of 24, and at least 8 of the 12 where the owner is not the subject before.",
+ "heldout": [
+  {
+   "id": "t2-01",
+   "pair": "two rain gauges",
+   "sentences": [
+    "The station logged rain with two gauges: a tipping bucket and a weighing gauge.",
+    "The scale-based instrument recorded snow as well as rain.",
+    "The bucket device failed in the January frost, while the scale kept working.",
+    "It had no heater, so ice stopped its moving parts.",
+    "This station sits at two thousand metres."
+   ],
+   "entities": {
+    "A": {
+     "label": "the tipping bucket",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the weighing gauge",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the station",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "The station",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a tipping bucket",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a weighing gauge",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The scale-based instrument",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The bucket device",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "the scale",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "its",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This station",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-02",
+   "pair": "two painkillers",
+   "sentences": [
+    "The trial compared two painkillers: an older pill and a new patch.",
+    "The patch released its dose slowly over three days.",
+    "The skin plaster caused a rash in one patient in ten.",
+    "It also had to be changed by a nurse, which the pill did not.",
+    "This rash cleared within a week."
+   ],
+   "entities": {
+    "A": {
+     "label": "the pill",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the patch",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the rash",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "an older pill",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a new patch",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The patch",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "its",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "The skin plaster",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "a rash",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the pill",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 4,
+     "text": "This rash",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-03",
+   "pair": "two bridges",
+   "sentences": [
+    "The city kept two bridges open during the flood: a stone arch and a steel span.",
+    "The masonry crossing was built in 1820.",
+    "The old arch stood firm as the river rose past its piers.",
+    "It had survived three floods before this one.",
+    "That flood was the worst in a century."
+   ],
+   "entities": {
+    "A": {
+     "label": "the stone arch",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the steel span",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the flood",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the flood",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a stone arch",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a steel span",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The masonry crossing",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The old arch",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "its",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "That flood",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-04",
+   "pair": "two catalogues",
+   "sentences": [
+    "The library offered two catalogues: a card index and an online database.",
+    "The card index listed every book bought before 1990.",
+    "The website covered only books bought since then, but it could be searched from home.",
+    "It had been typed by hand, one card at a time.",
+    "This library closed its card room in 2015."
+   ],
+   "entities": {
+    "A": {
+     "label": "the card index",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the online database",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the library",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "The library",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a card index",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "an online database",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The card index",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The website",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "it",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This library",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-05",
+   "pair": "two dating methods",
+   "sentences": [
+    "Two methods were used to date the hearth: radiocarbon and luminescence.",
+    "Luminescence dated the burnt stones around the hearth.",
+    "The carbon method dated the charcoal in it, and gave an age two thousand years younger.",
+    "It measured when the stones were last heated, not when the wood died.",
+    "This hearth is the oldest in the valley."
+   ],
+   "entities": {
+    "A": {
+     "label": "radiocarbon",
+     "fits": "it"
+    },
+    "B": {
+     "label": "luminescence",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the hearth",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the hearth",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "radiocarbon",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "luminescence",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Luminescence",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the hearth",
+     "nth": 0,
+     "e": "C",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The carbon method",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "it",
+     "nth": 0,
+     "e": "C",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This hearth",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 7,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-06",
+   "pair": "two versions of an app",
+   "sentences": [
+    "The team tested two versions of the app: the old release and a redesign.",
+    "The new layout put the search box at the top of every screen.",
+    "The old release loaded twice as fast on cheap phones, though.",
+    "It had been built for the newest handsets.",
+    "These phones cost less than fifty dollars."
+   ],
+   "entities": {
+    "A": {
+     "label": "the old release",
+     "fits": "it"
+    },
+    "B": {
+     "label": "the redesign",
+     "fits": "it"
+    },
+    "C": {
+     "label": "the cheap phones",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "the old release",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "a redesign",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The new layout",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The old release",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "cheap phones",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "It",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These phones",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-07",
+   "pair": "two groups of nurses",
+   "sentences": [
+    "The study tracked two groups of nurses: those on night shifts and those on day shifts.",
+    "The day nurses slept seven hours on average.",
+    "The overnight staff got less than five hours of sleep, and many took pills.",
+    "They also made more errors in the last hour of a shift, around dawn.",
+    "These errors were mostly in drug doses."
+   ],
+   "entities": {
+    "A": {
+     "label": "the nurses on night shifts",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the nurses on day shifts",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the errors",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "those on night shifts",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "those on day shifts",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The day nurses",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The overnight staff",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "more errors",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "These errors",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 4,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-08",
+   "pair": "two kinds of insect trap",
+   "sentences": [
+    "Two kinds of trap were set in the forest: pitfall traps and light traps.",
+    "The pitfall traps caught beetles that walk on the ground.",
+    "The lamps drew moths from up to fifty metres away at night.",
+    "They ran on batteries that had to be changed every second day.",
+    "These moths were counted by hand each morning."
+   ],
+   "entities": {
+    "A": {
+     "label": "the pitfall traps",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the light traps",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the moths",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "pitfall traps",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "light traps",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The pitfall traps",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The lamps",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "moths",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These moths",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-09",
+   "pair": "two ways to learn fractions",
+   "sentences": [
+    "Two classes learned fractions: pupils who used paper strips and pupils who used an app.",
+    "The pupils who used paper strips folded and cut their way to halves and thirds.",
+    "The children on tablets played a game that gave points for right answers.",
+    "They raced through the levels but could not say why a half is more than a third.",
+    "This game is still sold to schools."
+   ],
+   "entities": {
+    "A": {
+     "label": "the pupils who used paper strips",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the pupils who used an app",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the game",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "pupils who used paper strips",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "pupils who used an app",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The pupils who used paper strips",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "their",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "The children on tablets",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "a game",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This game",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-10",
+   "pair": "two ways to light paintings",
+   "sentences": [
+    "The museum compared two ways of lighting its paintings: LED lamps and halogen bulbs.",
+    "The older lights gave a warm glow that visitors liked.",
+    "The LED lamps used a fifth of the power and ran cool.",
+    "They gave off so much heat, though, that the frames had to be hung further away.",
+    "These paintings are now lit only by the cool lamps."
+   ],
+   "entities": {
+    "A": {
+     "label": "the LED lamps",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the halogen bulbs",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the paintings",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "its paintings",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "LED lamps",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "halogen bulbs",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The older lights",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "The LED lamps",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These paintings",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-11",
+   "pair": "two kinds of mice",
+   "sentences": [
+    "Two kinds of mice were used: mice bred in the lab and mice caught in the wild.",
+    "The trapped rodents carried more kinds of gut bacteria.",
+    "The lab mice gained weight faster on the same food.",
+    "They had lived on seeds and insects before they were caught.",
+    "These bacteria may protect against some infections."
+   ],
+   "entities": {
+    "A": {
+     "label": "the mice bred in the lab",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the mice caught in the wild",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the gut bacteria",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "mice bred in the lab",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "mice caught in the wild",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The trapped rodents",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 1,
+     "text": "more kinds of gut bacteria",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 2,
+     "text": "The lab mice",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "they",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These bacteria",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-12",
+   "pair": "two groups of pipeline workers",
+   "sentences": [
+    "Two groups of workers repaired the pipeline: welders from the town and engineers flown in from the capital.",
+    "The visiting specialists brought a pressure tester.",
+    "The town welders cut out the cracked section in a day.",
+    "They had never seen a pipe of that size, so they asked the welders how to lift it.",
+    "This tester found two more leaks."
+   ],
+   "entities": {
+    "A": {
+     "label": "the welders from the town",
+     "fits": "they"
+    },
+    "B": {
+     "label": "the engineers from the capital",
+     "fits": "they"
+    },
+    "C": {
+     "label": "the pressure tester",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "welders from the town",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "engineers flown in from the capital",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "The visiting specialists",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 1,
+     "text": "a pressure tester",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 2,
+     "text": "The town welders",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 3,
+     "text": "They",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "they",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the welders",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 4,
+     "text": "This tester",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-13",
+   "pair": "two excavation leaders",
+   "sentences": [
+    "The excavation was led by two men, Dr Ferreira on site and Dr Kowalski in the lab.",
+    "Dr Kowalski sorted the finds and sent the bones for dating.",
+    "The site director opened a second trench in June.",
+    "He had seen a dark layer of soil in the first one and wanted to follow it.",
+    "This layer held the oldest tools on the site."
+   ],
+   "entities": {
+    "A": {
+     "label": "Dr Ferreira",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Dr Kowalski",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the dark layer of soil",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Dr Ferreira",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Dr Kowalski",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Dr Kowalski",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The site director",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "a dark layer of soil",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "This layer",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 4,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-14",
+   "pair": "two survey pilots",
+   "sentences": [
+    "Two pilots flew the survey: Mr Diallo by day and Mr Petersen by night.",
+    "Mr Diallo photographed the fields in the morning light.",
+    "The night pilot carried a heat camera, and his colleague slept.",
+    "He could see where water lay under the crops, which the photographs missed.",
+    "These photographs were taken from three hundred metres."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mr Diallo",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Mr Petersen",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the photographs",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mr Diallo",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mr Petersen",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mr Diallo",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The night pilot",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "his",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "his colleague",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the photographs",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "These photographs",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-15",
+   "pair": "two authors of a report",
+   "sentences": [
+    "The report had two authors, Mr Lund and Mr Mbeki.",
+    "Mr Lund wrote the chapters on prices.",
+    "Mr Mbeki built the model of trade, and his co-author checked the sums.",
+    "He had spent ten years building such models for the central bank.",
+    "This bank later used the model itself."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mr Lund",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Mr Mbeki",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the central bank",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mr Lund",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mr Mbeki",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mr Lund",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "Mr Mbeki",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "his",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 2,
+     "text": "his co-author",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "the central bank",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 4,
+     "text": "This bank",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-16",
+   "pair": "two curators",
+   "sentences": [
+    "Two curators ran the exhibition, Mr Osei for the museum and Mr Hartmann for the lender.",
+    "Mr Hartmann had brought the paintings from Berlin in a sealed truck.",
+    "The museum's curator placed them in a room with no windows.",
+    "He had insisted on that room, since the lender's contract forbade daylight.",
+    "These paintings had never left Germany before."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mr Osei",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Mr Hartmann",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the paintings",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mr Osei",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mr Hartmann",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mr Hartmann",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the paintings",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 2,
+     "text": "The museum's curator",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These paintings",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-17",
+   "pair": "two brothers on a farm",
+   "sentences": [
+    "Two brothers ran the farm, Tomas and Luis.",
+    "Tomas kept the cattle, and Luis grew wheat on the upper fields.",
+    "The cattle farmer sold his herd in the drought of 2019.",
+    "He had planted wheat on the upper fields every year since he was sixteen.",
+    "These fields are now let to a neighbour."
+   ],
+   "entities": {
+    "A": {
+     "label": "Tomas",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Luis",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the upper fields",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Tomas",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Luis",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Tomas",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "Luis",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the upper fields",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 2,
+     "text": "The cattle farmer",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "his",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These fields",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 7,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-18",
+   "pair": "two reviewers of a paper",
+   "sentences": [
+    "Two archaeologists, Mr Ito and Mr Grant, reviewed the paper.",
+    "Mr Grant asked for the raw counts of every pit.",
+    "The other reviewer accepted the paper as it stood.",
+    "He wanted to check the sums himself before he would agree.",
+    "These counts were sent to him a month later."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mr Ito",
+     "fits": "he"
+    },
+    "B": {
+     "label": "Mr Grant",
+     "fits": "he"
+    },
+    "C": {
+     "label": "the raw counts",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mr Ito",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mr Grant",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mr Grant",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the raw counts of every pit",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 2,
+     "text": "The other reviewer",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 3,
+     "text": "He",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These counts",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-19",
+   "pair": "two midwives",
+   "sentences": [
+    "Two midwives ran the clinic, Ms Banda and Ms Kowal.",
+    "Ms Kowal did the scans, and Ms Banda ran the classes for new mothers.",
+    "The scan specialist found a twin pregnancy that the old notes had missed.",
+    "She had moved the probe lower than the last midwife did.",
+    "These notes were written in 2023."
+   ],
+   "entities": {
+    "A": {
+     "label": "Ms Banda",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Ms Kowal",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the old notes",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Ms Banda",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Ms Kowal",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Ms Kowal",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "Ms Banda",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The scan specialist",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "the old notes",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These notes",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-20",
+   "pair": "two divers",
+   "sentences": [
+    "The survey of the lake had two divers, Ms Ruiz and Ms Haugen.",
+    "Ms Ruiz mapped the wreck, while Ms Haugen counted the fish.",
+    "The fish counter came up early with a cramp in her leg.",
+    "She had been in the cold water for an hour longer than planned.",
+    "This wreck is a cargo boat from 1910."
+   ],
+   "entities": {
+    "A": {
+     "label": "Ms Ruiz",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Ms Haugen",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the wreck",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Ms Ruiz",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Ms Haugen",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Ms Ruiz",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "the wreck",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Ms Haugen",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The fish counter",
+     "nth": 0,
+     "e": "B",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "her",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This wreck",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 7,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-21",
+   "pair": "two atlas editors",
+   "sentences": [
+    "Two women edited the atlas, Dr Chen and Dr Abara.",
+    "Dr Chen drew the maps, and Dr Abara wrote the place names.",
+    "The cartographer moved the line of the north coast after a new survey.",
+    "She had found that the old line was two kilometres out.",
+    "This survey was made from the air."
+   ],
+   "entities": {
+    "A": {
+     "label": "Dr Chen",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Dr Abara",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the new survey",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Dr Chen",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Dr Abara",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Dr Chen",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "Dr Abara",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The cartographer",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "a new survey",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "A",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This survey",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": true
+  },
+  {
+   "id": "t2-22",
+   "pair": "two lawyers",
+   "sentences": [
+    "Two lawyers argued the case, Ms Patel for the town and Ms Olsen for the factory.",
+    "Ms Olsen showed that the factory had met every limit on smoke.",
+    "The town's lawyer then called a doctor who had treated forty children for asthma.",
+    "She had worked for the firm for twenty years before the case.",
+    "These children all lived downwind of the chimney."
+   ],
+   "entities": {
+    "A": {
+     "label": "Ms Patel",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Ms Olsen",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the forty children",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Ms Patel",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Ms Olsen",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Ms Olsen",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The town's lawyer",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "forty children",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These children",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-23",
+   "pair": "two teachers",
+   "sentences": [
+    "Two teachers shared the class, Mrs Adeyemi in the mornings and Mrs Kerr in the afternoons.",
+    "Mrs Kerr taught the science lessons.",
+    "The morning teacher noticed that three pupils could not read the board.",
+    "She had moved them to the front for her afternoon lessons, but it had not helped.",
+    "These pupils were later found to need glasses."
+   ],
+   "entities": {
+    "A": {
+     "label": "Mrs Adeyemi",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Mrs Kerr",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the three pupils",
+     "fits": "they"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Mrs Adeyemi",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Mrs Kerr",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Mrs Kerr",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The morning teacher",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "three pupils",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "her",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 3,
+     "text": "them",
+     "nth": 0,
+     "e": "C",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "These pupils",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 5,
+   "owner_is_previous_subject": false
+  },
+  {
+   "id": "t2-24",
+   "pair": "two pharmacists",
+   "sentences": [
+    "Two pharmacists checked the order, Ms Novik and Ms Larsen.",
+    "Ms Larsen counted the tablets, and Ms Novik read the doctor's note.",
+    "The note reader saw that the dose was ten times too high.",
+    "She had already counted out the full amount and had to put it all back.",
+    "This dose would have harmed the patient."
+   ],
+   "entities": {
+    "A": {
+     "label": "Ms Novik",
+     "fits": "she"
+    },
+    "B": {
+     "label": "Ms Larsen",
+     "fits": "she"
+    },
+    "C": {
+     "label": "the dose",
+     "fits": "it"
+    }
+   },
+   "mentions": [
+    {
+     "s": 0,
+     "text": "Ms Novik",
+     "nth": 0,
+     "e": "A",
+     "how": "name"
+    },
+    {
+     "s": 0,
+     "text": "Ms Larsen",
+     "nth": 0,
+     "e": "B",
+     "how": "name"
+    },
+    {
+     "s": 1,
+     "text": "Ms Larsen",
+     "nth": 0,
+     "e": "B",
+     "how": "repeat"
+    },
+    {
+     "s": 1,
+     "text": "Ms Novik",
+     "nth": 0,
+     "e": "A",
+     "how": "repeat"
+    },
+    {
+     "s": 2,
+     "text": "The note reader",
+     "nth": 0,
+     "e": "A",
+     "how": "synonym"
+    },
+    {
+     "s": 2,
+     "text": "the dose",
+     "nth": 0,
+     "e": "C",
+     "how": "name"
+    },
+    {
+     "s": 3,
+     "text": "She",
+     "nth": 0,
+     "e": "B",
+     "how": "pronoun"
+    },
+    {
+     "s": 4,
+     "text": "This dose",
+     "nth": 0,
+     "e": "C",
+     "how": "pointer"
+    }
+   ],
+   "planted": 6,
+   "owner_is_previous_subject": false
+  }
+ ]
+}

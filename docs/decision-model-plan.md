@@ -2,6 +2,18 @@
 
 A plan for route S of job 9 in the [plan for a language model](local-llm-plan.md): who each sentence is about. Nothing in it has been built or run. Written on 1 December 2026, after trial 14.
 
+## What exists
+
+As of 1 December 2026. Nothing has been trained or run on a model.
+
+- **T2** is written and frozen: 24 paragraphs in `tools/trials/coref_cases_t2.json`, 12 each way, each of it, they, he and she planted six times. It is checked by rule, as T1 is (`COREF_CASES=tools/trials/coref_cases_t2.json node tools/trials/coref_check_cases.js`). The checker found eight faults in its first draft: two links mislabelled, and six sentences in which the page found no main verb, all with an irregular past such as "froze", "slept" or "flew". All were mended before any model saw them. They were written by a language model, the same that wrote T1.
+- **T3** is built: 301 questions from GUM's 18 academic documents, 177 on pronouns and 124 on pointers, in `tools/trials/coref_t3_gum_academic.json`. 78 answer "none of these". 45 were left out: 35 whose entity was not among the 7 nearest, and 10 whose entity was named before only outside the paragraph or only by a pronoun. The file keeps token and entity numbers, and no words; the runner rebuilds the questions from GUM at the commit the file names. On T3 the rule "the subject of the sentence before" is right on 27% of the pronouns and 32% of the pointers, and the rule "the nearest option that fits" on 41% and 24%.
+- **The runner**, `tools/trials/decision_trial.py`, reads the letters' probabilities with Hugging Face `transformers` or MLX, and scores T1, T2 and T3 against the marks below. It has been checked on made-up probabilities only (`tests/decision.test.js`).
+- **The training questions**, `tools/trials/decision_items.py train`, are built from GUM's CC BY genres and GAP, with WinoGrande when it is downloaded. Built from GUM and GAP alone they come to 3,214 for training and 661 for checking.
+- **Settings fixed before any run:** the prompt shown below; the options shuffled by each item's id, with "none of these" last; the chat template, with thinking off, for the Qwen3.5 instruct models.
+
+How to run gate 0 is in [LOCAL.md](trials/LOCAL.md).
+
 ## Why this route, and what it has to show
 
 Trial 14 ran two encoders made for coreference on the constructed cases. F-coref linked 4 of 12 planted pronouns to their owner and LingMess 5, against a mark of 9. The rule "the pronoun means the subject of the sentence before" gets 6. Where meaning points away from that subject, neither encoder was right once in six. They follow the subject, or the nearest word that fits, and not the meaning.

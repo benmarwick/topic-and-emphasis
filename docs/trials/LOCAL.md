@@ -120,7 +120,24 @@ python tools/trials/coref_trial.py --backend fcoref --set tuning  --dump docs/tr
 python tools/trials/coref_trial.py --backend fcoref --set heldout --dump docs/trials/coref-clusters-f-coref-heldout.json --out docs/trials/results-coref-f-coref.json
 ```
 
-`--backend lingmess` runs the larger model of the same package the same way. The mark is on the held-out set: the planted pronoun right in at least 9 of 12. `.venv-coref/` is ignored by git.
+`--backend lingmess` runs the larger model of the same package the same way. The mark is on the held-out set: the planted pronoun right in at least 9 of 12. `.venv-coref/` and `.venv-dm/` are ignored by git.
+
+## Job 9: a decision model, route S, gate 0
+
+The plan is [decision-model-plan.md](../decision-model-plan.md). Gate 0 asks Qwen3.5 as it comes, with no training, and reads the letters' probabilities from one pass. On the trial computer, in the repository, in a new Terminal tab:
+
+```sh
+uv venv --python 3.12 .venv-dm
+source .venv-dm/bin/activate
+uv pip install torch accelerate "transformers @ git+https://github.com/huggingface/transformers"
+git clone https://github.com/amir-zeldes/gum model/trial/gum
+git -C model/trial/gum checkout 1d999e5a0327ecb83015007774f6a9be23ecbc41
+for m in Qwen3.5-0.8B Qwen3.5-2B Qwen3.5-4B; do
+  python tools/trials/decision_trial.py --set t1-tuning --backend hf --model Qwen/$m --chat --out docs/trials/results-decision-$m-t1-tuning.json
+done
+```
+
+Then, once each and with nothing changed, `--set t1`, `--set t2` and `--set t3 --gum model/trial/gum`, with `--out docs/trials/results-decision-NAME-SET.json` and `--save docs/trials/decision-probs-NAME-SET.json`. `--chat` is fixed for these models before any run: they are the instruct models, and the chat template is read with thinking off. `model/trial/` is ignored by git, so the GUM folder stays out of the repository. `--limit 20` times a run on 20 items first.
 
 ## Licences to check before anything is bundled
 

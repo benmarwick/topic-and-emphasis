@@ -1,12 +1,14 @@
 // Checks by rule what tools/trials/coref_cases.json says of its own cases (job 9 of docs/local-llm-plan.md).
 // Run:  node tools/trials/coref_check_cases.js          prints counts, and exits 1 if any case is not what the file says it is
+//       COREF_CASES=tools/trials/coref_cases_t2.json node tools/trials/coref_check_cases.js     the same for T2 of docs/decision-model-plan.md
 // It checks that every mention is where the key puts it, that a synonym shares no stem with the first naming of its
 // entity, that a pronoun fits its entity, that the planted pronoun could go to either A or B by grammar, and, with the
 // page's own main verb, whether its owner is named in the subject of the sentence before.
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), j = f => JSON.stringify(read(f).split(/\s+/).join(' '));
 const E = new Function('const NGSL_RAW=' + j('src/ngsl.txt') + ';const NAWL_RAW=' + j('src/nawl.txt') + ';' + read('src/engine.js') + ';return E;')();
-const C = JSON.parse(read('tools/trials/coref_cases.json'));
+const FILE = process.env.COREF_CASES || 'tools/trials/coref_cases.json', C = JSON.parse(read(FILE));
+const SETS = ['tuning', 'heldout'].filter(s => C[s]);
 
 const PRON = { it: 'it', its: 'it', itself: 'it', they: 'they', them: 'they', their: 'they', theirs: 'they', themselves: 'they', he: 'he', him: 'he', his: 'he', himself: 'he', she: 'she', her: 'she', hers: 'she', herself: 'she' };
 const POINTER = /^(this|these|that|those)\s+\S/i;
@@ -18,7 +20,7 @@ const at = (sent, text, nth) => { const re = new RegExp('(^|[^A-Za-z0-9])(' + es
 const subject = sent => { const st = E.analyze(sent, {}).sents[0]; return st && st.vTok != null && st.vTok >= 0 ? st.T[st.vTok].s : null; };
 
 const bad = [], out = {};
-for (const set of ['tuning', 'heldout']) {
+for (const set of SETS) {
   const t = { cases: 0, mentions: 0, mentions_found_where_the_key_puts_them: 0, synonyms: 0, synonyms_sharing_no_stem_with_the_first_naming: 0, repeats: 0, repeats_sharing_a_stem_with_an_earlier_mention: 0,
     pointers: 0, pointers_that_open_with_this_these_that_or_those: 0, pronouns: 0, pronouns_that_fit_their_entity: 0, planted: 0, planted_that_fit_both_A_and_B: 0, planted_with_A_and_B_both_named_before: 0,
     planted_owner_in_the_subject_before: 0, planted_other_in_the_subject_before: 0, flag_agrees_with_the_page_main_verb: 0, cases_with_a_synonym_and_a_pointer: 0, planted_by_pronoun: {} };

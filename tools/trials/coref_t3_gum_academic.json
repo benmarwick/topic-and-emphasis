@@ -1,0 +1,21557 @@
+{
+"note": "T3 of docs/decision-model-plan.md: every pronoun and pointer that GUM marks as a mention in its 18 academic documents, as questions with lettered options, from tools/trials/decision_items.py t3. Token and entity numbers only; the runner rebuilds the words from a GUM folder at the commit below. GUM (Zeldes 2017): text of the academic documents CC BY 4.0, annotations CC BY 4.0. answer is the entity GUM gives the target, or null for \"none of these\". rule_subject_before is the entity named by the subject of the sentence before, by GUM's own relations, or null; rule_nearest_that_fits is the nearest option whose number and person fit the target, or the nearest option if none fits.",
+"gum_commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+"documents": [
+"GUM_academic_art",
+"GUM_academic_census",
+"GUM_academic_discrimination",
+"GUM_academic_economics",
+"GUM_academic_eegimaa",
+"GUM_academic_enjambment",
+"GUM_academic_epistemic",
+"GUM_academic_exposure",
+"GUM_academic_games",
+"GUM_academic_huh",
+"GUM_academic_implicature",
+"GUM_academic_librarians",
+"GUM_academic_lighting",
+"GUM_academic_mutation",
+"GUM_academic_replication",
+"GUM_academic_salinity",
+"GUM_academic_theropod",
+"GUM_academic_thrones"
+],
+"counts": {
+"targets": 346,
+"items": 301,
+"pronoun": 177,
+"pointer": 124,
+"answer_none": 78,
+"left_out_not_among_the_7_nearest": 35,
+"left_out_named_only_outside_the_context_or_by_a_pronoun": 10
+},
+"items": [
+{
+"id": "GUM_academic_art:61-61",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+61,
+61
+],
+"context": [
+38,
+64
+],
+"options": [
+{
+"eid": 21,
+"span": [
+55,
+59
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+48,
+48
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+58,
+59
+],
+"cut": false
+},
+{
+"eid": 10,
+"span": [
+44,
+45
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+53,
+53
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+41,
+41
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+41,
+45
+],
+"cut": false
+}
+],
+"answer": 19,
+"rule_subject_before": 19,
+"rule_nearest_that_fits": 21
+},
+{
+"id": "GUM_academic_art:110-110",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+110,
+110
+],
+"context": [
+46,
+133
+],
+"options": [
+{
+"eid": 33,
+"span": [
+97,
+99
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+95,
+95
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+78,
+82
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+89,
+100
+],
+"cut": true
+},
+{
+"eid": 35,
+"span": [
+104,
+104
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+93,
+93
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+101,
+101
+],
+"cut": false
+}
+],
+"answer": 27,
+"rule_subject_before": 27,
+"rule_nearest_that_fits": 27
+},
+{
+"id": "GUM_academic_art:123-123",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+123,
+123
+],
+"context": [
+46,
+133
+],
+"options": [
+{
+"eid": 38,
+"span": [
+118,
+119
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+104,
+104
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+101,
+101
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+89,
+100
+],
+"cut": true
+},
+{
+"eid": 37,
+"span": [
+113,
+119
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+108,
+111
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+78,
+82
+],
+"cut": false
+}
+],
+"answer": 38,
+"rule_subject_before": 27,
+"rule_nearest_that_fits": 37
+},
+{
+"id": "GUM_academic_art:130-130",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+130,
+130
+],
+"context": [
+46,
+133
+],
+"options": [
+{
+"eid": 37,
+"span": [
+113,
+119
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+78,
+82
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+126,
+126
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+108,
+111
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+118,
+119
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+123,
+124
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+104,
+104
+],
+"cut": false
+}
+],
+"answer": 38,
+"rule_subject_before": 27,
+"rule_nearest_that_fits": 40
+},
+{
+"id": "GUM_academic_art:134-135",
+"doc": "GUM_academic_art",
+"kind": "pointer",
+"target": [
+134,
+135
+],
+"context": [
+46,
+151
+],
+"options": [
+{
+"eid": 37,
+"span": [
+113,
+119
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+108,
+111
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+118,
+119
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+126,
+126
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+123,
+124
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+78,
+82
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+130,
+132
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 36,
+"rule_nearest_that_fits": 41
+},
+{
+"id": "GUM_academic_art:522-522",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+522,
+522
+],
+"context": [
+336,
+539
+],
+"options": [
+{
+"eid": 133,
+"span": [
+513,
+513
+],
+"cut": false
+},
+{
+"eid": 131,
+"span": [
+512,
+513
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+507,
+510
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+510,
+510
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+516,
+517
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+520,
+520
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+512,
+512
+],
+"cut": false
+}
+],
+"answer": 48,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 48
+},
+{
+"id": "GUM_academic_art:540-540",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+540,
+540
+],
+"context": [
+336,
+568
+],
+"options": [
+{
+"eid": 136,
+"span": [
+536,
+538
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+529,
+534
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+533,
+534
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+516,
+523
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+520,
+520
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+522,
+523
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+533,
+533
+],
+"cut": false
+}
+],
+"answer": 44,
+"rule_subject_before": 44,
+"rule_nearest_that_fits": 135
+},
+{
+"id": "GUM_academic_art:563-563",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+563,
+563
+],
+"context": [
+336,
+568
+],
+"options": [
+{
+"eid": 10,
+"span": [
+554,
+555
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+533,
+533
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+533,
+534
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+516,
+523
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+549,
+555
+],
+"cut": false
+},
+{
+"eid": 136,
+"span": [
+536,
+538
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+529,
+534
+],
+"cut": false
+}
+],
+"answer": 44,
+"rule_subject_before": 44,
+"rule_nearest_that_fits": 52
+},
+{
+"id": "GUM_academic_art:569-569",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+569,
+569
+],
+"context": [
+516,
+598
+],
+"options": [
+{
+"eid": 136,
+"span": [
+536,
+538
+],
+"cut": false
+},
+{
+"eid": 10,
+"span": [
+554,
+555
+],
+"cut": false
+},
+{
+"eid": 137,
+"span": [
+560,
+567
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+558,
+567
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+549,
+555
+],
+"cut": false
+},
+{
+"eid": 138,
+"span": [
+563,
+567
+],
+"cut": false
+},
+{
+"eid": 139,
+"span": [
+566,
+567
+],
+"cut": false
+}
+],
+"answer": 44,
+"rule_subject_before": 44,
+"rule_nearest_that_fits": 137
+},
+{
+"id": "GUM_academic_art:588-588",
+"doc": "GUM_academic_art",
+"kind": "pronoun",
+"target": [
+588,
+588
+],
+"context": [
+516,
+598
+],
+"options": [
+{
+"eid": 44,
+"span": [
+558,
+567
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+579,
+579
+],
+"cut": false
+},
+{
+"eid": 137,
+"span": [
+560,
+567
+],
+"cut": false
+},
+{
+"eid": 140,
+"span": [
+571,
+575
+],
+"cut": false
+},
+{
+"eid": 142,
+"span": [
+577,
+577
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+580,
+580
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+575,
+575
+],
+"cut": false
+}
+],
+"answer": 44,
+"rule_subject_before": 44,
+"rule_nearest_that_fits": 115
+},
+{
+"id": "GUM_academic_census:26-26",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+26,
+26
+],
+"context": [
+0,
+36
+],
+"options": [
+{
+"eid": 2,
+"span": [
+2,
+8
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+20,
+21
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+10,
+12
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+7,
+7
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+15,
+21
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+0,
+1
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 5
+},
+{
+"id": "GUM_academic_census:31-31",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+31,
+31
+],
+"context": [
+0,
+36
+],
+"options": [
+{
+"eid": 7,
+"span": [
+26,
+27
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+2,
+8
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+10,
+12
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+15,
+21
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+0,
+1
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+7,
+7
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+20,
+21
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 7
+},
+{
+"id": "GUM_academic_census:43-44",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+43,
+44
+],
+"context": [
+0,
+65
+],
+"options": [
+{
+"eid": 2,
+"span": [
+2,
+8
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+34,
+35
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+26,
+27
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+15,
+21
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+31,
+35
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+20,
+21
+],
+"cut": false
+},
+{
+"eid": 10,
+"span": [
+37,
+38
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 2,
+"rule_nearest_that_fits": 10
+},
+{
+"id": "GUM_academic_census:118-118",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+118,
+118
+],
+"context": [
+2,
+120
+],
+"options": [
+{
+"eid": 21,
+"span": [
+87,
+87
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+99,
+99
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+90,
+95
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+73,
+79
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+94,
+95
+],
+"cut": false
+},
+{
+"eid": 24,
+"span": [
+97,
+97
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+83,
+85
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 22
+},
+{
+"id": "GUM_academic_census:151-153",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+151,
+153
+],
+"context": [
+2,
+182
+],
+"options": [
+{
+"eid": 36,
+"span": [
+147,
+148
+],
+"cut": false
+},
+{
+"eid": 26,
+"span": [
+104,
+115
+],
+"cut": true
+},
+{
+"eid": 35,
+"span": [
+144,
+148
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+123,
+123
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+129,
+140
+],
+"cut": true
+},
+{
+"eid": 33,
+"span": [
+134,
+145
+],
+"cut": true
+},
+{
+"eid": 34,
+"span": [
+138,
+138
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 31,
+"rule_nearest_that_fits": 32
+},
+{
+"id": "GUM_academic_census:217-217",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+217,
+217
+],
+"context": [
+2,
+221
+],
+"options": [
+{
+"eid": 40,
+"span": [
+173,
+181
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+184,
+191
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+200,
+201
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+195,
+201
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+211,
+212
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+189,
+191
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+183,
+191
+],
+"cut": false
+}
+],
+"answer": 48,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 48
+},
+{
+"id": "GUM_academic_census:242-242",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+242,
+242
+],
+"context": [
+2,
+252
+],
+"options": [
+{
+"eid": 50,
+"span": [
+232,
+239
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+223,
+225
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+211,
+212
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+195,
+201
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+183,
+191
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+235,
+239
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+200,
+201
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 48,
+"rule_nearest_that_fits": 50
+},
+{
+"id": "GUM_academic_census:303-303",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+303,
+303
+],
+"context": [
+183,
+313
+],
+"options": [
+{
+"eid": 68,
+"span": [
+298,
+301
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+295,
+295
+],
+"cut": false
+},
+{
+"eid": 65,
+"span": [
+286,
+286
+],
+"cut": false
+},
+{
+"eid": 67,
+"span": [
+295,
+296
+],
+"cut": false
+},
+{
+"eid": 66,
+"span": [
+291,
+296
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+279,
+284
+],
+"cut": false
+},
+{
+"eid": 69,
+"span": [
+301,
+301
+],
+"cut": false
+}
+],
+"answer": 69,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 69
+},
+{
+"id": "GUM_academic_census:396-397",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+396,
+397
+],
+"context": [
+183,
+435
+],
+"options": [
+{
+"eid": 84,
+"span": [
+375,
+375
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+390,
+391
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+383,
+386
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+378,
+379
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+372,
+379
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+360,
+361
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+366,
+377
+],
+"cut": true
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 77
+},
+{
+"id": "GUM_academic_census:490-492",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+490,
+492
+],
+"context": [
+381,
+516
+],
+"options": [
+{
+"eid": 99,
+"span": [
+457,
+464
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+482,
+482
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+485,
+485
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+479,
+480
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+487,
+487
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+470,
+481
+],
+"cut": true
+},
+{
+"eid": 102,
+"span": [
+475,
+485
+],
+"cut": false
+}
+],
+"answer": 101,
+"rule_subject_before": 99,
+"rule_nearest_that_fits": 105
+},
+{
+"id": "GUM_academic_census:673-673",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+673,
+673
+],
+"context": [
+550,
+681
+],
+"options": [
+{
+"eid": 146,
+"span": [
+657,
+658
+],
+"cut": false
+},
+{
+"eid": 148,
+"span": [
+667,
+668
+],
+"cut": false
+},
+{
+"eid": 138,
+"span": [
+628,
+639
+],
+"cut": true
+},
+{
+"eid": 139,
+"span": [
+632,
+643
+],
+"cut": true
+},
+{
+"eid": 144,
+"span": [
+650,
+650
+],
+"cut": false
+},
+{
+"eid": 147,
+"span": [
+661,
+668
+],
+"cut": false
+},
+{
+"eid": 145,
+"span": [
+652,
+652
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 147
+},
+{
+"id": "GUM_academic_census:752-753",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+752,
+753
+],
+"context": [
+550,
+773
+],
+"options": [
+{
+"eid": 77,
+"span": [
+734,
+740
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+717,
+728
+],
+"cut": true
+},
+{
+"eid": 165,
+"span": [
+746,
+750
+],
+"cut": false
+},
+{
+"eid": 167,
+"span": [
+742,
+750
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+723,
+726
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+711,
+711
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+738,
+740
+],
+"cut": false
+}
+],
+"answer": 163,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 165
+},
+{
+"id": "GUM_academic_census:760-760",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+760,
+760
+],
+"context": [
+550,
+773
+],
+"options": [
+{
+"eid": 161,
+"span": [
+711,
+711
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+738,
+740
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+723,
+726
+],
+"cut": false
+},
+{
+"eid": 165,
+"span": [
+746,
+750
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+734,
+740
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+752,
+753
+],
+"cut": false
+},
+{
+"eid": 167,
+"span": [
+742,
+750
+],
+"cut": false
+}
+],
+"answer": 163,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 163
+},
+{
+"id": "GUM_academic_census:812-813",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+812,
+813
+],
+"context": [
+713,
+819
+],
+"options": [
+{
+"eid": 174,
+"span": [
+789,
+791
+],
+"cut": false
+},
+{
+"eid": 173,
+"span": [
+783,
+786
+],
+"cut": false
+},
+{
+"eid": 172,
+"span": [
+780,
+786
+],
+"cut": false
+},
+{
+"eid": 171,
+"span": [
+779,
+790
+],
+"cut": true
+},
+{
+"eid": 170,
+"span": [
+774,
+785
+],
+"cut": true
+},
+{
+"eid": 175,
+"span": [
+793,
+799
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+798,
+798
+],
+"cut": false
+}
+],
+"answer": 171,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 170
+},
+{
+"id": "GUM_academic_census:924-926",
+"doc": "GUM_academic_census",
+"kind": "pointer",
+"target": [
+924,
+926
+],
+"context": [
+713,
+930
+],
+"options": [
+{
+"eid": 189,
+"span": [
+916,
+921
+],
+"cut": false
+},
+{
+"eid": 188,
+"span": [
+906,
+908
+],
+"cut": false
+},
+{
+"eid": 190,
+"span": [
+916,
+917
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+900,
+900
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+912,
+913
+],
+"cut": false
+},
+{
+"eid": 185,
+"span": [
+888,
+899
+],
+"cut": true
+},
+{
+"eid": 191,
+"span": [
+920,
+921
+],
+"cut": false
+}
+],
+"answer": 189,
+"rule_subject_before": 163,
+"rule_nearest_that_fits": 189
+},
+{
+"id": "GUM_academic_census:1008-1008",
+"doc": "GUM_academic_census",
+"kind": "pronoun",
+"target": [
+1008,
+1008
+],
+"context": [
+952,
+1022
+],
+"options": [
+{
+"eid": 205,
+"span": [
+989,
+995
+],
+"cut": false
+},
+{
+"eid": 206,
+"span": [
+998,
+999
+],
+"cut": false
+},
+{
+"eid": 204,
+"span": [
+986,
+987
+],
+"cut": false
+},
+{
+"eid": 201,
+"span": [
+977,
+981
+],
+"cut": false
+},
+{
+"eid": 203,
+"span": [
+983,
+984
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+1001,
+1005
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+994,
+995
+],
+"cut": false
+}
+],
+"answer": 206,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 47
+},
+{
+"id": "GUM_academic_discrimination:352-352",
+"doc": "GUM_academic_discrimination",
+"kind": "pronoun",
+"target": [
+352,
+352
+],
+"context": [
+344,
+379
+],
+"options": [
+{
+"eid": 2,
+"span": [
+346,
+346
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+344,
+346
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_discrimination:359-372",
+"doc": "GUM_academic_discrimination",
+"kind": "pointer",
+"target": [
+359,
+372
+],
+"context": [
+344,
+379
+],
+"options": [
+{
+"eid": 82,
+"span": [
+344,
+346
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+348,
+355
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+346,
+346
+],
+"cut": false
+}
+],
+"answer": 83,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 83
+},
+{
+"id": "GUM_academic_discrimination:410-411",
+"doc": "GUM_academic_discrimination",
+"kind": "pointer",
+"target": [
+410,
+411
+],
+"context": [
+380,
+423
+],
+"options": [
+{
+"eid": 79,
+"span": [
+406,
+408
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+402,
+403
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+399,
+400
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+381,
+392
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+390,
+391
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+394,
+394
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+386,
+391
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 83,
+"rule_nearest_that_fits": 88
+},
+{
+"id": "GUM_academic_discrimination:612-612",
+"doc": "GUM_academic_discrimination",
+"kind": "pronoun",
+"target": [
+612,
+612
+],
+"context": [
+523,
+640
+],
+"options": [
+{
+"eid": 134,
+"span": [
+604,
+605
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+590,
+591
+],
+"cut": false
+},
+{
+"eid": 133,
+"span": [
+601,
+605
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+543,
+544
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+571,
+572
+],
+"cut": false
+},
+{
+"eid": 131,
+"span": [
+584,
+587
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+597,
+598
+],
+"cut": false
+}
+],
+"answer": 83,
+"rule_subject_before": 129,
+"rule_nearest_that_fits": 83
+},
+{
+"id": "GUM_academic_discrimination:654-656",
+"doc": "GUM_academic_discrimination",
+"kind": "pointer",
+"target": [
+654,
+656
+],
+"context": [
+523,
+672
+],
+"options": [
+{
+"eid": 140,
+"span": [
+632,
+633
+],
+"cut": false
+},
+{
+"eid": 144,
+"span": [
+648,
+651
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+543,
+544
+],
+"cut": false
+},
+{
+"eid": 142,
+"span": [
+638,
+639
+],
+"cut": false
+},
+{
+"eid": 139,
+"span": [
+627,
+627
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+644,
+651
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+636,
+636
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 83,
+"rule_nearest_that_fits": 83
+},
+{
+"id": "GUM_academic_discrimination:669-669",
+"doc": "GUM_academic_discrimination",
+"kind": "pronoun",
+"target": [
+669,
+669
+],
+"context": [
+523,
+672
+],
+"options": [
+{
+"eid": 142,
+"span": [
+638,
+639
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+636,
+636
+],
+"cut": false
+},
+{
+"eid": 144,
+"span": [
+648,
+651
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+644,
+651
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+543,
+544
+],
+"cut": false
+},
+{
+"eid": 145,
+"span": [
+654,
+656
+],
+"cut": false
+},
+{
+"eid": 147,
+"span": [
+665,
+666
+],
+"cut": false
+}
+],
+"answer": 83,
+"rule_subject_before": 83,
+"rule_nearest_that_fits": 145
+},
+{
+"id": "GUM_academic_discrimination:678-685",
+"doc": "GUM_academic_discrimination",
+"kind": "pointer",
+"target": [
+678,
+685
+],
+"context": [
+523,
+693
+],
+"options": [
+{
+"eid": 146,
+"span": [
+659,
+670
+],
+"cut": true
+},
+{
+"eid": 148,
+"span": [
+669,
+671
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+644,
+651
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+543,
+544
+],
+"cut": false
+},
+{
+"eid": 145,
+"span": [
+654,
+656
+],
+"cut": false
+},
+{
+"eid": 75,
+"span": [
+674,
+676
+],
+"cut": false
+},
+{
+"eid": 147,
+"span": [
+665,
+666
+],
+"cut": false
+}
+],
+"answer": 145,
+"rule_subject_before": 83,
+"rule_nearest_that_fits": 148
+},
+{
+"id": "GUM_academic_discrimination:857-857",
+"doc": "GUM_academic_discrimination",
+"kind": "pronoun",
+"target": [
+857,
+857
+],
+"context": [
+780,
+875
+],
+"options": [
+{
+"eid": 172,
+"span": [
+849,
+852
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+830,
+834
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+806,
+817
+],
+"cut": true
+},
+{
+"eid": 170,
+"span": [
+827,
+834
+],
+"cut": false
+},
+{
+"eid": 169,
+"span": [
+824,
+834
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+832,
+834
+],
+"cut": false
+},
+{
+"eid": 171,
+"span": [
+840,
+842
+],
+"cut": false
+}
+],
+"answer": 172,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 172
+},
+{
+"id": "GUM_academic_discrimination:866-871",
+"doc": "GUM_academic_discrimination",
+"kind": "pointer",
+"target": [
+866,
+871
+],
+"context": [
+780,
+875
+],
+"options": [
+{
+"eid": 169,
+"span": [
+824,
+834
+],
+"cut": false
+},
+{
+"eid": 171,
+"span": [
+840,
+842
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+832,
+834
+],
+"cut": false
+},
+{
+"eid": 173,
+"span": [
+860,
+863
+],
+"cut": false
+},
+{
+"eid": 172,
+"span": [
+849,
+852
+],
+"cut": false
+},
+{
+"eid": 174,
+"span": [
+862,
+862
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+830,
+834
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 173
+},
+{
+"id": "GUM_academic_economics:57-57",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+57,
+57
+],
+"context": [
+13,
+80
+],
+"options": [
+{
+"eid": 12,
+"span": [
+40,
+46
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+45,
+46
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+43,
+43
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+51,
+55
+],
+"cut": false
+},
+{
+"eid": 10,
+"span": [
+33,
+35
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+55,
+55
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+29,
+35
+],
+"cut": false
+}
+],
+"answer": 16,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 17
+},
+{
+"id": "GUM_academic_economics:77-77",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+77,
+77
+],
+"context": [
+13,
+80
+],
+"options": [
+{
+"eid": 16,
+"span": [
+51,
+55
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+61,
+62
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+64,
+65
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+48,
+59
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+67,
+68
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+61,
+72
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+71,
+72
+],
+"cut": false
+}
+],
+"answer": 16,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 16
+},
+{
+"id": "GUM_academic_economics:121-122",
+"doc": "GUM_academic_economics",
+"kind": "pointer",
+"target": [
+121,
+122
+],
+"context": [
+28,
+133
+],
+"options": [
+{
+"eid": 24,
+"span": [
+81,
+88
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+93,
+94
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+114,
+115
+],
+"cut": false
+},
+{
+"eid": 28,
+"span": [
+110,
+110
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+108,
+108
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+61,
+62
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+64,
+65
+],
+"cut": false
+}
+],
+"answer": 25,
+"rule_subject_before": 24,
+"rule_nearest_that_fits": 25
+},
+{
+"id": "GUM_academic_economics:151-151",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+151,
+151
+],
+"context": [
+81,
+172
+],
+"options": [
+{
+"eid": 32,
+"span": [
+143,
+149
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+140,
+141
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+121,
+122
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+127,
+128
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+138,
+138
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+124,
+125
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+147,
+148
+],
+"cut": false
+}
+],
+"answer": 13,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 13
+},
+{
+"id": "GUM_academic_economics:213-213",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+213,
+213
+],
+"context": [
+81,
+238
+],
+"options": [
+{
+"eid": 46,
+"span": [
+202,
+203
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+197,
+207
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+193,
+195
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+206,
+207
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+178,
+186
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+184,
+184
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+191,
+191
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 44,
+"rule_nearest_that_fits": 46
+},
+{
+"id": "GUM_academic_economics:221-221",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+221,
+221
+],
+"context": [
+81,
+238
+],
+"options": [
+{
+"eid": 40,
+"span": [
+178,
+186
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+217,
+218
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+191,
+191
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+193,
+195
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+206,
+207
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+202,
+203
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+197,
+207
+],
+"cut": false
+}
+],
+"answer": 48,
+"rule_subject_before": 44,
+"rule_nearest_that_fits": 48
+},
+{
+"id": "GUM_academic_economics:240-241",
+"doc": "GUM_academic_economics",
+"kind": "pointer",
+"target": [
+240,
+241
+],
+"context": [
+81,
+275
+],
+"options": [
+{
+"eid": 46,
+"span": [
+202,
+203
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+221,
+223
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+216,
+227
+],
+"cut": true
+},
+{
+"eid": 50,
+"span": [
+236,
+236
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+217,
+218
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+230,
+234
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+197,
+207
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 48,
+"rule_nearest_that_fits": 47
+},
+{
+"id": "GUM_academic_economics:287-290",
+"doc": "GUM_academic_economics",
+"kind": "pointer",
+"target": [
+287,
+290
+],
+"context": [
+81,
+291
+],
+"options": [
+{
+"eid": 59,
+"span": [
+271,
+271
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+246,
+257
+],
+"cut": true
+},
+{
+"eid": 8,
+"span": [
+279,
+280
+],
+"cut": false
+},
+{
+"eid": 57,
+"span": [
+265,
+271
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+273,
+273
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+243,
+254
+],
+"cut": true
+},
+{
+"eid": 61,
+"span": [
+282,
+284
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 53,
+"rule_nearest_that_fits": 61
+},
+{
+"id": "GUM_academic_economics:309-309",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+309,
+309
+],
+"context": [
+134,
+333
+],
+"options": [
+{
+"eid": 62,
+"span": [
+287,
+290
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+305,
+307
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+221,
+223
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+292,
+293
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+282,
+284
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+300,
+301
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+273,
+273
+],
+"cut": false
+}
+],
+"answer": 8,
+"rule_subject_before": 8,
+"rule_nearest_that_fits": 64
+},
+{
+"id": "GUM_academic_economics:434-435",
+"doc": "GUM_academic_economics",
+"kind": "pointer",
+"target": [
+434,
+435
+],
+"context": [
+334,
+447
+],
+"options": [
+{
+"eid": 88,
+"span": [
+431,
+432
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+401,
+403
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+406,
+409
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+417,
+418
+],
+"cut": false
+},
+{
+"eid": 56,
+"span": [
+421,
+424
+],
+"cut": false
+},
+{
+"eid": 57,
+"span": [
+427,
+432
+],
+"cut": false
+},
+{
+"eid": 54,
+"span": [
+414,
+418
+],
+"cut": false
+}
+],
+"answer": 86,
+"rule_subject_before": 86,
+"rule_nearest_that_fits": 57
+},
+{
+"id": "GUM_academic_economics:510-510",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+510,
+510
+],
+"context": [
+346,
+517
+],
+"options": [
+{
+"eid": 102,
+"span": [
+502,
+502
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+491,
+494
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+507,
+508
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+499
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+504,
+508
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+499,
+499
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+493,
+494
+],
+"cut": false
+}
+],
+"answer": 100,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 101
+},
+{
+"id": "GUM_academic_economics:521-524",
+"doc": "GUM_academic_economics",
+"kind": "pointer",
+"target": [
+521,
+524
+],
+"context": [
+365,
+543
+],
+"options": [
+{
+"eid": 103,
+"span": [
+504,
+508
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+510,
+516
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+499,
+499
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+499
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+491,
+494
+],
+"cut": false
+},
+{
+"eid": 102,
+"span": [
+502,
+502
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+507,
+508
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 100,
+"rule_nearest_that_fits": 105
+},
+{
+"id": "GUM_academic_economics:534-534",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+534,
+534
+],
+"context": [
+365,
+543
+],
+"options": [
+{
+"eid": 103,
+"span": [
+504,
+508
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+527,
+529
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+521,
+524
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+531,
+532
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+499
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+518,
+524
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+510,
+516
+],
+"cut": false
+}
+],
+"answer": 109,
+"rule_subject_before": 100,
+"rule_nearest_that_fits": 109
+},
+{
+"id": "GUM_academic_economics:541-541",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+541,
+541
+],
+"context": [
+365,
+543
+],
+"options": [
+{
+"eid": 109,
+"span": [
+531,
+532
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+504,
+508
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+527,
+529
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+510,
+516
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+499
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+518,
+524
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+521,
+524
+],
+"cut": false
+}
+],
+"answer": 108,
+"rule_subject_before": 100,
+"rule_nearest_that_fits": 108
+},
+{
+"id": "GUM_academic_economics:551-551",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+551,
+551
+],
+"context": [
+390,
+574
+],
+"options": [
+{
+"eid": 101,
+"span": [
+546,
+546
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+518,
+524
+],
+"cut": false
+},
+{
+"eid": 110,
+"span": [
+538,
+542
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+531,
+532
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+499
+],
+"cut": false
+},
+{
+"eid": 111,
+"span": [
+541,
+542
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+527,
+529
+],
+"cut": false
+}
+],
+"answer": 100,
+"rule_subject_before": 106,
+"rule_nearest_that_fits": 100
+},
+{
+"id": "GUM_academic_economics:575-575",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+575,
+575
+],
+"context": [
+411,
+585
+],
+"options": [
+{
+"eid": 113,
+"span": [
+555,
+559
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+499
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+572,
+572
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+548,
+559
+],
+"cut": false
+},
+{
+"eid": 110,
+"span": [
+538,
+542
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+551,
+552
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+565,
+570
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 100,
+"rule_nearest_that_fits": 60
+},
+{
+"id": "GUM_academic_economics:593-593",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+593,
+593
+],
+"context": [
+434,
+619
+],
+"options": [
+{
+"eid": 116,
+"span": [
+578,
+582
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+572,
+572
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+548,
+559
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+590,
+591
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+565,
+570
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+577,
+584
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+555,
+559
+],
+"cut": false
+}
+],
+"answer": 8,
+"rule_subject_before": 116,
+"rule_nearest_that_fits": 8
+},
+{
+"id": "GUM_academic_economics:665-667",
+"doc": "GUM_academic_economics",
+"kind": "pointer",
+"target": [
+665,
+667
+],
+"context": [
+575,
+668
+],
+"options": [
+{
+"eid": 125,
+"span": [
+626,
+631
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+650,
+652
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+655,
+656
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+658,
+660
+],
+"cut": false
+},
+{
+"eid": 128,
+"span": [
+662,
+663
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+640,
+641
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+633,
+633
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 128
+},
+{
+"id": "GUM_academic_economics:709-709",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+709,
+709
+],
+"context": [
+575,
+733
+],
+"options": [
+{
+"eid": 4,
+"span": [
+669,
+672
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+693,
+698
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+682,
+690
+],
+"cut": false
+},
+{
+"eid": 133,
+"span": [
+687,
+690
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+703,
+705
+],
+"cut": false
+},
+{
+"eid": 131,
+"span": [
+678,
+680
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+650,
+652
+],
+"cut": false
+}
+],
+"answer": 134,
+"rule_subject_before": 4,
+"rule_nearest_that_fits": 135
+},
+{
+"id": "GUM_academic_economics:784-784",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+784,
+784
+],
+"context": [
+771,
+799
+],
+"options": [
+{
+"eid": 148,
+"span": [
+772,
+777
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+782,
+782
+],
+"cut": false
+},
+{
+"eid": 131,
+"span": [
+775,
+777
+],
+"cut": false
+}
+],
+"answer": 149,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 149
+},
+{
+"id": "GUM_academic_economics:855-855",
+"doc": "GUM_academic_economics",
+"kind": "pronoun",
+"target": [
+855,
+855
+],
+"context": [
+800,
+872
+],
+"options": [
+{
+"eid": 163,
+"span": [
+833,
+834
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+847,
+848
+],
+"cut": false
+},
+{
+"eid": 165,
+"span": [
+839,
+840
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+826,
+828
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+836,
+836
+],
+"cut": false
+},
+{
+"eid": 167,
+"span": [
+851,
+852
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+830,
+834
+],
+"cut": false
+}
+],
+"answer": 167,
+"rule_subject_before": 165,
+"rule_nearest_that_fits": 167
+},
+{
+"id": "GUM_academic_eegimaa:4-4",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+4,
+4
+],
+"context": [
+0,
+8
+],
+"options": [
+{
+"eid": 1,
+"span": [
+1,
+2
+],
+"cut": false
+}
+],
+"answer": 1,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:7-7",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+7,
+7
+],
+"context": [
+0,
+8
+],
+"options": [
+{
+"eid": 2,
+"span": [
+4,
+5
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+1,
+2
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_eegimaa:9-10",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+9,
+10
+],
+"context": [
+0,
+35
+],
+"options": [
+{
+"eid": 2,
+"span": [
+4,
+5
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+1,
+2
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+7,
+8
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:30-30",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+30,
+30
+],
+"context": [
+0,
+35
+],
+"options": [
+{
+"eid": 4,
+"span": [
+9,
+10
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+21,
+22
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+17,
+19
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+21,
+21
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+24,
+25
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+27,
+27
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+24,
+24
+],
+"cut": false
+}
+],
+"answer": 1,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 9
+},
+{
+"id": "GUM_academic_eegimaa:33-33",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+33,
+33
+],
+"context": [
+0,
+35
+],
+"options": [
+{
+"eid": 8,
+"span": [
+24,
+24
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+21,
+21
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+24,
+25
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+17,
+19
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+30,
+31
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+27,
+27
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+21,
+22
+],
+"cut": false
+}
+],
+"answer": 1,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:49-49",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+49,
+49
+],
+"context": [
+9,
+83
+],
+"options": [
+{
+"eid": 2,
+"span": [
+30,
+31
+],
+"cut": false
+},
+{
+"eid": 10,
+"span": [
+33,
+34
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+45,
+47
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+41,
+47
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+27,
+27
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+39,
+47
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+42,
+42
+],
+"cut": false
+}
+],
+"answer": 13,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:151-152",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+151,
+152
+],
+"context": [
+84,
+171
+],
+"options": [
+{
+"eid": 39,
+"span": [
+132,
+136
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+140,
+147
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+135,
+135
+],
+"cut": false
+},
+{
+"eid": 37,
+"span": [
+125,
+126
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+132,
+143
+],
+"cut": true
+},
+{
+"eid": 40,
+"span": [
+132,
+133
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+143,
+147
+],
+"cut": false
+}
+],
+"answer": 37,
+"rule_subject_before": 37,
+"rule_nearest_that_fits": 37
+},
+{
+"id": "GUM_academic_eegimaa:262-262",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+262,
+262
+],
+"context": [
+84,
+292
+],
+"options": [
+{
+"eid": 47,
+"span": [
+254,
+254
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+242,
+245
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+245,
+245
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+247,
+247
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+253,
+255
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+257,
+258
+],
+"cut": false
+},
+{
+"eid": 57,
+"span": [
+226,
+237
+],
+"cut": true
+}
+],
+"answer": 55,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 60
+},
+{
+"id": "GUM_academic_eegimaa:364-365",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+364,
+365
+],
+"context": [
+149,
+380
+],
+"options": [
+{
+"eid": 81,
+"span": [
+340,
+345
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+348,
+359
+],
+"cut": true
+},
+{
+"eid": 79,
+"span": [
+331,
+342
+],
+"cut": true
+},
+{
+"eid": 55,
+"span": [
+353,
+353
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+342,
+342
+],
+"cut": false
+},
+{
+"eid": 84,
+"span": [
+344,
+344
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+357,
+360
+],
+"cut": false
+}
+],
+"answer": 86,
+"rule_subject_before": 79,
+"rule_nearest_that_fits": 85
+},
+{
+"id": "GUM_academic_eegimaa:443-443",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+443,
+443
+],
+"context": [
+188,
+445
+],
+"options": [
+{
+"eid": 69,
+"span": [
+419,
+419
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+381,
+385
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+426,
+433
+],
+"cut": false
+},
+{
+"eid": 91,
+"span": [
+393,
+396
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+432,
+433
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+413,
+423
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+417,
+419
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 1,
+"rule_nearest_that_fits": 91
+},
+{
+"id": "GUM_academic_eegimaa:456-456",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+456,
+456
+],
+"context": [
+211,
+461
+],
+"options": [
+{
+"eid": 94,
+"span": [
+436,
+444
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+448,
+453
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+417,
+419
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+440,
+444
+],
+"cut": false
+},
+{
+"eid": 74,
+"span": [
+452,
+452
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+443,
+444
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+452,
+453
+],
+"cut": false
+}
+],
+"answer": 99,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 74
+},
+{
+"id": "GUM_academic_eegimaa:541-541",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+541,
+541
+],
+"context": [
+293,
+560
+],
+"options": [
+{
+"eid": 108,
+"span": [
+530,
+536
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+534,
+535
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+381,
+385
+],
+"cut": false
+},
+{
+"eid": 54,
+"span": [
+517,
+523
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+521,
+523
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+538,
+539
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+531,
+532
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_eegimaa:559-559",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+559,
+559
+],
+"context": [
+293,
+560
+],
+"options": [
+{
+"eid": 108,
+"span": [
+530,
+536
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+547,
+550
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+545,
+550
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+381,
+385
+],
+"cut": false
+},
+{
+"eid": 54,
+"span": [
+517,
+523
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+534,
+535
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+538,
+539
+],
+"cut": false
+}
+],
+"answer": 108,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:587-587",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+587,
+587
+],
+"context": [
+582,
+590
+],
+"options": [
+{
+"eid": 112,
+"span": [
+582,
+583
+],
+"cut": false
+}
+],
+"answer": 112,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 112
+},
+{
+"id": "GUM_academic_eegimaa:602-602",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+602,
+602
+],
+"context": [
+582,
+603
+],
+"options": [
+{
+"eid": 6,
+"span": [
+592,
+592
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+587,
+589
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+591,
+594
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+582,
+583
+],
+"cut": false
+}
+],
+"answer": 114,
+"rule_subject_before": 112,
+"rule_nearest_that_fits": 114
+},
+{
+"id": "GUM_academic_eegimaa:734-734",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+734,
+734
+],
+"context": [
+646,
+747
+],
+"options": [
+{
+"eid": 7,
+"span": [
+715,
+716
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+728,
+732
+],
+"cut": false
+},
+{
+"eid": 139,
+"span": [
+721,
+725
+],
+"cut": false
+},
+{
+"eid": 137,
+"span": [
+713,
+724
+],
+"cut": true
+},
+{
+"eid": 138,
+"span": [
+718,
+718
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+732,
+732
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+715,
+715
+],
+"cut": false
+}
+],
+"answer": 132,
+"rule_subject_before": 132,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:774-774",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+774,
+774
+],
+"context": [
+646,
+781
+],
+"options": [
+{
+"eid": 144,
+"span": [
+766,
+766
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+751,
+754
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+758,
+758
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+753,
+753
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+770,
+770
+],
+"cut": false
+},
+{
+"eid": 140,
+"span": [
+743,
+746
+],
+"cut": false
+},
+{
+"eid": 142,
+"span": [
+756,
+763
+],
+"cut": false
+}
+],
+"answer": 141,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 141
+},
+{
+"id": "GUM_academic_eegimaa:790-790",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+790,
+790
+],
+"context": [
+646,
+801
+],
+"options": [
+{
+"eid": 55,
+"span": [
+787,
+787
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+784,
+784
+],
+"cut": false
+},
+{
+"eid": 147,
+"span": [
+783,
+787
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+770,
+770
+],
+"cut": false
+},
+{
+"eid": 146,
+"span": [
+779,
+780
+],
+"cut": false
+},
+{
+"eid": 145,
+"span": [
+777,
+780
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+751,
+754
+],
+"cut": false
+}
+],
+"answer": 147,
+"rule_subject_before": 141,
+"rule_nearest_that_fits": 145
+},
+{
+"id": "GUM_academic_eegimaa:816-816",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+816,
+816
+],
+"context": [
+646,
+838
+],
+"options": [
+{
+"eid": 2,
+"span": [
+802,
+804
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+795,
+800
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+811,
+811
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+804,
+804
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+798,
+798
+],
+"cut": false
+},
+{
+"eid": 151,
+"span": [
+806,
+812
+],
+"cut": false
+},
+{
+"eid": 150,
+"span": [
+800,
+800
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 151
+},
+{
+"id": "GUM_academic_eegimaa:819-819",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+819,
+819
+],
+"context": [
+646,
+838
+],
+"options": [
+{
+"eid": 1,
+"span": [
+816,
+817
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+798,
+798
+],
+"cut": false
+},
+{
+"eid": 151,
+"span": [
+806,
+812
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+802,
+804
+],
+"cut": false
+},
+{
+"eid": 150,
+"span": [
+800,
+800
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+811,
+811
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+795,
+800
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:829-829",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+829,
+829
+],
+"context": [
+646,
+838
+],
+"options": [
+{
+"eid": 22,
+"span": [
+811,
+811
+],
+"cut": false
+},
+{
+"eid": 151,
+"span": [
+806,
+812
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+802,
+804
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+795,
+800
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+798,
+798
+],
+"cut": false
+},
+{
+"eid": 150,
+"span": [
+800,
+800
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+816,
+817
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 1
+},
+{
+"id": "GUM_academic_eegimaa:833-837",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+833,
+837
+],
+"context": [
+646,
+838
+],
+"options": [
+{
+"eid": 150,
+"span": [
+800,
+800
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+798,
+798
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+829,
+831
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+830,
+830
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+802,
+804
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+795,
+800
+],
+"cut": false
+},
+{
+"eid": 151,
+"span": [
+806,
+812
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 22
+},
+{
+"id": "GUM_academic_eegimaa:858-858",
+"doc": "GUM_academic_eegimaa",
+"kind": "pronoun",
+"target": [
+858,
+858
+],
+"context": [
+646,
+887
+],
+"options": [
+{
+"eid": 2,
+"span": [
+802,
+804
+],
+"cut": false
+},
+{
+"eid": 154,
+"span": [
+847,
+848
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+836,
+836
+],
+"cut": false
+},
+{
+"eid": 155,
+"span": [
+854,
+856
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+841,
+848
+],
+"cut": false
+},
+{
+"eid": 152,
+"span": [
+833,
+837
+],
+"cut": false
+},
+{
+"eid": 153,
+"span": [
+835,
+837
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 1,
+"rule_nearest_that_fits": 22
+},
+{
+"id": "GUM_academic_eegimaa:877-878",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+877,
+878
+],
+"context": [
+646,
+887
+],
+"options": [
+{
+"eid": 152,
+"span": [
+833,
+837
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+841,
+848
+],
+"cut": false
+},
+{
+"eid": 155,
+"span": [
+854,
+856
+],
+"cut": false
+},
+{
+"eid": 153,
+"span": [
+835,
+837
+],
+"cut": false
+},
+{
+"eid": 154,
+"span": [
+847,
+848
+],
+"cut": false
+},
+{
+"eid": 156,
+"span": [
+861,
+867
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+863,
+867
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 1,
+"rule_nearest_that_fits": 156
+},
+{
+"id": "GUM_academic_eegimaa:888-889",
+"doc": "GUM_academic_eegimaa",
+"kind": "pointer",
+"target": [
+888,
+889
+],
+"context": [
+696,
+900
+],
+"options": [
+{
+"eid": 156,
+"span": [
+861,
+867
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+881,
+882
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+841,
+848
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+863,
+867
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+885,
+886
+],
+"cut": false
+},
+{
+"eid": 157,
+"span": [
+870,
+878
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+877,
+878
+],
+"cut": false
+}
+],
+"answer": 157,
+"rule_subject_before": 157,
+"rule_nearest_that_fits": 160
+},
+{
+"id": "GUM_academic_enjambment:90-91",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+90,
+91
+],
+"context": [
+43,
+109
+],
+"options": [
+{
+"eid": 24,
+"span": [
+63,
+63
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+71,
+73
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+81,
+85
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+79,
+85
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+60,
+65
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+60,
+63
+],
+"cut": false
+},
+{
+"eid": 26,
+"span": [
+76,
+85
+],
+"cut": false
+}
+],
+"answer": 27,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 25
+},
+{
+"id": "GUM_academic_enjambment:244-245",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+244,
+245
+],
+"context": [
+110,
+287
+],
+"options": [
+{
+"eid": 66,
+"span": [
+226,
+227
+],
+"cut": false
+},
+{
+"eid": 65,
+"span": [
+222,
+227
+],
+"cut": false
+},
+{
+"eid": 70,
+"span": [
+235,
+235
+],
+"cut": false
+},
+{
+"eid": 67,
+"span": [
+230,
+231
+],
+"cut": false
+},
+{
+"eid": 68,
+"span": [
+232,
+236
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+213,
+224
+],
+"cut": true
+},
+{
+"eid": 69,
+"span": [
+233,
+233
+],
+"cut": false
+}
+],
+"answer": 64,
+"rule_subject_before": 64,
+"rule_nearest_that_fits": 64
+},
+{
+"id": "GUM_academic_enjambment:267-267",
+"doc": "GUM_academic_enjambment",
+"kind": "pronoun",
+"target": [
+267,
+267
+],
+"context": [
+110,
+287
+],
+"options": [
+{
+"eid": 3,
+"span": [
+261,
+261
+],
+"cut": false
+},
+{
+"eid": 70,
+"span": [
+235,
+235
+],
+"cut": false
+},
+{
+"eid": 73,
+"span": [
+254,
+256
+],
+"cut": false
+},
+{
+"eid": 72,
+"span": [
+250,
+261
+],
+"cut": true
+},
+{
+"eid": 64,
+"span": [
+244,
+245
+],
+"cut": false
+},
+{
+"eid": 74,
+"span": [
+263,
+263
+],
+"cut": false
+},
+{
+"eid": 68,
+"span": [
+232,
+236
+],
+"cut": false
+}
+],
+"answer": 72,
+"rule_subject_before": 64,
+"rule_nearest_that_fits": 74
+},
+{
+"id": "GUM_academic_enjambment:496-497",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+496,
+497
+],
+"context": [
+482,
+525
+],
+"options": [
+{
+"eid": 74,
+"span": [
+484,
+484
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+482,
+484
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+485,
+488
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+485,
+492
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+492,
+492
+],
+"cut": false
+}
+],
+"answer": 114,
+"rule_subject_before": 115,
+"rule_nearest_that_fits": 20
+},
+{
+"id": "GUM_academic_enjambment:577-578",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+577,
+578
+],
+"context": [
+485,
+579
+],
+"options": [
+{
+"eid": 128,
+"span": [
+549,
+550
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+565,
+570
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+554,
+558
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+557,
+558
+],
+"cut": false
+},
+{
+"eid": 131,
+"span": [
+561,
+561
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+545,
+550
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+536,
+536
+],
+"cut": false
+}
+],
+"answer": 132,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 132
+},
+{
+"id": "GUM_academic_enjambment:608-608",
+"doc": "GUM_academic_enjambment",
+"kind": "pronoun",
+"target": [
+608,
+608
+],
+"context": [
+526,
+610
+],
+"options": [
+{
+"eid": 138,
+"span": [
+591,
+595
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+585,
+585
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+599,
+599
+],
+"cut": false
+},
+{
+"eid": 136,
+"span": [
+585,
+587
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+580,
+583
+],
+"cut": false
+},
+{
+"eid": 139,
+"span": [
+602,
+606
+],
+"cut": false
+},
+{
+"eid": 137,
+"span": [
+585,
+586
+],
+"cut": false
+}
+],
+"answer": 138,
+"rule_subject_before": 3,
+"rule_nearest_that_fits": 138
+},
+{
+"id": "GUM_academic_enjambment:766-766",
+"doc": "GUM_academic_enjambment",
+"kind": "pronoun",
+"target": [
+766,
+766
+],
+"context": [
+688,
+800
+],
+"options": [
+{
+"eid": 47,
+"span": [
+753,
+753
+],
+"cut": false
+},
+{
+"eid": 72,
+"span": [
+744,
+745
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+760,
+764
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+740,
+745
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+753,
+756
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+749,
+749
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+755,
+755
+],
+"cut": false
+}
+],
+"answer": 160,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 160
+},
+{
+"id": "GUM_academic_enjambment:777-777",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+777,
+777
+],
+"context": [
+688,
+800
+],
+"options": [
+{
+"eid": 20,
+"span": [
+775,
+775
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+766,
+768
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+759,
+770
+],
+"cut": true
+},
+{
+"eid": 162,
+"span": [
+771,
+775
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+760,
+764
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+755,
+755
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+753,
+756
+],
+"cut": false
+}
+],
+"answer": 159,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 20
+},
+{
+"id": "GUM_academic_enjambment:803-804",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+803,
+804
+],
+"context": [
+721,
+823
+],
+"options": [
+{
+"eid": 164,
+"span": [
+788,
+789
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+759,
+770
+],
+"cut": true
+},
+{
+"eid": 157,
+"span": [
+730,
+735
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+771,
+775
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+775,
+775
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+783,
+784
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+725,
+726
+],
+"cut": false
+}
+],
+"answer": 159,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 135
+},
+{
+"id": "GUM_academic_enjambment:811-812",
+"doc": "GUM_academic_enjambment",
+"kind": "pointer",
+"target": [
+811,
+812
+],
+"context": [
+721,
+823
+],
+"options": [
+{
+"eid": 157,
+"span": [
+730,
+735
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+809,
+809
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+806,
+807
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+725,
+726
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+783,
+784
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+788,
+789
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+803,
+804
+],
+"cut": false
+}
+],
+"answer": 159,
+"rule_subject_before": 47,
+"rule_nearest_that_fits": 159
+},
+{
+"id": "GUM_academic_enjambment:844-844",
+"doc": "GUM_academic_enjambment",
+"kind": "pronoun",
+"target": [
+844,
+844
+],
+"context": [
+721,
+873
+],
+"options": [
+{
+"eid": 3,
+"span": [
+806,
+807
+],
+"cut": false
+},
+{
+"eid": 165,
+"span": [
+821,
+821
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+836,
+840
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+826,
+826
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+725,
+726
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+824,
+827
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+811,
+812
+],
+"cut": false
+}
+],
+"answer": 135,
+"rule_subject_before": 135,
+"rule_nearest_that_fits": 135
+},
+{
+"id": "GUM_academic_epistemic:36-36",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+36,
+36
+],
+"context": [
+0,
+59
+],
+"options": [
+{
+"eid": 3,
+"span": [
+14,
+15
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+17,
+17
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+19,
+20
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+10,
+17
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+26,
+26
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+30,
+34
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+34,
+34
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": 2,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_epistemic:43-43",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+43,
+43
+],
+"context": [
+0,
+59
+],
+"options": [
+{
+"eid": 2,
+"span": [
+26,
+26
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+17,
+17
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+14,
+15
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+19,
+20
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+10,
+17
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+34,
+34
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+30,
+34
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": 2,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_epistemic:48-48",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+48,
+48
+],
+"context": [
+0,
+59
+],
+"options": [
+{
+"eid": 5,
+"span": [
+17,
+17
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+34,
+34
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+14,
+15
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+26,
+26
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+10,
+17
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+30,
+34
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+19,
+20
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": 2,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_epistemic:83-84",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+83,
+84
+],
+"context": [
+2,
+106
+],
+"options": [
+{
+"eid": 16,
+"span": [
+77,
+78
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+72,
+72
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+39,
+50
+],
+"cut": true
+},
+{
+"eid": 11,
+"span": [
+51,
+51
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+75,
+75
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+63,
+74
+],
+"cut": true
+},
+{
+"eid": 12,
+"span": [
+56,
+57
+],
+"cut": false
+}
+],
+"answer": 13,
+"rule_subject_before": 13,
+"rule_nearest_that_fits": 15
+},
+{
+"id": "GUM_academic_epistemic:95-105",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+95,
+105
+],
+"context": [
+2,
+106
+],
+"options": [
+{
+"eid": 9,
+"span": [
+39,
+50
+],
+"cut": true
+},
+{
+"eid": 15,
+"span": [
+75,
+75
+],
+"cut": false
+},
+{
+"eid": 11,
+"span": [
+51,
+51
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+83,
+84
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+56,
+57
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+72,
+72
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+80,
+87
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 13,
+"rule_nearest_that_fits": 13
+},
+{
+"id": "GUM_academic_epistemic:99-99",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+99,
+99
+],
+"context": [
+2,
+106
+],
+"options": [
+{
+"eid": 14,
+"span": [
+72,
+72
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+56,
+57
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+83,
+84
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+80,
+87
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+75,
+75
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+39,
+50
+],
+"cut": true
+},
+{
+"eid": 11,
+"span": [
+51,
+51
+],
+"cut": false
+}
+],
+"answer": 13,
+"rule_subject_before": 13,
+"rule_nearest_that_fits": 13
+},
+{
+"id": "GUM_academic_epistemic:160-161",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+160,
+161
+],
+"context": [
+2,
+194
+],
+"options": [
+{
+"eid": 18,
+"span": [
+95,
+105
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+151,
+158
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+158,
+158
+],
+"cut": false
+},
+{
+"eid": 28,
+"span": [
+154,
+158
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+155,
+158
+],
+"cut": false
+},
+{
+"eid": 24,
+"span": [
+133,
+144
+],
+"cut": true
+},
+{
+"eid": 22,
+"span": [
+130,
+141
+],
+"cut": true
+}
+],
+"answer": 22,
+"rule_subject_before": 22,
+"rule_nearest_that_fits": 22
+},
+{
+"id": "GUM_academic_epistemic:186-186",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+186,
+186
+],
+"context": [
+2,
+194
+],
+"options": [
+{
+"eid": 30,
+"span": [
+165,
+174
+],
+"cut": false
+},
+{
+"eid": 28,
+"span": [
+154,
+158
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+177,
+179
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+158,
+158
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+182,
+183
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+160,
+161
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+177,
+183
+],
+"cut": false
+}
+],
+"answer": 32,
+"rule_subject_before": 22,
+"rule_nearest_that_fits": 31
+},
+{
+"id": "GUM_academic_epistemic:198-215",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+198,
+215
+],
+"context": [
+2,
+237
+],
+"options": [
+{
+"eid": 30,
+"span": [
+165,
+174
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+177,
+183
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+190,
+190
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+186,
+193
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+177,
+179
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+182,
+183
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+192,
+193
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 34
+},
+{
+"id": "GUM_academic_epistemic:198-206",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+198,
+206
+],
+"context": [
+2,
+237
+],
+"options": [
+{
+"eid": 35,
+"span": [
+190,
+190
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+177,
+183
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+177,
+179
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+186,
+193
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+192,
+193
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+182,
+183
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+165,
+174
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 34
+},
+{
+"id": "GUM_academic_epistemic:224-226",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+224,
+226
+],
+"context": [
+2,
+237
+],
+"options": [
+{
+"eid": 34,
+"span": [
+186,
+193
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+215,
+215
+],
+"cut": false
+},
+{
+"eid": 37,
+"span": [
+198,
+209
+],
+"cut": true
+},
+{
+"eid": 41,
+"span": [
+210,
+215
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+200,
+206
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+198,
+206
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+204,
+206
+],
+"cut": false
+}
+],
+"answer": 41,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 37
+},
+{
+"id": "GUM_academic_epistemic:244-245",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+244,
+245
+],
+"context": [
+25,
+252
+],
+"options": [
+{
+"eid": 37,
+"span": [
+198,
+209
+],
+"cut": true
+},
+{
+"eid": 44,
+"span": [
+233,
+233
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+210,
+215
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+228,
+229
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+215,
+215
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+198,
+206
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+220,
+231
+],
+"cut": true
+}
+],
+"answer": 37,
+"rule_subject_before": 38,
+"rule_nearest_that_fits": 42
+},
+{
+"id": "GUM_academic_epistemic:290-290",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+290,
+290
+],
+"context": [
+195,
+323
+],
+"options": [
+{
+"eid": 50,
+"span": [
+267,
+267
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+278,
+278
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+263,
+267
+],
+"cut": false
+},
+{
+"eid": 54,
+"span": [
+282,
+284
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+273,
+280
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+278,
+280
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+256,
+260
+],
+"cut": false
+}
+],
+"answer": 49,
+"rule_subject_before": 48,
+"rule_nearest_that_fits": 54
+},
+{
+"id": "GUM_academic_epistemic:415-415",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+415,
+415
+],
+"context": [
+195,
+430
+],
+"options": [
+{
+"eid": 77,
+"span": [
+406,
+407
+],
+"cut": false
+},
+{
+"eid": 76,
+"span": [
+402,
+407
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+413,
+413
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+406,
+406
+],
+"cut": false
+},
+{
+"eid": 69,
+"span": [
+387,
+395
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+409,
+413
+],
+"cut": false
+},
+{
+"eid": 74,
+"span": [
+392,
+395
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 14
+},
+{
+"id": "GUM_academic_epistemic:420-420",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+420,
+420
+],
+"context": [
+195,
+430
+],
+"options": [
+{
+"eid": 69,
+"span": [
+387,
+395
+],
+"cut": false
+},
+{
+"eid": 76,
+"span": [
+402,
+407
+],
+"cut": false
+},
+{
+"eid": 74,
+"span": [
+392,
+395
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+406,
+407
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+406,
+406
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+413,
+413
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+409,
+413
+],
+"cut": false
+}
+],
+"answer": 69,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 14
+},
+{
+"id": "GUM_academic_epistemic:439-439",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+439,
+439
+],
+"context": [
+195,
+450
+],
+"options": [
+{
+"eid": 69,
+"span": [
+387,
+395
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+422,
+423
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+419,
+429
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+413,
+413
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+273,
+280
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+263,
+267
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+420,
+421
+],
+"cut": false
+}
+],
+"answer": 49,
+"rule_subject_before": 69,
+"rule_nearest_that_fits": 79
+},
+{
+"id": "GUM_academic_epistemic:445-445",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+445,
+445
+],
+"context": [
+195,
+450
+],
+"options": [
+{
+"eid": 79,
+"span": [
+419,
+429
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+263,
+267
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+318,
+322
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+420,
+421
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+436,
+443
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+422,
+423
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+273,
+280
+],
+"cut": false
+}
+],
+"answer": 49,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 59
+},
+{
+"id": "GUM_academic_epistemic:502-504",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+502,
+504
+],
+"context": [
+238,
+517
+],
+"options": [
+{
+"eid": 91,
+"span": [
+489,
+489
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+497,
+500
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+466,
+468
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+460,
+471
+],
+"cut": true
+},
+{
+"eid": 88,
+"span": [
+472,
+477
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+483,
+487
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+483,
+485
+],
+"cut": false
+}
+],
+"answer": 88,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 86
+},
+{
+"id": "GUM_academic_epistemic:507-507",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+507,
+507
+],
+"context": [
+238,
+517
+],
+"options": [
+{
+"eid": 87,
+"span": [
+466,
+468
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+483,
+487
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+497,
+500
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+472,
+477
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+460,
+471
+],
+"cut": true
+},
+{
+"eid": 86,
+"span": [
+483,
+485
+],
+"cut": false
+},
+{
+"eid": 91,
+"span": [
+489,
+489
+],
+"cut": false
+}
+],
+"answer": 86,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 88
+},
+{
+"id": "GUM_academic_epistemic:543-543",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+543,
+543
+],
+"context": [
+451,
+577
+],
+"options": [
+{
+"eid": 96,
+"span": [
+519,
+520
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+507,
+511
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+483,
+485
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+513,
+516
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+529,
+531
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+516,
+516
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+533,
+538
+],
+"cut": false
+}
+],
+"answer": 93,
+"rule_subject_before": 86,
+"rule_nearest_that_fits": 93
+},
+{
+"id": "GUM_academic_epistemic:569-569",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+569,
+569
+],
+"context": [
+451,
+577
+],
+"options": [
+{
+"eid": 101,
+"span": [
+553,
+555
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+507,
+511
+],
+"cut": false
+},
+{
+"eid": 102,
+"span": [
+562,
+564
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+543,
+546
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+533,
+538
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+550,
+561
+],
+"cut": true
+},
+{
+"eid": 87,
+"span": [
+466,
+468
+],
+"cut": false
+}
+],
+"answer": 87,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 100
+},
+{
+"id": "GUM_academic_epistemic:614-615",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+614,
+615
+],
+"context": [
+451,
+628
+],
+"options": [
+{
+"eid": 105,
+"span": [
+589,
+599
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+601,
+609
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+583,
+584
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+572,
+576
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+608,
+609
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+581,
+584
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+605,
+606
+],
+"cut": false
+}
+],
+"answer": 105,
+"rule_subject_before": 104,
+"rule_nearest_that_fits": 108
+},
+{
+"id": "GUM_academic_epistemic:633-637",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+633,
+637
+],
+"context": [
+578,
+654
+],
+"options": [
+{
+"eid": 97,
+"span": [
+617,
+627
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+608,
+609
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+581,
+584
+],
+"cut": false
+},
+{
+"eid": 89,
+"span": [
+621,
+624
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+601,
+609
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+589,
+599
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+605,
+606
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 105,
+"rule_nearest_that_fits": 89
+},
+{
+"id": "GUM_academic_epistemic:748-748",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+748,
+748
+],
+"context": [
+578,
+763
+],
+"options": [
+{
+"eid": 126,
+"span": [
+712,
+723
+],
+"cut": true
+},
+{
+"eid": 121,
+"span": [
+735,
+736
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+740,
+741
+],
+"cut": false
+},
+{
+"eid": 133,
+"span": [
+729,
+729
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+727,
+727
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+722,
+727
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+745,
+746
+],
+"cut": false
+}
+],
+"answer": 134,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 134
+},
+{
+"id": "GUM_academic_epistemic:773-773",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+773,
+773
+],
+"context": [
+578,
+783
+],
+"options": [
+{
+"eid": 139,
+"span": [
+767,
+769
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+748,
+759
+],
+"cut": false
+},
+{
+"eid": 136,
+"span": [
+758,
+759
+],
+"cut": false
+},
+{
+"eid": 137,
+"span": [
+761,
+761
+],
+"cut": false
+},
+{
+"eid": 138,
+"span": [
+764,
+769
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+767,
+768
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+745,
+746
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 134,
+"rule_nearest_that_fits": 138
+},
+{
+"id": "GUM_academic_epistemic:816-816",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+816,
+816
+],
+"context": [
+629,
+839
+],
+"options": [
+{
+"eid": 14,
+"span": [
+787,
+790
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+808,
+809
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+642,
+645
+],
+"cut": false
+},
+{
+"eid": 145,
+"span": [
+792,
+792
+],
+"cut": false
+},
+{
+"eid": 146,
+"span": [
+798,
+799
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+812,
+813
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+785,
+790
+],
+"cut": false
+}
+],
+"answer": 32,
+"rule_subject_before": 143,
+"rule_nearest_that_fits": 141
+},
+{
+"id": "GUM_academic_epistemic:838-838",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+838,
+838
+],
+"context": [
+629,
+839
+],
+"options": [
+{
+"eid": 112,
+"span": [
+642,
+645
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+819,
+820
+],
+"cut": false
+},
+{
+"eid": 146,
+"span": [
+798,
+799
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+812,
+813
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+808,
+809
+],
+"cut": false
+},
+{
+"eid": 148,
+"span": [
+816,
+820
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+830,
+832
+],
+"cut": false
+}
+],
+"answer": 32,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 148
+},
+{
+"id": "GUM_academic_epistemic:851-851",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+851,
+851
+],
+"context": [
+840,
+868
+],
+"options": [
+{
+"eid": 150,
+"span": [
+845,
+849
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+849,
+849
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 150
+},
+{
+"id": "GUM_academic_epistemic:929-930",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+929,
+930
+],
+"context": [
+869,
+938
+],
+"options": [
+{
+"eid": 162,
+"span": [
+925,
+927
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+919,
+919
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+913,
+915
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+921,
+922
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+908,
+908
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+925,
+926
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+911,
+922
+],
+"cut": true
+}
+],
+"answer": 158,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 158
+},
+{
+"id": "GUM_academic_epistemic:939-939",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+939,
+939
+],
+"context": [
+869,
+957
+],
+"options": [
+{
+"eid": 161,
+"span": [
+921,
+922
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+925,
+927
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+937,
+937
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+925,
+926
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+919,
+919
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+913,
+915
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+929,
+930
+],
+"cut": false
+}
+],
+"answer": 158,
+"rule_subject_before": 158,
+"rule_nearest_that_fits": 3
+},
+{
+"id": "GUM_academic_epistemic:945-946",
+"doc": "GUM_academic_epistemic",
+"kind": "pointer",
+"target": [
+945,
+946
+],
+"context": [
+869,
+957
+],
+"options": [
+{
+"eid": 160,
+"span": [
+919,
+919
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+941,
+942
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+929,
+930
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+925,
+927
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+937,
+937
+],
+"cut": false
+},
+{
+"eid": 163,
+"span": [
+925,
+926
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+921,
+922
+],
+"cut": false
+}
+],
+"answer": 164,
+"rule_subject_before": 158,
+"rule_nearest_that_fits": 164
+},
+{
+"id": "GUM_academic_epistemic:971-971",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+971,
+971
+],
+"context": [
+869,
+988
+],
+"options": [
+{
+"eid": 158,
+"span": [
+929,
+930
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+945,
+946
+],
+"cut": false
+},
+{
+"eid": 167,
+"span": [
+956,
+956
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+953,
+956
+],
+"cut": false
+},
+{
+"eid": 165,
+"span": [
+950,
+950
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+937,
+937
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+961,
+961
+],
+"cut": false
+}
+],
+"answer": 160,
+"rule_subject_before": 158,
+"rule_nearest_that_fits": 160
+},
+{
+"id": "GUM_academic_epistemic:977-977",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+977,
+977
+],
+"context": [
+869,
+988
+],
+"options": [
+{
+"eid": 160,
+"span": [
+961,
+961
+],
+"cut": false
+},
+{
+"eid": 170,
+"span": [
+968,
+973
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+953,
+956
+],
+"cut": false
+},
+{
+"eid": 168,
+"span": [
+961,
+972
+],
+"cut": true
+},
+{
+"eid": 171,
+"span": [
+971,
+973
+],
+"cut": false
+},
+{
+"eid": 169,
+"span": [
+963,
+973
+],
+"cut": false
+},
+{
+"eid": 167,
+"span": [
+956,
+956
+],
+"cut": false
+}
+],
+"answer": 160,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 171
+},
+{
+"id": "GUM_academic_epistemic:1022-1022",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+1022,
+1022
+],
+"context": [
+869,
+1031
+],
+"options": [
+{
+"eid": 178,
+"span": [
+1013,
+1013
+],
+"cut": false
+},
+{
+"eid": 175,
+"span": [
+998,
+1002
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+992,
+992
+],
+"cut": false
+},
+{
+"eid": 174,
+"span": [
+987,
+987
+],
+"cut": false
+},
+{
+"eid": 157,
+"span": [
+901,
+908
+],
+"cut": false
+},
+{
+"eid": 173,
+"span": [
+982,
+983
+],
+"cut": false
+},
+{
+"eid": 179,
+"span": [
+1019,
+1019
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 178
+},
+{
+"id": "GUM_academic_epistemic:1048-1048",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+1048,
+1048
+],
+"context": [
+869,
+1062
+],
+"options": [
+{
+"eid": 177,
+"span": [
+1010,
+1021
+],
+"cut": true
+},
+{
+"eid": 168,
+"span": [
+1033,
+1034
+],
+"cut": false
+},
+{
+"eid": 181,
+"span": [
+1029,
+1029
+],
+"cut": false
+},
+{
+"eid": 182,
+"span": [
+1043,
+1045
+],
+"cut": false
+},
+{
+"eid": 180,
+"span": [
+1026,
+1027
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+929,
+930
+],
+"cut": false
+},
+{
+"eid": 183,
+"span": [
+1045,
+1045
+],
+"cut": false
+}
+],
+"answer": 158,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 158
+},
+{
+"id": "GUM_academic_epistemic:1053-1053",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+1053,
+1053
+],
+"context": [
+869,
+1062
+],
+"options": [
+{
+"eid": 182,
+"span": [
+1043,
+1045
+],
+"cut": false
+},
+{
+"eid": 177,
+"span": [
+1010,
+1021
+],
+"cut": true
+},
+{
+"eid": 168,
+"span": [
+1033,
+1034
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+929,
+930
+],
+"cut": false
+},
+{
+"eid": 183,
+"span": [
+1045,
+1045
+],
+"cut": false
+},
+{
+"eid": 181,
+"span": [
+1029,
+1029
+],
+"cut": false
+},
+{
+"eid": 180,
+"span": [
+1026,
+1027
+],
+"cut": false
+}
+],
+"answer": 158,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 158
+},
+{
+"id": "GUM_academic_epistemic:1060-1060",
+"doc": "GUM_academic_epistemic",
+"kind": "pronoun",
+"target": [
+1060,
+1060
+],
+"context": [
+869,
+1062
+],
+"options": [
+{
+"eid": 181,
+"span": [
+1029,
+1029
+],
+"cut": false
+},
+{
+"eid": 177,
+"span": [
+1010,
+1021
+],
+"cut": true
+},
+{
+"eid": 168,
+"span": [
+1033,
+1034
+],
+"cut": false
+},
+{
+"eid": 183,
+"span": [
+1045,
+1045
+],
+"cut": false
+},
+{
+"eid": 182,
+"span": [
+1043,
+1045
+],
+"cut": false
+},
+{
+"eid": 184,
+"span": [
+1053,
+1054
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+929,
+930
+],
+"cut": false
+}
+],
+"answer": 158,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 184
+},
+{
+"id": "GUM_academic_exposure:74-74",
+"doc": "GUM_academic_exposure",
+"kind": "pronoun",
+"target": [
+74,
+74
+],
+"context": [
+1,
+86
+],
+"options": [
+{
+"eid": 16,
+"span": [
+65,
+65
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+69,
+69
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+48,
+49
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+62,
+63
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+60,
+60
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+51,
+52
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+55,
+63
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 17
+},
+{
+"id": "GUM_academic_exposure:89-89",
+"doc": "GUM_academic_exposure",
+"kind": "pronoun",
+"target": [
+89,
+89
+],
+"context": [
+1,
+109
+],
+"options": [
+{
+"eid": 17,
+"span": [
+69,
+69
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+55,
+63
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+60,
+60
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+62,
+63
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+78,
+85
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+51,
+52
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+65,
+65
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 17
+},
+{
+"id": "GUM_academic_exposure:95-95",
+"doc": "GUM_academic_exposure",
+"kind": "pronoun",
+"target": [
+95,
+95
+],
+"context": [
+1,
+109
+],
+"options": [
+{
+"eid": 12,
+"span": [
+51,
+52
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+78,
+85
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+60,
+60
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+55,
+63
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+65,
+65
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+69,
+69
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+62,
+63
+],
+"cut": false
+}
+],
+"answer": 13,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 13
+},
+{
+"id": "GUM_academic_exposure:243-243",
+"doc": "GUM_academic_exposure",
+"kind": "pronoun",
+"target": [
+243,
+243
+],
+"context": [
+1,
+271
+],
+"options": [
+{
+"eid": 45,
+"span": [
+231,
+236
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+198,
+209
+],
+"cut": true
+},
+{
+"eid": 44,
+"span": [
+226,
+227
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+218,
+223
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+211,
+212
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+222,
+223
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+3,
+7
+],
+"cut": false
+}
+],
+"answer": 3,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 3
+},
+{
+"id": "GUM_academic_exposure:467-469",
+"doc": "GUM_academic_exposure",
+"kind": "pointer",
+"target": [
+467,
+469
+],
+"context": [
+306,
+542
+],
+"options": [
+{
+"eid": 78,
+"span": [
+460,
+460
+],
+"cut": false
+},
+{
+"eid": 73,
+"span": [
+464,
+464
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+450,
+450
+],
+"cut": false
+},
+{
+"eid": 75,
+"span": [
+445,
+456
+],
+"cut": true
+},
+{
+"eid": 77,
+"span": [
+457,
+458
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+454,
+454
+],
+"cut": false
+},
+{
+"eid": 74,
+"span": [
+439,
+450
+],
+"cut": true
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 74
+},
+{
+"id": "GUM_academic_exposure:764-764",
+"doc": "GUM_academic_exposure",
+"kind": "pronoun",
+"target": [
+764,
+764
+],
+"context": [
+634,
+783
+],
+"options": [
+{
+"eid": 108,
+"span": [
+760,
+761
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+737,
+740
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+755,
+758
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+730,
+731
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+683,
+684
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+658,
+666
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+746,
+746
+],
+"cut": false
+}
+],
+"answer": 99,
+"rule_subject_before": 101,
+"rule_nearest_that_fits": 99
+},
+{
+"id": "GUM_academic_exposure:914-914",
+"doc": "GUM_academic_exposure",
+"kind": "pronoun",
+"target": [
+914,
+914
+],
+"context": [
+634,
+962
+],
+"options": [
+{
+"eid": 34,
+"span": [
+911,
+911
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+887,
+887
+],
+"cut": false
+},
+{
+"eid": 123,
+"span": [
+906,
+909
+],
+"cut": false
+},
+{
+"eid": 121,
+"span": [
+892,
+893
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+877,
+885
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+901,
+902
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+895,
+896
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 34
+},
+{
+"id": "GUM_academic_games:72-73",
+"doc": "GUM_academic_games",
+"kind": "pointer",
+"target": [
+72,
+73
+],
+"context": [
+21,
+93
+],
+"options": [
+{
+"eid": 16,
+"span": [
+45,
+55
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+48,
+55
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+53,
+53
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+58,
+62
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+55,
+55
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+61,
+62
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+64,
+65
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 5
+},
+{
+"id": "GUM_academic_games:76-76",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+76,
+76
+],
+"context": [
+21,
+93
+],
+"options": [
+{
+"eid": 16,
+"span": [
+45,
+55
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+48,
+55
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+58,
+62
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+72,
+73
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+67,
+73
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+55,
+55
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+61,
+62
+],
+"cut": false
+}
+],
+"answer": 5,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 5
+},
+{
+"id": "GUM_academic_games:291-291",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+291,
+291
+],
+"context": [
+94,
+328
+],
+"options": [
+{
+"eid": 91,
+"span": [
+265,
+276
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+274,
+274
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+276,
+276
+],
+"cut": false
+},
+{
+"eid": 66,
+"span": [
+207,
+218
+],
+"cut": true
+},
+{
+"eid": 98,
+"span": [
+280,
+287
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+287,
+287
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+283,
+287
+],
+"cut": false
+}
+],
+"answer": 5,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 5
+},
+{
+"id": "GUM_academic_games:305-306",
+"doc": "GUM_academic_games",
+"kind": "pointer",
+"target": [
+305,
+306
+],
+"context": [
+94,
+328
+],
+"options": [
+{
+"eid": 5,
+"span": [
+287,
+287
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+283,
+287
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+280,
+287
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+291,
+299
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+299,
+299
+],
+"cut": false
+},
+{
+"eid": 102,
+"span": [
+297,
+297
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+294,
+299
+],
+"cut": false
+}
+],
+"answer": 5,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 5
+},
+{
+"id": "GUM_academic_games:350-350",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+350,
+350
+],
+"context": [
+279,
+367
+],
+"options": [
+{
+"eid": 110,
+"span": [
+342,
+346
+],
+"cut": false
+},
+{
+"eid": 111,
+"span": [
+345,
+346
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+335,
+336
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+329,
+332
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+313,
+324
+],
+"cut": true
+},
+{
+"eid": 107,
+"span": [
+322,
+327
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+339,
+346
+],
+"cut": false
+}
+],
+"answer": 23,
+"rule_subject_before": 23,
+"rule_nearest_that_fits": 109
+},
+{
+"id": "GUM_academic_games:486-486",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+486,
+486
+],
+"context": [
+279,
+521
+],
+"options": [
+{
+"eid": 140,
+"span": [
+458,
+469
+],
+"cut": true
+},
+{
+"eid": 5,
+"span": [
+450,
+451
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+460,
+464
+],
+"cut": false
+},
+{
+"eid": 142,
+"span": [
+473,
+476
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+481,
+484
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+467,
+469
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+329,
+332
+],
+"cut": false
+}
+],
+"answer": 23,
+"rule_subject_before": 23,
+"rule_nearest_that_fits": 23
+},
+{
+"id": "GUM_academic_games:510-510",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+510,
+510
+],
+"context": [
+279,
+521
+],
+"options": [
+{
+"eid": 148,
+"span": [
+504,
+505
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+481,
+484
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+329,
+332
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+507,
+507
+],
+"cut": false
+},
+{
+"eid": 144,
+"span": [
+488,
+489
+],
+"cut": false
+},
+{
+"eid": 145,
+"span": [
+492,
+497
+],
+"cut": false
+},
+{
+"eid": 146,
+"span": [
+495,
+497
+],
+"cut": false
+}
+],
+"answer": 149,
+"rule_subject_before": 23,
+"rule_nearest_that_fits": 149
+},
+{
+"id": "GUM_academic_games:699-699",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+699,
+699
+],
+"context": [
+663,
+713
+],
+"options": [
+{
+"eid": 176,
+"span": [
+693,
+695
+],
+"cut": false
+},
+{
+"eid": 173,
+"span": [
+684,
+687
+],
+"cut": false
+},
+{
+"eid": 174,
+"span": [
+684,
+686
+],
+"cut": false
+},
+{
+"eid": 177,
+"span": [
+695,
+695
+],
+"cut": false
+},
+{
+"eid": 172,
+"span": [
+682,
+687
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+697,
+697
+],
+"cut": false
+},
+{
+"eid": 175,
+"span": [
+690,
+695
+],
+"cut": false
+}
+],
+"answer": 162,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 162
+},
+{
+"id": "GUM_academic_games:860-860",
+"doc": "GUM_academic_games",
+"kind": "pronoun",
+"target": [
+860,
+860
+],
+"context": [
+714,
+879
+],
+"options": [
+{
+"eid": 206,
+"span": [
+856,
+856
+],
+"cut": false
+},
+{
+"eid": 197,
+"span": [
+806,
+814
+],
+"cut": false
+},
+{
+"eid": 205,
+"span": [
+852,
+853
+],
+"cut": false
+},
+{
+"eid": 204,
+"span": [
+848,
+849
+],
+"cut": false
+},
+{
+"eid": 199,
+"span": [
+819,
+830
+],
+"cut": true
+},
+{
+"eid": 162,
+"span": [
+836,
+840
+],
+"cut": false
+},
+{
+"eid": 201,
+"span": [
+839,
+840
+],
+"cut": false
+}
+],
+"answer": 206,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 206
+},
+{
+"id": "GUM_academic_huh:86-86",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+86,
+86
+],
+"context": [
+1,
+98
+],
+"options": [
+{
+"eid": 18,
+"span": [
+75,
+75
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+70,
+70
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+81,
+81
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+61,
+63
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+77,
+77
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+83,
+83
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+72,
+72
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 21
+},
+{
+"id": "GUM_academic_huh:136-136",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+136,
+136
+],
+"context": [
+1,
+192
+],
+"options": [
+{
+"eid": 32,
+"span": [
+125,
+127
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+133,
+133
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+114,
+125
+],
+"cut": true
+},
+{
+"eid": 30,
+"span": [
+114,
+116
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+129,
+129
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+120,
+127
+],
+"cut": false
+},
+{
+"eid": 24,
+"span": [
+100,
+110
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 24,
+"rule_nearest_that_fits": 34
+},
+{
+"id": "GUM_academic_huh:139-142",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+139,
+142
+],
+"context": [
+1,
+192
+],
+"options": [
+{
+"eid": 24,
+"span": [
+100,
+110
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+114,
+125
+],
+"cut": true
+},
+{
+"eid": 33,
+"span": [
+129,
+129
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+114,
+116
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+120,
+127
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+125,
+127
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+133,
+133
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 24,
+"rule_nearest_that_fits": 29
+},
+{
+"id": "GUM_academic_huh:195-196",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+195,
+196
+],
+"context": [
+1,
+207
+],
+"options": [
+{
+"eid": 35,
+"span": [
+162,
+173
+],
+"cut": true
+},
+{
+"eid": 36,
+"span": [
+139,
+142
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+163,
+171
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+187,
+188
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+168,
+171
+],
+"cut": false
+},
+{
+"eid": 28,
+"span": [
+168,
+170
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+182,
+188
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 41,
+"rule_nearest_that_fits": 35
+},
+{
+"id": "GUM_academic_huh:203-206",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+203,
+206
+],
+"context": [
+1,
+207
+],
+"options": [
+{
+"eid": 42,
+"span": [
+182,
+188
+],
+"cut": false
+},
+{
+"eid": 28,
+"span": [
+168,
+170
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+187,
+188
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+195,
+196
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+168,
+171
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+162,
+173
+],
+"cut": true
+},
+{
+"eid": 41,
+"span": [
+163,
+171
+],
+"cut": false
+}
+],
+"answer": 35,
+"rule_subject_before": 41,
+"rule_nearest_that_fits": 44
+},
+{
+"id": "GUM_academic_huh:437-438",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+437,
+438
+],
+"context": [
+266,
+452
+],
+"options": [
+{
+"eid": 78,
+"span": [
+414,
+414
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+422,
+423
+],
+"cut": false
+},
+{
+"eid": 76,
+"span": [
+387,
+398
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+427,
+427
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+308,
+309
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+418,
+418
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+431,
+431
+],
+"cut": false
+}
+],
+"answer": 51,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 81
+},
+{
+"id": "GUM_academic_huh:465-465",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+465,
+465
+],
+"context": [
+266,
+471
+],
+"options": [
+{
+"eid": 81,
+"span": [
+431,
+431
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+450,
+451
+],
+"cut": false
+},
+{
+"eid": 84,
+"span": [
+456,
+457
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+418,
+418
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+427,
+427
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+437,
+438
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+446,
+448
+],
+"cut": false
+}
+],
+"answer": 84,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 84
+},
+{
+"id": "GUM_academic_huh:481-481",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+481,
+481
+],
+"context": [
+266,
+485
+],
+"options": [
+{
+"eid": 84,
+"span": [
+456,
+457
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+450,
+451
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+431,
+431
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+468,
+470
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+462,
+470
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+476,
+478
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+446,
+448
+],
+"cut": false
+}
+],
+"answer": 51,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 51
+},
+{
+"id": "GUM_academic_huh:503-503",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+503,
+503
+],
+"context": [
+266,
+511
+],
+"options": [
+{
+"eid": 88,
+"span": [
+498,
+500
+],
+"cut": false
+},
+{
+"eid": 84,
+"span": [
+456,
+457
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+494,
+495
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+476,
+478
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+450,
+451
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+462,
+470
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+468,
+470
+],
+"cut": false
+}
+],
+"answer": 88,
+"rule_subject_before": 51,
+"rule_nearest_that_fits": 88
+},
+{
+"id": "GUM_academic_huh:515-516",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+515,
+516
+],
+"context": [
+291,
+559
+],
+"options": [
+{
+"eid": 84,
+"span": [
+503,
+504
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+476,
+478
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+498,
+500
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+468,
+470
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+494,
+495
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+490,
+501
+],
+"cut": true
+},
+{
+"eid": 85,
+"span": [
+462,
+470
+],
+"cut": false
+}
+],
+"answer": 51,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 84
+},
+{
+"id": "GUM_academic_huh:593-593",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+593,
+593
+],
+"context": [
+569,
+605
+],
+"options": [
+{
+"eid": 98,
+"span": [
+579,
+580
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+582,
+583
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+585,
+586
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+588,
+591
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+571,
+572
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+569,
+570
+],
+"cut": false
+}
+],
+"answer": 51,
+"rule_subject_before": 98,
+"rule_nearest_that_fits": 51
+},
+{
+"id": "GUM_academic_huh:610-613",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+610,
+613
+],
+"context": [
+578,
+622
+],
+"options": [
+{
+"eid": 51,
+"span": [
+588,
+591
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+579,
+580
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+585,
+586
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+600,
+602
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+597,
+604
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 51,
+"rule_nearest_that_fits": 101
+},
+{
+"id": "GUM_academic_huh:659-659",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+659,
+659
+],
+"context": [
+578,
+674
+],
+"options": [
+{
+"eid": 106,
+"span": [
+648,
+650
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+631,
+633
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+655,
+656
+],
+"cut": false
+},
+{
+"eid": 102,
+"span": [
+606,
+613
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+628,
+633
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+649,
+649
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+648,
+656
+],
+"cut": false
+}
+],
+"answer": 107,
+"rule_subject_before": 102,
+"rule_nearest_that_fits": 107
+},
+{
+"id": "GUM_academic_huh:682-683",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+682,
+683
+],
+"context": [
+578,
+693
+],
+"options": [
+{
+"eid": 106,
+"span": [
+648,
+650
+],
+"cut": false
+},
+{
+"eid": 110,
+"span": [
+675,
+678
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+663,
+664
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+648,
+656
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+672,
+672
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+628,
+633
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+677,
+677
+],
+"cut": false
+}
+],
+"answer": 107,
+"rule_subject_before": 53,
+"rule_nearest_that_fits": 110
+},
+{
+"id": "GUM_academic_huh:746-747",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+746,
+747
+],
+"context": [
+737,
+762
+],
+"options": [
+{
+"eid": 120,
+"span": [
+741,
+741
+],
+"cut": false
+},
+{
+"eid": 119,
+"span": [
+739,
+739
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+737,
+738
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 120
+},
+{
+"id": "GUM_academic_huh:750-750",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+750,
+750
+],
+"context": [
+737,
+762
+],
+"options": [
+{
+"eid": 119,
+"span": [
+739,
+739
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+737,
+738
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+741,
+741
+],
+"cut": false
+},
+{
+"eid": 121,
+"span": [
+746,
+747
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 120
+},
+{
+"id": "GUM_academic_huh:765-766",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+765,
+766
+],
+"context": [
+737,
+789
+],
+"options": [
+{
+"eid": 123,
+"span": [
+755,
+758
+],
+"cut": false
+},
+{
+"eid": 69,
+"span": [
+760,
+761
+],
+"cut": false
+},
+{
+"eid": 121,
+"span": [
+746,
+747
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+753,
+761
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+741,
+741
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+737,
+738
+],
+"cut": false
+},
+{
+"eid": 119,
+"span": [
+739,
+739
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 121,
+"rule_nearest_that_fits": 123
+},
+{
+"id": "GUM_academic_huh:831-831",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+831,
+831
+],
+"context": [
+746,
+839
+],
+"options": [
+{
+"eid": 133,
+"span": [
+807,
+807
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+811,
+811
+],
+"cut": false
+},
+{
+"eid": 121,
+"span": [
+816,
+817
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+820,
+825
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+800,
+805
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+790,
+801
+],
+"cut": true
+},
+{
+"eid": 135,
+"span": [
+823,
+825
+],
+"cut": false
+}
+],
+"answer": 130,
+"rule_subject_before": 130,
+"rule_nearest_that_fits": 130
+},
+{
+"id": "GUM_academic_huh:844-845",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+844,
+845
+],
+"context": [
+746,
+849
+],
+"options": [
+{
+"eid": 135,
+"span": [
+823,
+825
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+841,
+842
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+820,
+825
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+790,
+801
+],
+"cut": true
+},
+{
+"eid": 121,
+"span": [
+816,
+817
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+837,
+838
+],
+"cut": false
+},
+{
+"eid": 136,
+"span": [
+834,
+838
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 130,
+"rule_nearest_that_fits": 51
+},
+{
+"id": "GUM_academic_huh:1005-1006",
+"doc": "GUM_academic_huh",
+"kind": "pointer",
+"target": [
+1005,
+1006
+],
+"context": [
+850,
+1032
+],
+"options": [
+{
+"eid": 158,
+"span": [
+996,
+996
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+993,
+996
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+998,
+999
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+955,
+958
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+871,
+874
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+970,
+976
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+990,
+991
+],
+"cut": false
+}
+],
+"answer": 105,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 158
+},
+{
+"id": "GUM_academic_huh:1044-1044",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+1044,
+1044
+],
+"context": [
+850,
+1064
+],
+"options": [
+{
+"eid": 111,
+"span": [
+1027,
+1027
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+1031,
+1031
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+1013,
+1024
+],
+"cut": true
+},
+{
+"eid": 53,
+"span": [
+871,
+874
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+1036,
+1037
+],
+"cut": false
+},
+{
+"eid": 159,
+"span": [
+1002,
+1006
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+1034,
+1035
+],
+"cut": false
+}
+],
+"answer": 107,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 107
+},
+{
+"id": "GUM_academic_huh:1085-1085",
+"doc": "GUM_academic_huh",
+"kind": "pronoun",
+"target": [
+1085,
+1085
+],
+"context": [
+850,
+1096
+],
+"options": [
+{
+"eid": 167,
+"span": [
+1065,
+1072
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+1050,
+1052
+],
+"cut": false
+},
+{
+"eid": 165,
+"span": [
+1058,
+1058
+],
+"cut": false
+},
+{
+"eid": 166,
+"span": [
+1062,
+1063
+],
+"cut": false
+},
+{
+"eid": 168,
+"span": [
+1074,
+1080
+],
+"cut": false
+},
+{
+"eid": 170,
+"span": [
+1079,
+1080
+],
+"cut": false
+},
+{
+"eid": 169,
+"span": [
+1076,
+1080
+],
+"cut": false
+}
+],
+"answer": 167,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 167
+},
+{
+"id": "GUM_academic_implicature:153-154",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+153,
+154
+],
+"context": [
+3,
+168
+],
+"options": [
+{
+"eid": 31,
+"span": [
+145,
+145
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+140,
+142
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+117,
+118
+],
+"cut": false
+},
+{
+"eid": 26,
+"span": [
+127,
+127
+],
+"cut": false
+},
+{
+"eid": 28,
+"span": [
+132,
+132
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+130,
+133
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+135,
+136
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 30
+},
+{
+"id": "GUM_academic_implicature:195-195",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+195,
+195
+],
+"context": [
+184,
+199
+],
+"options": [
+{
+"eid": 31,
+"span": [
+185,
+185
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+190,
+191
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+187,
+188
+],
+"cut": false
+}
+],
+"answer": 32,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 32
+},
+{
+"id": "GUM_academic_implicature:200-200",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+200,
+200
+],
+"context": [
+184,
+225
+],
+"options": [
+{
+"eid": 37,
+"span": [
+195,
+198
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+190,
+191
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+187,
+188
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+185,
+185
+],
+"cut": false
+}
+],
+"answer": 32,
+"rule_subject_before": 32,
+"rule_nearest_that_fits": 37
+},
+{
+"id": "GUM_academic_implicature:242-244",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+242,
+244
+],
+"context": [
+190,
+252
+],
+"options": [
+{
+"eid": 43,
+"span": [
+232,
+234
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+214,
+218
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+218,
+218
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+226,
+227
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+206,
+217
+],
+"cut": true
+},
+{
+"eid": 41,
+"span": [
+234,
+234
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+203,
+214
+],
+"cut": true
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 41
+},
+{
+"id": "GUM_academic_implicature:251-251",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+251,
+251
+],
+"context": [
+190,
+252
+],
+"options": [
+{
+"eid": 45,
+"span": [
+242,
+244
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+206,
+217
+],
+"cut": true
+},
+{
+"eid": 44,
+"span": [
+238,
+244
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+232,
+234
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+234,
+234
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+203,
+214
+],
+"cut": true
+},
+{
+"eid": 42,
+"span": [
+226,
+227
+],
+"cut": false
+}
+],
+"answer": 42,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 42
+},
+{
+"id": "GUM_academic_implicature:328-328",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+328,
+328
+],
+"context": [
+190,
+376
+],
+"options": [
+{
+"eid": 64,
+"span": [
+324,
+326
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+306,
+306
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+308,
+308
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+316,
+317
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+306,
+308
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+311,
+319
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+319,
+319
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 61,
+"rule_nearest_that_fits": 64
+},
+{
+"id": "GUM_academic_implicature:380-384",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+380,
+384
+],
+"context": [
+200,
+408
+],
+"options": [
+{
+"eid": 66,
+"span": [
+335,
+346
+],
+"cut": true
+},
+{
+"eid": 73,
+"span": [
+368,
+371
+],
+"cut": false
+},
+{
+"eid": 71,
+"span": [
+362,
+362
+],
+"cut": false
+},
+{
+"eid": 72,
+"span": [
+364,
+365
+],
+"cut": false
+},
+{
+"eid": 70,
+"span": [
+354,
+357
+],
+"cut": false
+},
+{
+"eid": 65,
+"span": [
+332,
+343
+],
+"cut": true
+},
+{
+"eid": 69,
+"span": [
+350,
+350
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 66,
+"rule_nearest_that_fits": 65
+},
+{
+"id": "GUM_academic_implicature:437-437",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+437,
+437
+],
+"context": [
+323,
+454
+],
+"options": [
+{
+"eid": 32,
+"span": [
+409,
+411
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+389,
+393
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+425,
+426
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+417,
+426
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+434,
+434
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+395,
+406
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+397,
+404
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 32,
+"rule_nearest_that_fits": 32
+},
+{
+"id": "GUM_academic_implicature:469-469",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+469,
+469
+],
+"context": [
+323,
+484
+],
+"options": [
+{
+"eid": 89,
+"span": [
+441,
+452
+],
+"cut": true
+},
+{
+"eid": 32,
+"span": [
+456,
+458
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+463,
+464
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+460,
+464
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+452,
+453
+],
+"cut": false
+},
+{
+"eid": 91,
+"span": [
+449,
+453
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+452,
+452
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 89,
+"rule_nearest_that_fits": 94
+},
+{
+"id": "GUM_academic_implicature:488-488",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+488,
+488
+],
+"context": [
+323,
+500
+],
+"options": [
+{
+"eid": 99,
+"span": [
+481,
+483
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+456,
+458
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+460,
+464
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+478,
+479
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+471,
+473
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+475,
+476
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+463,
+464
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 94,
+"rule_nearest_that_fits": 99
+},
+{
+"id": "GUM_academic_implicature:501-501",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+501,
+501
+],
+"context": [
+323,
+540
+],
+"options": [
+{
+"eid": 99,
+"span": [
+481,
+483
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+491,
+491
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+463,
+464
+],
+"cut": false
+},
+{
+"eid": 102,
+"span": [
+497,
+498
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+478,
+479
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+494,
+495
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+475,
+476
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 95,
+"rule_nearest_that_fits": 101
+},
+{
+"id": "GUM_academic_implicature:505-507",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+505,
+507
+],
+"context": [
+323,
+540
+],
+"options": [
+{
+"eid": 102,
+"span": [
+497,
+498
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+475,
+476
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+491,
+491
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+481,
+483
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+478,
+479
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+463,
+464
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+494,
+495
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 95,
+"rule_nearest_that_fits": 102
+},
+{
+"id": "GUM_academic_implicature:537-537",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+537,
+537
+],
+"context": [
+323,
+540
+],
+"options": [
+{
+"eid": 102,
+"span": [
+497,
+498
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+505,
+516
+],
+"cut": true
+},
+{
+"eid": 105,
+"span": [
+521,
+523
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+491,
+491
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+509,
+510
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+516,
+517
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+505,
+507
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 95,
+"rule_nearest_that_fits": 103
+},
+{
+"id": "GUM_academic_implicature:541-541",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+541,
+541
+],
+"context": [
+323,
+556
+],
+"options": [
+{
+"eid": 101,
+"span": [
+516,
+517
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+505,
+516
+],
+"cut": true
+},
+{
+"eid": 104,
+"span": [
+509,
+510
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+505,
+507
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+521,
+523
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+537,
+539
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+538,
+538
+],
+"cut": false
+}
+],
+"answer": 103,
+"rule_subject_before": 95,
+"rule_nearest_that_fits": 8
+},
+{
+"id": "GUM_academic_implicature:545-545",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+545,
+545
+],
+"context": [
+323,
+556
+],
+"options": [
+{
+"eid": 95,
+"span": [
+505,
+507
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+521,
+523
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+505,
+516
+],
+"cut": true
+},
+{
+"eid": 104,
+"span": [
+509,
+510
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+537,
+539
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+516,
+517
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+538,
+538
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 95,
+"rule_nearest_that_fits": 103
+},
+{
+"id": "GUM_academic_implicature:557-557",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+557,
+557
+],
+"context": [
+377,
+602
+],
+"options": [
+{
+"eid": 8,
+"span": [
+538,
+538
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+537,
+539
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+505,
+516
+],
+"cut": true
+},
+{
+"eid": 105,
+"span": [
+521,
+523
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+505,
+507
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+516,
+517
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+549,
+552
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 103,
+"rule_nearest_that_fits": 107
+},
+{
+"id": "GUM_academic_implicature:563-565",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+563,
+565
+],
+"context": [
+377,
+602
+],
+"options": [
+{
+"eid": 105,
+"span": [
+521,
+523
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+505,
+516
+],
+"cut": true
+},
+{
+"eid": 8,
+"span": [
+538,
+538
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+505,
+507
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+516,
+517
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+549,
+552
+],
+"cut": false
+},
+{
+"eid": 106,
+"span": [
+537,
+539
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 103,
+"rule_nearest_that_fits": 95
+},
+{
+"id": "GUM_academic_implicature:625-625",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+625,
+625
+],
+"context": [
+428,
+627
+],
+"options": [
+{
+"eid": 104,
+"span": [
+619,
+620
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+606,
+607
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+563,
+574
+],
+"cut": true
+},
+{
+"eid": 113,
+"span": [
+603,
+607
+],
+"cut": false
+},
+{
+"eid": 110,
+"span": [
+587,
+598
+],
+"cut": true
+},
+{
+"eid": 116,
+"span": [
+612,
+613
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+610,
+610
+],
+"cut": false
+}
+],
+"answer": 116,
+"rule_subject_before": 113,
+"rule_nearest_that_fits": 116
+},
+{
+"id": "GUM_academic_implicature:636-636",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+636,
+636
+],
+"context": [
+603,
+661
+],
+"options": [
+{
+"eid": 119,
+"span": [
+629,
+632
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+610,
+610
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+631,
+632
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+619,
+620
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+622,
+626
+],
+"cut": false
+},
+{
+"eid": 118,
+"span": [
+625,
+626
+],
+"cut": false
+},
+{
+"eid": 116,
+"span": [
+612,
+613
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 116,
+"rule_nearest_that_fits": 119
+},
+{
+"id": "GUM_academic_implicature:660-660",
+"doc": "GUM_academic_implicature",
+"kind": "pronoun",
+"target": [
+660,
+660
+],
+"context": [
+603,
+661
+],
+"options": [
+{
+"eid": 3,
+"span": [
+640,
+641
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+656,
+658
+],
+"cut": false
+},
+{
+"eid": 119,
+"span": [
+629,
+632
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+622,
+626
+],
+"cut": false
+},
+{
+"eid": 118,
+"span": [
+625,
+626
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+631,
+632
+],
+"cut": false
+},
+{
+"eid": 116,
+"span": [
+612,
+613
+],
+"cut": false
+}
+],
+"answer": 3,
+"rule_subject_before": 116,
+"rule_nearest_that_fits": 116
+},
+{
+"id": "GUM_academic_implicature:737-738",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+737,
+738
+],
+"context": [
+731,
+777
+],
+"options": [
+{
+"eid": 136,
+"span": [
+732,
+732
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 136
+},
+{
+"id": "GUM_academic_implicature:778-782",
+"doc": "GUM_academic_implicature",
+"kind": "pointer",
+"target": [
+778,
+782
+],
+"context": [
+731,
+826
+],
+"options": [
+{
+"eid": 129,
+"span": [
+775,
+776
+],
+"cut": false
+},
+{
+"eid": 142,
+"span": [
+762,
+763
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+771,
+773
+],
+"cut": false
+},
+{
+"eid": 138,
+"span": [
+741,
+749
+],
+"cut": false
+},
+{
+"eid": 140,
+"span": [
+753,
+755
+],
+"cut": false
+},
+{
+"eid": 139,
+"span": [
+743,
+749
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+758,
+763
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 129
+},
+{
+"id": "GUM_academic_librarians:88-88",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+88,
+88
+],
+"context": [
+9,
+121
+],
+"options": [
+{
+"eid": 27,
+"span": [
+80,
+80
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+55,
+66
+],
+"cut": true
+},
+{
+"eid": 28,
+"span": [
+85,
+87
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+76,
+78
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+52,
+63
+],
+"cut": true
+},
+{
+"eid": 24,
+"span": [
+69,
+70
+],
+"cut": false
+},
+{
+"eid": 26,
+"span": [
+73,
+82
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 28
+},
+{
+"id": "GUM_academic_librarians:112-112",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+112,
+112
+],
+"context": [
+9,
+121
+],
+"options": [
+{
+"eid": 2,
+"span": [
+76,
+78
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+52,
+63
+],
+"cut": true
+},
+{
+"eid": 26,
+"span": [
+73,
+82
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+55,
+66
+],
+"cut": true
+},
+{
+"eid": 28,
+"span": [
+85,
+87
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+92,
+93
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+80,
+80
+],
+"cut": false
+}
+],
+"answer": 30,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_librarians:184-184",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+184,
+184
+],
+"context": [
+29,
+205
+],
+"options": [
+{
+"eid": 7,
+"span": [
+178,
+178
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+159,
+164
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+171,
+178
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+155,
+156
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+159,
+170
+],
+"cut": true
+},
+{
+"eid": 8,
+"span": [
+163,
+164
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+175,
+178
+],
+"cut": false
+}
+],
+"answer": 41,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 42
+},
+{
+"id": "GUM_academic_librarians:203-204",
+"doc": "GUM_academic_librarians",
+"kind": "pointer",
+"target": [
+203,
+204
+],
+"context": [
+29,
+205
+],
+"options": [
+{
+"eid": 6,
+"span": [
+175,
+178
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+159,
+170
+],
+"cut": true
+},
+{
+"eid": 46,
+"span": [
+194,
+195
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+199,
+199
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+182,
+192
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+76,
+78
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+184,
+185
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 46
+},
+{
+"id": "GUM_academic_librarians:236-236",
+"doc": "GUM_academic_librarians",
+"kind": "pointer",
+"target": [
+236,
+236
+],
+"context": [
+155,
+264
+],
+"options": [
+{
+"eid": 52,
+"span": [
+230,
+231
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+222,
+224
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+220,
+220
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+230,
+230
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+207,
+218
+],
+"cut": true
+},
+{
+"eid": 51,
+"span": [
+229,
+232
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+213,
+220
+],
+"cut": false
+}
+],
+"answer": 50,
+"rule_subject_before": 45,
+"rule_nearest_that_fits": 52
+},
+{
+"id": "GUM_academic_librarians:243-245",
+"doc": "GUM_academic_librarians",
+"kind": "pointer",
+"target": [
+243,
+245
+],
+"context": [
+155,
+264
+],
+"options": [
+{
+"eid": 50,
+"span": [
+207,
+218
+],
+"cut": true
+},
+{
+"eid": 39,
+"span": [
+220,
+220
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+230,
+231
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+230,
+230
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+229,
+232
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+222,
+224
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+238,
+240
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 45,
+"rule_nearest_that_fits": 50
+},
+{
+"id": "GUM_academic_librarians:285-285",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+285,
+285
+],
+"context": [
+155,
+307
+],
+"options": [
+{
+"eid": 59,
+"span": [
+260,
+263
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+262,
+262
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+256,
+263
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+272,
+274
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+203,
+204
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+272,
+275
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+276,
+281
+],
+"cut": false
+}
+],
+"answer": 61,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 61
+},
+{
+"id": "GUM_academic_librarians:289-289",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+289,
+289
+],
+"context": [
+155,
+307
+],
+"options": [
+{
+"eid": 58,
+"span": [
+256,
+263
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+262,
+262
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+272,
+275
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+272,
+274
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+276,
+281
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+260,
+263
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+203,
+204
+],
+"cut": false
+}
+],
+"answer": 61,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 61
+},
+{
+"id": "GUM_academic_librarians:351-351",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+351,
+351
+],
+"context": [
+155,
+386
+],
+"options": [
+{
+"eid": 70,
+"span": [
+340,
+342
+],
+"cut": false
+},
+{
+"eid": 69,
+"span": [
+334,
+342
+],
+"cut": false
+},
+{
+"eid": 68,
+"span": [
+320,
+323
+],
+"cut": false
+},
+{
+"eid": 56,
+"span": [
+243,
+245
+],
+"cut": false
+},
+{
+"eid": 67,
+"span": [
+316,
+318
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+203,
+204
+],
+"cut": false
+},
+{
+"eid": 71,
+"span": [
+344,
+348
+],
+"cut": false
+}
+],
+"answer": 69,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 56
+},
+{
+"id": "GUM_academic_librarians:368-368",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+368,
+368
+],
+"context": [
+155,
+386
+],
+"options": [
+{
+"eid": 69,
+"span": [
+334,
+342
+],
+"cut": false
+},
+{
+"eid": 72,
+"span": [
+354,
+354
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+199,
+204
+],
+"cut": false
+},
+{
+"eid": 75,
+"span": [
+364,
+364
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+356,
+356
+],
+"cut": false
+},
+{
+"eid": 76,
+"span": [
+366,
+366
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+201,
+204
+],
+"cut": false
+}
+],
+"answer": 47,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 76
+},
+{
+"id": "GUM_academic_librarians:382-382",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+382,
+382
+],
+"context": [
+155,
+386
+],
+"options": [
+{
+"eid": 76,
+"span": [
+366,
+366
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+201,
+204
+],
+"cut": false
+},
+{
+"eid": 75,
+"span": [
+364,
+364
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+199,
+204
+],
+"cut": false
+},
+{
+"eid": 73,
+"span": [
+361,
+372
+],
+"cut": true
+},
+{
+"eid": 77,
+"span": [
+372,
+375
+],
+"cut": false
+},
+{
+"eid": 74,
+"span": [
+364,
+375
+],
+"cut": false
+}
+],
+"answer": 47,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 47
+},
+{
+"id": "GUM_academic_librarians:394-394",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+394,
+394
+],
+"context": [
+308,
+445
+],
+"options": [
+{
+"eid": 79,
+"span": [
+384,
+384
+],
+"cut": false
+},
+{
+"eid": 73,
+"span": [
+361,
+372
+],
+"cut": true
+},
+{
+"eid": 74,
+"span": [
+364,
+375
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+382,
+385
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+372,
+375
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+356,
+358
+],
+"cut": false
+},
+{
+"eid": 76,
+"span": [
+366,
+366
+],
+"cut": false
+}
+],
+"answer": 47,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 78
+},
+{
+"id": "GUM_academic_librarians:405-405",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+405,
+405
+],
+"context": [
+308,
+445
+],
+"options": [
+{
+"eid": 82,
+"span": [
+398,
+398
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+398,
+399
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+356,
+358
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+396,
+396
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+384,
+384
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+382,
+385
+],
+"cut": false
+},
+{
+"eid": 73,
+"span": [
+361,
+372
+],
+"cut": true
+}
+],
+"answer": 47,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 81
+},
+{
+"id": "GUM_academic_librarians:410-410",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+410,
+410
+],
+"context": [
+308,
+445
+],
+"options": [
+{
+"eid": 47,
+"span": [
+356,
+358
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+398,
+399
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+396,
+396
+],
+"cut": false
+},
+{
+"eid": 75,
+"span": [
+406,
+406
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+382,
+385
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+398,
+398
+],
+"cut": false
+},
+{
+"eid": 84,
+"span": [
+405,
+407
+],
+"cut": false
+}
+],
+"answer": 47,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 84
+},
+{
+"id": "GUM_academic_librarians:436-438",
+"doc": "GUM_academic_librarians",
+"kind": "pointer",
+"target": [
+436,
+438
+],
+"context": [
+308,
+445
+],
+"options": [
+{
+"eid": 88,
+"span": [
+426,
+427
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+416,
+416
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+420,
+421
+],
+"cut": false
+},
+{
+"eid": 65,
+"span": [
+416,
+417
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+423,
+423
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+414,
+417
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+356,
+358
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 87
+},
+{
+"id": "GUM_academic_librarians:450-451",
+"doc": "GUM_academic_librarians",
+"kind": "pointer",
+"target": [
+450,
+451
+],
+"context": [
+308,
+470
+],
+"options": [
+{
+"eid": 83,
+"span": [
+403,
+414
+],
+"cut": true
+},
+{
+"eid": 87,
+"span": [
+423,
+423
+],
+"cut": false
+},
+{
+"eid": 91,
+"span": [
+442,
+444
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+443,
+443
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+426,
+427
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+436,
+438
+],
+"cut": false
+},
+{
+"eid": 89,
+"span": [
+432,
+438
+],
+"cut": false
+}
+],
+"answer": 83,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 83
+},
+{
+"id": "GUM_academic_librarians:570-570",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+570,
+570
+],
+"context": [
+508,
+574
+],
+"options": [
+{
+"eid": 120,
+"span": [
+549,
+554
+],
+"cut": false
+},
+{
+"eid": 121,
+"span": [
+553,
+554
+],
+"cut": false
+},
+{
+"eid": 118,
+"span": [
+541,
+546
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+559,
+559
+],
+"cut": false
+},
+{
+"eid": 111,
+"span": [
+561,
+562
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+553,
+553
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+557,
+562
+],
+"cut": false
+}
+],
+"answer": 48,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 111
+},
+{
+"id": "GUM_academic_librarians:589-589",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+589,
+589
+],
+"context": [
+556,
+593
+],
+"options": [
+{
+"eid": 124,
+"span": [
+578,
+578
+],
+"cut": false
+},
+{
+"eid": 125,
+"span": [
+576,
+581
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+557,
+562
+],
+"cut": false
+},
+{
+"eid": 111,
+"span": [
+580,
+581
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+559,
+559
+],
+"cut": false
+},
+{
+"eid": 123,
+"span": [
+566,
+573
+],
+"cut": false
+}
+],
+"answer": 124,
+"rule_subject_before": 48,
+"rule_nearest_that_fits": 111
+},
+{
+"id": "GUM_academic_librarians:773-773",
+"doc": "GUM_academic_librarians",
+"kind": "pronoun",
+"target": [
+773,
+773
+],
+"context": [
+641,
+793
+],
+"options": [
+{
+"eid": 163,
+"span": [
+764,
+767
+],
+"cut": false
+},
+{
+"eid": 161,
+"span": [
+757,
+757
+],
+"cut": false
+},
+{
+"eid": 158,
+"span": [
+745,
+752
+],
+"cut": false
+},
+{
+"eid": 160,
+"span": [
+755,
+757
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+770,
+771
+],
+"cut": false
+},
+{
+"eid": 162,
+"span": [
+760,
+762
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+767,
+767
+],
+"cut": false
+}
+],
+"answer": 83,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 83
+},
+{
+"id": "GUM_academic_lighting:72-72",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+72,
+72
+],
+"context": [
+36,
+80
+],
+"options": [
+{
+"eid": 23,
+"span": [
+61,
+61
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+55,
+57
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+55,
+56
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+50,
+50
+],
+"cut": false
+},
+{
+"eid": 24,
+"span": [
+65,
+70
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+68,
+70
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+47,
+50
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 24
+},
+{
+"id": "GUM_academic_lighting:75-75",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+75,
+75
+],
+"context": [
+36,
+80
+],
+"options": [
+{
+"eid": 25,
+"span": [
+68,
+70
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+50,
+50
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+55,
+57
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+55,
+56
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+47,
+50
+],
+"cut": false
+},
+{
+"eid": 24,
+"span": [
+65,
+70
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+61,
+61
+],
+"cut": false
+}
+],
+"answer": 25,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 24
+},
+{
+"id": "GUM_academic_lighting:145-145",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+145,
+145
+],
+"context": [
+36,
+147
+],
+"options": [
+{
+"eid": 35,
+"span": [
+137,
+141
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+100,
+107
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+124,
+125
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+103,
+107
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+110,
+113
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+112,
+112
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+117,
+125
+],
+"cut": false
+}
+],
+"answer": 34,
+"rule_subject_before": 34,
+"rule_nearest_that_fits": 34
+},
+{
+"id": "GUM_academic_lighting:151-151",
+"doc": "GUM_academic_lighting",
+"kind": "pointer",
+"target": [
+151,
+151
+],
+"context": [
+36,
+164
+],
+"options": [
+{
+"eid": 32,
+"span": [
+103,
+107
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+124,
+125
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+112,
+112
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+100,
+107
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+110,
+113
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+117,
+125
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+137,
+141
+],
+"cut": false
+}
+],
+"answer": 35,
+"rule_subject_before": 35,
+"rule_nearest_that_fits": 35
+},
+{
+"id": "GUM_academic_lighting:172-174",
+"doc": "GUM_academic_lighting",
+"kind": "pointer",
+"target": [
+172,
+174
+],
+"context": [
+38,
+222
+],
+"options": [
+{
+"eid": 30,
+"span": [
+124,
+125
+],
+"cut": false
+},
+{
+"eid": 37,
+"span": [
+160,
+163
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+117,
+125
+],
+"cut": false
+},
+{
+"eid": 38,
+"span": [
+162,
+163
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+137,
+141
+],
+"cut": false
+},
+{
+"eid": 33,
+"span": [
+110,
+113
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+153,
+163
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 36,
+"rule_nearest_that_fits": 35
+},
+{
+"id": "GUM_academic_lighting:290-290",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+290,
+290
+],
+"context": [
+225,
+313
+],
+"options": [
+{
+"eid": 64,
+"span": [
+281,
+282
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+267,
+270
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+279,
+279
+],
+"cut": false
+},
+{
+"eid": 65,
+"span": [
+286,
+288
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+276,
+282
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+274,
+274
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+270,
+270
+],
+"cut": false
+}
+],
+"answer": 63,
+"rule_subject_before": 63,
+"rule_nearest_that_fits": 63
+},
+{
+"id": "GUM_academic_lighting:296-296",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+296,
+296
+],
+"context": [
+225,
+313
+],
+"options": [
+{
+"eid": 59,
+"span": [
+267,
+270
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+279,
+279
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+270,
+270
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+276,
+282
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+274,
+274
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+281,
+282
+],
+"cut": false
+},
+{
+"eid": 65,
+"span": [
+286,
+288
+],
+"cut": false
+}
+],
+"answer": 55,
+"rule_subject_before": 63,
+"rule_nearest_that_fits": 63
+},
+{
+"id": "GUM_academic_lighting:382-382",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+382,
+382
+],
+"context": [
+314,
+407
+],
+"options": [
+{
+"eid": 20,
+"span": [
+362,
+367
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+371,
+373
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+375,
+380
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+366,
+366
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+366,
+367
+],
+"cut": false
+},
+{
+"eid": 29,
+"span": [
+354,
+357
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+378,
+378
+],
+"cut": false
+}
+],
+"answer": 20,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 29
+},
+{
+"id": "GUM_academic_lighting:489-489",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+489,
+489
+],
+"context": [
+417,
+498
+],
+"options": [
+{
+"eid": 34,
+"span": [
+474,
+480
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+464,
+475
+],
+"cut": true
+},
+{
+"eid": 97,
+"span": [
+482,
+484
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+460,
+461
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+466,
+469
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+464,
+472
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+475,
+477
+],
+"cut": false
+}
+],
+"answer": 94,
+"rule_subject_before": 94,
+"rule_nearest_that_fits": 94
+},
+{
+"id": "GUM_academic_lighting:491-491",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+491,
+491
+],
+"context": [
+417,
+498
+],
+"options": [
+{
+"eid": 4,
+"span": [
+466,
+469
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+464,
+475
+],
+"cut": true
+},
+{
+"eid": 97,
+"span": [
+482,
+484
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+474,
+480
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+464,
+472
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+475,
+477
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+487,
+489
+],
+"cut": false
+}
+],
+"answer": 98,
+"rule_subject_before": 94,
+"rule_nearest_that_fits": 94
+},
+{
+"id": "GUM_academic_lighting:522-522",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+522,
+522
+],
+"context": [
+417,
+536
+],
+"options": [
+{
+"eid": 101,
+"span": [
+506,
+509
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+508,
+509
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+517,
+518
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+517,
+519
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+487,
+489
+],
+"cut": false
+},
+{
+"eid": 100,
+"span": [
+496,
+496
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+491,
+494
+],
+"cut": false
+}
+],
+"answer": 103,
+"rule_subject_before": 98,
+"rule_nearest_that_fits": 104
+},
+{
+"id": "GUM_academic_lighting:525-525",
+"doc": "GUM_academic_lighting",
+"kind": "pointer",
+"target": [
+525,
+525
+],
+"context": [
+417,
+536
+],
+"options": [
+{
+"eid": 100,
+"span": [
+496,
+496
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+508,
+509
+],
+"cut": false
+},
+{
+"eid": 105,
+"span": [
+522,
+523
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+506,
+509
+],
+"cut": false
+},
+{
+"eid": 102,
+"span": [
+512,
+523
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+517,
+518
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+517,
+519
+],
+"cut": false
+}
+],
+"answer": 102,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 102
+},
+{
+"id": "GUM_academic_lighting:557-557",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+557,
+557
+],
+"context": [
+417,
+571
+],
+"options": [
+{
+"eid": 109,
+"span": [
+554,
+554
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+541,
+548
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+544,
+544
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+547,
+548
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+537,
+537
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+550,
+551
+],
+"cut": false
+},
+{
+"eid": 107,
+"span": [
+531,
+532
+],
+"cut": false
+}
+],
+"answer": 109,
+"rule_subject_before": 96,
+"rule_nearest_that_fits": 109
+},
+{
+"id": "GUM_academic_lighting:562-562",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+562,
+562
+],
+"context": [
+417,
+571
+],
+"options": [
+{
+"eid": 109,
+"span": [
+554,
+554
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+537,
+537
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+544,
+544
+],
+"cut": false
+},
+{
+"eid": 30,
+"span": [
+547,
+548
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+541,
+548
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+550,
+551
+],
+"cut": false
+},
+{
+"eid": 110,
+"span": [
+557,
+559
+],
+"cut": false
+}
+],
+"answer": 108,
+"rule_subject_before": 96,
+"rule_nearest_that_fits": 30
+},
+{
+"id": "GUM_academic_lighting:582-582",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+582,
+582
+],
+"context": [
+417,
+584
+],
+"options": [
+{
+"eid": 30,
+"span": [
+547,
+548
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+554,
+554
+],
+"cut": false
+},
+{
+"eid": 108,
+"span": [
+564,
+570
+],
+"cut": false
+},
+{
+"eid": 111,
+"span": [
+569,
+570
+],
+"cut": false
+},
+{
+"eid": 110,
+"span": [
+557,
+559
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+574,
+578
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+541,
+548
+],
+"cut": false
+}
+],
+"answer": 96,
+"rule_subject_before": 108,
+"rule_nearest_that_fits": 96
+},
+{
+"id": "GUM_academic_lighting:607-607",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+607,
+607
+],
+"context": [
+448,
+621
+],
+"options": [
+{
+"eid": 115,
+"span": [
+600,
+601
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+605,
+605
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+596,
+596
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+588,
+590
+],
+"cut": false
+},
+{
+"eid": 116,
+"span": [
+603,
+603
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+586,
+590
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+574,
+578
+],
+"cut": false
+}
+],
+"answer": 114,
+"rule_subject_before": 112,
+"rule_nearest_that_fits": 117
+},
+{
+"id": "GUM_academic_lighting:614-614",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+614,
+614
+],
+"context": [
+448,
+621
+],
+"options": [
+{
+"eid": 116,
+"span": [
+603,
+603
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+586,
+590
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+596,
+596
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+600,
+601
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+588,
+590
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+605,
+605
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+611,
+612
+],
+"cut": false
+}
+],
+"answer": 114,
+"rule_subject_before": 112,
+"rule_nearest_that_fits": 43
+},
+{
+"id": "GUM_academic_lighting:632-632",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+632,
+632
+],
+"context": [
+585,
+639
+],
+"options": [
+{
+"eid": 116,
+"span": [
+603,
+603
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+611,
+612
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+586,
+590
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+605,
+605
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+629,
+629
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+625,
+629
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+600,
+601
+],
+"cut": false
+}
+],
+"answer": 114,
+"rule_subject_before": 114,
+"rule_nearest_that_fits": 114
+},
+{
+"id": "GUM_academic_lighting:640-642",
+"doc": "GUM_academic_lighting",
+"kind": "pointer",
+"target": [
+640,
+642
+],
+"context": [
+585,
+656
+],
+"options": [
+{
+"eid": 38,
+"span": [
+634,
+638
+],
+"cut": false
+},
+{
+"eid": 116,
+"span": [
+603,
+603
+],
+"cut": false
+},
+{
+"eid": 115,
+"span": [
+600,
+601
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+629,
+629
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+605,
+605
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+625,
+629
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+611,
+612
+],
+"cut": false
+}
+],
+"answer": 38,
+"rule_subject_before": 114,
+"rule_nearest_that_fits": 38
+},
+{
+"id": "GUM_academic_lighting:695-703",
+"doc": "GUM_academic_lighting",
+"kind": "pointer",
+"target": [
+695,
+703
+],
+"context": [
+585,
+707
+],
+"options": [
+{
+"eid": 128,
+"span": [
+686,
+690
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+689,
+690
+],
+"cut": false
+},
+{
+"eid": 124,
+"span": [
+677,
+684
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+682,
+683
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+682,
+684
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+686,
+687
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+667,
+668
+],
+"cut": false
+}
+],
+"answer": 128,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 128
+},
+{
+"id": "GUM_academic_lighting:723-723",
+"doc": "GUM_academic_lighting",
+"kind": "pronoun",
+"target": [
+723,
+723
+],
+"context": [
+585,
+736
+],
+"options": [
+{
+"eid": 94,
+"span": [
+715,
+719
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+689,
+690
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+705,
+705
+],
+"cut": false
+},
+{
+"eid": 131,
+"span": [
+699,
+703
+],
+"cut": false
+},
+{
+"eid": 122,
+"span": [
+667,
+668
+],
+"cut": false
+},
+{
+"eid": 128,
+"span": [
+695,
+703
+],
+"cut": false
+},
+{
+"eid": 123,
+"span": [
+702,
+702
+],
+"cut": false
+}
+],
+"answer": 94,
+"rule_subject_before": 128,
+"rule_nearest_that_fits": 94
+},
+{
+"id": "GUM_academic_mutation:58-59",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+58,
+59
+],
+"context": [
+37,
+74
+],
+"options": [
+{
+"eid": 17,
+"span": [
+53,
+53
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+49,
+53
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+44,
+47
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+52,
+53
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+39,
+42
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+55,
+55
+],
+"cut": false
+},
+{
+"eid": 11,
+"span": [
+47,
+47
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 18
+},
+{
+"id": "GUM_academic_mutation:93-95",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+93,
+95
+],
+"context": [
+55,
+104
+],
+"options": [
+{
+"eid": 21,
+"span": [
+77,
+85
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+85,
+85
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+63,
+73
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+66,
+73
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+71,
+73
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+67,
+67
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+81,
+82
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 23
+},
+{
+"id": "GUM_academic_mutation:219-220",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+219,
+220
+],
+"context": [
+118,
+234
+],
+"options": [
+{
+"eid": 42,
+"span": [
+208,
+208
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+214,
+214
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+196,
+207
+],
+"cut": true
+},
+{
+"eid": 41,
+"span": [
+205,
+206
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+196,
+196
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+212,
+212
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+210,
+210
+],
+"cut": false
+}
+],
+"answer": 40,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 43
+},
+{
+"id": "GUM_academic_mutation:256-257",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+256,
+257
+],
+"context": [
+118,
+274
+],
+"options": [
+{
+"eid": 4,
+"span": [
+248,
+250
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+228,
+233
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+245,
+254
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+241,
+252
+],
+"cut": true
+},
+{
+"eid": 3,
+"span": [
+241,
+241
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+236,
+237
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+248,
+254
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_mutation:270-273",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+270,
+273
+],
+"context": [
+118,
+274
+],
+"options": [
+{
+"eid": 49,
+"span": [
+245,
+254
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+228,
+233
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+241,
+241
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+248,
+254
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+236,
+237
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+256,
+257
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+248,
+250
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 3
+},
+{
+"id": "GUM_academic_mutation:283-284",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+283,
+284
+],
+"context": [
+118,
+306
+],
+"options": [
+{
+"eid": 52,
+"span": [
+267,
+273
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+245,
+254
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+270,
+273
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+256,
+257
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+259,
+270
+],
+"cut": true
+},
+{
+"eid": 4,
+"span": [
+248,
+250
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+248,
+254
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": 2,
+"rule_nearest_that_fits": 51
+},
+{
+"id": "GUM_academic_mutation:292-293",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+292,
+293
+],
+"context": [
+118,
+306
+],
+"options": [
+{
+"eid": 53,
+"span": [
+270,
+273
+],
+"cut": false
+},
+{
+"eid": 51,
+"span": [
+259,
+270
+],
+"cut": true
+},
+{
+"eid": 50,
+"span": [
+248,
+254
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+245,
+254
+],
+"cut": false
+},
+{
+"eid": 54,
+"span": [
+280,
+284
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+283,
+284
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+267,
+273
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": 2,
+"rule_nearest_that_fits": 2
+},
+{
+"id": "GUM_academic_mutation:348-349",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+348,
+349
+],
+"context": [
+307,
+355
+],
+"options": [
+{
+"eid": 52,
+"span": [
+330,
+333
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+333,
+333
+],
+"cut": false
+},
+{
+"eid": 56,
+"span": [
+313,
+320
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+340,
+341
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+308,
+311
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+338,
+346
+],
+"cut": false
+},
+{
+"eid": 57,
+"span": [
+324,
+333
+],
+"cut": false
+}
+],
+"answer": 58,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 52
+},
+{
+"id": "GUM_academic_mutation:360-361",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+360,
+361
+],
+"context": [
+312,
+376
+],
+"options": [
+{
+"eid": 3,
+"span": [
+353,
+353
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+330,
+333
+],
+"cut": false
+},
+{
+"eid": 57,
+"span": [
+324,
+333
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+340,
+341
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+333,
+333
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+338,
+346
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+353,
+354
+],
+"cut": false
+}
+],
+"answer": 20,
+"rule_subject_before": 58,
+"rule_nearest_that_fits": 20
+},
+{
+"id": "GUM_academic_mutation:436-437",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+436,
+437
+],
+"context": [
+312,
+469
+],
+"options": [
+{
+"eid": 68,
+"span": [
+397,
+405
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+428,
+428
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+401,
+402
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+416,
+417
+],
+"cut": false
+},
+{
+"eid": 69,
+"span": [
+411,
+422
+],
+"cut": true
+},
+{
+"eid": 71,
+"span": [
+427,
+433
+],
+"cut": false
+},
+{
+"eid": 70,
+"span": [
+424,
+433
+],
+"cut": false
+}
+],
+"answer": 69,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 22
+},
+{
+"id": "GUM_academic_mutation:498-498",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+498,
+498
+],
+"context": [
+348,
+523
+],
+"options": [
+{
+"eid": 75,
+"span": [
+474,
+478
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+483,
+489
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+491,
+492
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+488,
+488
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+480,
+489
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+494,
+495
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+485,
+489
+],
+"cut": false
+}
+],
+"answer": 79,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 80
+},
+{
+"id": "GUM_academic_mutation:508-508",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+508,
+508
+],
+"context": [
+348,
+523
+],
+"options": [
+{
+"eid": 80,
+"span": [
+494,
+495
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+483,
+489
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+485,
+489
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+480,
+489
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+504,
+505
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+500,
+505
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+491,
+492
+],
+"cut": false
+}
+],
+"answer": 81,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 81
+},
+{
+"id": "GUM_academic_mutation:524-524",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+524,
+524
+],
+"context": [
+491,
+537
+],
+"options": [
+{
+"eid": 80,
+"span": [
+494,
+495
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+512,
+522
+],
+"cut": false
+},
+{
+"eid": 84,
+"span": [
+521,
+521
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+504,
+505
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+491,
+492
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+520,
+522
+],
+"cut": false
+}
+],
+"answer": 79,
+"rule_subject_before": 79,
+"rule_nearest_that_fits": 81
+},
+{
+"id": "GUM_academic_mutation:569-570",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+569,
+570
+],
+"context": [
+558,
+579
+],
+"options": [
+{
+"eid": 80,
+"span": [
+561,
+567
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+565,
+567
+],
+"cut": false
+}
+],
+"answer": 79,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 80
+},
+{
+"id": "GUM_academic_mutation:580-581",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+580,
+581
+],
+"context": [
+558,
+590
+],
+"options": [
+{
+"eid": 89,
+"span": [
+575,
+576
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+565,
+567
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+577,
+577
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+561,
+567
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+574,
+578
+],
+"cut": false
+}
+],
+"answer": 88,
+"rule_subject_before": 79,
+"rule_nearest_that_fits": 88
+},
+{
+"id": "GUM_academic_mutation:591-594",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+591,
+594
+],
+"context": [
+569,
+598
+],
+"options": [
+{
+"eid": 91,
+"span": [
+588,
+589
+],
+"cut": false
+},
+{
+"eid": 89,
+"span": [
+575,
+576
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+569,
+570
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+574,
+578
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+584,
+586
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+577,
+577
+],
+"cut": false
+}
+],
+"answer": 90,
+"rule_subject_before": 88,
+"rule_nearest_that_fits": 91
+},
+{
+"id": "GUM_academic_mutation:619-620",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+619,
+620
+],
+"context": [
+569,
+621
+],
+"options": [
+{
+"eid": 97,
+"span": [
+613,
+613
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+604,
+606
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+591,
+594
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+597,
+597
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+611,
+611
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+611,
+613
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+599,
+600
+],
+"cut": false
+}
+],
+"answer": 95,
+"rule_subject_before": 90,
+"rule_nearest_that_fits": 97
+},
+{
+"id": "GUM_academic_mutation:631-631",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+631,
+631
+],
+"context": [
+569,
+642
+],
+"options": [
+{
+"eid": 100,
+"span": [
+627,
+629
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+604,
+606
+],
+"cut": false
+},
+{
+"eid": 95,
+"span": [
+611,
+613
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+616,
+620
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+624,
+629
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+613,
+613
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+611,
+611
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 99
+},
+{
+"id": "GUM_academic_mutation:683-683",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+683,
+683
+],
+"context": [
+668,
+717
+],
+"options": [
+{
+"eid": 110,
+"span": [
+671,
+671
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+679,
+680
+],
+"cut": false
+},
+{
+"eid": 111,
+"span": [
+673,
+674
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+676,
+677
+],
+"cut": false
+},
+{
+"eid": 109,
+"span": [
+668,
+669
+],
+"cut": false
+}
+],
+"answer": 112,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 113
+},
+{
+"id": "GUM_academic_mutation:731-732",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+731,
+732
+],
+"context": [
+718,
+741
+],
+"options": [
+{
+"eid": 112,
+"span": [
+725,
+727
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+721,
+727
+],
+"cut": false
+}
+],
+"answer": 112,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 113
+},
+{
+"id": "GUM_academic_mutation:733-733",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+733,
+733
+],
+"context": [
+718,
+741
+],
+"options": [
+{
+"eid": 113,
+"span": [
+721,
+727
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+725,
+727
+],
+"cut": false
+}
+],
+"answer": 112,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 112
+},
+{
+"id": "GUM_academic_mutation:758-758",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+758,
+758
+],
+"context": [
+718,
+760
+],
+"options": [
+{
+"eid": 125,
+"span": [
+745,
+747
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+754,
+755
+],
+"cut": false
+},
+{
+"eid": 124,
+"span": [
+737,
+740
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+725,
+727
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+742,
+747
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+746,
+746
+],
+"cut": false
+},
+{
+"eid": 128,
+"span": [
+751,
+755
+],
+"cut": false
+}
+],
+"answer": 128,
+"rule_subject_before": 112,
+"rule_nearest_that_fits": 128
+},
+{
+"id": "GUM_academic_mutation:762-763",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+762,
+763
+],
+"context": [
+729,
+776
+],
+"options": [
+{
+"eid": 130,
+"span": [
+758,
+759
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+746,
+746
+],
+"cut": false
+},
+{
+"eid": 125,
+"span": [
+745,
+747
+],
+"cut": false
+},
+{
+"eid": 128,
+"span": [
+751,
+755
+],
+"cut": false
+},
+{
+"eid": 124,
+"span": [
+737,
+740
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+754,
+755
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+742,
+747
+],
+"cut": false
+}
+],
+"answer": 124,
+"rule_subject_before": 127,
+"rule_nearest_that_fits": 125
+},
+{
+"id": "GUM_academic_mutation:777-778",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+777,
+778
+],
+"context": [
+729,
+808
+],
+"options": [
+{
+"eid": 131,
+"span": [
+765,
+772
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+754,
+755
+],
+"cut": false
+},
+{
+"eid": 124,
+"span": [
+737,
+740
+],
+"cut": false
+},
+{
+"eid": 128,
+"span": [
+751,
+755
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+758,
+759
+],
+"cut": false
+},
+{
+"eid": 133,
+"span": [
+771,
+772
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+768,
+772
+],
+"cut": false
+}
+],
+"answer": 131,
+"rule_subject_before": 131,
+"rule_nearest_that_fits": 124
+},
+{
+"id": "GUM_academic_mutation:835-835",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+835,
+835
+],
+"context": [
+817,
+845
+],
+"options": [
+{
+"eid": 144,
+"span": [
+826,
+831
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+830,
+830
+],
+"cut": false
+},
+{
+"eid": 142,
+"span": [
+820,
+821
+],
+"cut": false
+},
+{
+"eid": 141,
+"span": [
+818,
+818
+],
+"cut": false
+}
+],
+"answer": 144,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 144
+},
+{
+"id": "GUM_academic_mutation:861-861",
+"doc": "GUM_academic_mutation",
+"kind": "pronoun",
+"target": [
+861,
+861
+],
+"context": [
+819,
+865
+],
+"options": [
+{
+"eid": 145,
+"span": [
+841,
+841
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+853,
+855
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+830,
+830
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+854,
+854
+],
+"cut": false
+},
+{
+"eid": 146,
+"span": [
+843,
+844
+],
+"cut": false
+},
+{
+"eid": 148,
+"span": [
+849,
+855
+],
+"cut": false
+},
+{
+"eid": 144,
+"span": [
+826,
+831
+],
+"cut": false
+}
+],
+"answer": 148,
+"rule_subject_before": 144,
+"rule_nearest_that_fits": 146
+},
+{
+"id": "GUM_academic_mutation:888-889",
+"doc": "GUM_academic_mutation",
+"kind": "pointer",
+"target": [
+888,
+889
+],
+"context": [
+819,
+911
+],
+"options": [
+{
+"eid": 147,
+"span": [
+848,
+859
+],
+"cut": true
+},
+{
+"eid": 25,
+"span": [
+876,
+878
+],
+"cut": false
+},
+{
+"eid": 150,
+"span": [
+857,
+864
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+877,
+877
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+853,
+855
+],
+"cut": false
+},
+{
+"eid": 148,
+"span": [
+872,
+878
+],
+"cut": false
+},
+{
+"eid": 151,
+"span": [
+863,
+864
+],
+"cut": false
+}
+],
+"answer": 147,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 4
+},
+{
+"id": "GUM_academic_replication:69-69",
+"doc": "GUM_academic_replication",
+"kind": "pronoun",
+"target": [
+69,
+69
+],
+"context": [
+15,
+81
+],
+"options": [
+{
+"eid": 6,
+"span": [
+43,
+44
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+43,
+43
+],
+"cut": false
+},
+{
+"eid": 14,
+"span": [
+51,
+55
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+62,
+62
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+48,
+55
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+51,
+54
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+59,
+67
+],
+"cut": false
+}
+],
+"answer": 6,
+"rule_subject_before": 6,
+"rule_nearest_that_fits": 13
+},
+{
+"id": "GUM_academic_replication:386-396",
+"doc": "GUM_academic_replication",
+"kind": "pointer",
+"target": [
+386,
+396
+],
+"context": [
+31,
+407
+],
+"options": [
+{
+"eid": 91,
+"span": [
+375,
+375
+],
+"cut": false
+},
+{
+"eid": 93,
+"span": [
+375,
+379
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+379,
+379
+],
+"cut": false
+},
+{
+"eid": 94,
+"span": [
+377,
+377
+],
+"cut": false
+},
+{
+"eid": 62,
+"span": [
+373,
+373
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+370,
+370
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+366,
+370
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 42
+},
+{
+"id": "GUM_academic_replication:607-607",
+"doc": "GUM_academic_replication",
+"kind": "pronoun",
+"target": [
+607,
+607
+],
+"context": [
+382,
+672
+],
+"options": [
+{
+"eid": 132,
+"span": [
+601,
+603
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+546,
+550
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+598,
+598
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+603,
+603
+],
+"cut": false
+},
+{
+"eid": 128,
+"span": [
+585,
+596
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+601,
+601
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+596,
+596
+],
+"cut": false
+}
+],
+"answer": 128,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 42
+},
+{
+"id": "GUM_academic_replication:717-718",
+"doc": "GUM_academic_replication",
+"kind": "pointer",
+"target": [
+717,
+718
+],
+"context": [
+545,
+724
+],
+"options": [
+{
+"eid": 150,
+"span": [
+694,
+705
+],
+"cut": true
+},
+{
+"eid": 152,
+"span": [
+711,
+713
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+704,
+709
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+704,
+704
+],
+"cut": false
+},
+{
+"eid": 151,
+"span": [
+698,
+709
+],
+"cut": false
+},
+{
+"eid": 148,
+"span": [
+673,
+684
+],
+"cut": true
+},
+{
+"eid": 2,
+"span": [
+687,
+691
+],
+"cut": false
+}
+],
+"answer": 148,
+"rule_subject_before": 148,
+"rule_nearest_that_fits": 152
+},
+{
+"id": "GUM_academic_salinity:57-57",
+"doc": "GUM_academic_salinity",
+"kind": "pronoun",
+"target": [
+57,
+57
+],
+"context": [
+0,
+77
+],
+"options": [
+{
+"eid": 14,
+"span": [
+45,
+52
+],
+"cut": false
+},
+{
+"eid": 18,
+"span": [
+54,
+55
+],
+"cut": false
+},
+{
+"eid": 17,
+"span": [
+50,
+50
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+50,
+51
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+37,
+37
+],
+"cut": false
+},
+{
+"eid": 13,
+"span": [
+41,
+41
+],
+"cut": false
+},
+{
+"eid": 15,
+"span": [
+47,
+52
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 14
+},
+{
+"id": "GUM_academic_salinity:344-344",
+"doc": "GUM_academic_salinity",
+"kind": "pronoun",
+"target": [
+344,
+344
+],
+"context": [
+174,
+360
+],
+"options": [
+{
+"eid": 79,
+"span": [
+332,
+334
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+333,
+333
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+336,
+336
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+336,
+337
+],
+"cut": false
+},
+{
+"eid": 78,
+"span": [
+324,
+325
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+336,
+338
+],
+"cut": false
+},
+{
+"eid": 76,
+"span": [
+316,
+325
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 40
+},
+{
+"id": "GUM_academic_salinity:374-374",
+"doc": "GUM_academic_salinity",
+"kind": "pronoun",
+"target": [
+374,
+374
+],
+"context": [
+174,
+417
+],
+"options": [
+{
+"eid": 75,
+"span": [
+355,
+355
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+366,
+366
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+363,
+366
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+368,
+372
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+358,
+358
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+352,
+356
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+371,
+371
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 48,
+"rule_nearest_that_fits": 86
+},
+{
+"id": "GUM_academic_salinity:397-398",
+"doc": "GUM_academic_salinity",
+"kind": "pointer",
+"target": [
+397,
+398
+],
+"context": [
+174,
+417
+],
+"options": [
+{
+"eid": 40,
+"span": [
+383,
+384
+],
+"cut": false
+},
+{
+"eid": 89,
+"span": [
+379,
+387
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+382,
+387
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+378,
+389
+],
+"cut": true
+},
+{
+"eid": 48,
+"span": [
+391,
+394
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+383,
+383
+],
+"cut": false
+},
+{
+"eid": 39,
+"span": [
+394,
+394
+],
+"cut": false
+}
+],
+"answer": 90,
+"rule_subject_before": 48,
+"rule_nearest_that_fits": 89
+},
+{
+"id": "GUM_academic_salinity:561-562",
+"doc": "GUM_academic_salinity",
+"kind": "pointer",
+"target": [
+561,
+562
+],
+"context": [
+298,
+627
+],
+"options": [
+{
+"eid": 128,
+"span": [
+544,
+546
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+554,
+558
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+543,
+547
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+540,
+540
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+544,
+545
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+524,
+535
+],
+"cut": true
+},
+{
+"eid": 125,
+"span": [
+538,
+538
+],
+"cut": false
+}
+],
+"answer": 127,
+"rule_subject_before": 127,
+"rule_nearest_that_fits": 130
+},
+{
+"id": "GUM_academic_salinity:748-749",
+"doc": "GUM_academic_salinity",
+"kind": "pointer",
+"target": [
+748,
+749
+],
+"context": [
+418,
+779
+],
+"options": [
+{
+"eid": 175,
+"span": [
+736,
+736
+],
+"cut": false
+},
+{
+"eid": 177,
+"span": [
+740,
+743
+],
+"cut": false
+},
+{
+"eid": 174,
+"span": [
+733,
+737
+],
+"cut": false
+},
+{
+"eid": 176,
+"span": [
+739,
+743
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+734,
+735
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+734,
+734
+],
+"cut": false
+},
+{
+"eid": 139,
+"span": [
+720,
+730
+],
+"cut": false
+}
+],
+"answer": 176,
+"rule_subject_before": 139,
+"rule_nearest_that_fits": 176
+},
+{
+"id": "GUM_academic_theropod:84-85",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+84,
+85
+],
+"context": [
+1,
+127
+],
+"options": [
+{
+"eid": 17,
+"span": [
+51,
+57
+],
+"cut": false
+},
+{
+"eid": 23,
+"span": [
+79,
+80
+],
+"cut": false
+},
+{
+"eid": 20,
+"span": [
+64,
+65
+],
+"cut": false
+},
+{
+"eid": 24,
+"span": [
+79,
+79
+],
+"cut": false
+},
+{
+"eid": 22,
+"span": [
+75,
+76
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+82,
+82
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+69,
+70
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 21
+},
+{
+"id": "GUM_academic_theropod:128-132",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+128,
+132
+],
+"context": [
+1,
+159
+],
+"options": [
+{
+"eid": 33,
+"span": [
+119,
+119
+],
+"cut": false
+},
+{
+"eid": 31,
+"span": [
+111,
+116
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+87,
+98
+],
+"cut": true
+},
+{
+"eid": 30,
+"span": [
+100,
+111
+],
+"cut": true
+},
+{
+"eid": 28,
+"span": [
+90,
+98
+],
+"cut": false
+},
+{
+"eid": 34,
+"span": [
+124,
+126
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+115,
+115
+],
+"cut": false
+}
+],
+"answer": 27,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 27
+},
+{
+"id": "GUM_academic_theropod:185-193",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+185,
+193
+],
+"context": [
+1,
+197
+],
+"options": [
+{
+"eid": 36,
+"span": [
+163,
+167
+],
+"cut": false
+},
+{
+"eid": 37,
+"span": [
+169,
+173
+],
+"cut": false
+},
+{
+"eid": 35,
+"span": [
+138,
+140
+],
+"cut": false
+},
+{
+"eid": 21,
+"span": [
+179,
+181
+],
+"cut": false
+},
+{
+"eid": 27,
+"span": [
+128,
+132
+],
+"cut": false
+},
+{
+"eid": 25,
+"span": [
+175,
+175
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+156,
+158
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 27,
+"rule_nearest_that_fits": 25
+},
+{
+"id": "GUM_academic_theropod:220-220",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+220,
+220
+],
+"context": [
+1,
+254
+],
+"options": [
+{
+"eid": 8,
+"span": [
+215,
+218
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+215,
+216
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+195,
+195
+],
+"cut": false
+},
+{
+"eid": 10,
+"span": [
+218,
+218
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+206,
+207
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+215,
+215
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+210,
+218
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 10
+},
+{
+"id": "GUM_academic_theropod:373-373",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+373,
+373
+],
+"context": [
+307,
+423
+],
+"options": [
+{
+"eid": 70,
+"span": [
+350,
+355
+],
+"cut": false
+},
+{
+"eid": 69,
+"span": [
+346,
+348
+],
+"cut": false
+},
+{
+"eid": 72,
+"span": [
+363,
+367
+],
+"cut": false
+},
+{
+"eid": 67,
+"span": [
+337,
+348
+],
+"cut": false
+},
+{
+"eid": 71,
+"span": [
+359,
+361
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+329,
+332
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+370,
+370
+],
+"cut": false
+}
+],
+"answer": 45,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 45
+},
+{
+"id": "GUM_academic_theropod:425-426",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+425,
+426
+],
+"context": [
+307,
+458
+],
+"options": [
+{
+"eid": 83,
+"span": [
+417,
+417
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+388,
+399
+],
+"cut": true
+},
+{
+"eid": 59,
+"span": [
+313,
+320
+],
+"cut": false
+},
+{
+"eid": 82,
+"span": [
+414,
+415
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+407,
+408
+],
+"cut": false
+},
+{
+"eid": 81,
+"span": [
+412,
+412
+],
+"cut": false
+},
+{
+"eid": 84,
+"span": [
+421,
+421
+],
+"cut": false
+}
+],
+"answer": 77,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 84
+},
+{
+"id": "GUM_academic_theropod:449-450",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+449,
+450
+],
+"context": [
+307,
+458
+],
+"options": [
+{
+"eid": 84,
+"span": [
+421,
+421
+],
+"cut": false
+},
+{
+"eid": 83,
+"span": [
+417,
+417
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+428,
+437
+],
+"cut": false
+},
+{
+"eid": 87,
+"span": [
+434,
+435
+],
+"cut": false
+},
+{
+"eid": 86,
+"span": [
+431,
+432
+],
+"cut": false
+},
+{
+"eid": 88,
+"span": [
+437,
+437
+],
+"cut": false
+},
+{
+"eid": 77,
+"span": [
+425,
+426
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 88
+},
+{
+"id": "GUM_academic_theropod:524-525",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+524,
+525
+],
+"context": [
+307,
+547
+],
+"options": [
+{
+"eid": 99,
+"span": [
+510,
+514
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+462,
+465
+],
+"cut": false
+},
+{
+"eid": 97,
+"span": [
+501,
+512
+],
+"cut": true
+},
+{
+"eid": 45,
+"span": [
+512,
+512
+],
+"cut": false
+},
+{
+"eid": 98,
+"span": [
+504,
+505
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+512,
+514
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+498,
+498
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 80
+},
+{
+"id": "GUM_academic_theropod:562-562",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+562,
+562
+],
+"context": [
+322,
+606
+],
+"options": [
+{
+"eid": 91,
+"span": [
+544,
+546
+],
+"cut": false
+},
+{
+"eid": 99,
+"span": [
+510,
+514
+],
+"cut": false
+},
+{
+"eid": 104,
+"span": [
+552,
+559
+],
+"cut": false
+},
+{
+"eid": 103,
+"span": [
+534,
+542
+],
+"cut": false
+},
+{
+"eid": 80,
+"span": [
+555,
+557
+],
+"cut": false
+},
+{
+"eid": 79,
+"span": [
+534,
+535
+],
+"cut": false
+},
+{
+"eid": 92,
+"span": [
+462,
+465
+],
+"cut": false
+}
+],
+"answer": 104,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 80
+},
+{
+"id": "GUM_academic_theropod:670-671",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+670,
+671
+],
+"context": [
+424,
+684
+],
+"options": [
+{
+"eid": 115,
+"span": [
+663,
+664
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+667,
+667
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+667,
+668
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+650,
+654
+],
+"cut": false
+},
+{
+"eid": 114,
+"span": [
+657,
+664
+],
+"cut": false
+},
+{
+"eid": 112,
+"span": [
+644,
+645
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+616,
+618
+],
+"cut": false
+}
+],
+"answer": 113,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 19
+},
+{
+"id": "GUM_academic_theropod:686-686",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+686,
+686
+],
+"context": [
+459,
+713
+],
+"options": [
+{
+"eid": 61,
+"span": [
+674,
+675
+],
+"cut": false
+},
+{
+"eid": 117,
+"span": [
+667,
+668
+],
+"cut": false
+},
+{
+"eid": 118,
+"span": [
+679,
+683
+],
+"cut": false
+},
+{
+"eid": 113,
+"span": [
+650,
+654
+],
+"cut": false
+},
+{
+"eid": 119,
+"span": [
+683,
+683
+],
+"cut": false
+},
+{
+"eid": 116,
+"span": [
+667,
+678
+],
+"cut": true
+},
+{
+"eid": 64,
+"span": [
+680,
+680
+],
+"cut": false
+}
+],
+"answer": 116,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 119
+},
+{
+"id": "GUM_academic_theropod:691-691",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+691,
+691
+],
+"context": [
+459,
+713
+],
+"options": [
+{
+"eid": 113,
+"span": [
+650,
+654
+],
+"cut": false
+},
+{
+"eid": 118,
+"span": [
+679,
+683
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+680,
+680
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+674,
+675
+],
+"cut": false
+},
+{
+"eid": 119,
+"span": [
+683,
+683
+],
+"cut": false
+},
+{
+"eid": 116,
+"span": [
+667,
+678
+],
+"cut": true
+},
+{
+"eid": 117,
+"span": [
+667,
+668
+],
+"cut": false
+}
+],
+"answer": 116,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 116
+},
+{
+"id": "GUM_academic_theropod:732-732",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+732,
+732
+],
+"context": [
+479,
+733
+],
+"options": [
+{
+"eid": 40,
+"span": [
+720,
+722
+],
+"cut": false
+},
+{
+"eid": 123,
+"span": [
+720,
+725
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+724,
+724
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+714,
+716
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+722,
+722
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+720,
+720
+],
+"cut": false
+},
+{
+"eid": 124,
+"span": [
+727,
+728
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 124
+},
+{
+"id": "GUM_academic_theropod:777-777",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+777,
+777
+],
+"context": [
+714,
+783
+],
+"options": [
+{
+"eid": 128,
+"span": [
+751,
+752
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+765,
+767
+],
+"cut": false
+},
+{
+"eid": 129,
+"span": [
+757,
+761
+],
+"cut": false
+},
+{
+"eid": 127,
+"span": [
+743,
+752
+],
+"cut": false
+},
+{
+"eid": 126,
+"span": [
+737,
+739
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+770,
+772
+],
+"cut": false
+},
+{
+"eid": 124,
+"span": [
+727,
+728
+],
+"cut": false
+}
+],
+"answer": 19,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 19
+},
+{
+"id": "GUM_academic_theropod:886-890",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+886,
+890
+],
+"context": [
+714,
+898
+],
+"options": [
+{
+"eid": 145,
+"span": [
+855,
+859
+],
+"cut": false
+},
+{
+"eid": 146,
+"span": [
+861,
+865
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+867,
+867
+],
+"cut": false
+},
+{
+"eid": 150,
+"span": [
+881,
+883
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+876,
+876
+],
+"cut": false
+},
+{
+"eid": 148,
+"span": [
+871,
+871
+],
+"cut": false
+},
+{
+"eid": 147,
+"span": [
+863,
+865
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 150
+},
+{
+"id": "GUM_academic_theropod:1025-1025",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+1025,
+1025
+],
+"context": [
+784,
+1049
+],
+"options": [
+{
+"eid": 133,
+"span": [
+1017,
+1023
+],
+"cut": false
+},
+{
+"eid": 41,
+"span": [
+1021,
+1021
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+1001,
+1012
+],
+"cut": true
+},
+{
+"eid": 40,
+"span": [
+785,
+788
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+787,
+788
+],
+"cut": false
+},
+{
+"eid": 125,
+"span": [
+1013,
+1023
+],
+"cut": false
+},
+{
+"eid": 36,
+"span": [
+1007,
+1011
+],
+"cut": false
+}
+],
+"answer": 164,
+"rule_subject_before": 164,
+"rule_nearest_that_fits": 164
+},
+{
+"id": "GUM_academic_theropod:1028-1028",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+1028,
+1028
+],
+"context": [
+784,
+1049
+],
+"options": [
+{
+"eid": 36,
+"span": [
+1007,
+1011
+],
+"cut": false
+},
+{
+"eid": 125,
+"span": [
+1013,
+1023
+],
+"cut": false
+},
+{
+"eid": 40,
+"span": [
+785,
+788
+],
+"cut": false
+},
+{
+"eid": 133,
+"span": [
+1017,
+1023
+],
+"cut": false
+},
+{
+"eid": 42,
+"span": [
+787,
+788
+],
+"cut": false
+},
+{
+"eid": 164,
+"span": [
+1001,
+1012
+],
+"cut": true
+},
+{
+"eid": 41,
+"span": [
+1021,
+1021
+],
+"cut": false
+}
+],
+"answer": 40,
+"rule_subject_before": 164,
+"rule_nearest_that_fits": 40
+},
+{
+"id": "GUM_academic_theropod:1078-1079",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+1078,
+1079
+],
+"context": [
+851,
+1092
+],
+"options": [
+{
+"eid": 171,
+"span": [
+1066,
+1068
+],
+"cut": false
+},
+{
+"eid": 174,
+"span": [
+1075,
+1075
+],
+"cut": false
+},
+{
+"eid": 173,
+"span": [
+1075,
+1076
+],
+"cut": false
+},
+{
+"eid": 170,
+"span": [
+1063,
+1068
+],
+"cut": false
+},
+{
+"eid": 169,
+"span": [
+1056,
+1057
+],
+"cut": false
+},
+{
+"eid": 168,
+"span": [
+1052,
+1054
+],
+"cut": false
+},
+{
+"eid": 11,
+"span": [
+1066,
+1067
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 169,
+"rule_nearest_that_fits": 169
+},
+{
+"id": "GUM_academic_theropod:1093-1093",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+1093,
+1093
+],
+"context": [
+1050,
+1144
+],
+"options": [
+{
+"eid": 172,
+"span": [
+1072,
+1079
+],
+"cut": false
+},
+{
+"eid": 176,
+"span": [
+1084,
+1091
+],
+"cut": false
+},
+{
+"eid": 174,
+"span": [
+1075,
+1075
+],
+"cut": false
+},
+{
+"eid": 178,
+"span": [
+1090,
+1091
+],
+"cut": false
+},
+{
+"eid": 175,
+"span": [
+1078,
+1079
+],
+"cut": false
+},
+{
+"eid": 173,
+"span": [
+1075,
+1076
+],
+"cut": false
+},
+{
+"eid": 177,
+"span": [
+1087,
+1091
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 172,
+"rule_nearest_that_fits": 173
+},
+{
+"id": "GUM_academic_theropod:1164-1164",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+1164,
+1164
+],
+"context": [
+1050,
+1185
+],
+"options": [
+{
+"eid": 188,
+"span": [
+1158,
+1162
+],
+"cut": false
+},
+{
+"eid": 186,
+"span": [
+1145,
+1146
+],
+"cut": false
+},
+{
+"eid": 101,
+"span": [
+1152,
+1153
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+1161,
+1162
+],
+"cut": false
+},
+{
+"eid": 154,
+"span": [
+1155,
+1155
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+1161,
+1161
+],
+"cut": false
+},
+{
+"eid": 187,
+"span": [
+1155,
+1156
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 188
+},
+{
+"id": "GUM_academic_theropod:1188-1188",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+1188,
+1188
+],
+"context": [
+1050,
+1211
+],
+"options": [
+{
+"eid": 189,
+"span": [
+1170,
+1181
+],
+"cut": false
+},
+{
+"eid": 191,
+"span": [
+1174,
+1175
+],
+"cut": false
+},
+{
+"eid": 190,
+"span": [
+1170,
+1175
+],
+"cut": false
+},
+{
+"eid": 193,
+"span": [
+1180,
+1180
+],
+"cut": false
+},
+{
+"eid": 186,
+"span": [
+1145,
+1146
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+1183,
+1183
+],
+"cut": false
+},
+{
+"eid": 192,
+"span": [
+1180,
+1181
+],
+"cut": false
+}
+],
+"answer": 186,
+"rule_subject_before": 186,
+"rule_nearest_that_fits": 186
+},
+{
+"id": "GUM_academic_theropod:1204-1204",
+"doc": "GUM_academic_theropod",
+"kind": "pronoun",
+"target": [
+1204,
+1204
+],
+"context": [
+1050,
+1211
+],
+"options": [
+{
+"eid": 154,
+"span": [
+1193,
+1193
+],
+"cut": false
+},
+{
+"eid": 143,
+"span": [
+1199,
+1200
+],
+"cut": false
+},
+{
+"eid": 16,
+"span": [
+1199,
+1199
+],
+"cut": false
+},
+{
+"eid": 52,
+"span": [
+1183,
+1183
+],
+"cut": false
+},
+{
+"eid": 187,
+"span": [
+1193,
+1194
+],
+"cut": false
+},
+{
+"eid": 194,
+"span": [
+1196,
+1200
+],
+"cut": false
+},
+{
+"eid": 186,
+"span": [
+1145,
+1146
+],
+"cut": false
+}
+],
+"answer": 187,
+"rule_subject_before": 186,
+"rule_nearest_that_fits": 143
+},
+{
+"id": "GUM_academic_theropod:1228-1228",
+"doc": "GUM_academic_theropod",
+"kind": "pointer",
+"target": [
+1228,
+1228
+],
+"context": [
+1050,
+1233
+],
+"options": [
+{
+"eid": 143,
+"span": [
+1199,
+1200
+],
+"cut": false
+},
+{
+"eid": 196,
+"span": [
+1217,
+1217
+],
+"cut": false
+},
+{
+"eid": 198,
+"span": [
+1221,
+1222
+],
+"cut": false
+},
+{
+"eid": 156,
+"span": [
+1217,
+1218
+],
+"cut": false
+},
+{
+"eid": 197,
+"span": [
+1221,
+1223
+],
+"cut": false
+},
+{
+"eid": 187,
+"span": [
+1207,
+1210
+],
+"cut": false
+},
+{
+"eid": 195,
+"span": [
+1213,
+1223
+],
+"cut": false
+}
+],
+"answer": 195,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 195
+},
+{
+"id": "GUM_academic_thrones:14-14",
+"doc": "GUM_academic_thrones",
+"kind": "pronoun",
+"target": [
+14,
+14
+],
+"context": [
+0,
+37
+],
+"options": [
+{
+"eid": 6,
+"span": [
+11,
+13
+],
+"cut": false
+},
+{
+"eid": 3,
+"span": [
+5,
+5
+],
+"cut": false
+},
+{
+"eid": 5,
+"span": [
+8,
+8
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+3,
+13
+],
+"cut": false
+},
+{
+"eid": 1,
+"span": [
+0,
+1
+],
+"cut": false
+},
+{
+"eid": 4,
+"span": [
+8,
+13
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 3
+},
+{
+"id": "GUM_academic_thrones:38-38",
+"doc": "GUM_academic_thrones",
+"kind": "pronoun",
+"target": [
+38,
+38
+],
+"context": [
+0,
+80
+],
+"options": [
+{
+"eid": 6,
+"span": [
+21,
+25
+],
+"cut": false
+},
+{
+"eid": 12,
+"span": [
+34,
+36
+],
+"cut": false
+},
+{
+"eid": 11,
+"span": [
+31,
+31
+],
+"cut": false
+},
+{
+"eid": 8,
+"span": [
+17,
+17
+],
+"cut": false
+},
+{
+"eid": 7,
+"span": [
+18,
+29
+],
+"cut": true
+},
+{
+"eid": 10,
+"span": [
+30,
+32
+],
+"cut": false
+},
+{
+"eid": 9,
+"span": [
+21,
+22
+],
+"cut": false
+}
+],
+"answer": 6,
+"rule_subject_before": 6,
+"rule_nearest_that_fits": 7
+},
+{
+"id": "GUM_academic_thrones:171-171",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+171,
+171
+],
+"context": [
+14,
+195
+],
+"options": [
+{
+"eid": 45,
+"span": [
+158,
+158
+],
+"cut": false
+},
+{
+"eid": 48,
+"span": [
+170,
+170
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+116,
+127
+],
+"cut": true
+},
+{
+"eid": 42,
+"span": [
+149,
+149
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+155,
+156
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+151,
+152
+],
+"cut": false
+},
+{
+"eid": 46,
+"span": [
+160,
+164
+],
+"cut": false
+}
+],
+"answer": 32,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 48
+},
+{
+"id": "GUM_academic_thrones:174-174",
+"doc": "GUM_academic_thrones",
+"kind": "pronoun",
+"target": [
+174,
+174
+],
+"context": [
+14,
+195
+],
+"options": [
+{
+"eid": 48,
+"span": [
+170,
+170
+],
+"cut": false
+},
+{
+"eid": 43,
+"span": [
+151,
+152
+],
+"cut": false
+},
+{
+"eid": 32,
+"span": [
+116,
+127
+],
+"cut": true
+},
+{
+"eid": 46,
+"span": [
+160,
+164
+],
+"cut": false
+},
+{
+"eid": 44,
+"span": [
+155,
+156
+],
+"cut": false
+},
+{
+"eid": 45,
+"span": [
+158,
+158
+],
+"cut": false
+},
+{
+"eid": 47,
+"span": [
+167,
+172
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 47
+},
+{
+"id": "GUM_academic_thrones:234-234",
+"doc": "GUM_academic_thrones",
+"kind": "pronoun",
+"target": [
+234,
+234
+],
+"context": [
+14,
+236
+],
+"options": [
+{
+"eid": 53,
+"span": [
+199,
+203
+],
+"cut": false
+},
+{
+"eid": 55,
+"span": [
+220,
+227
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+185,
+194
+],
+"cut": false
+},
+{
+"eid": 56,
+"span": [
+225,
+225
+],
+"cut": false
+},
+{
+"eid": 50,
+"span": [
+188,
+194
+],
+"cut": false
+},
+{
+"eid": 49,
+"span": [
+177,
+188
+],
+"cut": true
+},
+{
+"eid": 57,
+"span": [
+227,
+227
+],
+"cut": false
+}
+],
+"answer": 53,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 53
+},
+{
+"id": "GUM_academic_thrones:262-267",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+262,
+267
+],
+"context": [
+14,
+317
+],
+"options": [
+{
+"eid": 57,
+"span": [
+227,
+227
+],
+"cut": false
+},
+{
+"eid": 58,
+"span": [
+234,
+235
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+185,
+194
+],
+"cut": false
+},
+{
+"eid": 53,
+"span": [
+199,
+203
+],
+"cut": false
+},
+{
+"eid": 54,
+"span": [
+241,
+244
+],
+"cut": false
+},
+{
+"eid": 60,
+"span": [
+250,
+251
+],
+"cut": false
+},
+{
+"eid": 59,
+"span": [
+246,
+256
+],
+"cut": false
+}
+],
+"answer": null,
+"rule_subject_before": 54,
+"rule_nearest_that_fits": 59
+},
+{
+"id": "GUM_academic_thrones:294-295",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+294,
+295
+],
+"context": [
+14,
+317
+],
+"options": [
+{
+"eid": 65,
+"span": [
+282,
+284
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+185,
+194
+],
+"cut": false
+},
+{
+"eid": 61,
+"span": [
+258,
+267
+],
+"cut": false
+},
+{
+"eid": 66,
+"span": [
+286,
+289
+],
+"cut": false
+},
+{
+"eid": 64,
+"span": [
+279,
+280
+],
+"cut": false
+},
+{
+"eid": 67,
+"span": [
+287,
+287
+],
+"cut": false
+},
+{
+"eid": 63,
+"span": [
+276,
+277
+],
+"cut": false
+}
+],
+"answer": 61,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 63
+},
+{
+"id": "GUM_academic_thrones:636-636",
+"doc": "GUM_academic_thrones",
+"kind": "pronoun",
+"target": [
+636,
+636
+],
+"context": [
+521,
+637
+],
+"options": [
+{
+"eid": 122,
+"span": [
+615,
+615
+],
+"cut": false
+},
+{
+"eid": 123,
+"span": [
+622,
+626
+],
+"cut": false
+},
+{
+"eid": 96,
+"span": [
+587,
+590
+],
+"cut": false
+},
+{
+"eid": 125,
+"span": [
+629,
+629
+],
+"cut": false
+},
+{
+"eid": 121,
+"span": [
+612,
+612
+],
+"cut": false
+},
+{
+"eid": 120,
+"span": [
+611,
+622
+],
+"cut": true
+},
+{
+"eid": 126,
+"span": [
+632,
+632
+],
+"cut": false
+}
+],
+"answer": 123,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 125
+},
+{
+"id": "GUM_academic_thrones:683-684",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+683,
+684
+],
+"context": [
+521,
+704
+],
+"options": [
+{
+"eid": 131,
+"span": [
+669,
+669
+],
+"cut": false
+},
+{
+"eid": 19,
+"span": [
+679,
+679
+],
+"cut": false
+},
+{
+"eid": 132,
+"span": [
+673,
+675
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+662,
+673
+],
+"cut": true
+},
+{
+"eid": 133,
+"span": [
+677,
+679
+],
+"cut": false
+},
+{
+"eid": 130,
+"span": [
+667,
+670
+],
+"cut": false
+},
+{
+"eid": 134,
+"span": [
+677,
+677
+],
+"cut": false
+}
+],
+"answer": 2,
+"rule_subject_before": null,
+"rule_nearest_that_fits": 19
+},
+{
+"id": "GUM_academic_thrones:705-706",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+705,
+706
+],
+"context": [
+638,
+712
+],
+"options": [
+{
+"eid": 139,
+"span": [
+697,
+697
+],
+"cut": false
+},
+{
+"eid": 135,
+"span": [
+686,
+689
+],
+"cut": false
+},
+{
+"eid": 138,
+"span": [
+695,
+695
+],
+"cut": false
+},
+{
+"eid": 136,
+"span": [
+689,
+689
+],
+"cut": false
+},
+{
+"eid": 2,
+"span": [
+683,
+684
+],
+"cut": false
+},
+{
+"eid": 140,
+"span": [
+700,
+703
+],
+"cut": false
+},
+{
+"eid": 137,
+"span": [
+692,
+703
+],
+"cut": false
+}
+],
+"answer": 136,
+"rule_subject_before": 135,
+"rule_nearest_that_fits": 137
+},
+{
+"id": "GUM_academic_thrones:794-795",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+794,
+795
+],
+"context": [
+761,
+821
+],
+"options": [
+{
+"eid": 61,
+"span": [
+774,
+775
+],
+"cut": false
+},
+{
+"eid": 90,
+"span": [
+762,
+764
+],
+"cut": false
+},
+{
+"eid": 150,
+"span": [
+771,
+782
+],
+"cut": false
+},
+{
+"eid": 152,
+"span": [
+788,
+788
+],
+"cut": false
+},
+{
+"eid": 6,
+"span": [
+780,
+782
+],
+"cut": false
+},
+{
+"eid": 149,
+"span": [
+766,
+777
+],
+"cut": true
+},
+{
+"eid": 151,
+"span": [
+785,
+788
+],
+"cut": false
+}
+],
+"answer": 90,
+"rule_subject_before": 90,
+"rule_nearest_that_fits": 90
+},
+{
+"id": "GUM_academic_thrones:890-891",
+"doc": "GUM_academic_thrones",
+"kind": "pointer",
+"target": [
+890,
+891
+],
+"context": [
+762,
+909
+],
+"options": [
+{
+"eid": 170,
+"span": [
+872,
+883
+],
+"cut": true
+},
+{
+"eid": 90,
+"span": [
+863,
+865
+],
+"cut": false
+},
+{
+"eid": 70,
+"span": [
+883,
+883
+],
+"cut": false
+},
+{
+"eid": 171,
+"span": [
+882,
+888
+],
+"cut": false
+},
+{
+"eid": 85,
+"span": [
+886,
+888
+],
+"cut": false
+},
+{
+"eid": 169,
+"span": [
+869,
+880
+],
+"cut": true
+},
+{
+"eid": 167,
+"span": [
+854,
+861
+],
+"cut": false
+}
+],
+"answer": 90,
+"rule_subject_before": 90,
+"rule_nearest_that_fits": 169
+}
+]
+}
