@@ -143,6 +143,10 @@ The held-out sets were read once on 29 November 2026, and the result is trial 8 
 
 The author paused the decision on 29 November 2026. No choice has been made on Qwen3-Embedding-0.6B: it is neither to replace all-MiniLM-L6-v2 nor to be offered beside it for now. Work on offering it in the page had gone as far as a set of questions to the author. Nothing in the page was changed for it, and that work is not to be taken up again until the author says so. Trial 10's finding on bge-small-en-v1.5 stands as written: not shipped.
 
+## A trained copy, for the link views
+
+On 2 December 2026 a different route was planned: keep all-MiniLM-L6-v2 for every lens, and train a copy of it, offered as a second model, for the Old → new lens and the Topic grid only. Its training pairs come from GUM's coreference chains. The plan, its data and its tests are in [link-model-plan.md](link-model-plan.md). Nothing has been trained.
+
 ## Order of work
 
 1. Decide gate 0.
