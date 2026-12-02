@@ -823,6 +823,45 @@ These lines were read on T3 and were not chosen. The plan chooses the line for s
 
 **Decision: for the author.** Silence chosen this way is not to be built. If the route goes on, the line has to be set on development questions of the same kind of prose as the tests, and the hard cases need another check than the model's own probability. The rule in point 5 of option 3 in the plan is one: hold back a mark where two entities that fit the same pronoun are named in the sentence before.
 
+## 18. Does a larger model, trained the same way, learn the hard cases? Route S, 4B trained
+
+**The idea.** In trial 16, training brought Qwen3.5-0.8B and 2B level with the untrained 9B on GUM's academic writing, but not on the hard cases. This trial trains Qwen3.5-4B on the same mix, with the same settings, and reads the same held-out sets once.
+
+**How it was trained.** As in trial 16, on GAP, WinoGrande and GUM's CC BY genres (13,448 questions), with one change: the weights were held in bfloat16, which takes half the memory of float32. A first run in float32 slowed to 5 to 10 minutes an update after about 130 updates, as the trial computer ran short of memory, and was stopped. The run in bfloat16 took 2 hours 47 minutes for 1,681 updates, using about 10 GB of graphics memory. It is a different setting from trial 16's, and its record says so (`train-decision-4B-all-bf16.json`). On the 661 development questions it was right on 518 before training and on 592 (90%) at its best check, update 1,200, which was kept. Trained 0.8B and 2B were right on 539 and 555.
+
+**The held-out sets, read once,** in the plain form (`results-decision-4B-all-bf16-*.json`):
+
+| | T1 right | T1 hard | T2 right | T2 hard | T3 pronouns right | T3 pronouns, right of linked | T3 pointers right |
+|---|---|---|---|---|---|---|---|
+| Mark | 9 of 12 | 4 of 6 | 17 of 22 | 7 of 10 | | 85% | 67% |
+| Qwen3.5-4B, untrained, chat (trial 15) | 5 | 0 | 12 | 5 | 60% | 66% | 54% |
+| **Qwen3.5-4B, trained** | **9** | **3** | **20** | **9** | **84%** | **83%** | **74%** |
+| Qwen3.5-2B, trained (trial 16) | 8 | 2 | 13 | 2 | 70% | 69% | 76% |
+| Qwen3.5-9B, untrained (trial 15) | 9 | 3 | 18 | 6 | 69% | 71% | 63% |
+| The better of the two rules | 6 | 0 | 12 | 0 | 41% | | 32% |
+
+**Four marks met, two missed, both narrowly.** Trained 4B meets both marks of T2 (20 of 22, and 9 of the 10 hard cases), T1's mark for all cases (9 of 12), and T3's mark for pointers (74%). It misses T1's mark for the hard cases by one (3 of 6, against 4). It misses T3's mark for pronouns by four questions: it is right on 125 of the 151 pronouns it links, and the mark needs 129. It is the first model of any route to meet the marks of T2, and the best yet on GUM's academic writing: 12 points above the untrained 9B on the pronouns it links.
+
+**On the hard cases, size did what training alone did not.** Of the 16 hard cases of T1 and T2, trained 4B was right on 12, where untrained 9B was right on 9 and trained 2B on 4. On 16 cases, 12 right is consistent with a true rate from about one half to nine in ten. The two sets do not agree: 3 of 6 on T1, 9 of 10 on T2. Of the T1 cases, 9B was right on two that trained 4B missed (coref-05 and coref-11). Where the owner is the subject of the sentence before, trained 4B was right on 17 of 18.
+
+**When trained 4B is sure, it is mostly right.** Read from the saved probabilities, on T3:
+
+| Trained 4B, top probability | Pronouns shown | of which right | Pointers shown | of which right |
+|---|---|---|---|---|
+| 0.8 or more | 122 of 177 | 115 (94%) | 88 of 124 | 75 (85%) |
+| 0.9 or more | 96 | 92 (96%) | 72 | 64 (89%) |
+
+These lines were read on T3 and were not chosen. By trial 17's rule, fixed before, the line is chosen on the development questions, and for trained 4B it is 0.50, the lowest the rule tries: at that line 584 of the 642 development questions shown are right (91%) (`results-silence-4B-all-bf16.json`). Applied to T3, it holds back 16 of 301 questions, of which 8 were right. Of the pronouns shown and linked, 120 of 142 are right, just under 85 in 100. It holds back none of the 16 hard cases. As in trial 17, a line set on development questions that are mostly from Wikipedia is too low for academic writing.
+
+**What it does not show.**
+
+- The hard cases are written by a language model, and there are 16 of them, and the two sets disagree.
+- One run, with one seed, in bfloat16. The checks while training went up and down by as much as 23 questions of 661.
+- Stage A: the options still come from the key.
+- Nothing has been run in a browser. Qwen3.5-4B has about 4 billion parameters. At 4 bits its weights alone would be about 2 GB, far beyond what the page loads now.
+
+**Decision: for the author.** By the plan, a model that misses a mark is not built, and the marks are not moved after a reading, so trained 4B is not to be built. It is the closest any model has come: one hard case short on T1 and four questions short on T3's pronouns. What is open: whether route S goes on to option 3 of the plan (a rule that holds back where two entities fit, antecedent switching, KnowRef); and whether a model of this size could ever be offered, which is a question of hosting before it is one of marks.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -871,3 +910,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 16. Qwen3.5, read from one pass with no training, met no mark of route S (trial 15). The largest tried, 9B, was right on 10 of the 18 cases where meaning points away from the subject of the sentence before, where the encoders were right on 1 and none, and on 69% of the pronouns of GUM's academic writing, against 41% for the better rule. It fell one short of each mark for the hard cases, so by the plan's stop rule the cases get a second look before anything is trained; one of them, t2-22, is at fault.
 17. Trained on GAP, WinoGrande and GUM, Qwen3.5-0.8B and 2B became level with the untrained 9B on GUM's academic writing (trial 16). Trained 2B was right on 70% of the pronouns and 76% of the pointers, the first result to meet a mark of job 9 on prose by people (pointers). But on the 16 cases where meaning points away from the subject of the sentence before, it was right on 4, where 9B was right on 9. Training taught the common pattern, not the exception.
 18. A line for silence chosen on development questions, mostly Wikipedia, was too low for academic prose: 90 in 100 right where it was chosen, about 82 in 100 on GUM's academic writing (trial 17). Trained 2B still answered 14 of the 16 hard cases at its line, with 3 right. The model is sure of itself when it is wrong.
+19. Trained the same way, Qwen3.5-4B met four of the six marks of route S and missed two narrowly: one hard case of T1, and four of T3's 151 linked pronouns (trial 18). It was right on 12 of the 16 hard cases, where untrained 9B was right on 9 and trained 2B on 4, and on 83% of the pronouns it linked in GUM's academic writing. Size helped where training alone had not. It is still far too large for the page.

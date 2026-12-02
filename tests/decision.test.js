@@ -68,4 +68,21 @@ for (const [set, n, needed, notNeeded, subj] of [['t1', 12, 9, 4, 6], ['t2', 22,
   for (const [line, cell] of [[0.8, '| 0.8 or more | 113 of 177 | 96 (85%) | 83 of 124 | 73 (88%) |'], [0.9, '| 0.9 or more | 84 | 76 (90%) | 64 | 57 (89%) |']]) {
     const f = k => rows.filter(r => r.kind === k && r.p_top >= line), P = f('pronoun'), Q = f('pointer');
     assert.ok(doc.includes(cell) && cell.includes(P.length + '') && cell.includes(P.filter(r => r.right).length + ' (') && cell.includes(Q.length + '') && cell.includes(Q.filter(r => r.right).length + ' ('), 'the silence row at ' + line); } }
+// trial 18: trained 4B's row, its record and its line for silence say what their files say
+{ const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f)), pc = x => Math.round(100 * x) + '%';
+  const a = J('results-decision-4B-all-bf16-t1.json'), b = J('results-decision-4B-all-bf16-t2.json'), t = J('results-decision-4B-all-bf16-t3.json'), c = t.by_kind;
+  assert.strictEqual(b.items, 22);
+  const cells = [a.right, a.where_it_is_not.right, b.right, b.where_it_is_not.right, pc(c.pronoun.right / c.pronoun.items), pc(c.pronoun.right_of_linked / c.pronoun.linked), pc(c.pointer.right / c.pointer.items)];
+  assert.ok(doc.includes('| **Qwen3.5-4B, trained** | ' + cells.map(x => '**' + x + '**').join(' | ') + ' |'), 'RESULTS.md: the row for trained 4B');
+  assert.ok(!a.mark.met && b.mark.met && !t.mark.met, 'trial 18 says T2 met its marks and T1 and T3 did not');
+  assert.ok(doc.includes('right on ' + c.pronoun.right_of_linked + ' of the ' + c.pronoun.linked + ' pronouns it links, and the mark needs ' + Math.ceil(0.85 * c.pronoun.linked)));
+  const tr = J('train-decision-4B-all-bf16.json'); assert.strictEqual(tr.settings.dtype, 'bfloat16');
+  assert.ok(doc.includes('right on ' + tr.checks[0].dev_common_right + ' before training and on ' + tr.kept.dev_common_right + ' (') && doc.includes('update ' + tr.kept.update.toLocaleString('en-US')));
+  const rows = t.rows;
+  for (const line of [0.8, 0.9]) { const f = k => rows.filter(r => r.kind === k && r.p_top >= line), P = f('pronoun'), Q = f('pointer'), r = x => x.filter(y => y.right).length;
+    const cell = '| ' + line + ' or more | ' + P.length + (line === 0.8 ? ' of 177' : '') + ' | ' + r(P) + ' (' + pc(r(P) / P.length) + ') | ' + Q.length + (line === 0.8 ? ' of 124' : '') + ' | ' + r(Q) + ' (' + pc(r(Q) / Q.length) + ') |';
+    assert.ok(doc.includes(cell), 'the row for trained 4B at ' + line + ': ' + cell); }
+  const s = J('results-silence-4B-all-bf16.json'); assert.strictEqual(s.line, 0.5);
+  assert.ok(doc.includes(s.dev_common.right_of_shown + ' of the ' + s.dev_common.shown + ' development questions shown are right') && doc.includes(s.t3.by_kind.pronoun.right_of_linked + ' of ' + s.t3.by_kind.pronoun.shown_and_linked + ' are right'));
+  assert.strictEqual(s.t1.hard_cases.shown + s.t2.hard_cases.shown, 16); }
 console.log('decision.test.js: T2 has 24 checked paragraphs, 12 each way; T3 has ' + T3.items.length + ' questions from GUM\'s academic writing (' + T3.counts.pronoun + ' pronouns, ' + T3.counts.pointer + ' pointers) and keeps no words; the runner scores made-up answers as it should; trial 15 is written up as its results say.');

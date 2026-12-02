@@ -1,0 +1,309 @@
+{
+ "note": "The line for silence of route S, from tools/trials/decision_silence.py: chosen on dev-common.jsonl, then applied to the saved results of the held-out sets.",
+ "name": "4B-all-bf16",
+ "rule": {
+  "precision": 0.9,
+  "min_shown": 100,
+  "grid": "0.50 to 0.99 by 0.01"
+ },
+ "line": 0.5,
+ "dev_common": {
+  "line": 0.5,
+  "shown": 642,
+  "right_of_shown": 584,
+  "items": 661
+ },
+ "dev_curve": [
+  {
+   "line": 0.5,
+   "shown": 642,
+   "right_of_shown": 584
+  },
+  {
+   "line": 0.51,
+   "shown": 638,
+   "right_of_shown": 581
+  },
+  {
+   "line": 0.52,
+   "shown": 637,
+   "right_of_shown": 580
+  },
+  {
+   "line": 0.53,
+   "shown": 634,
+   "right_of_shown": 578
+  },
+  {
+   "line": 0.54,
+   "shown": 633,
+   "right_of_shown": 578
+  },
+  {
+   "line": 0.55,
+   "shown": 630,
+   "right_of_shown": 576
+  },
+  {
+   "line": 0.56,
+   "shown": 626,
+   "right_of_shown": 574
+  },
+  {
+   "line": 0.57,
+   "shown": 616,
+   "right_of_shown": 568
+  },
+  {
+   "line": 0.58,
+   "shown": 614,
+   "right_of_shown": 568
+  },
+  {
+   "line": 0.59,
+   "shown": 612,
+   "right_of_shown": 567
+  },
+  {
+   "line": 0.6,
+   "shown": 611,
+   "right_of_shown": 566
+  },
+  {
+   "line": 0.61,
+   "shown": 610,
+   "right_of_shown": 565
+  },
+  {
+   "line": 0.62,
+   "shown": 608,
+   "right_of_shown": 564
+  },
+  {
+   "line": 0.63,
+   "shown": 605,
+   "right_of_shown": 562
+  },
+  {
+   "line": 0.64,
+   "shown": 602,
+   "right_of_shown": 560
+  },
+  {
+   "line": 0.65,
+   "shown": 598,
+   "right_of_shown": 558
+  },
+  {
+   "line": 0.66,
+   "shown": 595,
+   "right_of_shown": 557
+  },
+  {
+   "line": 0.67,
+   "shown": 589,
+   "right_of_shown": 553
+  },
+  {
+   "line": 0.68,
+   "shown": 584,
+   "right_of_shown": 550
+  },
+  {
+   "line": 0.69,
+   "shown": 582,
+   "right_of_shown": 549
+  },
+  {
+   "line": 0.7,
+   "shown": 581,
+   "right_of_shown": 549
+  },
+  {
+   "line": 0.71,
+   "shown": 578,
+   "right_of_shown": 548
+  },
+  {
+   "line": 0.72,
+   "shown": 577,
+   "right_of_shown": 547
+  },
+  {
+   "line": 0.73,
+   "shown": 574,
+   "right_of_shown": 544
+  },
+  {
+   "line": 0.74,
+   "shown": 569,
+   "right_of_shown": 542
+  },
+  {
+   "line": 0.75,
+   "shown": 566,
+   "right_of_shown": 539
+  },
+  {
+   "line": 0.76,
+   "shown": 564,
+   "right_of_shown": 538
+  },
+  {
+   "line": 0.77,
+   "shown": 558,
+   "right_of_shown": 533
+  },
+  {
+   "line": 0.78,
+   "shown": 553,
+   "right_of_shown": 529
+  },
+  {
+   "line": 0.79,
+   "shown": 550,
+   "right_of_shown": 527
+  },
+  {
+   "line": 0.8,
+   "shown": 543,
+   "right_of_shown": 520
+  },
+  {
+   "line": 0.81,
+   "shown": 542,
+   "right_of_shown": 519
+  },
+  {
+   "line": 0.82,
+   "shown": 539,
+   "right_of_shown": 518
+  },
+  {
+   "line": 0.83,
+   "shown": 534,
+   "right_of_shown": 515
+  },
+  {
+   "line": 0.84,
+   "shown": 530,
+   "right_of_shown": 512
+  },
+  {
+   "line": 0.85,
+   "shown": 525,
+   "right_of_shown": 508
+  },
+  {
+   "line": 0.86,
+   "shown": 518,
+   "right_of_shown": 502
+  },
+  {
+   "line": 0.87,
+   "shown": 511,
+   "right_of_shown": 495
+  },
+  {
+   "line": 0.88,
+   "shown": 506,
+   "right_of_shown": 490
+  },
+  {
+   "line": 0.89,
+   "shown": 501,
+   "right_of_shown": 486
+  },
+  {
+   "line": 0.9,
+   "shown": 489,
+   "right_of_shown": 475
+  },
+  {
+   "line": 0.91,
+   "shown": 483,
+   "right_of_shown": 469
+  },
+  {
+   "line": 0.92,
+   "shown": 475,
+   "right_of_shown": 461
+  },
+  {
+   "line": 0.93,
+   "shown": 451,
+   "right_of_shown": 438
+  },
+  {
+   "line": 0.94,
+   "shown": 428,
+   "right_of_shown": 417
+  },
+  {
+   "line": 0.95,
+   "shown": 407,
+   "right_of_shown": 400
+  },
+  {
+   "line": 0.96,
+   "shown": 380,
+   "right_of_shown": 373
+  },
+  {
+   "line": 0.97,
+   "shown": 335,
+   "right_of_shown": 329
+  },
+  {
+   "line": 0.98,
+   "shown": 270,
+   "right_of_shown": 266
+  },
+  {
+   "line": 0.99,
+   "shown": 154,
+   "right_of_shown": 154
+  }
+ ],
+ "t1": {
+  "items": 12,
+  "shown": 12,
+  "right_of_shown": 9,
+  "hard_cases": {
+   "items": 6,
+   "shown": 6,
+   "right_of_shown": 3
+  }
+ },
+ "t2": {
+  "items": 22,
+  "shown": 22,
+  "right_of_shown": 20,
+  "hard_cases": {
+   "items": 10,
+   "shown": 10,
+   "right_of_shown": 9
+  }
+ },
+ "t3": {
+  "items": 301,
+  "shown": 285,
+  "right_of_shown": 232,
+  "by_kind": {
+   "pronoun": {
+    "items": 177,
+    "shown": 167,
+    "right_of_shown": 142,
+    "shown_and_linked": 142,
+    "right_of_linked": 120
+   },
+   "pointer": {
+    "items": 124,
+    "shown": 118,
+    "right_of_shown": 90,
+    "shown_and_linked": 93,
+    "right_of_linked": 67
+   }
+  }
+ }
+}

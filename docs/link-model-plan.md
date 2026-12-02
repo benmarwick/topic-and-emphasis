@@ -132,7 +132,7 @@ For each join, the trial reads it as the page does: each part's closeness, the l
    - **H1 as the Topic grid reads it.** The same joins of kinds 3 and 6, whole sentence against whole sentence, with the grid's own line from the document. The model is trained on parts of sentences, so this is reported, with no mark.
    - **H3, the page's constructed pairs.** Set 3 of trial 8 (fresh starts and front links), read through the page itself with `run_trials.py --embed-model`, as trial 8 read every candidate.
 4. **The page's file.** The trained model exported to ONNX at 8 bits, as the shipped file is, and at 16 bits for WebGPU. On 200 dev pairs, the 8-bit closeness is within 0.03 of full precision, and the same is measured for the shipped model for comparison. The 16-bit file passes a self-check of its own within 0.03 on WebGPU, as trial 10 tested bge-small-en-v1.5. Its size is about 23 MB at 8 bits.
-5. **Write-up and decision.** Trial 18 in `docs/trials/RESULTS.md`, passed or failed.
+5. **Write-up and decision.** A trial of its own in `docs/trials/RESULTS.md`, passed or failed.
 
 ### Proposed marks
 
