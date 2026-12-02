@@ -158,7 +158,7 @@ The last line is a timing run on 500 questions. It keeps no adapter and prints h
 for D in gap gap-wg all; do python tools/trials/decision_train.py --model Qwen/Qwen3.5-0.8B --data model/trial/decision-data-$D --name 0.8B-$D; done
 ```
 
-The files are found inline, not through a variable, because zsh, the Mac's shell, does not split a variable into several file names. WinoGrande's `winogrande_l` has 10,234 training questions. The mixes are GAP alone; GAP and WinoGrande; and GAP, WinoGrande and GUM's CC BY genres. `model/trial/` is ignored by git, so the data and adapters stay out of the repository; the records of the runs go to `docs/trials/train-decision-*.json`.
+The files are found inline, not through a variable, because zsh, the Mac's shell, does not split a variable into several file names. WinoGrande's `winogrande_l` has 10,234 training questions. For a long run, put `caffeinate -i` before the command, so that the Mac does not sleep until it ends. A first run of Qwen3.5-4B in float32 slowed from about 5 seconds to 5 or 10 minutes an update after 130 updates, most likely when the Mac ran short of memory. It was stopped at update 200, after 10 hours, and is not used. Train 4B with `--dtype bfloat16`; the trainer prints the graphics memory in use every 10 updates. The mixes are GAP alone; GAP and WinoGrande; and GAP, WinoGrande and GUM's CC BY genres. `model/trial/` is ignored by git, so the data and adapters stay out of the repository; the records of the runs go to `docs/trials/train-decision-*.json`.
 
 ## Licences to check before anything is bundled
 

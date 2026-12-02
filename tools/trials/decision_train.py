@@ -13,7 +13,8 @@ read the same way: decision_trial.py with --adapter and without --chat.
 Settings, fixed before any run (this page's own working values, not tuned on any test): LoRA rank 16, alpha 32, dropout
 0.05, on every linear layer but the output; AdamW, learning rate 2e-4, warm-up over the first 5% of updates, then a linear
 fall to 0; 8 questions to an update; one pass over the training questions, in an order shuffled with seed 20261201;
-questions longer than 1,024 tokens left out and counted. Every --check updates (and at the end) the model is read on
+questions longer than 1,024 tokens left out and counted. --dtype bfloat16 halves the memory the weights take, for a
+model too large to train in float32 on the trial computer; a run in bfloat16 is a different setting and its record says so. Every --check updates (and at the end) the model is read on
 dev-common.jsonl, the same development questions for every mix, and the adapter that did best there is kept. No test set
 is read here.
 
@@ -30,6 +31,7 @@ ap.add_argument('--model', required=True); ap.add_argument('--data', required=Tr
 ap.add_argument('--limit', type=int, default=0, help='train on the first N questions only, to time a run; nothing is kept')
 ap.add_argument('--check', type=int, default=150, help='read dev-common.jsonl every N updates'); ap.add_argument('--device', default='')
 ap.add_argument('--dtype', choices=['float32', 'bfloat16'], default='float32'); ap.add_argument('--max-tokens', type=int, default=1024)
+ap.add_argument('--empty-cache', type=int, default=10, help='on Apple silicon, give back unused graphics memory every N updates (0: never)')
 a = ap.parse_args()
 SET = {'lora_rank': 16, 'lora_alpha': 32, 'lora_dropout': 0.05, 'target_modules': 'all-linear', 'learning_rate': 2e-4, 'warmup_share': 0.05,
        'questions_per_update': 8, 'epochs': 1, 'seed': 20261201, 'max_tokens': a.max_tokens, 'dtype': a.dtype, 'form': 'plain'}
@@ -92,7 +94,11 @@ for i, q in enumerate(train):
     loss.backward(); run += loss.item()
     if (i + 1) % SET['questions_per_update'] == 0 or i + 1 == len(train):
         opt.step(); sched.step(); opt.zero_grad(); step += 1; log['loss_by_update'].append(round(run, 4)); run = 0.0
-        if step % 10 == 0: print('update %d of %d, loss %.3f, %.0f s' % (step, updates, sum(log['loss_by_update'][-10:]) / 10, time.time() - t0), file=sys.stderr)
+        if dev == 'mps' and a.empty_cache and step % a.empty_cache == 0: torch.mps.empty_cache()
+        if step % 10 == 0:
+            mem = ', %.1f GB in use on the graphics processor' % (torch.mps.driver_allocated_memory() / 1e9) if dev == 'mps' else ''
+            print('update %d of %d, loss %.3f, %.0f s%s' % (step, updates, sum(log['loss_by_update'][-10:]) / 10, time.time() - t0, mem), file=sys.stderr)
+            log.setdefault('progress', []).append({'update': step, 'seconds': round(time.time() - t0, 1), 'gb': round(torch.mps.driver_allocated_memory() / 1e9, 2) if dev == 'mps' else None})
         if step % a.check == 0 or step == updates:
             r, b = read_common(); log['checks'].append({'update': step, 'dev_common_right': r, 'of': len(common), 'by_source': b, 'seconds': round(time.time() - t0, 1)})
             print('update %d: %d of %d right on dev-common' % (step, r, len(common)), file=sys.stderr)
