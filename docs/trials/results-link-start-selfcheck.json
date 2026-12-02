@@ -1,0 +1,20 @@
+{
+ "note": "A reading of tools/trials/link_trial.py for the link model (docs/link-model-plan.md).",
+ "set": "selfcheck",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "closeness": [
+  0.7125,
+  0.1355
+ ],
+ "page_reference": [
+  0.7125,
+  0.1355
+ ],
+ "difference": [
+  0.0,
+  0.0
+ ],
+ "tolerance": 0.03,
+ "within": true,
+ "seconds": 0.5
+}

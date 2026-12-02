@@ -14,7 +14,8 @@ AdamW at a learning rate of 2e-5, warm-up over the first 10% of updates, then a 
 inputs cut at 128 tokens; the model's own mean of token vectors, normalized. --loss mnrl is the one further arm the plan
 allows if L1 fails: MultipleNegativesRankingLoss on (part, linked part, unlinked part) from one document.
 
-After each pass, and before the first, the model reads the dev documents of the arm's genres as the page does
+After each pass, and before the first, the model reads the dev documents of all five genres as the page does, the
+same documents for both arms
 (link_trial.py), and the pass with the most dev openings of kinds 3 and 6 read right is kept. The stop rule of the plan
 is applied to it: at least 3 more right than the start model, with no more than 1 fewer fresh starts. No test set is
 read here. The model goes to model/trial/link-models/NAME, which git ignores, and a record of the run to
@@ -30,7 +31,8 @@ ap.add_argument('--arm', choices=['L1', 'L2'], required=True); ap.add_argument('
 ap.add_argument('--name', required=True); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--device', default='')
 a = ap.parse_args()
 SET = {'loss': a.loss, 'scale': 20.0, 'batch': 32, 'batches': 'one document each', 'learning_rate': 2e-5, 'warmup_share': 0.10, 'passes': 4,
-       'max_tokens': 128, 'seed': 20261201, 'arm': a.arm, 'genres': ['court', 'news', 'interview'] + (['bio', 'voyage'] if a.arm == 'L2' else [])}
+       'max_tokens': 128, 'seed': 20261201, 'arm': a.arm, 'genres': ['court', 'news', 'interview'] + (['bio', 'voyage'] if a.arm == 'L2' else []),
+       'dev_genres': ['court', 'news', 'interview', 'bio', 'voyage']}   # both arms are read on the same dev documents, so that they can be compared
 
 import torch
 from sentence_transformers import SentenceTransformer
@@ -85,7 +87,7 @@ log = {'note': 'A run of tools/trials/link_train.py for the link model (docs/lin
        'pairs': {'linked': sum(r['label'] for r in rows), 'not_linked': sum(not r['label'] for r in rows)}, 'batches_per_pass': len(plan), 'updates': updates,
        'manifest': json.load(io.open(os.path.join(a.data, 'manifest.json'), encoding='utf-8')), 'checks': [], 'loss_by_update': []}
 def check(p):
-    t0 = time.time(); m = LT.dev_measure(Live(), a.gum, SET['genres']); m['pass'] = p; m['seconds'] = round(time.time() - t0, 1)
+    t0 = time.time(); m = LT.dev_measure(Live(), a.gum, SET['dev_genres']); m['pass'] = p; m['seconds'] = round(time.time() - t0, 1)
     m['right'] = m['kind3_right'] + m['kind6_right']; log['checks'].append(m)
     print('pass %d: dev openings in other words read as linked %d of %d, fresh starts read as fresh %d of %d' % (p, m['kind3_right'], m['kind3_of'], m['kind6_right'], m['kind6_of']), file=sys.stderr)
     return m

@@ -1,0 +1,20 @@
+{
+ "note": "A reading of tools/trials/link_trial.py for the link model (docs/link-model-plan.md).",
+ "set": "parity",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "joins": 48,
+ "same_kind": 48,
+ "differ": [],
+ "lines": {
+  "link": {
+   "page": 0.1291,
+   "here": 0.1264
+  },
+  "link_heldout": {
+   "page": 0.1597,
+   "here": 0.1588
+  }
+ },
+ "passes": true,
+ "seconds": 1.1
+}

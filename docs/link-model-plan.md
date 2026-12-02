@@ -125,7 +125,7 @@ For each join, the trial reads it as the page does: each part's closeness, the l
 
 0. **Decisions.** Taken by the author on 2 December 2026: a second model; the CC BY-SA arm may be shipped; the marks below.
 1. **The same model.** Before training, the start model read by the trial must reproduce the shipped model's closeness on the page's self-check sentences (`MEANREF`) within 0.03, the page's own tolerance for that check.
-2. **Development.** GUM's dev partition of the training genres: 9 openings of kind 3 and 26 of kind 6 for L1 (and 16 and 18 more for L2), with the 43 mention pairs. **Stop rule:** if the best pass is not right on at least 3 more of the dev openings than the start model, with no more than 1 fewer fresh starts, the held-out sets are not read. The trial is written up as failed at development.
+2. **Development.** GUM's dev partition of all five training genres, the same documents for both arms: 25 openings of kind 3 and 44 of kind 6, of which the page reads 24 and 35. (Before the first run it was the arm's own genres; on 2 December 2026, after a run of two batches to check the setup and before any training run, it was made the same for both, so that the two arms can be compared.) **Stop rule:** if the best pass is not right on at least 3 more of the dev openings than the start model, with no more than 1 fewer fresh starts, the held-out sets are not read. The trial is written up as failed at development.
 3. **Held out, read once.**
    - **H1, GUM academic.** All 433 joins. The mark is on kinds 3 and 6.
    - **H2, GUM test partition** of the training genres: 12 openings of kind 3 and 20 of kind 6. Too small for a mark. Reported.
