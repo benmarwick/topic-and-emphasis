@@ -1,0 +1,698 @@
+{
+ "note": "Write tools/trials/link_parity.json: how the page itself divides and reads the constructed pairs of trial 1, so that link_trial.py --set parity can check that its copy of the page's rule gives the same kinds (docs/link-model-plan.md).",
+ "model": "all-MiniLM-L6-v2 (q8), as the page ships it",
+ "drafts": [
+  {
+   "gn": [
+    {
+     "t": "After the council",
+     "s": "lifted the rent cap, tenants in the old town began to move far more often.",
+     "cw": true
+    },
+    {
+     "t": "This surge in relocation",
+     "s": "surprised officials who had expected little change.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "That",
+     "s": "drop in serious illness among the elderly freed beds for other patients.",
+     "cw": false
+    },
+    {
+     "t": "Farmers in the valley",
+     "s": "switched from wheat to drought-resistant sorghum.",
+     "cw": true
+    },
+    {
+     "t": "The hardier crop",
+     "s": "needs a third of the water that wheat does.",
+     "cw": true
+    },
+    {
+     "t": "The bridge",
+     "s": "was closed after engineers found cracks in two of its steel cables.",
+     "cw": true
+    },
+    {
+     "t": "The damaged supports",
+     "s": "had been corroding for at least a decade.",
+     "cw": true
+    },
+    {
+     "t": "Students who slept less than six hours scored",
+     "s": "lower on the memory test.",
+     "cw": true
+    },
+    {
+     "t": "Poor recall after short nights",
+     "s": "has been reported in adults as well.",
+     "cw": true
+    },
+    {
+     "t": "The company",
+     "s": "replaced its call centre with an automated chat system.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "Archaeologists",
+     "s": "dated the charcoal from the lowest layer to forty thousand years ago.",
+     "cw": true
+    },
+    {
+     "t": "Such an early age for the burnt wood",
+     "s": "places people at the site before the last ice age.",
+     "cw": true
+    },
+    {
+     "t": "The city",
+     "s": "planted ten thousand street trees to cool its hottest districts.",
+     "cw": true
+    },
+    {
+     "t": "The added shade",
+     "s": "lowered summer pavement temperatures by several degrees.",
+     "cw": true
+    },
+    {
+     "t": "After the council",
+     "s": "lifted the rent cap, tenants in the old town began to move far more often.",
+     "cw": true
+    },
+    {
+     "t": "Officials who had expected little change",
+     "s": "were surprised by this surge in relocation.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "Beds for other patients",
+     "s": "were freed by that drop in serious illness among the elderly.",
+     "cw": true
+    },
+    {
+     "t": "Farmers in the valley",
+     "s": "switched from wheat to drought-resistant sorghum.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "The bridge",
+     "s": "was closed after engineers found cracks in two of its steel cables.",
+     "cw": true
+    },
+    {
+     "t": "Salt and rain",
+     "s": "had been corroding the damaged supports for at least a decade.",
+     "cw": true
+    },
+    {
+     "t": "Students who slept less than six hours scored",
+     "s": "lower on the memory test.",
+     "cw": true
+    },
+    {
+     "t": "Adults, too,",
+     "s": "have been reported to show poor recall after short nights.",
+     "cw": true
+    },
+    {
+     "t": "The company",
+     "s": "replaced its call centre with an automated chat system.",
+     "cw": true
+    },
+    {
+     "t": "Most questions from customers",
+     "s": "are now handled without human staff by the software.",
+     "cw": true
+    },
+    {
+     "t": "Archaeologists",
+     "s": "dated the charcoal from the lowest layer to forty thousand years ago.",
+     "cw": true
+    },
+    {
+     "t": "People",
+     "s": "were at the site before the last ice age, if such an early age for the burnt wood is right.",
+     "cw": true
+    },
+    {
+     "t": "The city",
+     "s": "planted ten thousand street trees to cool its hottest districts.",
+     "cw": true
+    },
+    {
+     "t": "Summer pavement temperatures",
+     "s": "fell by several degrees under the added shade.",
+     "cw": true
+    },
+    {
+     "t": "After the council",
+     "s": "lifted the rent cap, tenants in the old town began to move far more often.",
+     "cw": true
+    },
+    {
+     "t": "Granite",
+     "s": "forms when magma cools slowly deep below the surface.",
+     "cw": true
+    },
+    null,
+    null,
+    {
+     "t": "Farmers in the valley",
+     "s": "switched from wheat to drought-resistant sorghum.",
+     "cw": true
+    },
+    {
+     "t": "Medieval scribes",
+     "s": "copied manuscripts by candlelight.",
+     "cw": true
+    },
+    {
+     "t": "The bridge",
+     "s": "was closed after engineers found cracks in two of its steel cables.",
+     "cw": true
+    },
+    {
+     "t": "Honeybees",
+     "s": "tell each other where flowers are through a dance.",
+     "cw": true
+    },
+    {
+     "t": "Students who slept less than six hours scored",
+     "s": "lower on the memory test.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "The company",
+     "s": "replaced its call centre with an automated chat system.",
+     "cw": true
+    },
+    {
+     "t": "Glaciers carve valleys into a U",
+     "s": "shape as they advance.",
+     "cw": true
+    },
+    {
+     "t": "Archaeologists",
+     "s": "dated the charcoal from the lowest layer to forty thousand years ago.",
+     "cw": true
+    },
+    {
+     "t": "A sonnet",
+     "s": "has fourteen lines and a fixed rhyme scheme.",
+     "cw": true
+    },
+    {
+     "t": "The city",
+     "s": "planted ten thousand street trees to cool its hottest districts.",
+     "cw": true
+    },
+    null
+   ],
+   "paras": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     38,
+     39
+    ],
+    [
+     40,
+     41
+    ],
+    [
+     42,
+     43
+    ],
+    [
+     44,
+     45
+    ],
+    [
+     46,
+     47
+    ]
+   ],
+   "kinds": {
+    "1": "chain",
+    "3": "na",
+    "5": "both",
+    "7": "chain",
+    "9": "chain",
+    "11": "na",
+    "13": "chain",
+    "15": "both",
+    "17": "both",
+    "19": "na",
+    "21": "na",
+    "23": "same",
+    "25": "same",
+    "27": "same",
+    "29": "same",
+    "31": "chain",
+    "33": "same",
+    "35": "na",
+    "37": "same",
+    "39": "same",
+    "41": "na",
+    "43": "cold",
+    "45": "same",
+    "47": "na"
+   },
+   "line": 0.1291,
+   "name": "link"
+  },
+  {
+   "gn": [
+    {
+     "t": "The museum",
+     "s": "moved its Roman coins into a climate-controlled vault.",
+     "cw": true
+    },
+    {
+     "t": "The sealed store",
+     "s": "keeps the metal from tarnishing.",
+     "cw": true
+    },
+    {
+     "t": "Heavy rain",
+     "s": "flooded the lower fields before the harvest.",
+     "cw": true
+    },
+    {
+     "t": "The waterlogged ground",
+     "s": "ruined most of the potato crop.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "Cheaper tickets",
+     "s": "brought a wave of weekend visitors.",
+     "cw": true
+    },
+    {
+     "t": "Researchers",
+     "s": "taught a group of crows to pull a string for food.",
+     "cw": true
+    },
+    {
+     "t": "The birds",
+     "s": "solved the puzzle faster on each attempt.",
+     "cw": true
+    },
+    {
+     "t": "The hospital",
+     "s": "introduced a checklist for surgical teams.",
+     "cw": true
+    },
+    {
+     "t": "This simple list of steps",
+     "s": "halved infections after operations.",
+     "cw": true
+    },
+    {
+     "t": "The town",
+     "s": "replaced its diesel buses with electric ones.",
+     "cw": true
+    },
+    {
+     "t": "The battery-powered fleet",
+     "s": "runs almost silently through the centre.",
+     "cw": true
+    },
+    {
+     "t": "A long drought",
+     "s": "emptied the reservoir above the town.",
+     "cw": true
+    },
+    {
+     "t": "The shortage of stored water",
+     "s": "forced the council to ration supplies.",
+     "cw": true
+    },
+    {
+     "t": "The lab",
+     "s": "switched from glass slides to digital scans.",
+     "cw": true
+    },
+    {
+     "t": "The scanned images",
+     "s": "can be shared with colleagues in seconds.",
+     "cw": true
+    },
+    {
+     "t": "The museum",
+     "s": "moved its Roman coins into a climate-controlled vault.",
+     "cw": true
+    },
+    {
+     "t": "Tarnishing of the metal",
+     "s": "is prevented by the sealed store.",
+     "cw": true
+    },
+    {
+     "t": "Heavy rain",
+     "s": "flooded the lower fields before the harvest.",
+     "cw": true
+    },
+    {
+     "t": "Most of the potato crop",
+     "s": "was ruined by the waterlogged ground.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "A wave of weekend visitors",
+     "s": "arrived on the cheaper tickets.",
+     "cw": true
+    },
+    {
+     "t": "Researchers",
+     "s": "taught a group of crows to pull a string for food.",
+     "cw": true
+    },
+    {
+     "t": "Each attempt at the puzzle",
+     "s": "went faster for the birds.",
+     "cw": true
+    },
+    {
+     "t": "The hospital",
+     "s": "introduced a checklist for surgical teams.",
+     "cw": true
+    },
+    {
+     "t": "Infections after operations",
+     "s": "halved once teams followed this simple list of steps.",
+     "cw": true
+    },
+    {
+     "t": "The town",
+     "s": "replaced its diesel buses with electric ones.",
+     "cw": true
+    },
+    {
+     "t": "The centre",
+     "s": "is now almost silent as the battery-powered fleet runs through it.",
+     "cw": true
+    },
+    {
+     "t": "A long drought",
+     "s": "emptied the reservoir above the town.",
+     "cw": true
+    },
+    {
+     "t": "The council",
+     "s": "was forced to ration supplies by the shortage of stored water.",
+     "cw": true
+    },
+    {
+     "t": "The lab",
+     "s": "switched from glass slides to digital scans.",
+     "cw": true
+    },
+    {
+     "t": "Colleagues",
+     "s": "can be sent the scanned images in seconds.",
+     "cw": true
+    },
+    {
+     "t": "The museum",
+     "s": "moved its Roman coins into a climate-controlled vault.",
+     "cw": true
+    },
+    {
+     "t": "Kangaroos",
+     "s": "carry their young in a pouch.",
+     "cw": true
+    },
+    {
+     "t": "Heavy rain",
+     "s": "flooded the lower fields before the harvest.",
+     "cw": true
+    },
+    {
+     "t": "Chess openings",
+     "s": "are named after players and places.",
+     "cw": true
+    },
+    null,
+    {
+     "t": "Copper",
+     "s": "conducts electricity better than iron.",
+     "cw": true
+    },
+    {
+     "t": "Researchers",
+     "s": "taught a group of crows to pull a string for food.",
+     "cw": true
+    },
+    {
+     "t": "The treaty",
+     "s": "was signed in a railway carriage.",
+     "cw": true
+    },
+    {
+     "t": "The hospital",
+     "s": "introduced a checklist for surgical teams.",
+     "cw": true
+    },
+    {
+     "t": "Volcanic soil",
+     "s": "is rich in minerals.",
+     "cw": true
+    },
+    {
+     "t": "The town",
+     "s": "replaced its diesel buses with electric ones.",
+     "cw": true
+    },
+    {
+     "t": "Shakespeare",
+     "s": "wrote thirty-seven plays.",
+     "cw": true
+    },
+    {
+     "t": "A long drought",
+     "s": "emptied the reservoir above the town.",
+     "cw": true
+    },
+    {
+     "t": "Jazz",
+     "s": "grew out of ragtime and the blues.",
+     "cw": true
+    },
+    {
+     "t": "The lab",
+     "s": "switched from glass slides to digital scans.",
+     "cw": true
+    },
+    null
+   ],
+   "paras": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     38,
+     39
+    ],
+    [
+     40,
+     41
+    ],
+    [
+     42,
+     43
+    ],
+    [
+     44,
+     45
+    ],
+    [
+     46,
+     47
+    ]
+   ],
+   "kinds": {
+    "1": "same",
+    "3": "chain",
+    "5": "na",
+    "7": "chain",
+    "9": "cold",
+    "11": "chain",
+    "13": "same",
+    "15": "chain",
+    "17": "both",
+    "19": "chain",
+    "21": "na",
+    "23": "same",
+    "25": "both",
+    "27": "same",
+    "29": "both",
+    "31": "same",
+    "33": "same",
+    "35": "cold",
+    "37": "na",
+    "39": "same",
+    "41": "cold",
+    "43": "same",
+    "45": "cold",
+    "47": "na"
+   },
+   "line": 0.1597,
+   "name": "link_heldout"
+  }
+ ]
+}

@@ -36,6 +36,15 @@ assert.deepStrictEqual(Object.fromEntries(Object.entries(H.kinds).map(([k, v]) =
 const plan = read('docs/link-model-plan.md');
 assert.ok(plan.includes('| academic | all | ' + [1, 2, 3, 4, 5, 6].map(c).join(' | ') + ' |'), 'the plan\'s row for the academic documents');
 assert.ok(plan.includes('there are ' + H.items.length + ' joins') && plan.includes(c(3) + ' of them open by naming') && plan.includes(c(6) + ' are fresh starts'));
-for (const k of [3, 6, 1]) assert.ok(plan.includes('of ' + c(k) + ' |'), 'the mark on kind ' + k);
+for (const k of [3, 6, 1]) assert.ok(plan.includes('of ' + c(k) + ' ('), 'the mark on kind ' + k);
+
+// the copy of the page's rule gives the page's own kinds, on the page's own vectors, for trial 1's pairs
+const par = JSON.parse(cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/link_trial.py'), '--set', 'parity', '--backend', 'vectors', '--vectors', path.join(ROOT, 'tools/trials/link_parity_vectors.json')], { encoding: 'utf8' }));
+assert.strictEqual(par.passes, true, 'the Python copy of the page\'s rule differs from the page: ' + JSON.stringify(par.differ));
+assert.ok(plan.includes('gives the page\'s kind for all ' + par.joins + ' joins'), 'the plan states the parity check');
+// the marks the author set are the ones the reader applies
+const m = JSON.parse(cp.execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import link_trial as T; print(json.dumps(T.MARKS))', path.join(ROOT, 'tools/trials')], { encoding: 'utf8' }));
+assert.deepStrictEqual(m, { kind3_gain_at_least: 6, kind6_loss_at_most: 4, kind1_loss_at_most: 5, set3_below_shipped_at_most: 1 });
+assert.ok(plan.includes('At least 6 more than the start model') && plan.includes('No more than 4 fewer than the start model') && plan.includes('No more than 5 more than the start model') && plan.includes('No more than one below the shipped model\'s 18'));
 assert.ok(!fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').every(l => l.trim() !== 'model/trial/'), 'the pairs, which hold GUM\'s words, are kept out of git');
-console.log('link_model.test.js: the six kinds are sorted as the plan says; H1 holds ' + H.items.length + ' joins of GUM\'s 18 academic documents and no words; the plan\'s counts and marks are H1\'s.');
+console.log('link_model.test.js: the six kinds are sorted as the plan says; H1 holds ' + H.items.length + ' joins of GUM\'s 18 academic documents and no words; the plan\'s counts are H1\'s; the copy of the page\'s rule gives the page\'s kinds on all ' + par.joins + ' joins of trial 1; the marks are the author\'s.');

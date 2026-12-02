@@ -160,6 +160,29 @@ for D in gap gap-wg all; do python tools/trials/decision_train.py --model Qwen/Q
 
 The files are found inline, not through a variable, because zsh, the Mac's shell, does not split a variable into several file names. WinoGrande's `winogrande_l` has 10,234 training questions. For a long run, put `caffeinate -i` before the command, so that the Mac does not sleep until it ends. A first run of Qwen3.5-4B in float32 slowed from about 5 seconds to 5 or 10 minutes an update after 130 updates, most likely when the Mac ran short of memory. It was stopped at update 200, after 10 hours, and is not used. Train 4B with `--dtype bfloat16`; the trainer prints the graphics memory in use every 10 updates. The mixes are GAP alone; GAP and WinoGrande; and GAP, WinoGrande and GUM's CC BY genres. `model/trial/` is ignored by git, so the data and adapters stay out of the repository; the records of the runs go to `docs/trials/train-decision-*.json`.
 
+## The link model (docs/link-model-plan.md)
+
+A venv of its own, so that `.venv-dm` is left as it is. In the repository, after `git pull`:
+
+```sh
+uv venv .venv-st --python 3.12
+source .venv-st/bin/activate
+uv pip install sentence-transformers
+python tools/trials/link_trial.py --set selfcheck --out docs/trials/results-link-start-selfcheck.json
+python tools/trials/link_trial.py --set parity --out docs/trials/results-link-start-parity.json
+python tools/trials/link_pairs.py pairs --gum model/trial/gum --out model/trial/link-data
+python tools/trials/link_train.py --data model/trial/link-data --gum model/trial/gum --arm L1 --limit 64 --name smoke
+```
+
+The first two lines of Python are gates 1 and 2 of the plan's checks: the start model against the page's own self-check, and the copy of the page's rule against the page's own kinds on trial 1's pairs. Each prints `"within": true` or `"passes": true` when it passes. The pair builder prints its counts, which should be those in the plan. The last line is a short run on two batches, to check the setup; its record goes to `model/trial/`, and nothing is kept. If all of that works, train the two arms:
+
+```sh
+caffeinate -i python tools/trials/link_train.py --data model/trial/link-data --gum model/trial/gum --arm L1 --name L1
+caffeinate -i python tools/trials/link_train.py --data model/trial/link-data --gum model/trial/gum --arm L2 --name L2
+```
+
+Each prints, after each pass, how many development openings it reads right, and at the end whether the stop rule is met. Each writes `docs/trials/train-link-NAME.json`, and the model it keeps goes to `model/trial/link-models/NAME`. Nothing is read on the held-out sets until those two records have been looked at.
+
 ## Licences to check before anything is bundled
 
 The repository is MIT, and each model it ships must allow redistribution. EmbeddingGemma is under Google's Gemma terms, which are not an open-source licence. Read a model's licence on its Hugging Face page before proposing to ship it, and record it in the write-up.

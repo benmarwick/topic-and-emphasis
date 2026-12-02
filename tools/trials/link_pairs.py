@@ -5,7 +5,8 @@ one of six kinds, and the labelled pairs a copy of the meaning model is trained 
     python3 tools/trials/link_pairs.py pairs --gum model/trial/gum --out model/trial/link-data
     python3 tools/trials/link_pairs.py h1    --gum model/trial/gum --out tools/trials/link_h1_gum_academic.json
 
-A part is the opening of a sentence (the words before the word GUM's parse marks root) or its close (the words after it).
+A part is the opening of a sentence (the words before the word GUM's parse marks root) or its close (that word and the
+words after it), as the page divides a sentence at its main verb.
 A join is two sentences in a row within one paragraph, where the second has words before its root. Each join is one of:
 
   1 shares a stem      the opening shares a content-word stem with the sentence before (the first five letters of a noun,
@@ -54,7 +55,7 @@ def read_doc(gum, doc):
     sents = []
     for s, ix in S.items():
         root = next((i for i in ix if T[i]['rel'] == 'root'), None)
-        op = [i for i in ix if root is not None and i < root]; cl = [i for i in ix if root is None or i > root]
+        op = [i for i in ix if root is not None and i < root]; cl = [i for i in ix if root is None or i >= root]   # as the page: the close starts at the main verb
         sents.append({'s': s, 'b': T[ix[0]]['b'], 'all': ix, 'opening': op, 'close': cl, 'root': root})
     def inside(m, span): return bool(span) and m['start'] >= span[0] and m['end'] <= span[-1]
     for x in sents:

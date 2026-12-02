@@ -1,6 +1,6 @@
 # Plan: a link model, trained to see an opening that links back in other words
 
-A proposal, with the training and the tests that would decide it. Written on 2 December 2026. Nothing has been trained or run. The marks below are proposals, for the author to set before any run.
+A plan, with the training and the tests that decide it. Written on 2 December 2026. On the same day the author decided that it is a second model, that the CC BY-SA genres may be trained on for a model that ships, and set the marks below. The data, the reader and the trainer are written; nothing has been trained.
 
 The idea is to take all-MiniLM-L6-v2, the meaning model the page ships, and train a copy of it with the `sentence-transformers` library. The training pairs would come from the coreference chains of GUM. The copy would learn one thing: that an opening which names, in other words, something the sentence before named is linked to that sentence.
 
@@ -9,7 +9,7 @@ The idea is to take all-MiniLM-L6-v2, the meaning model the page ships, and trai
 1. **What it is for.** The Old → new lens and the Topic grid. Today a synonym counts as new by the rules, and the meaning model is the only second reading. Trials 1, 5 and 8 found that it misses most late links. They also found that it scores many unrelated short openings as linked.
 2. **What it would be.** A second small model, opt-in, used only by those two lenses. Every other lens keeps all-MiniLM-L6-v2 and its fixed lines. That avoids what sank bge-small-en-v1.5 in trial 10: setting every fixed line again.
 3. **How much it could help is bounded.** In GUM's 18 academic documents there are 433 joins within a paragraph that the page could measure. 27 of them open by naming the earlier thing in other words. 85 are fresh starts. That is the room: about 6 joins in 100 to gain, and about 20 in 100 to get right as fresh starts.
-4. **The data is thin.** The CC BY genres of GUM give about 300 linked pairs in other words to train on (42 from openings and 262 from mentions), and about 50 to develop on. Adding the CC BY-SA genres nearly doubles that. This is small. So the settings are fixed beforehand, there is a stop rule on the development set, and the academic documents are read once.
+4. **The data is thin.** The CC BY genres of GUM give about 300 linked pairs in other words to train on (42 from openings and 274 from mentions), and 55 to develop on. Adding the CC BY-SA genres nearly doubles that. This is small. So the settings are fixed beforehand, there is a stop rule on the development set, and the academic documents are read once.
 5. **The cost** is 23 MB more at 8 bits, the same speed as now (it is the same model, with new weights), and one more switch.
 6. **What it cannot do.** It compares parts of sentences, so it cannot say which words link. It cannot resolve "it" or "this": the page leaves openings with no content word to the rules, and job 9 is about those. It is not a way to the hard cases of job 9.
 
@@ -56,7 +56,7 @@ GUM's test partition of the training genres is kept out of training too, and is 
 
 ### What a join is
 
-The same unit as the page. Two sentences in a row within one paragraph. The second has a main verb that is not its first word (GUM's own parse: the word marked `root`). The opening is the words before that verb, and the close is the words after it. A join is left out if the second sentence starts a new paragraph or has no such verb.
+The same unit as the page. Two sentences in a row within one paragraph. The second has a main verb that is not its first word (GUM's own parse: the word marked `root`). The opening is the words before that verb, and the close is the verb and the words after it, as the page divides a sentence. A join is left out if the second sentence starts a new paragraph or has no such verb.
 
 Each join falls in one of six kinds, in this order:
 
@@ -90,7 +90,7 @@ Two kinds of pair, both labelled 1 (linked) or 0 (not linked).
 
 A part with no letters in it, such as "?" in a transcript, is not paired, and a pair is written once. Pairs of kinds 1, 2, 4 and 5 are not trained on. Kind 1 the rules already see. Kinds 2 and 4 need the reader to resolve a pronoun, which this model cannot do. Kind 5 is reported, not trained.
 
-In all, 304 linked and 1,191 unlinked training pairs from the CC BY genres, and 52 linked and 184 unlinked for development. The CC BY-SA arm adds 322 linked and 905 unlinked for training. No text is written into the repository: the pair builder writes its files under `model/trial/link-data/`, which git ignores, and the held-out set is kept as document names and word positions, rebuilt from GUM when the trial runs.
+In all, 316 linked and 1,286 unlinked training pairs from the CC BY genres, and 55 linked and 208 unlinked for development. The CC BY-SA arm adds 335 linked and 974 unlinked for training. No text is written into the repository: the pair builder writes its files under `model/trial/link-data/`, which git ignores, and the held-out set is kept as document names and word positions, rebuilt from GUM when the trial runs.
 
 ### A risk in the data
 
@@ -111,7 +111,7 @@ Fixed before any run. These are this page's own working values, not tuned on any
 | Longest input | 128 tokens | An opening or a close is short |
 | The vector | Mean of the token vectors, normalized, as now | Unchanged |
 
-**The arms.** L1: the CC BY genres. L2: L1 and the CC BY-SA genres, if the author allows. If L1 fails the stop rule, one more arm may be tried, with `MultipleNegativesRankingLoss` and one unlinked pair from the same document as its hard negative. The write-up says so if that arm is used.
+**The arms.** L1: the CC BY genres. L2: L1 and the CC BY-SA genres, which the author allowed on 2 December 2026. Whichever of the two does better on the development documents is the one read on the held-out sets; the other is not read there. If L1 fails the stop rule, one more arm may be tried, with `MultipleNegativesRankingLoss` and one unlinked pair from the same document as its hard negative. The write-up says so if that arm is used.
 
 **Where it runs.** On the trial computer, a Mac with Apple silicon, in a venv of its own (`.venv-st`, Python 3.12, with `sentence-transformers`, `torch`, `onnx`, `onnxruntime` and `optimum`), so as not to disturb `.venv-dm`. On this data one pass should take minutes. It should not run while the 4B decision model is training, since both would use the graphics processor's memory.
 
@@ -119,12 +119,12 @@ Fixed before any run. These are this page's own working values, not tuned on any
 
 ### The measure
 
-For each join, the trial reads it as the page does: each part's closeness, the line taken from the same document's sentences 3 to 12 back, three quarters of the way up, and the same rule for "reaches further back". A join of kind 3 is right if it is not read as a fresh start. A join of kind 6 is right if it is. The trial copies the page's rule into Python. A parity check comes first: on trial 1's pairs, the Python reading with the untrained model must give the page's own kind (from `run_trials.py`) for every pair but at most one.
+For each join, the trial reads it as the page does: each part's closeness, the line taken from the same document's sentences 3 to 12 back, three quarters of the way up, and the same rule for "reaches further back". Of the joins the page reads, one of kind 3 is right if it is not read as a fresh start, and one of kind 6 is right if it is. The page does not read a join whose sentence, or the sentence before, has no opening or a close of fewer than two words ("na"), and that depends on the parse, not on the model: of H1's joins it reads 24 of the 27 of kind 3, 72 of the 85 of kind 6 and 174 of the 187 of kind 1. The trial (`link_trial.py`) copies the page's rule into Python. **A parity check comes first,** on trial 1's pairs as the page itself divides them (`link_parity_dump.py` writes `link_parity.json`). On the page's own vectors the copy gives the page's kind for all 48 joins and the same line, run on 2 December 2026. On the Mac, with the start model at full precision where the page reads at 8 bits, it must give the page's kind for every join but at most one.
 
 ### The gates, in order
 
-0. **Decisions.** Second model or replacement; whether the CC BY-SA arm may be shipped; the marks.
-1. **The same model.** Before training, the start model read by the trial must reproduce the shipped model's closeness on the page's self-check sentences within 0.01 at full precision.
+0. **Decisions.** Taken by the author on 2 December 2026: a second model; the CC BY-SA arm may be shipped; the marks below.
+1. **The same model.** Before training, the start model read by the trial must reproduce the shipped model's closeness on the page's self-check sentences (`MEANREF`) within 0.03, the page's own tolerance for that check.
 2. **Development.** GUM's dev partition of the training genres: 9 openings of kind 3 and 26 of kind 6 for L1 (and 16 and 18 more for L2), with the 43 mention pairs. **Stop rule:** if the best pass is not right on at least 3 more of the dev openings than the start model, with no more than 1 fewer fresh starts, the held-out sets are not read. The trial is written up as failed at development.
 3. **Held out, read once.**
    - **H1, GUM academic.** All 433 joins. The mark is on kinds 3 and 6.
@@ -134,21 +134,21 @@ For each join, the trial reads it as the page does: each part's closeness, the l
 4. **The page's file.** The trained model exported to ONNX at 8 bits, as the shipped file is, and at 16 bits for WebGPU. On 200 dev pairs, the 8-bit closeness is within 0.03 of full precision, and the same is measured for the shipped model for comparison. The 16-bit file passes a self-check of its own within 0.03 on WebGPU, as trial 10 tested bge-small-en-v1.5. Its size is about 23 MB at 8 bits.
 5. **Write-up and decision.** A trial of its own in `docs/trials/RESULTS.md`, passed or failed.
 
-### Proposed marks
+### The marks
 
-For the author to set before any run. The start model is not run on H1 first.
+Set by the author on 2 December 2026, before any run. The start model is not run on H1 first. `link_trial.py --marks` applies them to two readings of H1.
 
-| Set | Measure | Proposed mark |
+| Set | Measure | Mark |
 |---|---|---|
-| H1 | Openings of kind 3 not read as a fresh start, of 27 | At least 6 more than the start model |
-| H1 | Openings of kind 6 read as a fresh start, of 85 | No more than 4 fewer than the start model |
-| H1 | Openings of kind 1 read as a fresh start, of 187 | No more than 5 more than the start model: the rules see these, and the model should not lose them |
+| H1 | Openings of kind 3 not read as a fresh start, of 27 (24 read) | At least 6 more than the start model |
+| H1 | Openings of kind 6 read as a fresh start, of 85 (72 read) | No more than 4 fewer than the start model |
+| H1 | Openings of kind 1 read as a fresh start, of 187 (174 read) | No more than 5 more than the start model: the rules see these, and the model should not lose them |
 | H3 | Fresh starts and front links, of 28 | No more than one below the shipped model's 18 |
 | Gate 4 | Drift at 8 bits and on WebGPU | Within 0.03 |
 
 Kinds 4 and 5 are reported, with no mark.
 
-**What these counts can and cannot tell.** They are small. On 27 joins, a difference of 3 or 4 between two models is within chance, which is why the mark asks for 6. GUM's academic documents are published research and teaching texts, not student drafts. One seed is run, so the spread between training runs is not known.
+**What these counts can and cannot tell.** They are small. On 24 joins, a difference of 3 or 4 between two models is within chance, which is why the mark asks for 6: if the trained model loses none that the start model had, a gain of 6 would come by chance about 2 times in 100. GUM's academic documents are published research and teaching texts, not student drafts. One seed is run, so the spread between training runs is not known.
 
 ### If the author wants it to replace all-MiniLM-L6-v2
 
@@ -170,8 +170,9 @@ Only after a pass, and only if the author says so.
 |---|---|---|
 | `tools/trials/link_pairs.py` | Here | Reads GUM; sorts joins into the six kinds; writes the training and dev pairs and a manifest under `model/trial/link-data/`; writes `tools/trials/link_h1_gum_academic.json` with names and positions and no text |
 | `tools/trials/link_train.py` | The Mac | Trains one arm; keeps the best pass on dev; writes `docs/trials/train-link-NAME.json` |
-| `tools/trials/link_trial.py` | The Mac | The parity check, the dev measure, H1 and H2; writes `docs/trials/results-link-NAME-SET.json` |
-| `tools/trials/link_export.py` | The Mac | ONNX at 8 and 16 bits, and the drift at 8 bits |
+| `tools/trials/link_trial.py` | The Mac | The parity check, the self-check, the dev measure, H1 and H2, and the marks; writes `docs/trials/results-link-NAME-SET.json` |
+| `tools/trials/link_parity_dump.py` | Here | The page's own division, kinds and vectors for trial 1's pairs, in `link_parity.json` and `link_parity_vectors.json` |
+| `tools/trials/link_export.py` | The Mac | ONNX at 8 and 16 bits, and the drift at 8 bits. To be written once a model passes the stop rule |
 | `tests/link_model.test.js` | Here and in CI | H1 holds no text; the counts match the manifest; the tables in the write-up match the results files |
 | `.gitignore` | | `.venv-st/` |
 
@@ -183,18 +184,18 @@ It does not show that writers revise better with it. It shows that the Old → n
 
 ## Order of work
 
-1. The author sets the decisions and the marks.
-2. Write `link_pairs.py` and its test, here. Done on 2 December 2026; its counts are the ones above.
-3. After the 4B decision model has finished training: the author builds `.venv-st` on the Mac and runs the parity check and gate 1.
-4. Train L1 (and L2 if allowed). Read dev. Apply the stop rule.
+1. The author sets the decisions and the marks. Done on 2 December 2026.
+2. Write `link_pairs.py`, `link_trial.py`, `link_train.py` and their test, here, and check the copy of the page's rule on the page's own vectors. Done on 2 December 2026; the counts above are the builder's.
+3. The author builds `.venv-st` on the Mac and runs the parity check and gate 1 (`docs/trials/LOCAL.md`).
+4. Train L1 and L2. Read dev. Apply the stop rule to the better arm.
 5. If it passes: H1 and H2 once, then export, H3 and gate 4.
 6. Write up, passed or failed.
 
-## Decisions needed
+## Decisions
 
-1. **Second model or replacement.** Proposed: second model, opt-in, for the link views only.
-2. **The CC BY-SA genres.** Whether a model trained on bio and voyage may be shipped, or only tried. Proposed: tried as L2, and only L1 shipped unless the author decides otherwise.
-3. **The marks**, as proposed above or changed.
+1. **Second model or replacement.** A second model, opt-in, for the link views only (the author, 2 December 2026).
+2. **The CC BY-SA genres.** A model trained on bio and voyage may be shipped (the author, 2 December 2026). The model's card then carries their licence.
+3. **The marks**, as in the table above (the author, 2 December 2026).
 4. **Model files.** Whether a model that passes may be committed (about 23 MB at 8 bits and 45 MB at 16 bits).
 5. **More data, later.** LitBank (Bamman, Lewke and Mansoor 2020), 100 works of fiction with coreference, could add pairs. Its licence has not been read, and fiction is far from academic prose. Not proposed for now.
 
