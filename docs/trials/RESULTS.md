@@ -802,6 +802,27 @@ These lines were read on T3 and were not chosen. The plan chooses the line for s
 
 **Decision: for the author.** Neither trained model meets the marks for T1 or T2, or for T3's pronouns, so neither is to be built into the page. Trained 2B is the first model to meet a mark of job 9 on prose by people, for pointers, and it is mostly right when it is sure. Open: choosing a line for silence on development data and applying it to T3; training 4B; and data that teaches the hard cases, which neither GAP, WinoGrande nor GUM seems to.
 
+## 17. Does a line for silence, chosen on development questions, hold on the tests?
+
+**The idea.** In trial 16, trained 2B was right on about 90 in 100 of the T3 questions it was sure of. But those lines were read on T3 itself. The plan says to choose a line for the top probability on development questions, then apply it to the tests' saved results, and here that is done. Below the line the page would show nothing.
+
+**The rule,** fixed in `tools/trials/decision_silence.py` before any line was chosen: the lowest line from 0.50 to 0.99, in steps of 0.01, at which at least 90 in 100 of the development questions shown are right and at least 100 are shown. The development questions are `dev-common.jsonl` (trial 16), read with each trained model (`results-decision-*-dev-common.json`). The line was then applied to the saved results of T1, T2 and T3. Nothing was read again.
+
+**Results** (`results-silence-0.8B-all.json`, `results-silence-2B-all.json`):
+
+| Trained model | Line | Development questions shown | T3 pronouns shown | T3 pronouns linked, right | T3 pointers shown | Hard cases of T1 and T2 shown |
+|---|---|---|---|---|---|---|
+| Qwen3.5-0.8B | 0.69 | 524 of 661 (90%) | 114 of 177, 81% right | 81% | 71 of 124, 83% right | 12 of 16, 2 right |
+| Qwen3.5-2B | 0.67 | 574 of 661 (90%) | 131 of 177, 82% right | 82% | 104 of 124, 83% right | 14 of 16, 3 right |
+
+**The line did not hold.** On the development questions, 90 in 100 of those shown are right, by the rule. On GUM's academic writing it is about 82 in 100 for both models, and of the pronouns trained 2B links, 82 in 100 are right, against a mark of 85. Two thirds of the development questions are GAP's, from Wikipedia, on which the models do better than on academic prose. A line set there is too low for academic writing.
+
+**On the hard cases, silence does almost nothing.** Trained 2B still answers 14 of the 16 hard cases at its line, and 3 of those 14 answers are right. It is sure of itself when it is wrong. A line on the model's own probability cannot tell these cases apart.
+
+**What it does not show.** One rule for the line, with one set of development questions, mostly from Wikipedia. Development questions of academic prose that is in no test might set a better line. GUM has no more academic documents. A line from T3 itself would only be a reading of the test.
+
+**Decision: for the author.** Silence chosen this way is not to be built. If the route goes on, the line has to be set on development questions of the same kind of prose as the tests, and the hard cases need another check than the model's own probability. The rule in point 5 of option 3 in the plan is one: hold back a mark where two entities that fit the same pronoun are named in the sentence before.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -849,3 +870,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 15. Two encoders made for coreference, F-coref and the larger LingMess, linked 4 and 5 of 12 planted pronouns to their owner, against a mark of 9 and below the 6 of the rule "the subject of the sentence before" (trial 14). Where meaning pointed away from the subject before, neither was right once in six. LingMess joined 9 of 14 mentions made in other words to their entity, where F-coref joined 3.
 16. Qwen3.5, read from one pass with no training, met no mark of route S (trial 15). The largest tried, 9B, was right on 10 of the 18 cases where meaning points away from the subject of the sentence before, where the encoders were right on 1 and none, and on 69% of the pronouns of GUM's academic writing, against 41% for the better rule. It fell one short of each mark for the hard cases, so by the plan's stop rule the cases get a second look before anything is trained; one of them, t2-22, is at fault.
 17. Trained on GAP, WinoGrande and GUM, Qwen3.5-0.8B and 2B became level with the untrained 9B on GUM's academic writing (trial 16). Trained 2B was right on 70% of the pronouns and 76% of the pointers, the first result to meet a mark of job 9 on prose by people (pointers). But on the 16 cases where meaning points away from the subject of the sentence before, it was right on 4, where 9B was right on 9. Training taught the common pattern, not the exception.
+18. A line for silence chosen on development questions, mostly Wikipedia, was too low for academic prose: 90 in 100 right where it was chosen, about 82 in 100 on GUM's academic writing (trial 17). Trained 2B still answered 14 of the 16 hard cases at its line, with 3 right. The model is sure of itself when it is wrong.
