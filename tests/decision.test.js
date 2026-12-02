@@ -85,4 +85,11 @@ for (const [set, n, needed, notNeeded, subj] of [['t1', 12, 9, 4, 6], ['t2', 22,
   const s = J('results-silence-4B-all-bf16.json'); assert.strictEqual(s.line, 0.5);
   assert.ok(doc.includes(s.dev_common.right_of_shown + ' of the ' + s.dev_common.shown + ' development questions shown are right') && doc.includes(s.t3.by_kind.pronoun.right_of_linked + ' of ' + s.t3.by_kind.pronoun.shown_and_linked + ' are right'));
   assert.strictEqual(s.t1.hard_cases.shown + s.t2.hard_cases.shown, 16); }
+// trial 19: the hold-back rule's table says what its files say, and T3 was not read
+{ const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f)), pc = (a, b) => Math.round(100 * a / b) + '%';
+  for (const [lab, f] of [['Qwen3.5-0.8B', '0.8B-all'], ['Qwen3.5-2B', '2B-all'], ['Qwen3.5-4B', '4B-all-bf16']]) {
+    const r = J('results-holdback-' + f + '.json'), x = r.dev_gum;
+    assert.strictEqual(x.items, 207); assert.strictEqual(r.dev_passes, false); assert.strictEqual(typeof r.t3, 'string', 'T3 is not read when the rule fails at development');
+    const row = '| ' + lab + ' | ' + x.held_back + ' of 207 | ' + x.wrong_held_back + ' of ' + x.of_wrong + ' (' + pc(x.wrong_held_back, x.of_wrong) + ') | ' + x.right_held_back + ' of ' + x.of_right + ' (' + pc(x.right_held_back, x.of_right) + ') | ' + x.right_of_shown + ' of ' + x.shown + ' |';
+    assert.ok(doc.includes(row), 'RESULTS.md: the hold-back row for ' + lab); } }
 console.log('decision.test.js: T2 has 24 checked paragraphs, 12 each way; T3 has ' + T3.items.length + ' questions from GUM\'s academic writing (' + T3.counts.pronoun + ' pronouns, ' + T3.counts.pointer + ' pointers) and keeps no words; the runner scores made-up answers as it should; trial 15 is written up as its results say.');

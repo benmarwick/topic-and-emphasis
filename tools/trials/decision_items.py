@@ -93,7 +93,7 @@ def kind_of(T, m):
     if w in POINT and T[m['start']]['pos'] == 'DT': return 'pointer'
     return None
 
-def gum_items(gum, doc, stats):
+def gum_items(gum, doc, stats, reach=False):
     T, M = read_gum(gum, doc); items = []
     sent_start = {}; [sent_start.setdefault(t['s'], i) for i, t in enumerate(T)]
     sent_block = {t['s']: t['b'] for t in T}
@@ -136,6 +136,9 @@ def gum_items(gum, doc, stats):
         nearest = max(near, key=lambda e: ok[e]['last']) if near else None
         items.append({'id': iid, 'doc': doc, 'kind': k, 'target': [m['start'], m['end']], 'context': [c0, c1], 'options': opts, 'answer': ans,
                       'rule_subject_before': inside[0]['eid'] if inside else None, 'rule_nearest_that_fits': fit if fit is not None else nearest})
+        if reach:                                                     # for decision_holdback.py: the options that fit and are named close before
+            r0 = sent_start.get(s - 1, sent_start[s])
+            items[-1]['fit_in_reach'] = sorted({x['eid'] for x in M if x['start'] >= r0 and x['end'] < m['start'] and x['eid'] in near and fits(x['eid'])})
         stats['items'] = stats.get('items', 0) + 1; stats[k] = stats.get(k, 0) + 1
         if ans is None: stats['answer_none'] = stats.get('answer_none', 0) + 1
     return items, T

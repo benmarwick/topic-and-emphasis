@@ -862,6 +862,28 @@ These lines were read on T3 and were not chosen. By trial 17's rule, fixed befor
 
 **Decision: for the author.** By the plan, a model that misses a mark is not built, and the marks are not moved after a reading, so trained 4B is not to be built. It is the closest any model has come: one hard case short on T1 and four questions short on T3's pronouns. What is open: whether route S goes on to option 3 of the plan (a rule that holds back where two entities fit, antecedent switching, KnowRef); and whether a model of this size could ever be offered, which is a question of hosting before it is one of marks.
 
+## 19. Does a rule that needs no model hold back the answers route S gets wrong?
+
+**The idea.** Trials 16 to 18 found the trained models sure of themselves on the hard cases, so a line on their own probability cannot find those cases. Option 3 of the plan proposed a rule that needs no model: hold back the answer wherever two options that fit the pronoun are both mentioned close before it, which was thought to be the shape of a hard case. It is applied to the saved results, with nothing read again.
+
+**The rule,** fixed in `tools/trials/decision_holdback.py` before it was applied: count the options that fit the target (as in the rule "the nearest option that fits": person and number for he and she, not a person for it, plural for they) and are mentioned in any way between the start of the sentence before and the target. Hold back where there are two or more. **What decides it,** fixed with the rule: first the 207 GUM questions of the development set. If the rule does not remove wrong answers at at least twice the rate it hides right ones there, T3 is not read. GAP's development questions are left out, since GAP gives every pronoun two names that fit, by design.
+
+**Results on the development questions** (`results-holdback-*.json`):
+
+| Trained model | Held back | Wrong answers removed | Right answers hidden | Right of those shown |
+|---|---|---|---|---|
+| Qwen3.5-0.8B | 136 of 207 | 42 of 51 (82%) | 94 of 156 (60%) | 62 of 71 |
+| Qwen3.5-2B | 136 of 207 | 39 of 44 (89%) | 97 of 163 (60%) | 66 of 71 |
+| Qwen3.5-4B | 136 of 207 | 24 of 30 (80%) | 112 of 177 (63%) | 65 of 71 |
+
+**The rule failed at development, so T3 was not read.** It removes most wrong answers, but it hides about three in five right ones, far from the twice-the-rate it needed. The 71 answers it leaves are right 87 to 93 times in 100, but that is a third of the questions. In GUM's court, news and interview writing, two things that fit the same pronoun, mentioned just before it, are the ordinary case, not a sign of a hard one.
+
+**Nor is it the shape of the hard cases.** On the saved results of trained 4B, the rule holds back 1 of T1's 6 hard cases and 1 of T2's 10, and in both sets it hides only right answers (3 on T1, 6 on T2). In most of the hard cases of T2 only one of the pair is mentioned in the sentence before; the other comes earlier. The plan's statement that the rule matches "exactly the shape of a hard case" was wrong, and is corrected there.
+
+**What it does not show.** One rule, with no setting tried. A rule on another cue, such as two candidates that are both subjects, was not tried, and choosing one now would be choosing on these results.
+
+**Decision: for the author.** The rule is not to be built. What remains of option 3 needs training: antecedent switching, then KnowRef once its licence is confirmed.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -911,3 +933,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 17. Trained on GAP, WinoGrande and GUM, Qwen3.5-0.8B and 2B became level with the untrained 9B on GUM's academic writing (trial 16). Trained 2B was right on 70% of the pronouns and 76% of the pointers, the first result to meet a mark of job 9 on prose by people (pointers). But on the 16 cases where meaning points away from the subject of the sentence before, it was right on 4, where 9B was right on 9. Training taught the common pattern, not the exception.
 18. A line for silence chosen on development questions, mostly Wikipedia, was too low for academic prose: 90 in 100 right where it was chosen, about 82 in 100 on GUM's academic writing (trial 17). Trained 2B still answered 14 of the 16 hard cases at its line, with 3 right. The model is sure of itself when it is wrong.
 19. Trained the same way, Qwen3.5-4B met four of the six marks of route S and missed two narrowly: one hard case of T1, and four of T3's 151 linked pronouns (trial 18). It was right on 12 of the 16 hard cases, where untrained 9B was right on 9 and trained 2B on 4, and on 83% of the pronouns it linked in GUM's academic writing. Size helped where training alone had not. It is still far too large for the page.
+20. A rule with no model, holding back route S's answer wherever two options that fit are mentioned just before the pronoun, failed at development (trial 19). On GUM's development questions it removed most wrong answers but hid about three in five right ones. Two candidates that fit, close before a pronoun, are the ordinary case in attested prose, and most of the hard cases do not have that shape.

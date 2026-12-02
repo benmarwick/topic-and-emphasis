@@ -1,0 +1,50 @@
+{
+ "note": "The hold-back rule of route S, from tools/trials/decision_holdback.py, applied to saved results with no new reading.",
+ "name": "2B-all",
+ "gum_commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+ "dev_gum": {
+  "items": 207,
+  "held_back": 136,
+  "shown": 71,
+  "right_of_shown": 66,
+  "wrong_held_back": 39,
+  "of_wrong": 44,
+  "right_held_back": 97,
+  "of_right": 163,
+  "wrong_removed_share": 0.886,
+  "right_hidden_share": 0.595,
+  "removes_wrong_at_twice_the_rate": false
+ },
+ "dev_passes": false,
+ "t1": {
+  "items": 12,
+  "held_back": 3,
+  "shown": 9,
+  "right_of_shown": 6,
+  "wrong_held_back": 1,
+  "of_wrong": 4,
+  "right_held_back": 2,
+  "of_right": 8,
+  "wrong_removed_share": 0.25,
+  "right_hidden_share": 0.25,
+  "removes_wrong_at_twice_the_rate": false,
+  "hard_held_back": 1,
+  "hard": 6
+ },
+ "t2": {
+  "items": 22,
+  "held_back": 6,
+  "shown": 16,
+  "right_of_shown": 8,
+  "wrong_held_back": 1,
+  "of_wrong": 9,
+  "right_held_back": 5,
+  "of_right": 13,
+  "wrong_removed_share": 0.111,
+  "right_hidden_share": 0.385,
+  "removes_wrong_at_twice_the_rate": false,
+  "hard_held_back": 1,
+  "hard": 10
+ },
+ "t3": "not read: the rule failed at development"
+}
