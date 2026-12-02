@@ -146,10 +146,9 @@ In `.venv-dm`, in the repository:
 ```sh
 uv pip install peft pandas pyarrow
 hf download allenai/winogrande --repo-type dataset --revision refs/convert/parquet --include "winogrande_l/*" --local-dir model/trial/winogrande
-WG=$(find model/trial/winogrande -name "*.parquet" | sort)
 python tools/trials/decision_items.py train --no-gum --gum model/trial/gum --gap model/trial/gap --out model/trial/decision-data-gap
-python tools/trials/decision_items.py train --no-gum --gum model/trial/gum --gap model/trial/gap --winogrande $WG --out model/trial/decision-data-gap-wg
-python tools/trials/decision_items.py train --gum model/trial/gum --gap model/trial/gap --winogrande $WG --out model/trial/decision-data-all
+python tools/trials/decision_items.py train --no-gum --gum model/trial/gum --gap model/trial/gap --winogrande $(find model/trial/winogrande -name "*.parquet" | sort) --out model/trial/decision-data-gap-wg
+python tools/trials/decision_items.py train --gum model/trial/gum --gap model/trial/gap --winogrande $(find model/trial/winogrande -name "*.parquet" | sort) --out model/trial/decision-data-all
 python tools/trials/decision_train.py --model Qwen/Qwen3.5-0.8B --data model/trial/decision-data-gap --limit 500 --name timing-0.8B
 ```
 
@@ -159,7 +158,7 @@ The last line is a timing run on 500 questions. It keeps no adapter and prints h
 for D in gap gap-wg all; do python tools/trials/decision_train.py --model Qwen/Qwen3.5-0.8B --data model/trial/decision-data-$D --name 0.8B-$D; done
 ```
 
-WinoGrande's `winogrande_l` has 10,234 training questions. The mixes are GAP alone; GAP and WinoGrande; and GAP, WinoGrande and GUM's CC BY genres. `model/trial/` is ignored by git, so the data and adapters stay out of the repository; the records of the runs go to `docs/trials/train-decision-*.json`.
+The files are found inline, not through a variable, because zsh, the Mac's shell, does not split a variable into several file names. WinoGrande's `winogrande_l` has 10,234 training questions. The mixes are GAP alone; GAP and WinoGrande; and GAP, WinoGrande and GUM's CC BY genres. `model/trial/` is ignored by git, so the data and adapters stay out of the repository; the records of the runs go to `docs/trials/train-decision-*.json`.
 
 ## Licences to check before anything is bundled
 
