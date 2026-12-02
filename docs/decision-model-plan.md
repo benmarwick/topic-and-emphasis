@@ -22,6 +22,30 @@ As of 1 December 2026. Nothing has been trained or run on a model.
 
 How to run gate 0 and training is in [LOCAL.md](trials/LOCAL.md).
 
+## Option 3: data for the hard cases (1 December 2026)
+
+Trial 16 found that training on GAP, WinoGrande and GUM raised a small model to the level of the untrained 9B on GUM's academic writing, but not on the hard cases of T1 and T2, where the meaning points away from the subject of the sentence before. This section plans what to try next. Nothing in it has been run.
+
+**What the literature says.** Porada and Cheung (2024) set Winograd-like sets against pronouns from attested text. Winograd-like sets are pairs of constructed sentences in which word cues do not decide the pronoun.
+
+- **A split between the two kinds.** A supervised coreference system (Maverick) did best on attested pronouns: 0.96 on OntoNotes and 0.88 on GAP. A prompted large model (Llama 3.1 70B) did best on the constructed sets: 0.82 on WSC 273 against 0.71, and 0.80 on Pronominal WinoGrande against 0.60.
+- **Training on puzzles did not carry over.** A Llama 3.1 8B fine-tuned on WinoGrande and DPR widened the gap on attested data.
+- **An ensemble did best on both.** Their best results came from using the supervised system when the pronoun's entity is mentioned more than twice, and the prompted model otherwise.
+
+Trials 14 to 16 show the same split. The hard cases of T1 and T2 are constructed in the Winograd way, and T3 is attested.
+
+**What follows for this plan.**
+
+1. **T3 decides,** as the plan already says. A gain on the hard cases that costs T3 is a loss. Any new data must leave T3 no more than 2 points lower on pronouns or on pointers, while it raises the hard cases.
+2. **More Winograd-like data is not the next step.** WinoGrande already made the model worse on GUM's development questions (trial 16), and Porada and Cheung found the same direction on attested data.
+3. **The data to try is attested text with the cues taken away:**
+   - **KnowRef.** Emami et al. (2019) collected over 8,000 passages of Wikipedia and Reddit text. Each has a pronoun and two candidates that gender and number cannot tell apart. Coreference systems did far worse on it than people. KnowRef is the one Winograd-like set on which the supervised system beat the prompted model, perhaps because it is attested text. A larger version, KnowRef-60K, is mirrored on Hugging Face with the licence given as CC BY 4.0. That licence has to be confirmed at the source before use. Text taken from Reddit may not allow it, so only the Wikipedia passages may be usable.
+   - **Antecedent switching.** Emami et al. (2019) also swapped the two candidates' names in a passage, so that a model cannot lean on which name it has seen more often. They report this gave the best result then published on GAP. It can be applied to GAP and GUM questions with no new data.
+4. **Not to use:** DPR (Rahman and Ng 2012), whose licence is not stated; and new constructed paragraphs in the style of T1 and T2. A model trained on them would learn the template, and T1 and T2 would no longer test anything.
+5. **An ensemble, in the page's own terms.** The page cannot carry a 9B model. But it can stay silent where the trained model is weakest. Trial 16 found trained 2B often wrong and sure of itself on the hard cases. A rule could hold back a mark wherever two entities of the same kind, which fit the same pronoun, are both named in the sentence before. That is exactly the shape of a hard case. It needs no model, and it would be tested on T3 by how many of T3's wrong answers it removes and how many right ones it hides.
+
+**Order.** First the line for silence (option 1). Then 4B (option 2). Then the rule in point 5, on the saved results, with no new reading. Then antecedent switching on the training mix. Then KnowRef, once its licence is confirmed. Each step is read on dev-common.jsonl to choose it, and on the held-out sets once.
+
 ## Why this route, and what it has to show
 
 Trial 14 ran two encoders made for coreference on the constructed cases. F-coref linked 4 of 12 planted pronouns to their owner and LingMess 5, against a mark of 9. The rule "the pronoun means the subject of the sentence before" gets 6. Where meaning points away from that subject, neither encoder was right once in six. They follow the subject, or the nearest word that fits, and not the meaning.
@@ -154,6 +178,9 @@ Qwen3.5 has a new kind of layer (Gated DeltaNet, three of every four layers) and
 
 ## Sources
 
+- Emami, A., Trichelair, P., Trischler, A., Suleman, K., Schulz, H., & Cheung, J. C. K. (2019). The KnowRef coreference corpus: Removing gender and number cues for difficult pronominal anaphora resolution. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 3952–3961. https://doi.org/10.18653/v1/P19-1386 (abstract only)
+- Porada, I., & Cheung, J. C. K. (2024). Solving the challenge set without solving the task: On Winograd schemas as a test of pronominal coreference resolution. *Proceedings of the 28th Conference on Computational Natural Language Learning*, 489–506. https://doi.org/10.18653/v1/2024.conll-1.38
+- Rahman, A., & Ng, V. (2012). Resolving complex cases of definite pronouns: The Winograd schema challenge. *Proceedings of the 2012 Joint Conference on Empirical Methods in Natural Language Processing and Computational Natural Language Learning*, 777–789. (Not used; its licence is not stated.)
 - Luo, K., Bai, Y., Si, S., et al. (2025). ImCoref-CeS: An improved lightweight pipeline for coreference resolution with LLM-based checker-splitter refinement. arXiv:2510.10241. Preprint. (For GPT-4 with and without the mentions given, and for the pattern of an encoder that finds and a large model that checks.)
 - Sakaguchi, K., Le Bras, R., Bhagavatula, C., & Choi, Y. (2020). WinoGrande: An adversarial Winograd Schema Challenge at scale. *Proceedings of the AAAI Conference on Artificial Intelligence, 34*(05), 8732–8740. https://doi.org/10.1609/aaai.v34i05.6399. Data: CC BY 4.0, as its dataset card states.
 - Webster, K., Recasens, M., Axelrod, V., & Baldridge, J. (2018). Mind the GAP: A balanced corpus of gendered ambiguous pronouns. *Transactions of the Association for Computational Linguistics, 6*, 605–617. https://doi.org/10.1162/tacl_a_00240. Data: Apache 2.0, as its dataset card states.
