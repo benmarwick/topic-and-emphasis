@@ -749,6 +749,59 @@ T2 is now read without the two cases set aside: 22 cases, 10 of them hard. The m
 
 9B now meets the first mark on T2 and is still one short on the hard cases. On T1 nothing changes. The stop rule would still hold training back, and the author has decided to go on all the same.
 
+## 16. Does training teach a small model whose a pronoun is? Route S, trained
+
+**The idea.** Gate 0 (trial 15) found that Qwen3.5 does better with size, and that the largest tried, 9B, is far too big for a page. This trial asks whether training brings a small model toward what 9B does as it comes. The question and its reading are those of trial 15.
+
+**How it was trained.** `tools/trials/decision_train.py`, with LoRA on every linear layer, teaching the model to answer the one prompt with one letter. The settings were fixed in the file before any run: rank 16, learning rate 2e-4, 8 questions to an update, one pass. Only the answer's letter is learned. It ran on the trial computer's graphics processor.
+
+**Three mixes, chosen between on development questions.** Qwen3.5-0.8B was trained on three mixes of questions. Each was read every 150 updates on `dev-common.jsonl`, the same 661 development questions for every mix: GAP's validation file (454) and the dev partition of GUM's court, news and interview documents (207). None of them is in a test. The adapter that did best there was kept.
+
+| Qwen3.5-0.8B, trained on | Questions | Development questions right (661) | GAP (454) | GUM dev (207) |
+|---|---|---|---|---|
+| nothing | | 334 (51%) | 264 | 70 |
+| GAP | 2,000 | 499 (75%) | 388 | 111 |
+| GAP and WinoGrande | 12,234 | 463 (70%) | 379 | 84 |
+| **GAP, WinoGrande and GUM's CC BY genres** | 13,448 | **539 (82%)** | 382 | **157** |
+
+WinoGrande, the set built so that only meaning gives the answer, made the model worse on GUM's questions, and its checks swung up and down as it trained. GUM's own kind of question is what raised GUM's development questions, from 34% to 76%. The last mix was chosen, and Qwen3.5-2B was trained on it too: 555 of 661 at its best check, from 318 before training. Training took 61 minutes for 0.8B and 96 minutes for 2B. LoRA trains 11 million of 0.8B's 763 million parameters, and 17 million of 2B's 1.9 billion.
+
+**The held-out sets, read once,** in the plain form the models were trained in (`results-decision-0.8B-all-*.json`, `results-decision-2B-all-*.json`). T2 is the 22 cases left after the second reading.
+
+| | T1 right | T1 hard | T2 right | T2 hard | T3 pronouns right | T3 pronouns, right of linked | T3 pointers right |
+|---|---|---|---|---|---|---|---|
+| Mark | 9 of 12 | 4 of 6 | 17 of 22 | 7 of 10 | | 85% | 67% |
+| Qwen3.5-0.8B, untrained, reply begun | 5 | 3 | 8 | 2 | 41% | 41% | 42% |
+| **Qwen3.5-0.8B, trained** | **5** | **1** | **10** | **1** | **71%** | **70%** | **65%** |
+| Qwen3.5-2B, untrained, reply begun | 3 | 0 | 9 | 1 | 53% | 53% | 53% |
+| **Qwen3.5-2B, trained** | **8** | **2** | **13** | **2** | **70%** | **69%** | **76%** |
+| Qwen3.5-9B, untrained (trial 15) | 9 | 3 | 18 | 6 | 69% | 71% | 63% |
+| The better of the two rules | 6 | 0 | 12 | 0 | 41% | | 32% |
+
+**On research prose by people, training worked.** Both trained models are level with the untrained 9B on GUM's academic writing. The 2B model is right on 70% of the pronouns and 76% of the pointers, at a fifth of 9B's size. Its pointers meet their mark of two in three, the first result of any route to meet a mark of job 9 on prose by people. Its pronouns, at 69% of those it links, are well short of 85%. The models also learned the form of the answer: almost all of the next-token probability now falls on the offered letters, where in trial 15 it was 0.2 to 5 in 100.
+
+**On the hard cases, training did not work.** Of the 16 hard cases of T1 and T2, where meaning points away from the subject of the sentence before, trained 2B was right on 4 (untrained, 1), trained 0.8B on 2 (untrained, 5), and untrained 9B on 9. Where the owner is the subject before, trained 0.8B was right on 13 of 18 and trained 2B on 17. They learned the pattern of ordinary prose, in which a pronoun most often names what the sentence before was about. They did not learn to set that pattern aside when the meaning says otherwise.
+
+**When the trained 2B is sure, it is mostly right.** Read from the saved probabilities, on T3:
+
+| Trained 2B, top probability | Pronouns shown | of which right | Pointers shown | of which right |
+|---|---|---|---|---|
+| 0.8 or more | 113 of 177 | 96 (85%) | 83 of 124 | 73 (88%) |
+| 0.9 or more | 84 | 76 (90%) | 64 | 57 (89%) |
+| 0.95 or more | 52 | 48 (92%) | 41 | 37 (90%) |
+
+These lines were read on T3 and were not chosen. The plan chooses the line for silence on development questions. A line chosen there, and then applied to T3's saved probabilities with no new reading, is the next step.
+
+**What it does not show.**
+
+- The hard cases are written by a language model, and there are 16 of them. On 16 cases, 4 right is consistent with a true rate from about one in ten to one half.
+- Each mix was trained once, with one seed. The swings of the checks while training on WinoGrande show that one run can mislead.
+- One pass of training, and one set of settings, all fixed before any run. Another setting might do better, and choosing one would need development data, not these tests.
+- Stage A: the options still come from the key.
+- Nothing has been run in a browser. Qwen3.5-2B is still far larger than the two models the page ships.
+
+**Decision: for the author.** Neither trained model meets the marks for T1 or T2, or for T3's pronouns, so neither is to be built into the page. Trained 2B is the first model to meet a mark of job 9 on prose by people, for pointers, and it is mostly right when it is sure. Open: choosing a line for silence on development data and applying it to T3; training 4B; and data that teaches the hard cases, which neither GAP, WinoGrande nor GUM seems to.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -795,3 +848,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 14. The meaning model does not see the joins of a Toulmin layout (trial 13). A bridge score for the warrant accepted 6 and then 9 of 18 sound warrants. Closeness did not find grounds on a neighbouring claim or a rebuttal that restates the claim. Only the flag for a rebuttal far from the claim has not failed, and what it was seen to find is a rebuttal on another subject. With trials 11 and 12, a restated rebuttal has been missed by shared terms, by a list of words and by closeness.
 15. Two encoders made for coreference, F-coref and the larger LingMess, linked 4 and 5 of 12 planted pronouns to their owner, against a mark of 9 and below the 6 of the rule "the subject of the sentence before" (trial 14). Where meaning pointed away from the subject before, neither was right once in six. LingMess joined 9 of 14 mentions made in other words to their entity, where F-coref joined 3.
 16. Qwen3.5, read from one pass with no training, met no mark of route S (trial 15). The largest tried, 9B, was right on 10 of the 18 cases where meaning points away from the subject of the sentence before, where the encoders were right on 1 and none, and on 69% of the pronouns of GUM's academic writing, against 41% for the better rule. It fell one short of each mark for the hard cases, so by the plan's stop rule the cases get a second look before anything is trained; one of them, t2-22, is at fault.
+17. Trained on GAP, WinoGrande and GUM, Qwen3.5-0.8B and 2B became level with the untrained 9B on GUM's academic writing (trial 16). Trained 2B was right on 70% of the pronouns and 76% of the pointers, the first result to meet a mark of job 9 on prose by people (pointers). But on the 16 cases where meaning points away from the subject of the sentence before, it was right on 4, where 9B was right on 9. Training taught the common pattern, not the exception.

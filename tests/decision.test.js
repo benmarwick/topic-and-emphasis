@@ -56,4 +56,16 @@ for (const [set, n, needed, notNeeded, subj] of [['t1', 12, 9, 4, 6], ['t2', 22,
     assert.ok(doc.includes(row) || doc.includes(bold), 'RESULTS.md: the row for ' + lab);
     assert.ok(!a.mark.met && !b.mark.met && !J('results-decision-' + f + '-t3.json').mark.met, lab + ' met a mark, and the write-up says none did'); }
   const n = J('results-decision-Qwen3.5-9B-t3.json').lines_for_silence.find(x => x.line === 0.8); has('it would answer ' + n.shown + " of T3's 301 questions, and " + n.right_of_shown + ' of those'); }
+// trial 16: the trained models' rows say what their results files say
+{ const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f)), pc = x => Math.round(100 * x) + '%';
+  for (const [lab, f] of [['Qwen3.5-0.8B, trained', '0.8B-all'], ['Qwen3.5-2B, trained', '2B-all']]) {
+    const a = J('results-decision-' + f + '-t1.json'), b = J('results-decision-' + f + '-t2.json'), c = J('results-decision-' + f + '-t3.json').by_kind;
+    assert.strictEqual(b.items, 22, 'T2 is read without the two cases set aside');
+    const cells = [a.right, a.where_it_is_not.right, b.right, b.where_it_is_not.right, pc(c.pronoun.right / c.pronoun.items), pc(c.pronoun.right_of_linked / c.pronoun.linked), pc(c.pointer.right / c.pointer.items)];
+    assert.ok(doc.includes('| **' + lab + '** | ' + cells.map(x => '**' + x + '**').join(' | ') + ' |'), 'RESULTS.md: the row for ' + lab); }
+  for (const [f, n] of [['0.8B-all', 539], ['2B-all', 555]]) assert.strictEqual(J('train-decision-' + f + '.json').kept.dev_common_right, n);
+  const rows = J('results-decision-2B-all-t3.json').rows;
+  for (const [line, cell] of [[0.8, '| 0.8 or more | 113 of 177 | 96 (85%) | 83 of 124 | 73 (88%) |'], [0.9, '| 0.9 or more | 84 | 76 (90%) | 64 | 57 (89%) |']]) {
+    const f = k => rows.filter(r => r.kind === k && r.p_top >= line), P = f('pronoun'), Q = f('pointer');
+    assert.ok(doc.includes(cell) && cell.includes(P.length + '') && cell.includes(P.filter(r => r.right).length + ' (') && cell.includes(Q.length + '') && cell.includes(Q.filter(r => r.right).length + ' ('), 'the silence row at ' + line); } }
 console.log('decision.test.js: T2 has 24 checked paragraphs, 12 each way; T3 has ' + T3.items.length + ' questions from GUM\'s academic writing (' + T3.counts.pronoun + ' pronouns, ' + T3.counts.pointer + ' pointers) and keeps no words; the runner scores made-up answers as it should; trial 15 is written up as its results say.');

@@ -1,0 +1,195 @@
+{
+ "note": "A run of tools/trials/decision_train.py for route S of job 9 (docs/decision-model-plan.md). A timing run on 500 questions; no adapter was kept.",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "name": "timing-0.8B",
+ "settings": {
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": "all-linear",
+  "learning_rate": 0.0002,
+  "warmup_share": 0.05,
+  "questions_per_update": 8,
+  "epochs": 1,
+  "seed": 20261201,
+  "max_tokens": 1024,
+  "dtype": "float32",
+  "form": "plain"
+ },
+ "device": "mps",
+ "trainable_parameters": 10822656,
+ "parameters": 763215680,
+ "questions": 500,
+ "left_out_longer_than_max_tokens": {
+  "train": 0,
+  "dev_common": 0
+ },
+ "updates": 63,
+ "manifest": {
+  "sources": {
+   "train": {
+    "gap": 2000,
+    "answers": {
+     "A": 879,
+     "B": 920,
+     "C": 201,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0
+    }
+   },
+   "valid": {
+    "gap": 454,
+    "answers": {
+     "A": 201,
+     "B": 191,
+     "C": 62,
+     "D": 0,
+     "E": 0,
+     "F": 0,
+     "G": 0,
+     "H": 0
+    }
+   }
+  },
+  "note": "Training questions for route S of job 9, from tools/trials/decision_items.py train. GUM academic writing is not used. dev-common.jsonl holds the same development questions for every mix (GAP validation and the dev partition of GUM's CC BY genres), to choose between mixes on.",
+  "dev_common": {
+   "gap": 454,
+   "gum-court": 81,
+   "gum-interview": 67,
+   "gum-news": 59
+  },
+  "gum_commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+  "gum_genres": [],
+  "licences": {
+   "gum-court, gum-news, gum-interview": "text CC BY (2.5 or 4.0), annotations CC BY 4.0",
+   "gum-bio, gum-voyage": "text CC BY-SA 3.0, annotations CC BY 4.0",
+   "gap": "Apache 2.0",
+   "winogrande": "CC BY 4.0"
+  }
+ },
+ "checks": [
+  {
+   "update": 0,
+   "dev_common_right": 334,
+   "of": 661,
+   "by_source": {
+    "gum-court": {
+     "right": 23,
+     "of": 81
+    },
+    "gum-news": {
+     "right": 27,
+     "of": 59
+    },
+    "gum-interview": {
+     "right": 20,
+     "of": 67
+    },
+    "gap": {
+     "right": 264,
+     "of": 454
+    }
+   },
+   "seconds": 71.0
+  },
+  {
+   "update": 63,
+   "dev_common_right": 493,
+   "of": 661,
+   "by_source": {
+    "gum-court": {
+     "right": 42,
+     "of": 81
+    },
+    "gum-news": {
+     "right": 41,
+     "of": 59
+    },
+    "gum-interview": {
+     "right": 43,
+     "of": 67
+    },
+    "gap": {
+     "right": 367,
+     "of": 454
+    }
+   },
+   "seconds": 223.5
+  }
+ ],
+ "loss_by_update": [
+  2.8178,
+  0.7793,
+  0.9505,
+  0.9402,
+  0.8861,
+  0.6306,
+  0.7489,
+  0.3979,
+  0.3139,
+  0.3295,
+  0.1276,
+  2.3663,
+  0.1333,
+  1.3662,
+  1.098,
+  0.1813,
+  0.2884,
+  0.4311,
+  0.8986,
+  0.737,
+  0.5504,
+  0.4853,
+  0.5637,
+  1.0458,
+  1.2855,
+  0.3865,
+  0.7578,
+  0.9291,
+  0.4064,
+  0.187,
+  1.0982,
+  0.6266,
+  0.3455,
+  0.3966,
+  0.3542,
+  0.2231,
+  0.5584,
+  0.2404,
+  0.192,
+  0.3972,
+  0.1321,
+  0.516,
+  0.4954,
+  0.8364,
+  0.6318,
+  0.4399,
+  0.8984,
+  0.3111,
+  0.3456,
+  0.2375,
+  0.0811,
+  0.6232,
+  0.2151,
+  0.1614,
+  0.7609,
+  0.4014,
+  0.8637,
+  0.6494,
+  0.0668,
+  0.4303,
+  0.415,
+  0.5697,
+  0.3519
+ ],
+ "seconds_training": 223.5,
+ "seconds_per_question": 0.447,
+ "kept": {
+  "update": 0,
+  "dev_common_right": 334,
+  "adapter": null
+ }
+}
