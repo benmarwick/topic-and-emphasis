@@ -884,6 +884,46 @@ These lines were read on T3 and were not chosen. By trial 17's rule, fixed befor
 
 **Decision: for the author.** The rule is not to be built. What remains of option 3 needs training: antecedent switching, then KnowRef once its licence is confirmed.
 
+## 20. Does a copy of the meaning model, trained on GUM's chains, see links made in other words? The link model
+
+**The idea.** The Old → new lens and the Topic grid read a link by meaning when the rules see none. Trials 1, 5 and 8 found that reading weak. The plan (`docs/link-model-plan.md`) trains a copy of all-MiniLM-L6-v2 with `sentence-transformers` on pairs from GUM's coreference chains: an opening that names something from the sentence before in other words, against parts of the same document that name nothing in common. It would be a second model, for those two lenses alone.
+
+**How it was tested.** Everything was fixed before training: the six kinds of join (`link_pairs.py`), a copy in Python of the page's rule for reading a join (`link_trial.py`), the settings, a stop rule on development documents, and the author's marks. On the trial computer the start model met the page's self-check exactly, and the copy of the rule gave the page's kind for all 48 joins of trial 1's pairs. Two arms were trained for four passes each, under a minute apiece: L1 on GUM's CC BY genres (316 linked and 1,286 unlinked pairs), L2 on those and the CC BY-SA genres (651 and 2,260).
+
+**Development** (`train-link-L1.json`, `train-link-L2.json`), on the dev documents of all five genres:
+
+| | Openings in other words read as linked (of 24) | Fresh starts read as fresh (of 35) | Right (of 59) |
+|---|---|---|---|
+| Start model | 16 | 9 | 25 |
+| L1, best pass | 17 | 10 | 27 |
+| L2, best pass | 17 | 13 | 30 |
+
+L1 missed the stop rule (2 more right, against 3). L2 met it, with 5 more, and was read once on the held-out sets.
+
+**H1, GUM's 18 academic documents, read once** (`results-link-start-h1.json`, `results-link-L2-h1.json`). Of the joins the page reads:
+
+| | Kind 3, in other words, read as linked (of 24) | Kind 6, no link, read as a fresh start (of 72) | Kind 1, shares a stem, read as a fresh start (of 174) | Kind 5, late, read as a fresh start (of 36) | Topic grid: kind 3 close (of 27) | Topic grid: kind 6 close (of 85) |
+|---|---|---|---|---|---|---|
+| Start model | 20 | 20 | 7 | 10 | 11 | 22 |
+| L2 | **19** | **20** | **6** | **9** | **12** | **21** |
+| Mark | at least 26 | at least 16 | no more than 12 | | | |
+
+**The link model failed its first mark, and changed almost nothing.** It saw 19 of the 24 openings linked in other words as linked, one fewer than the start model, where the mark asked for 6 more. It read the same number of fresh starts as fresh, 20 of 72, and one fewer of the joins that share a stem. The second and third marks were met only because nothing moved. Of 433 joins, 56 were read as a different kind, nearly all from one linked kind to another (a chain from the close, a shared topic, or both). Whether a join was read as a fresh start changed for 20 of them, in both directions: 1 opening in other words came right and 2 went wrong; 3 fresh starts came right and 3 went wrong. The fourth mark, on the page's own pairs, was not read, since the trial had already failed.
+
+**H2, the test documents of the training genres,** gave the same picture: 23 of 24 openings in other words read as linked by both models, and 3 and 4 of 27 fresh starts read as fresh.
+
+**The mark could not have been met.** The start model already saw 20 of H1's 24 openings in other words as linked, so at most 4 more were possible, and the mark asked for 6. The mark was set before the start model was read on H1, as the plan requires, and on the development documents it saw 16 of 24, which left room for 8. The weakness this trial was built to fix is not where the page fails on GUM.
+
+**Where the page does fail is fresh starts.** Both models read only 20 of the 72 openings that share nothing with the sentence before as fresh starts. The line is drawn from the draft's own unrelated parts, three quarters of the way up, so an opening as unrelated as those would fall below it about three times in four. GUM's openings with no link fall below it about one time in four. An opening that names nothing from the sentence before is still, most often, on the same subject. GUM's coreference marks which things are named again, not whether the writer has changed the subject, and the meaning model reads the subject. Training on the chains did not change that.
+
+**What it does not show.**
+
+- One setting, one seed, and a few hundred linked pairs. A larger set of pairs, or another loss, might do more. Choosing either now would be choosing on these results.
+- GUM's kinds come from its coreference and its parse, not from readers judging given and new.
+- It says nothing about the model on student drafts.
+
+**Decision: for the author.** By the plan the link model is not to be built, and the marks are not moved after a reading. What the trial does show is that, on GUM, the page's reading by meaning finds links made in other words about five times in six, and misses fresh starts about three times in four. If the fresh-start mark is worth pursuing, it needs a measure of a change of subject, which GUM's chains do not give.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -934,3 +974,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 18. A line for silence chosen on development questions, mostly Wikipedia, was too low for academic prose: 90 in 100 right where it was chosen, about 82 in 100 on GUM's academic writing (trial 17). Trained 2B still answered 14 of the 16 hard cases at its line, with 3 right. The model is sure of itself when it is wrong.
 19. Trained the same way, Qwen3.5-4B met four of the six marks of route S and missed two narrowly: one hard case of T1, and four of T3's 151 linked pronouns (trial 18). It was right on 12 of the 16 hard cases, where untrained 9B was right on 9 and trained 2B on 4, and on 83% of the pronouns it linked in GUM's academic writing. Size helped where training alone had not. It is still far too large for the page.
 20. A rule with no model, holding back route S's answer wherever two options that fit are mentioned just before the pronoun, failed at development (trial 19). On GUM's development questions it removed most wrong answers but hid about three in five right ones. Two candidates that fit, close before a pronoun, are the ordinary case in attested prose, and most of the hard cases do not have that shape.
+21. A copy of the meaning model trained on GUM's coreference chains changed almost nothing on GUM's academic writing (trial 20). The shipped model already reads 20 of 24 openings that link back in other words as linked; the trained one read 19, against a mark of 26. Both read only 20 of 72 openings with no link as fresh starts: an opening that names nothing from the sentence before is most often still on the same subject, and the meaning model reads the subject.

@@ -47,4 +47,19 @@ const m = JSON.parse(cp.execFileSync('python3', ['-c', 'import sys, json; sys.pa
 assert.deepStrictEqual(m, { kind3_gain_at_least: 6, kind6_loss_at_most: 4, kind1_loss_at_most: 5, set3_below_shipped_at_most: 1 });
 assert.ok(plan.includes('At least 6 more than the start model') && plan.includes('No more than 4 fewer than the start model') && plan.includes('No more than 5 more than the start model') && plan.includes('No more than one below the shipped model\'s 18'));
 assert.ok(!fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').every(l => l.trim() !== 'model/trial/'), 'the pairs, which hold GUM\'s words, are kept out of git');
+// trial 20: the write-up's tables say what the training records and results files say
+{ const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f));
+  for (const n of ['L1', 'L2']) { const t = J('train-link-' + n + '.json'), k = t.checks.find(c => c.pass === t.kept.pass), s0 = t.checks[0];
+    assert.strictEqual(t.stop_rule.met, n === 'L2');
+    assert.ok(doc.includes('| ' + n + ', best pass | ' + k.kind3_right + ' | ' + k.kind6_right + ' | ' + (k.kind3_right + k.kind6_right) + ' |'), 'the dev row for ' + n);
+    assert.ok(doc.includes('| Start model | ' + s0.kind3_right + ' | ' + s0.kind6_right + ' | ' + (s0.kind3_right + s0.kind6_right) + ' |')); }
+  const row = x => [x['3'].right, x['6'].right, x['1'].read_as_fresh_start, x['5'].read_as_fresh_start, x['3'].grid_close, x['6'].grid_close];
+  const a = J('results-link-start-h1.json'), b = J('results-link-L2-h1.json');
+  assert.ok(doc.includes('| Start model | ' + row(a.by_kind).join(' | ') + ' |'), 'the H1 row for the start model');
+  assert.ok(doc.includes('| L2 | ' + row(b.by_kind).map(v => '**' + v + '**').join(' | ') + ' |'), 'the H1 row for L2');
+  const mk = JSON.parse(cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/link_trial.py'), '--marks', path.join(ROOT, 'docs/trials/results-link-start-h1.json'), path.join(ROOT, 'docs/trials/results-link-L2-h1.json')], { encoding: 'utf8' }));
+  assert.strictEqual(mk.met, false); assert.strictEqual(mk.kind3_met, false);
+  assert.ok(doc.includes('| Mark | at least ' + (a.by_kind['3'].right + 6) + ' | at least ' + (a.by_kind['6'].right - 4) + ' | no more than ' + (a.by_kind['1'].read_as_fresh_start + 5) + ' |'));
+  let changed = 0, cold = 0; a.rows.forEach((r, i) => { const q = b.rows[i]; assert.strictEqual(r.doc + r.sentence, q.doc + q.sentence); if (r.page !== q.page) changed++; if ((r.page === 'cold') !== (q.page === 'cold')) cold++; });
+  assert.ok(doc.includes('Of 433 joins, ' + changed + ' were read as a different kind') && doc.includes('changed for ' + cold + ' of them')); }
 console.log('link_model.test.js: the six kinds are sorted as the plan says; H1 holds ' + H.items.length + ' joins of GUM\'s 18 academic documents and no words; the plan\'s counts are H1\'s; the copy of the page\'s rule gives the page\'s kinds on all ' + par.joins + ' joins of trial 1; the marks are the author\'s.');

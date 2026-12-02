@@ -1,6 +1,6 @@
 # Plan: a link model, trained to see an opening that links back in other words
 
-A plan, with the training and the tests that decide it. Written on 2 December 2026. On the same day the author decided that it is a second model, that the CC BY-SA genres may be trained on for a model that ships, and set the marks below. The data, the reader and the trainer are written; nothing has been trained.
+A plan, with the training and the tests that decide it. Written on 2 December 2026. On the same day the author decided that it is a second model, that the CC BY-SA genres may be trained on for a model that ships, and set the marks below. **It has since been trained and tested, and it failed** ([trial 20](trials/RESULTS.md)). L2 passed the stop rule on the development documents; on GUM's academic writing it read 19 of 24 openings linked in other words as linked, one fewer than the shipped model, against a mark of 6 more, and read the same 20 of 72 fresh starts. The shipped model already reads most links made in other words; where it fails is fresh starts, and training on GUM's chains did not change that. It is not to be built.
 
 The idea is to take all-MiniLM-L6-v2, the meaning model the page ships, and train a copy of it with the `sentence-transformers` library. The training pairs would come from the coreference chains of GUM. The copy would learn one thing: that an opening which names, in other words, something the sentence before named is linked to that sentence.
 

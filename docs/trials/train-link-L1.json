@@ -1,0 +1,995 @@
+{
+ "note": "A run of tools/trials/link_train.py for the link model (docs/link-model-plan.md).",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "name": "L1",
+ "settings": {
+  "loss": "cosent",
+  "scale": 20.0,
+  "batch": 32,
+  "batches": "one document each",
+  "learning_rate": 2e-05,
+  "warmup_share": 0.1,
+  "passes": 4,
+  "max_tokens": 128,
+  "seed": 20261201,
+  "arm": "L1",
+  "genres": [
+   "court",
+   "news",
+   "interview"
+  ],
+  "dev_genres": [
+   "court",
+   "news",
+   "interview",
+   "bio",
+   "voyage"
+  ]
+ },
+ "device": "mps",
+ "pairs": {
+  "linked": 316,
+  "not_linked": 1286
+ },
+ "batches_per_pass": 71,
+ "updates": 284,
+ "manifest": {
+  "note": "The data of the link model, from tools/trials/link_pairs.py pairs (docs/link-model-plan.md).",
+  "gum_commit": "1d999e5a0327ecb83015007774f6a9be23ecbc41",
+  "licences": {
+   "court": "text CC BY, annotations CC BY 4.0",
+   "news": "text CC BY, annotations CC BY 4.0",
+   "interview": "text CC BY, annotations CC BY 4.0",
+   "bio": "text CC BY-SA, annotations CC BY 4.0",
+   "voyage": "text CC BY-SA, annotations CC BY 4.0"
+  },
+  "joins": {
+   "court": {
+    "train": {
+     "no content word": 196,
+     "no link": 108,
+     "pronoun only": 42,
+     "shares a stem": 73,
+     "other words": 7,
+     "late": 29
+    },
+    "test": {
+     "no link": 5,
+     "pronoun only": 4,
+     "shares a stem": 14,
+     "no content word": 17,
+     "other words": 5,
+     "late": 6
+    },
+    "dev": {
+     "no link": 11,
+     "other words": 3,
+     "late": 6,
+     "no content word": 32,
+     "shares a stem": 7,
+     "pronoun only": 10
+    }
+   },
+   "news": {
+    "train": {
+     "shares a stem": 112,
+     "no link": 67,
+     "late": 37,
+     "no content word": 40,
+     "pronoun only": 17,
+     "other words": 21
+    },
+    "dev": {
+     "no content word": 8,
+     "shares a stem": 7,
+     "late": 4,
+     "other words": 5,
+     "no link": 2
+    },
+    "test": {
+     "shares a stem": 9,
+     "no link": 8,
+     "other words": 4,
+     "pronoun only": 2,
+     "late": 5,
+     "no content word": 1
+    }
+   },
+   "interview": {
+    "train": {
+     "other words": 17,
+     "no content word": 232,
+     "shares a stem": 63,
+     "no link": 82,
+     "pronoun only": 73,
+     "late": 39
+    },
+    "dev": {
+     "no link": 13,
+     "no content word": 19,
+     "shares a stem": 7,
+     "pronoun only": 3,
+     "other words": 1,
+     "late": 3
+    },
+    "test": {
+     "no content word": 20,
+     "late": 7,
+     "shares a stem": 6,
+     "no link": 7,
+     "other words": 3,
+     "pronoun only": 8
+    }
+   },
+   "bio": {
+    "train": {
+     "no content word": 104,
+     "pronoun only": 64,
+     "shares a stem": 96,
+     "other words": 59,
+     "no link": 30,
+     "late": 13
+    },
+    "dev": {
+     "pronoun only": 8,
+     "other words": 10,
+     "no link": 5,
+     "no content word": 5,
+     "late": 1,
+     "shares a stem": 1
+    },
+    "test": {
+     "shares a stem": 11,
+     "pronoun only": 15,
+     "other words": 5,
+     "late": 3,
+     "no content word": 12,
+     "no link": 3
+    }
+   },
+   "voyage": {
+    "dev": {
+     "pronoun only": 6,
+     "no link": 13,
+     "late": 5,
+     "shares a stem": 12,
+     "no content word": 3,
+     "other words": 6
+    },
+    "train": {
+     "shares a stem": 104,
+     "late": 33,
+     "no link": 102,
+     "no content word": 73,
+     "other words": 32,
+     "pronoun only": 24
+    },
+    "test": {
+     "shares a stem": 9,
+     "late": 7,
+     "no content word": 8,
+     "pronoun only": 7,
+     "no link": 11,
+     "other words": 9
+    }
+   }
+  },
+  "pairs": {
+   "train CC BY opening": {
+    "not linked": 487,
+    "linked": 42
+   },
+   "train CC BY mention": {
+    "linked": 274,
+    "not linked": 799
+   },
+   "dev CC BY opening": {
+    "not linked": 49,
+    "linked": 9
+   },
+   "dev CC BY mention": {
+    "linked": 46,
+    "not linked": 159
+   },
+   "train CC BY-SA opening": {
+    "linked": 105,
+    "not linked": 256
+   },
+   "train CC BY-SA mention": {
+    "linked": 230,
+    "not linked": 718
+   },
+   "dev CC BY-SA opening": {
+    "linked": 23,
+    "not linked": 35
+   },
+   "dev CC BY-SA mention": {
+    "linked": 45,
+    "not linked": 146
+   }
+  },
+  "documents": {
+   "court": {
+    "train": 10,
+    "test": 2,
+    "dev": 2
+   },
+   "news": {
+    "train": 20,
+    "dev": 2,
+    "test": 2
+   },
+   "interview": {
+    "train": 15,
+    "dev": 2,
+    "test": 2
+   },
+   "bio": {
+    "train": 16,
+    "dev": 2,
+    "test": 2
+   },
+   "voyage": {
+    "dev": 2,
+    "train": 14,
+    "test": 2
+   }
+  }
+ },
+ "checks": [
+  {
+   "kind3_right": 16,
+   "kind3_of": 24,
+   "kind6_right": 9,
+   "kind6_of": 35,
+   "by_kind": {
+    "1": {
+     "joins": 34,
+     "page": {
+      "chain": 12,
+      "same": 15,
+      "cold": 2,
+      "na": 3,
+      "both": 2
+     },
+     "grid_close": 28,
+     "read_as_fresh_start": 2,
+     "read": 31
+    },
+    "2": {
+     "joins": 67,
+     "page": {
+      "point": 63,
+      "na": 4
+     },
+     "grid_close": 30,
+     "read_as_fresh_start": 0,
+     "read": 0
+    },
+    "3": {
+     "joins": 25,
+     "page": {
+      "same": 4,
+      "both": 5,
+      "chain": 3,
+      "cold": 8,
+      "back": 4,
+      "na": 1
+     },
+     "grid_close": 9,
+     "read_as_fresh_start": 8,
+     "read": 24,
+     "right": 16
+    },
+    "4": {
+     "joins": 27,
+     "page": {
+      "same": 11,
+      "both": 4,
+      "na": 1,
+      "back": 2,
+      "cold": 4,
+      "chain": 5
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 4,
+     "read": 26
+    },
+    "5": {
+     "joins": 19,
+     "page": {
+      "back": 4,
+      "both": 3,
+      "chain": 5,
+      "same": 3,
+      "cold": 4
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 4,
+     "read": 19
+    },
+    "6": {
+     "joins": 44,
+     "page": {
+      "na": 9,
+      "cold": 9,
+      "chain": 10,
+      "same": 7,
+      "both": 3,
+      "back": 6
+     },
+     "grid_close": 11,
+     "read_as_fresh_start": 9,
+     "read": 35,
+     "right": 9
+    }
+   },
+   "pass": 0,
+   "seconds": 1.2,
+   "right": 25
+  },
+  {
+   "kind3_right": 17,
+   "kind3_of": 24,
+   "kind6_right": 10,
+   "kind6_of": 35,
+   "by_kind": {
+    "1": {
+     "joins": 34,
+     "page": {
+      "chain": 12,
+      "same": 14,
+      "cold": 2,
+      "na": 3,
+      "both": 3
+     },
+     "grid_close": 27,
+     "read_as_fresh_start": 2,
+     "read": 31
+    },
+    "2": {
+     "joins": 67,
+     "page": {
+      "point": 63,
+      "na": 4
+     },
+     "grid_close": 33,
+     "read_as_fresh_start": 0,
+     "read": 0
+    },
+    "3": {
+     "joins": 25,
+     "page": {
+      "same": 3,
+      "both": 7,
+      "chain": 2,
+      "cold": 7,
+      "back": 5,
+      "na": 1
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 7,
+     "read": 24,
+     "right": 17
+    },
+    "4": {
+     "joins": 27,
+     "page": {
+      "same": 10,
+      "back": 4,
+      "both": 5,
+      "na": 1,
+      "chain": 4,
+      "cold": 3
+     },
+     "grid_close": 11,
+     "read_as_fresh_start": 3,
+     "read": 26
+    },
+    "5": {
+     "joins": 19,
+     "page": {
+      "back": 5,
+      "both": 2,
+      "chain": 5,
+      "same": 3,
+      "cold": 4
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 4,
+     "read": 19
+    },
+    "6": {
+     "joins": 44,
+     "page": {
+      "na": 9,
+      "cold": 10,
+      "chain": 8,
+      "same": 7,
+      "both": 2,
+      "back": 8
+     },
+     "grid_close": 11,
+     "read_as_fresh_start": 10,
+     "read": 35,
+     "right": 10
+    }
+   },
+   "pass": 1,
+   "seconds": 0.5,
+   "right": 27
+  },
+  {
+   "kind3_right": 17,
+   "kind3_of": 24,
+   "kind6_right": 10,
+   "kind6_of": 35,
+   "by_kind": {
+    "1": {
+     "joins": 34,
+     "page": {
+      "chain": 12,
+      "same": 14,
+      "cold": 2,
+      "na": 3,
+      "both": 3
+     },
+     "grid_close": 28,
+     "read_as_fresh_start": 2,
+     "read": 31
+    },
+    "2": {
+     "joins": 67,
+     "page": {
+      "point": 63,
+      "na": 4
+     },
+     "grid_close": 34,
+     "read_as_fresh_start": 0,
+     "read": 0
+    },
+    "3": {
+     "joins": 25,
+     "page": {
+      "same": 4,
+      "both": 6,
+      "chain": 3,
+      "cold": 7,
+      "back": 4,
+      "na": 1
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 7,
+     "read": 24,
+     "right": 17
+    },
+    "4": {
+     "joins": 27,
+     "page": {
+      "same": 10,
+      "back": 4,
+      "both": 5,
+      "na": 1,
+      "chain": 4,
+      "cold": 3
+     },
+     "grid_close": 14,
+     "read_as_fresh_start": 3,
+     "read": 26
+    },
+    "5": {
+     "joins": 19,
+     "page": {
+      "back": 4,
+      "both": 4,
+      "chain": 4,
+      "same": 3,
+      "cold": 4
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 4,
+     "read": 19
+    },
+    "6": {
+     "joins": 44,
+     "page": {
+      "na": 9,
+      "cold": 10,
+      "chain": 8,
+      "same": 7,
+      "both": 3,
+      "back": 7
+     },
+     "grid_close": 12,
+     "read_as_fresh_start": 10,
+     "read": 35,
+     "right": 10
+    }
+   },
+   "pass": 2,
+   "seconds": 0.5,
+   "right": 27
+  },
+  {
+   "kind3_right": 17,
+   "kind3_of": 24,
+   "kind6_right": 10,
+   "kind6_of": 35,
+   "by_kind": {
+    "1": {
+     "joins": 34,
+     "page": {
+      "chain": 12,
+      "same": 14,
+      "cold": 2,
+      "na": 3,
+      "both": 3
+     },
+     "grid_close": 28,
+     "read_as_fresh_start": 2,
+     "read": 31
+    },
+    "2": {
+     "joins": 67,
+     "page": {
+      "point": 63,
+      "na": 4
+     },
+     "grid_close": 33,
+     "read_as_fresh_start": 0,
+     "read": 0
+    },
+    "3": {
+     "joins": 25,
+     "page": {
+      "same": 4,
+      "both": 6,
+      "chain": 3,
+      "cold": 7,
+      "back": 4,
+      "na": 1
+     },
+     "grid_close": 9,
+     "read_as_fresh_start": 7,
+     "read": 24,
+     "right": 17
+    },
+    "4": {
+     "joins": 27,
+     "page": {
+      "same": 9,
+      "back": 4,
+      "both": 6,
+      "na": 1,
+      "chain": 5,
+      "cold": 2
+     },
+     "grid_close": 14,
+     "read_as_fresh_start": 2,
+     "read": 26
+    },
+    "5": {
+     "joins": 19,
+     "page": {
+      "back": 4,
+      "both": 3,
+      "chain": 5,
+      "same": 3,
+      "cold": 4
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 4,
+     "read": 19
+    },
+    "6": {
+     "joins": 44,
+     "page": {
+      "na": 9,
+      "cold": 10,
+      "chain": 8,
+      "same": 7,
+      "both": 3,
+      "back": 7
+     },
+     "grid_close": 11,
+     "read_as_fresh_start": 10,
+     "read": 35,
+     "right": 10
+    }
+   },
+   "pass": 3,
+   "seconds": 0.5,
+   "right": 27
+  },
+  {
+   "kind3_right": 17,
+   "kind3_of": 24,
+   "kind6_right": 10,
+   "kind6_of": 35,
+   "by_kind": {
+    "1": {
+     "joins": 34,
+     "page": {
+      "chain": 12,
+      "same": 14,
+      "cold": 2,
+      "na": 3,
+      "both": 3
+     },
+     "grid_close": 28,
+     "read_as_fresh_start": 2,
+     "read": 31
+    },
+    "2": {
+     "joins": 67,
+     "page": {
+      "point": 63,
+      "na": 4
+     },
+     "grid_close": 32,
+     "read_as_fresh_start": 0,
+     "read": 0
+    },
+    "3": {
+     "joins": 25,
+     "page": {
+      "same": 4,
+      "both": 6,
+      "chain": 3,
+      "cold": 7,
+      "back": 4,
+      "na": 1
+     },
+     "grid_close": 9,
+     "read_as_fresh_start": 7,
+     "read": 24,
+     "right": 17
+    },
+    "4": {
+     "joins": 27,
+     "page": {
+      "same": 9,
+      "back": 4,
+      "both": 6,
+      "na": 1,
+      "chain": 5,
+      "cold": 2
+     },
+     "grid_close": 14,
+     "read_as_fresh_start": 2,
+     "read": 26
+    },
+    "5": {
+     "joins": 19,
+     "page": {
+      "back": 4,
+      "both": 4,
+      "chain": 3,
+      "same": 3,
+      "cold": 5
+     },
+     "grid_close": 10,
+     "read_as_fresh_start": 5,
+     "read": 19
+    },
+    "6": {
+     "joins": 44,
+     "page": {
+      "na": 9,
+      "cold": 10,
+      "chain": 8,
+      "same": 7,
+      "both": 3,
+      "back": 7
+     },
+     "grid_close": 11,
+     "read_as_fresh_start": 10,
+     "read": 35,
+     "right": 10
+    }
+   },
+   "pass": 4,
+   "seconds": 0.5,
+   "right": 27
+  }
+ ],
+ "loss_by_update": [
+  4.4485,
+  4.4134,
+  4.8661,
+  3.0057,
+  0.0142,
+  6.3032,
+  2.3393,
+  9.092,
+  1.2359,
+  7.6361,
+  5.6918,
+  2.5356,
+  3.0229,
+  2.4774,
+  5.646,
+  9.938,
+  4.4943,
+  0.642,
+  7.9218,
+  1.991,
+  5.1168,
+  6.4547,
+  0.0,
+  4.8731,
+  0.2436,
+  6.8603,
+  8.0823,
+  5.2366,
+  6.842,
+  2.4488,
+  4.4637,
+  4.2537,
+  6.3743,
+  6.2986,
+  0.0819,
+  8.8384,
+  8.8886,
+  7.882,
+  7.8189,
+  0.8319,
+  7.2906,
+  6.2677,
+  0.0,
+  6.767,
+  2.2145,
+  3.7855,
+  5.9013,
+  1.3318,
+  0.3778,
+  0.0,
+  6.8573,
+  0.001,
+  2.8687,
+  7.2073,
+  4.082,
+  2.1606,
+  6.4871,
+  2.9838,
+  7.2973,
+  7.2943,
+  7.8545,
+  5.4094,
+  6.0576,
+  7.8896,
+  0.0009,
+  8.8677,
+  6.8458,
+  3.2302,
+  0.0486,
+  4.1439,
+  5.0085,
+  6.2654,
+  6.0324,
+  2.717,
+  0.0155,
+  5.5284,
+  0.0126,
+  2.3868,
+  1.5427,
+  3.5085,
+  4.161,
+  2.8219,
+  0.7001,
+  6.1363,
+  2.2304,
+  3.9609,
+  3.9214,
+  0.0,
+  2.9237,
+  4.5857,
+  5.233,
+  0.2447,
+  2.705,
+  5.4073,
+  3.0536,
+  5.2516,
+  0.0586,
+  0.0,
+  3.522,
+  2.4625,
+  0.0,
+  5.3509,
+  1.7562,
+  5.432,
+  1.3318,
+  2.5936,
+  0.0103,
+  0.7003,
+  4.7573,
+  2.8421,
+  0.0033,
+  4.5168,
+  0.0369,
+  0.0338,
+  5.129,
+  5.0947,
+  5.3,
+  5.2847,
+  4.6838,
+  4.9371,
+  4.9061,
+  4.8855,
+  0.0,
+  1.8569,
+  1.6492,
+  4.6549,
+  3.0577,
+  1.2324,
+  3.7465,
+  0.1228,
+  5.0029,
+  0.0,
+  3.8228,
+  5.5167,
+  0.0,
+  1.6881,
+  2.2325,
+  1.1581,
+  2.1959,
+  3.2336,
+  3.6057,
+  0.0759,
+  0.2651,
+  3.8871,
+  1.1008,
+  3.3539,
+  3.7891,
+  0.6175,
+  4.5431,
+  1.2403,
+  0.5545,
+  0.4301,
+  3.1643,
+  0.2364,
+  3.5189,
+  0.5106,
+  3.7573,
+  0.6118,
+  0.5329,
+  0.3687,
+  3.569,
+  4.0965,
+  4.5629,
+  4.9818,
+  0.1627,
+  0.028,
+  0.1269,
+  0.0,
+  2.3489,
+  4.1062,
+  4.5027,
+  4.9464,
+  3.9282,
+  0.0,
+  4.0025,
+  0.0023,
+  2.0105,
+  2.0604,
+  1.1006,
+  2.4095,
+  0.1784,
+  2.9558,
+  3.2316,
+  0.0,
+  4.5455,
+  0.5089,
+  0.974,
+  0.3661,
+  1.0069,
+  4.5527,
+  2.394,
+  0.0,
+  3.6746,
+  0.5806,
+  3.1494,
+  2.0542,
+  0.1515,
+  3.3935,
+  0.0,
+  3.166,
+  1.4503,
+  0.0552,
+  3.802,
+  0.729,
+  1.1556,
+  0.8621,
+  1.1783,
+  3.72,
+  2.8097,
+  2.7063,
+  0.0201,
+  4.4994,
+  2.1432,
+  1.239,
+  0.0,
+  2.8339,
+  2.3614,
+  0.0692,
+  0.3547,
+  1.5607,
+  0.3034,
+  3.9568,
+  2.672,
+  3.5442,
+  2.1119,
+  2.3432,
+  2.6105,
+  4.4952,
+  4.0301,
+  0.0,
+  3.3546,
+  1.3878,
+  2.9767,
+  2.5549,
+  0.0,
+  3.8554,
+  1.3335,
+  1.1846,
+  3.54,
+  0.0012,
+  2.0585,
+  1.1486,
+  0.1572,
+  0.0088,
+  1.18,
+  0.8109,
+  0.0456,
+  0.0,
+  1.4692,
+  0.0027,
+  3.3952,
+  3.4723,
+  0.0,
+  3.0071,
+  0.7481,
+  1.1689,
+  4.0556,
+  0.1663,
+  0.9375,
+  3.4046,
+  3.5074,
+  3.2413,
+  2.9236,
+  0.4527,
+  3.9407,
+  4.0499,
+  0.51,
+  2.963,
+  0.1015,
+  3.3448,
+  2.9826,
+  0.0,
+  4.2043,
+  0.0885,
+  1.8452,
+  1.8895,
+  0.2841,
+  2.9303,
+  1.6224,
+  0.45,
+  0.6831,
+  0.4275,
+  3.5415,
+  0.0
+ ],
+ "seconds_training": 34.0,
+ "kept": {
+  "pass": 1,
+  "model": "model/trial/link-models/L1",
+  "dev_right": 27,
+  "start_dev_right": 25
+ },
+ "stop_rule": {
+  "rule": "at least 3 more dev openings of kinds 3 and 6 read right than the start model, with no more than 1 fewer fresh starts",
+  "gain": 2,
+  "fewer_fresh_starts": -1,
+  "met": false
+ }
+}

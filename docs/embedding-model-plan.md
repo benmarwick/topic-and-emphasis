@@ -145,7 +145,7 @@ The author paused the decision on 29 November 2026. No choice has been made on Q
 
 ## A trained copy, for the link views
 
-On 2 December 2026 a different route was planned: keep all-MiniLM-L6-v2 for every lens, and train a copy of it, offered as a second model, for the Old → new lens and the Topic grid only. Its training pairs come from GUM's coreference chains. The plan, its data and its tests are in [link-model-plan.md](link-model-plan.md). Nothing has been trained.
+On 2 December 2026 a different route was planned: keep all-MiniLM-L6-v2 for every lens, and train a copy of it, offered as a second model, for the Old → new lens and the Topic grid only. Its training pairs come from GUM's coreference chains. The plan, its data and its tests are in [link-model-plan.md](link-model-plan.md). It was trained and failed ([trial 20](trials/RESULTS.md)): it changed almost nothing on GUM's academic writing.
 
 ## Order of work
 

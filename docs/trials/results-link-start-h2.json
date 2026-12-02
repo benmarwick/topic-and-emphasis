@@ -1,0 +1,1715 @@
+{
+ "note": "A reading of tools/trials/link_trial.py for the link model (docs/link-model-plan.md).",
+ "set": "h2",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "genres": [
+  "court",
+  "news",
+  "interview",
+  "bio",
+  "voyage"
+ ],
+ "joins": 231,
+ "by_kind": {
+  "1": {
+   "joins": 49,
+   "page": {
+    "chain": 25,
+    "cold": 3,
+    "same": 15,
+    "na": 4,
+    "both": 1,
+    "back": 1
+   },
+   "grid_close": 40,
+   "read_as_fresh_start": 3,
+   "read": 45
+  },
+  "2": {
+   "joins": 58,
+   "page": {
+    "point": 50,
+    "na": 8
+   },
+   "grid_close": 26,
+   "read_as_fresh_start": 0,
+   "read": 0
+  },
+  "3": {
+   "joins": 26,
+   "page": {
+    "na": 2,
+    "same": 5,
+    "back": 5,
+    "chain": 9,
+    "both": 4,
+    "cold": 1
+   },
+   "grid_close": 9,
+   "read_as_fresh_start": 1,
+   "read": 24,
+   "right": 23
+  },
+  "4": {
+   "joins": 36,
+   "page": {
+    "chain": 6,
+    "na": 4,
+    "same": 11,
+    "both": 4,
+    "back": 3,
+    "cold": 8
+   },
+   "grid_close": 20,
+   "read_as_fresh_start": 8,
+   "read": 32
+  },
+  "5": {
+   "joins": 28,
+   "page": {
+    "chain": 12,
+    "back": 3,
+    "cold": 9,
+    "same": 4
+   },
+   "grid_close": 21,
+   "read_as_fresh_start": 9,
+   "read": 28
+  },
+  "6": {
+   "joins": 34,
+   "page": {
+    "both": 3,
+    "cold": 3,
+    "chain": 7,
+    "back": 8,
+    "same": 6,
+    "na": 7
+   },
+   "grid_close": 10,
+   "read_as_fresh_start": 3,
+   "read": 27,
+   "right": 3
+  }
+ },
+ "rows": [
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 1,
+   "kind": 6,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 2,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 3,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 4,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 5,
+   "kind": 4,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 6,
+   "kind": 3,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 7,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 8,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 9,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 11,
+   "kind": 3,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 12,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 13,
+   "kind": 3,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 14,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 15,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 17,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 21,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 22,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 28,
+   "kind": 3,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 31,
+   "kind": 4,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 33,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 35,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_insanity",
+   "sentence": 37,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 1,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 2,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 3,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 4,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 5,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 6,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 7,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 8,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 9,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 11,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 12,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 13,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 14,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 15,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 16,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 17,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 18,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 19,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 20,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 21,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 22,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 23,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 25,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 27,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 28,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 29,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_court_mitigation",
+   "sentence": 31,
+   "kind": 4,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 5,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 8,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 10,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 11,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 15,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 17,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 19,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 20,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 21,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 23,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 28,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 29,
+   "kind": 4,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 30,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 32,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 33,
+   "kind": 3,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 35,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 36,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 37,
+   "kind": 6,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 41,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 42,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 43,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_nasa",
+   "sentence": 47,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 5,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 7,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 9,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 16,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 26,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 28,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_news_sensitive",
+   "sentence": 31,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 4,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 5,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 6,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 7,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 9,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 11,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 12,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 13,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 14,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 15,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 16,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 17,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 19,
+   "kind": 2,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 22,
+   "kind": 3,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 23,
+   "kind": 4,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 24,
+   "kind": 2,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 25,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 28,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 29,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 32,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 36,
+   "kind": 2,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 38,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 39,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 40,
+   "kind": 4,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 44,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 51,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 55,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 56,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_hill",
+   "sentence": 57,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 4,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 5,
+   "kind": 6,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 7,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 11,
+   "kind": 4,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 12,
+   "kind": 4,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 13,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 14,
+   "kind": 4,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 16,
+   "kind": 2,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 18,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 19,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 20,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 21,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 23,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 25,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 26,
+   "kind": 3,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 27,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 28,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 31,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 32,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 33,
+   "kind": 1,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 36,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_interview_libertarian",
+   "sentence": 37,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 2,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 3,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 4,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 7,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 8,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 9,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 10,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 11,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 12,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 13,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 15,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 16,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 17,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 18,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 19,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 20,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 21,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 22,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 23,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 24,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 26,
+   "kind": 1,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 27,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_dvorak",
+   "sentence": 28,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 4,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 5,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 6,
+   "kind": 4,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 7,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 8,
+   "kind": 4,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 9,
+   "kind": 4,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 13,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 15,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 16,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 17,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 18,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 20,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 21,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 22,
+   "kind": 4,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 23,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 24,
+   "kind": 3,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 25,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 27,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 28,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 29,
+   "kind": 4,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 32,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 34,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 36,
+   "kind": 4,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 37,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_bio_jespersen",
+   "sentence": 39,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 4,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 6,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 7,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 8,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 9,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 10,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 12,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 13,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 15,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 16,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 17,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 18,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 20,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 21,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 22,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 23,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 24,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 25,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 26,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 28,
+   "kind": 3,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 29,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 30,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 32,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 33,
+   "kind": 3,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 34,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 35,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_oakland",
+   "sentence": 36,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 1,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 2,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 3,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 4,
+   "kind": 6,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 5,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 8,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 9,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 10,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 11,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 12,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 13,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 14,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 15,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 16,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 17,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 20,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 21,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 22,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 27,
+   "kind": 4,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 28,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 29,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 32,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 34,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_voyage_vavau",
+   "sentence": 37,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  }
+ ],
+ "seconds": 0.7
+}

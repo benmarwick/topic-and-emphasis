@@ -1,0 +1,3123 @@
+{
+ "note": "A reading of tools/trials/link_trial.py for the link model (docs/link-model-plan.md).",
+ "set": "h1",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "joins": 433,
+ "by_kind": {
+  "1": {
+   "joins": 187,
+   "page": {
+    "chain": 70,
+    "same": 75,
+    "back": 11,
+    "cold": 7,
+    "both": 11,
+    "na": 13
+   },
+   "grid_close": 140,
+   "read_as_fresh_start": 7,
+   "read": 174
+  },
+  "2": {
+   "joins": 74,
+   "page": {
+    "point": 71,
+    "na": 3
+   },
+   "grid_close": 33,
+   "read_as_fresh_start": 0,
+   "read": 0
+  },
+  "3": {
+   "joins": 27,
+   "page": {
+    "cold": 4,
+    "same": 8,
+    "back": 6,
+    "na": 3,
+    "chain": 4,
+    "both": 2
+   },
+   "grid_close": 11,
+   "read_as_fresh_start": 4,
+   "read": 24,
+   "right": 20
+  },
+  "4": {
+   "joins": 21,
+   "page": {
+    "chain": 1,
+    "same": 9,
+    "cold": 6,
+    "both": 2,
+    "back": 3
+   },
+   "grid_close": 11,
+   "read_as_fresh_start": 6,
+   "read": 21
+  },
+  "5": {
+   "joins": 39,
+   "page": {
+    "cold": 10,
+    "back": 9,
+    "same": 12,
+    "both": 2,
+    "chain": 3,
+    "na": 3
+   },
+   "grid_close": 28,
+   "read_as_fresh_start": 10,
+   "read": 36
+  },
+  "6": {
+   "joins": 85,
+   "page": {
+    "chain": 10,
+    "cold": 20,
+    "back": 21,
+    "same": 18,
+    "both": 3,
+    "na": 13
+   },
+   "grid_close": 22,
+   "read_as_fresh_start": 20,
+   "read": 72,
+   "right": 20
+  }
+ },
+ "rows": [
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 7,
+   "kind": 4,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 8,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 9,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 10,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 11,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 12,
+   "kind": 3,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 13,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 14,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 15,
+   "kind": 6,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 16,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 17,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 19,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 20,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 21,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 22,
+   "kind": 3,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 24,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 25,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 26,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_art",
+   "sentence": 27,
+   "kind": 3,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 2,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 3,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 4,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 5,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 7,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 8,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 9,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 10,
+   "kind": 6,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 11,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 13,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 14,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 15,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 16,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 18,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 19,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 20,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 21,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 22,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 24,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 25,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 26,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 27,
+   "kind": 1,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 28,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 29,
+   "kind": 1,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 31,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 32,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 33,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_census",
+   "sentence": 34,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 4,
+   "kind": 5,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 5,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 6,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 7,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 8,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 10,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 11,
+   "kind": 6,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 13,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 14,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 15,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 20,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 31,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 34,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 35,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 36,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 37,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 38,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 41,
+   "kind": 6,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 42,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 45,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 46,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 47,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 48,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 49,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 51,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 52,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_discrimination",
+   "sentence": 53,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 3,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 5,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 6,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 7,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 8,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 9,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 10,
+   "kind": 6,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 11,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 12,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 13,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 15,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 16,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 17,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 18,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 19,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 20,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 21,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 22,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 23,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 24,
+   "kind": 1,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 26,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 27,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 28,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 30,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 31,
+   "kind": 3,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 32,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 33,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 37,
+   "kind": 3,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 38,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_economics",
+   "sentence": 39,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 2,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 3,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 5,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 6,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 7,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 8,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 9,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 10,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 11,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 12,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 13,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 14,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 15,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 16,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 17,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 18,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 24,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 25,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 26,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 28,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 29,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 30,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 31,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 32,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 33,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_eegimaa",
+   "sentence": 35,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 13,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 15,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 16,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 17,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 18,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 19,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 21,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 22,
+   "kind": 4,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 23,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 24,
+   "kind": 5,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 27,
+   "kind": 3,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 31,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 33,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 35,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 37,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 38,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 40,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_enjambment",
+   "sentence": 41,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 2,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 3,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 4,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 5,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 6,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 7,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 9,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 10,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 11,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 12,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 13,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 14,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 16,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 17,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 19,
+   "kind": 3,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 20,
+   "kind": 6,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 21,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 22,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 23,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 24,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 25,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 26,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 27,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 30,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 32,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 33,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 34,
+   "kind": 6,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 35,
+   "kind": 1,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_epistemic",
+   "sentence": 36,
+   "kind": 6,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 2,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 3,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 4,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 5,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 6,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 7,
+   "kind": 5,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 8,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 11,
+   "kind": 2,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 12,
+   "kind": 1,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 13,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 14,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 15,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 17,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 18,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 19,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 20,
+   "kind": 1,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 21,
+   "kind": 6,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 22,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_exposure",
+   "sentence": 23,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 5,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 7,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 9,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 11,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 12,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 13,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 15,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 16,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 18,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 19,
+   "kind": 3,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 21,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 22,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 24,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 26,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 27,
+   "kind": 5,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_games",
+   "sentence": 28,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 2,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 3,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 4,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 5,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 6,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 7,
+   "kind": 4,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 9,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 10,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 11,
+   "kind": 4,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 12,
+   "kind": 3,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 13,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 14,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 16,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 20,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 21,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 22,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 23,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 24,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 28,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 29,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 30,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 31,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 33,
+   "kind": 3,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 34,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 35,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 36,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 37,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_huh",
+   "sentence": 38,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 2,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 3,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 4,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 5,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 8,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 9,
+   "kind": 5,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 10,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 11,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 12,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 13,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 15,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 16,
+   "kind": 5,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 17,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 18,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 19,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 20,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 21,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 22,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 24,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 25,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 26,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 27,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 28,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_implicature",
+   "sentence": 31,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 5,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 6,
+   "kind": 1,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 8,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 9,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 11,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 13,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 14,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 22,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 23,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 24,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 25,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_librarians",
+   "sentence": 27,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 4,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 5,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 6,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 7,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 8,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 9,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 11,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 14,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 15,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 16,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 18,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 20,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 22,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 24,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 25,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 26,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 27,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 28,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 29,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 30,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 32,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 33,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 34,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 35,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 36,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_lighting",
+   "sentence": 38,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 4,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 5,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 9,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 10,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 11,
+   "kind": 5,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 12,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 13,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 14,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 15,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 18,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 19,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 20,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 21,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 22,
+   "kind": 3,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 23,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 25,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 26,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 27,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 30,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 31,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 32,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 33,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 34,
+   "kind": 6,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 37,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 40,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 41,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 42,
+   "kind": 3,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 46,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 47,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 48,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_mutation",
+   "sentence": 49,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 1,
+   "kind": 5,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 3,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 4,
+   "kind": 1,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 5,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 6,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 7,
+   "kind": 5,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 8,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 9,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 11,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 12,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 13,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 15,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 16,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 18,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 19,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 20,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 21,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 22,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 23,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_replication",
+   "sentence": 24,
+   "kind": 4,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 2,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 3,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 5,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 6,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 7,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 8,
+   "kind": 1,
+   "page": "na",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 9,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 10,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 11,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 12,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 13,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 14,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 15,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 16,
+   "kind": 1,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 17,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 18,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 19,
+   "kind": 5,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 20,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 21,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 22,
+   "kind": 6,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_salinity",
+   "sentence": 23,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 2,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 3,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 4,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 5,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 6,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 7,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 8,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 9,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 11,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 12,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 13,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 14,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 15,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 16,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 17,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 18,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 19,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 20,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 21,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 23,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 24,
+   "kind": 4,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 25,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 26,
+   "kind": 1,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 27,
+   "kind": 6,
+   "page": "chain",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 28,
+   "kind": 5,
+   "page": "back",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 29,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 30,
+   "kind": 4,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 31,
+   "kind": 1,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 32,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 34,
+   "kind": 6,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 35,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 36,
+   "kind": 6,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 37,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 38,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 39,
+   "kind": 2,
+   "page": "point",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_theropod",
+   "sentence": 40,
+   "kind": 2,
+   "page": "point",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 1,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 3,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 4,
+   "kind": 4,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 5,
+   "kind": 4,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 6,
+   "kind": 3,
+   "page": "chain",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 7,
+   "kind": 1,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 8,
+   "kind": 3,
+   "page": "back",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 9,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 10,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 13,
+   "kind": 6,
+   "page": "both",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 14,
+   "kind": 3,
+   "page": "both",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 17,
+   "kind": 3,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 18,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 20,
+   "kind": 1,
+   "page": "cold",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 21,
+   "kind": 1,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 23,
+   "kind": 6,
+   "page": "na",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 26,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 27,
+   "kind": 1,
+   "page": "same",
+   "grid_close": false
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 28,
+   "kind": 5,
+   "page": "same",
+   "grid_close": true
+  },
+  {
+   "doc": "GUM_academic_thrones",
+   "sentence": 29,
+   "kind": 3,
+   "page": "back",
+   "grid_close": true
+  }
+ ],
+ "seconds": 1.2
+}
