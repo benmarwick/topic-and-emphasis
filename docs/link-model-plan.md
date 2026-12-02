@@ -8,8 +8,8 @@ The idea is to take all-MiniLM-L6-v2, the meaning model the page ships, and trai
 
 1. **What it is for.** The Old → new lens and the Topic grid. Today a synonym counts as new by the rules, and the meaning model is the only second reading. Trials 1, 5 and 8 found that it misses most late links. They also found that it scores many unrelated short openings as linked.
 2. **What it would be.** A second small model, opt-in, used only by those two lenses. Every other lens keeps all-MiniLM-L6-v2 and its fixed lines. That avoids what sank bge-small-en-v1.5 in trial 10: setting every fixed line again.
-3. **How much it could help is bounded.** In GUM's 18 academic documents there are 433 joins within a paragraph that the page could measure. 35 of them open by naming the earlier thing in other words. 89 are fresh starts. That is the room: about 8 joins in 100 to gain, and about 20 in 100 to get right as fresh starts.
-4. **The data is thin.** The CC BY genres of GUM give about 300 linked pairs in other words to train on (74 openings and 228 mention pairs), and about 60 to develop on. Adding the CC BY-SA genres nearly doubles that. This is small. So the settings are fixed beforehand, there is a stop rule on the development set, and the academic documents are read once.
+3. **How much it could help is bounded.** In GUM's 18 academic documents there are 433 joins within a paragraph that the page could measure. 27 of them open by naming the earlier thing in other words. 85 are fresh starts. That is the room: about 6 joins in 100 to gain, and about 20 in 100 to get right as fresh starts.
+4. **The data is thin.** The CC BY genres of GUM give about 300 linked pairs in other words to train on (42 from openings and 262 from mentions), and about 50 to develop on. Adding the CC BY-SA genres nearly doubles that. This is small. So the settings are fixed beforehand, there is a stop rule on the development set, and the academic documents are read once.
 5. **The cost** is 23 MB more at 8 bits, the same speed as now (it is the same model, with new weights), and one more switch.
 6. **What it cannot do.** It compares parts of sentences, so it cannot say which words link. It cannot resolve "it" or "this": the page leaves openings with no content word to the rules, and job 9 is about those. It is not a way to the hard cases of job 9.
 
@@ -60,37 +60,37 @@ The same unit as the page. Two sentences in a row within one paragraph. The seco
 
 Each join falls in one of six kinds, in this order:
 
-1. **Shares a stem.** The opening shares a content-word stem with the sentence before (the first five letters of a noun, verb, adjective or number of four letters or more). The rules already see these.
-2. **No content word.** The opening has no noun, verb, adjective or number. The page marks it "a pointing word".
+1. **Shares a stem.** The opening shares a content-word stem with the sentence before (the first five letters of a noun, proper noun, verb other than be or have, adjective or number of four letters or more). The rules already see these.
+2. **No content word.** The opening has none of those words. The page marks it "a pointing word".
 3. **Links in other words.** The opening holds a mention, not a pronoun or a bare pointer, of something mentioned in the sentence before.
 4. **Links by a pronoun only.** The opening has content words, but its only link is a pronoun.
 5. **Late link.** The opening does not link, and the close does.
 6. **No link.** Neither part mentions anything from the sentence before. A fresh start.
 
-The counts, by GUM's partition, from a first pass over the data on 2 December 2026:
+The counts, by GUM's partition, from `tools/trials/link_pairs.py` (`manifest.json` for the training genres, `tools/trials/link_h1_gum_academic.json` for the academic documents):
 
 | Genres | Partition | 1 shares a stem | 2 no content word | 3 other words | 4 pronoun only | 5 late | 6 no link |
 |---|---|---|---|---|---|---|---|
-| court, news, interview | train | 172 | 466 | 74 | 183 | 100 | 260 |
-| | dev | 16 | 56 | 9 | 22 | 14 | 24 |
-| | test | 22 | 48 | 14 | 19 | 13 | 15 |
-| bio, voyage | train | 110 | 193 | 136 | 130 | 42 | 123 |
-| | dev | 9 | 15 | 16 | 12 | 6 | 17 |
-| | test | 10 | 21 | 17 | 28 | 10 | 14 |
-| academic | all | 173 | 57 | 35 | 29 | 50 | 89 |
+| court, news, interview | train | 248 | 468 | 45 | 132 | 105 | 257 |
+| | dev | 21 | 59 | 9 | 13 | 13 | 26 |
+| | test | 29 | 38 | 12 | 14 | 18 | 20 |
+| bio, voyage | train | 200 | 177 | 91 | 88 | 45 | 133 |
+| | dev | 13 | 8 | 16 | 14 | 6 | 18 |
+| | test | 20 | 20 | 14 | 22 | 10 | 14 |
+| academic | all | 187 | 74 | 27 | 21 | 39 | 85 |
 
-These are this page's own counts, by a rule for stems that is close to the page's but is not the same code. The pair builder will print its own counts, and those are the ones that stand.
+The rule for stems is close to the page's but is not the same code. GUM's XML is tagged with TreeTagger's tags, in which a proper noun is NP and a verb other than be or have is VV; a first pass that missed both counted 35 academic joins of kind 3 and 89 of kind 6, and these counts replace it.
 
 ### The training pairs
 
 Two kinds of pair, both labelled 1 (linked) or 0 (not linked).
 
-- **Openings.** For each join of kind 3: the opening and the part of the sentence before that holds the mention, labelled 1. For each join of kind 6: the opening against each part of the sentence before, labelled 0. About 74 linked and 520 unlinked pairs in the CC BY training documents.
-- **Mentions.** Two mentions of one thing that share no content-word stem, are not pronouns, and are one to three sentences apart, in either part of a sentence. The part holding the later mention and the part holding the earlier one, labelled 1. There are 228 such pairs in the CC BY training documents, 48 in dev and 51 in test. For each, three unlinked pairs: the same part against a part of a sentence 3 to 12 before it in the same document that mentions nothing it mentions. That is where the page draws its line for a fresh start, so these are the pairs the model must learn to keep apart.
+- **Openings.** For each join of kind 3: the opening and the part of the sentence before that holds the mention, labelled 1. For each join of kind 6: the opening against each part of the sentence before, labelled 0. 42 linked and 446 unlinked pairs in the CC BY training documents.
+- **Mentions.** Two mentions of one thing that share no content-word stem, are not pronouns, and are one to three sentences apart, in either part of a sentence. The part holding the later mention and the part holding the earlier one, labelled 1. There are 262 such pairs in the CC BY training documents and 43 in dev. For each, three unlinked pairs: the same part against a part of a sentence 3 to 12 before it in the same document that mentions nothing it mentions. That is where the page draws its line for a fresh start, so these are the pairs the model must learn to keep apart.
 
-Pairs of kinds 1, 2, 4 and 5 are not trained on. Kind 1 the rules already see. Kinds 2 and 4 need the reader to resolve a pronoun, which this model cannot do. Kind 5 is reported, not trained.
+A part with no letters in it, such as "?" in a transcript, is not paired, and a pair is written once. Pairs of kinds 1, 2, 4 and 5 are not trained on. Kind 1 the rules already see. Kinds 2 and 4 need the reader to resolve a pronoun, which this model cannot do. Kind 5 is reported, not trained.
 
-In all, about 300 linked and 1,200 unlinked pairs from the CC BY genres. The CC BY-SA arm adds about 290 linked and 700 unlinked. No text is written into the repository: the pair builder writes its files under `model/trial/link-data/`, which git ignores, and the held-out set is kept as document names and word positions, rebuilt from GUM when the trial runs.
+In all, 304 linked and 1,191 unlinked training pairs from the CC BY genres, and 52 linked and 184 unlinked for development. The CC BY-SA arm adds 322 linked and 905 unlinked for training. No text is written into the repository: the pair builder writes its files under `model/trial/link-data/`, which git ignores, and the held-out set is kept as document names and word positions, rebuilt from GUM when the trial runs.
 
 ### A risk in the data
 
@@ -125,10 +125,10 @@ For each join, the trial reads it as the page does: each part's closeness, the l
 
 0. **Decisions.** Second model or replacement; whether the CC BY-SA arm may be shipped; the marks.
 1. **The same model.** Before training, the start model read by the trial must reproduce the shipped model's closeness on the page's self-check sentences within 0.01 at full precision.
-2. **Development.** GUM's dev partition of the training genres: 9 openings of kind 3 and 24 of kind 6 for L1 (and 16 and 17 more for L2), with the 48 mention pairs. **Stop rule:** if the best pass is not right on at least 3 more of the dev openings than the start model, with no more than 1 fewer fresh starts, the held-out sets are not read. The trial is written up as failed at development.
+2. **Development.** GUM's dev partition of the training genres: 9 openings of kind 3 and 26 of kind 6 for L1 (and 16 and 18 more for L2), with the 43 mention pairs. **Stop rule:** if the best pass is not right on at least 3 more of the dev openings than the start model, with no more than 1 fewer fresh starts, the held-out sets are not read. The trial is written up as failed at development.
 3. **Held out, read once.**
    - **H1, GUM academic.** All 433 joins. The mark is on kinds 3 and 6.
-   - **H2, GUM test partition** of the training genres: 14 openings of kind 3 and 15 of kind 6. Too small for a mark. Reported.
+   - **H2, GUM test partition** of the training genres: 12 openings of kind 3 and 20 of kind 6. Too small for a mark. Reported.
    - **H1 as the Topic grid reads it.** The same joins of kinds 3 and 6, whole sentence against whole sentence, with the grid's own line from the document. The model is trained on parts of sentences, so this is reported, with no mark.
    - **H3, the page's constructed pairs.** Set 3 of trial 8 (fresh starts and front links), read through the page itself with `run_trials.py --embed-model`, as trial 8 read every candidate.
 4. **The page's file.** The trained model exported to ONNX at 8 bits, as the shipped file is, and at 16 bits for WebGPU. On 200 dev pairs, the 8-bit closeness is within 0.03 of full precision, and the same is measured for the shipped model for comparison. The 16-bit file passes a self-check of its own within 0.03 on WebGPU, as trial 10 tested bge-small-en-v1.5. Its size is about 23 MB at 8 bits.
@@ -140,15 +140,15 @@ For the author to set before any run. The start model is not run on H1 first.
 
 | Set | Measure | Proposed mark |
 |---|---|---|
-| H1 | Openings of kind 3 not read as a fresh start, of 35 | At least 7 more than the start model |
-| H1 | Openings of kind 6 read as a fresh start, of 89 | No more than 4 fewer than the start model |
-| H1 | Openings of kind 1 read as a fresh start, of 173 | No more than 5 more than the start model: the rules see these, and the model should not lose them |
+| H1 | Openings of kind 3 not read as a fresh start, of 27 | At least 6 more than the start model |
+| H1 | Openings of kind 6 read as a fresh start, of 85 | No more than 4 fewer than the start model |
+| H1 | Openings of kind 1 read as a fresh start, of 187 | No more than 5 more than the start model: the rules see these, and the model should not lose them |
 | H3 | Fresh starts and front links, of 28 | No more than one below the shipped model's 18 |
 | Gate 4 | Drift at 8 bits and on WebGPU | Within 0.03 |
 
 Kinds 4 and 5 are reported, with no mark.
 
-**What these counts can and cannot tell.** They are small. On 35 joins, a difference of 3 or 4 between two models is within chance, which is why the mark asks for 7. GUM's academic documents are published research and teaching texts, not student drafts. One seed is run, so the spread between training runs is not known.
+**What these counts can and cannot tell.** They are small. On 27 joins, a difference of 3 or 4 between two models is within chance, which is why the mark asks for 6. GUM's academic documents are published research and teaching texts, not student drafts. One seed is run, so the spread between training runs is not known.
 
 ### If the author wants it to replace all-MiniLM-L6-v2
 
@@ -184,7 +184,7 @@ It does not show that writers revise better with it. It shows that the Old → n
 ## Order of work
 
 1. The author sets the decisions and the marks.
-2. Write `link_pairs.py` and its test, here. Its counts replace the first-pass counts above.
+2. Write `link_pairs.py` and its test, here. Done on 2 December 2026; its counts are the ones above.
 3. After the 4B decision model has finished training: the author builds `.venv-st` on the Mac and runs the parity check and gate 1.
 4. Train L1 (and L2 if allowed). Read dev. Apply the stop rule.
 5. If it passes: H1 and H2 once, then export, H3 and gate 4.
