@@ -333,4 +333,34 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.ok(q8.meets_every_mark_on_this_set, 'the far-rebuttal flag met its marks, as the write-up says');
 }
 
-console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, tutor text record, and the guidance for a missing objection and a missing answer passed.');
+// 16. Trial 23: a count or a share written in words is a figure, and an observation needs no number. A number word alone is not a count.
+{
+  const has = t => E.countSpans(t).map(([a, b]) => t.slice(a, b));
+  for (const [t, want] of [['Of the twelve footbridges, nine swayed.', 'Of the twelve footbridges'], ['About two thirds admitted it.', 'two thirds'], ['They held four times as many fibres.', 'four times as'],
+    ['One in five tenants moved.', 'One in five'], ['The figure rose to nine in every hundred.', 'nine in every hundred'], ['Patches had half as many bugs.', 'half as'], ['Two of the three outflows were clear.', 'Two of the three']])
+    assert.ok(has(t).some(x => x.includes(want)), 'a count in words should be found: ' + t);
+  for (const t of ['One objection is the cost of the scheme.', 'There are two sides to this question.', 'It is one of the most valuable records we have.'])
+    assert.deepStrictEqual(has(t), [], 'a number word alone is not a count: ' + t);
+  const cue = t => T.toulGroundCue(E.analyze(t, {}).sents[0]);
+  assert.ok(cue('Of the twelve footbridges in a survey of complaints, nine had a low mass per metre.').fig, 'a count in words is a figure to the grounds cue');
+  assert.ok(cue('In plots at the leading edge of the invasion, the forest floor still had a thick layer of leaf litter.').obs, 'an observation with no number is read');
+  assert.ok(cue('Students with a mentor were more often still enrolled in spring than those without one.').obs, 'a comparison between groups is read as an observation');
+  assert.ok(!cue('It is obvious that the artists took great pride in their work.').ok, 'an assertion with no evidence is still not read as evidence');
+  assert.ok(!cue('Warm light is simply more inviting, and any good designer knows it.').ok, 'an opinion is still not read as evidence');
+}
+
+// 17. Trial 23: the write-up's table says what the results files of the fourth set say
+{
+  const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f));
+  const r = J('results-toulmin-stage1-set4.json'), o = J('results-toulmin-stage1-set4-cues-of-0.52.0.json');
+  assert.strictEqual(r.the_cue_code_is_the_code_that_was_fixed, true, 'the cue code that ran is the code fixed before the set was written');
+  const row = (lab, mark, x, y) => '| ' + lab + ' | ' + mark + ' | ' + x + ' | ' + y + ' |';
+  const cell = (n, of, bold) => (bold ? '**' : '') + n + ' of ' + of + (bold ? '**' : '');
+  const sec = doc.slice(doc.indexOf('## 23.'), doc.indexOf('## Not run when the marks were set'));
+  assert.ok(sec.includes(row('Grounds that give no evidence, asked about it', 'at least 5 of 6', cell(r.by_kind.grounds_no_evidence.asked, 6, !r.each_mark_met.grounds_no_evidence), cell(o.by_kind.grounds_no_evidence.asked, 6))));
+  assert.ok(sec.includes(row('Grounds that carry some evidence, asked about it', 'at most 3 of 34', cell(r.across_kinds.of_those_asked_about_evidence, 34, !r.each_mark_met.grounds_with_evidence_asked_about_evidence), cell(o.across_kinds.of_those_asked_about_evidence, 34))));
+  assert.ok(sec.includes(row('Sound layouts that draw no question', 'at least 6 of 8', cell(r.by_kind.clean.with_no_question, 8, !r.each_mark_met.sound_layouts_with_no_question), cell(o.by_kind.clean.with_no_question, 8))));
+  assert.ok(sec.includes('| Questions asked in all | | ' + r.across_kinds.questions_in_all + ' | ' + o.across_kinds.questions_in_all + ' |'));
+}
+
+console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, tutor text record, the guidance for a missing objection and a missing answer, and counts written in words passed.');

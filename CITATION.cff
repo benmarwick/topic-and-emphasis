@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Marwick
     given-names: Ben
-version: 0.52.0
+version: 0.53.0
 date-released: 2026-12-02
 license: MIT
 repository-code: "https://github.com/benmarwick/topic-and-emphasis"

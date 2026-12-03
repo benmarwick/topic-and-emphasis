@@ -1,0 +1,1009 @@
+{
+ "note": "A fourth set of diagrams for the cues of stage 1 of docs/toulmin-feedback-plan.md, to test one change before it ships: the grounds cue, and the warrant cue that shares its test for a figure, now read a count or a share written in words (\"nine of the twelve\", \"two thirds\", \"twice as\", \"four in every hundred\"), and the grounds cue also reads an observation with no number (\"in our plots\", \"those who had a mentor were more likely than\"). Everything above \"diagrams\" was fixed, and the cue code was fixed at the hash given here, before any diagram of this set was written. The new code was tuned on the third set, where it asked none of the 34 diagrams with evidence; that run is a record of the tuning (docs/trials/results-toulmin-stage1-set3-counts-tuning.json), not a test. The diagrams are written to the brief in toulmin_stage1_brief_4.md by a writer that is given no cue word and no name of a question and is told to open no file. Invented diagrams can fail the cues and cannot pass them.",
+ "cue_code_sha256": "2cab6bb2598343e3e976084c7f8b656087e003a2dd533ae2e5d07d4ceb518b52",
+ "cue_code": "src/ui.js between TOULMIN-START and TOULMIN-END, at the commit that adds this file. The engine (with its countSpans) and the number code it calls are as at that commit.",
+ "judged": [
+  "grounds_no_evidence"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "grounds that give no evidence: asked the question about evidence",
+  "set_by": "whoever ran the trial, the same as trial 22's, for the author to confirm"
+ },
+ "quiet_marks": {
+  "grounds_with_evidence_asked_about_evidence": {
+   "at_most": 3,
+   "of": 34,
+   "what_is_counted": "diagrams of every other kind, whose grounds carry some evidence, that are asked the question about evidence"
+  },
+  "sound_layouts_with_no_question": {
+   "at_least": 6,
+   "of": 8,
+   "what_is_counted": "sound diagrams of which the cues ask no question at all, as in trials 12 and 22. It also guards the warrant cue: a sound warrant read as a second piece of evidence counts against it."
+  },
+  "set_by": "whoever ran the trial, the same as trial 22's, for the author to confirm"
+ },
+ "what_ships": "The change ships if it meets all three marks above. If it misses one, it is written up as a failed trial and the cue stays as in 0.52.0.",
+ "reported_apart": {
+  "warrant_is_evidence": "The warrant cue changed only by reading counts in words, which can only add questions. Counted against trial 12's mark of at least 5 of 6, for the record; not a mark of this trial.",
+  "rebuttal_restates": "Code not changed. Counted, no mark.",
+  "real_rebuttals_asked_whether_they_restate": "Code not changed. Counted, no mark.",
+  "grounds_off_topic": "Code not changed. Counted, no mark.",
+  "warrant_not_about_grounds": "Code not changed. Counted, no mark.",
+  "rebuttal_unanswered": "Code not changed. Counted, no mark.",
+  "the_far_rebuttal_observation": "Shipped in 0.52.0 and not changed. Not run on this set."
+ },
+ "if_a_diagram_fails_the_check_by_rule": "The writer is asked once to write that diagram again, and is told only what the check found. A diagram that still fails is left out, and the mark that counts its kind is then missed.",
+ "the_question_that_belongs_to_each_fault": {
+  "warrant_is_evidence": {
+   "id": "w:evid",
+   "question": "Is this warrant a general rule, or a second piece of evidence?"
+  },
+  "grounds_off_topic": {
+   "id": "g:join",
+   "question": "Do these grounds bear on this claim, or on a neighbouring one?"
+  },
+  "rebuttal_restates": {
+   "id": "r:rest",
+   "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+  },
+  "warrant_not_about_grounds": {
+   "id": "w:join",
+   "kind": "note",
+   "question": "What in your grounds does this rule apply to?",
+   "counts": "the observation on the joins of the warrant, with either of its two questions"
+  },
+  "rebuttal_unanswered": {
+   "id": "r:ans",
+   "question": "Where do you answer this?"
+  },
+  "grounds_no_evidence": {
+   "id": "g:cue",
+   "question": "What in it would a doubtful reader accept as evidence?",
+   "counts": "the question about evidence in the grounds, in either of its two wordings"
+  }
+ },
+ "diagrams": [
+  {
+   "id": "clean-01",
+   "kind": "clean",
+   "subject": "Lichen and air",
+   "draft": "Lichens growing on tree bark can serve as a cheap guide to air quality in towns, at least where sulphur dioxide is the main pollutant. In a survey of trees across England and Wales, the number of lichen species fell steadily as measured sulphur dioxide rose (Hawksworth and Rose 1970). On the campus oaks I sampled last spring, I counted eleven species on the side of the grounds furthest from the ring road and only three beside it. An organism that cannot regulate what it absorbs will usually record the condition of its surroundings more faithfully than one that can. Lichens have no roots and no waxy outer layer, and they take water and dissolved gases straight from the air, which is why physiologists treat them as passive absorbers. A critic could point out that bark acidity, shade and the age of a tree also change which lichens grow, so a poor count might reflect the tree rather than the air. Comparing trees of the same species, age and aspect removes most of this difference, and I chose my oaks on that basis. Used this way, lichen counts are a reasonable first step before more expensive monitoring.",
+   "claim": "Lichens growing on tree bark can serve as a cheap guide to air quality in towns, at least where sulphur dioxide is the main pollutant.",
+   "qualifier": "",
+   "grounds": [
+    "In a survey of trees across England and Wales, the number of lichen species fell steadily as measured sulphur dioxide rose (Hawksworth and Rose 1970).",
+    "On the campus oaks I sampled last spring, I counted eleven species on the side of the grounds furthest from the ring road and only three beside it."
+   ],
+   "warrant": [
+    "An organism that cannot regulate what it absorbs will usually record the condition of its surroundings more faithfully than one that can."
+   ],
+   "backing": [
+    "Lichens have no roots and no waxy outer layer, and they take water and dissolved gases straight from the air, which is why physiologists treat them as passive absorbers."
+   ],
+   "rebuttal": [
+    "A critic could point out that bark acidity, shade and the age of a tree also change which lichens grow, so a poor count might reflect the tree rather than the air."
+   ],
+   "answers": {
+    "A critic could point out that bark acidity, shade and the age of a tree also change which lichens grow, so a poor count might reflect the tree rather than the air.": "Comparing trees of the same species, age and aspect removes most of this difference, and I chose my oaks on that basis."
+   }
+  },
+  {
+   "id": "clean-02",
+   "kind": "clean",
+   "subject": "Telegraph price gaps",
+   "draft": "The transatlantic telegraph cable of 1866 made the cotton markets of New York and Liverpool behave more like a single market. Before 1866, news of prices crossed the ocean by steamship and took around ten days to arrive. After the cable opened, the average gap between cotton prices in the two cities fell by about a third and swung far less from week to week (Steinwender 2018). When traders in two places learn each other's prices quickly, they can buy where goods are cheap and sell where they are dear until the gap closes. Economists call this the law of one price, and it has been used since the nineteenth century to explain why markets joined by good information tend to converge. It is possible that the gap narrowed for other reasons, such as faster steamships or the recovery of American cotton exports after the Civil War. These changes came gradually, however, while the fall in the price gap happened within weeks of the cable opening. In this case, then, faster information seems to have done much of the work of joining the two markets.",
+   "claim": "The transatlantic telegraph cable of 1866 made the cotton markets of New York and Liverpool behave more like a single market.",
+   "qualifier": "in large part",
+   "grounds": [
+    "After the cable opened, the average gap between cotton prices in the two cities fell by about a third and swung far less from week to week (Steinwender 2018)."
+   ],
+   "warrant": [
+    "When traders in two places learn each other's prices quickly, they can buy where goods are cheap and sell where they are dear until the gap closes."
+   ],
+   "backing": [
+    "Economists call this the law of one price, and it has been used since the nineteenth century to explain why markets joined by good information tend to converge."
+   ],
+   "rebuttal": [
+    "It is possible that the gap narrowed for other reasons, such as faster steamships or the recovery of American cotton exports after the Civil War."
+   ],
+   "answers": {
+    "It is possible that the gap narrowed for other reasons, such as faster steamships or the recovery of American cotton exports after the Civil War.": "These changes came gradually, however, while the fall in the price gap happened within weeks of the cable opening."
+   }
+  },
+  {
+   "id": "clean-03",
+   "kind": "clean",
+   "subject": "Teacher wait time",
+   "draft": "Teachers who wait a few seconds after asking a question are likely to hear longer and more thoughtful answers from their classes. In recordings of science lessons, teachers typically waited about one second before calling on a pupil or answering the question themselves (Rowe 1986). When the same teachers were trained to wait three seconds or more, pupils gave longer answers and more of them offered evidence for what they said. Pupils need time to recall what they know and to put it into words before they can give a full answer. Research on working memory shows that retrieving information and planning a spoken sentence both take measurable time, and more so for a complex idea. A longer pause may also make some pupils anxious, especially those who dislike silence or fear being picked. In the trained classrooms this unease faded within a few weeks, once pupils grew used to the new rhythm. For most classes, a short wait seems a cheap change with a real effect.",
+   "claim": "Teachers who wait a few seconds after asking a question are likely to hear longer and more thoughtful answers from their classes.",
+   "qualifier": "",
+   "grounds": [
+    "In recordings of science lessons, teachers typically waited about one second before calling on a pupil or answering the question themselves (Rowe 1986).",
+    "When the same teachers were trained to wait three seconds or more, pupils gave longer answers and more of them offered evidence for what they said."
+   ],
+   "warrant": [
+    "Pupils need time to recall what they know and to put it into words before they can give a full answer."
+   ],
+   "backing": [
+    "Research on working memory shows that retrieving information and planning a spoken sentence both take measurable time, and more so for a complex idea."
+   ],
+   "rebuttal": [
+    "A longer pause may also make some pupils anxious, especially those who dislike silence or fear being picked."
+   ],
+   "answers": {
+    "A longer pause may also make some pupils anxious, especially those who dislike silence or fear being picked.": "In the trained classrooms this unease faded within a few weeks, once pupils grew used to the new rhythm."
+   }
+  },
+  {
+   "id": "clean-04",
+   "kind": "clean",
+   "subject": "Hip protectors",
+   "draft": "Padded hip protectors probably reduce the number of hip fractures among older people living in care homes. A hip fracture in old age usually follows a sideways fall straight onto the bone. A review of trials in care homes found that residents given hip protectors broke their hips less often than residents in the comparison groups (Santesso 2014). Anything that spreads or absorbs the force of a fall onto the hip should lower the chance that the bone breaks. Laboratory tests with weighted models of the pelvis show that both soft and hard pads cut the peak force on the thigh bone well below the level that causes a fracture. The obvious objection is that many residents stop wearing the protectors because they are bulky, hot or awkward to put on. The trials counted fractures among everyone offered the pads, whether or not they wore them, so poor wear is already built into the result. Staff training and better designs could make the benefit larger still.",
+   "claim": "Padded hip protectors probably reduce the number of hip fractures among older people living in care homes.",
+   "qualifier": "",
+   "grounds": [
+    "A review of trials in care homes found that residents given hip protectors broke their hips less often than residents in the comparison groups (Santesso 2014)."
+   ],
+   "warrant": [
+    "Anything that spreads or absorbs the force of a fall onto the hip should lower the chance that the bone breaks."
+   ],
+   "backing": [
+    "Laboratory tests with weighted models of the pelvis show that both soft and hard pads cut the peak force on the thigh bone well below the level that causes a fracture."
+   ],
+   "rebuttal": [
+    "The obvious objection is that many residents stop wearing the protectors because they are bulky, hot or awkward to put on."
+   ],
+   "answers": {
+    "The obvious objection is that many residents stop wearing the protectors because they are bulky, hot or awkward to put on.": "The trials counted fractures among everyone offered the pads, whether or not they wore them, so poor wear is already built into the result."
+   }
+  },
+  {
+   "id": "clean-05",
+   "kind": "clean",
+   "subject": "Heat pump retrofits",
+   "draft": "An air source heat pump can heat most older terraced houses in Britain without first replacing all the radiators. In a recent field trial covering several hundred homes, heat pumps in houses built before 1919 worked about as efficiently over the winter as those in newer houses. Where radiators were changed in these older homes, it was usually in one or two rooms rather than throughout. A neighbour's house of the same age, which I visited during a cold spell in January, stayed at twenty degrees with its original radiators and the water running at fifty degrees. A heating system keeps a room warm as long as its radiators can give out heat as fast as the room loses it. This balance between heat lost and heat supplied is the basis of every standard method for sizing radiators, in which the loss depends on the temperature difference and the fabric of the building. Houses with solid walls and single glazing may lose heat so fast that no ordinary radiator could keep up at the low water temperatures a heat pump prefers. Simple steps such as loft insulation and draught proofing reduce that loss, and a room by room heat balance shows where a larger radiator is really needed.",
+   "claim": "An air source heat pump can heat most older terraced houses in Britain without first replacing all the radiators.",
+   "qualifier": "",
+   "grounds": [
+    "In a recent field trial covering several hundred homes, heat pumps in houses built before 1919 worked about as efficiently over the winter as those in newer houses.",
+    "Where radiators were changed in these older homes, it was usually in one or two rooms rather than throughout.",
+    "A neighbour's house of the same age, which I visited during a cold spell in January, stayed at twenty degrees with its original radiators and the water running at fifty degrees."
+   ],
+   "warrant": [
+    "A heating system keeps a room warm as long as its radiators can give out heat as fast as the room loses it."
+   ],
+   "backing": [
+    "This balance between heat lost and heat supplied is the basis of every standard method for sizing radiators, in which the loss depends on the temperature difference and the fabric of the building."
+   ],
+   "rebuttal": [
+    "Houses with solid walls and single glazing may lose heat so fast that no ordinary radiator could keep up at the low water temperatures a heat pump prefers."
+   ],
+   "answers": {
+    "Houses with solid walls and single glazing may lose heat so fast that no ordinary radiator could keep up at the low water temperatures a heat pump prefers.": "Simple steps such as loft insulation and draught proofing reduce that loss, and a room by room heat balance shows where a larger radiator is really needed."
+   }
+  },
+  {
+   "id": "clean-06",
+   "kind": "clean",
+   "subject": "Infant directed speech",
+   "draft": "Infants who hear plenty of speech addressed directly to them tend to know more words by the age of two. Speech addressed to infants is slower, higher and more repetitive than speech between adults. In a study of Spanish speaking families, toddlers who heard more talk directed at them at eighteen months processed familiar words faster and knew more words at two than toddlers who heard less (Weisleder and Fernald 2013). Children learn words most readily from language that is pitched at their level and tied to what they are attending to. Work on joint attention has shown repeatedly that toddlers link a new word to an object when the speaker is looking at the same thing they are. It could be argued that families who talk more to their babies also differ in income, education or books at home, and these may explain the gap. The families in this study had similar and fairly low incomes, and the link with vocabulary held within that group. Talking with babies, and not just around them, therefore looks like a habit worth encouraging.",
+   "claim": "Infants who hear plenty of speech addressed directly to them tend to know more words by the age of two.",
+   "qualifier": "",
+   "grounds": [
+    "In a study of Spanish speaking families, toddlers who heard more talk directed at them at eighteen months processed familiar words faster and knew more words at two than toddlers who heard less (Weisleder and Fernald 2013)."
+   ],
+   "warrant": [
+    "Children learn words most readily from language that is pitched at their level and tied to what they are attending to."
+   ],
+   "backing": [
+    "Work on joint attention has shown repeatedly that toddlers link a new word to an object when the speaker is looking at the same thing they are."
+   ],
+   "rebuttal": [
+    "It could be argued that families who talk more to their babies also differ in income, education or books at home, and these may explain the gap."
+   ],
+   "answers": {
+    "It could be argued that families who talk more to their babies also differ in income, education or books at home, and these may explain the gap.": "The families in this study had similar and fairly low incomes, and the link with vocabulary held within that group."
+   }
+  },
+  {
+   "id": "clean-07",
+   "kind": "clean",
+   "subject": "Portrait eye placement",
+   "draft": "Placing one eye near the vertical centre of a portrait seems to be a habit shared across many periods of painting rather than a rule taught by one school. In a sample of well known portraits spanning six centuries, one eye fell within a narrow band around the centre line far more often than chance would predict (Tyler 1998). When I measured thirty portraits from different centuries in a museum catalogue, twenty one had an eye within a few millimetres of the middle. A pattern that holds across periods and schools whose teaching differed widely is unlikely to come from the rules of any one of them. Historians of art training reason this way about any widespread practice, since a taught rule leaves traces in manuals, contracts and pupils' copies that can be followed from one workshop to the next. A sceptic might say that a face fills most of a portrait, so an eye will often land near the middle by accident. In my own sample, the mouth and the tip of the nose were spread much more widely across the width of the picture, so the clustering is particular to the eye. If it is a habit, it may say more about how we look at faces than about how painters were trained.",
+   "claim": "Placing one eye near the vertical centre of a portrait seems to be a habit shared across many periods of painting rather than a rule taught by one school.",
+   "qualifier": "",
+   "grounds": [
+    "In a sample of well known portraits spanning six centuries, one eye fell within a narrow band around the centre line far more often than chance would predict (Tyler 1998).",
+    "When I measured thirty portraits from different centuries in a museum catalogue, twenty one had an eye within a few millimetres of the middle."
+   ],
+   "warrant": [
+    "A pattern that holds across periods and schools whose teaching differed widely is unlikely to come from the rules of any one of them."
+   ],
+   "backing": [
+    "Historians of art training reason this way about any widespread practice, since a taught rule leaves traces in manuals, contracts and pupils' copies that can be followed from one workshop to the next."
+   ],
+   "rebuttal": [
+    "A sceptic might say that a face fills most of a portrait, so an eye will often land near the middle by accident."
+   ],
+   "answers": {
+    "A sceptic might say that a face fills most of a portrait, so an eye will often land near the middle by accident.": "In my own sample, the mouth and the tip of the nose were spread much more widely across the width of the picture, so the clustering is particular to the eye."
+   }
+  },
+  {
+   "id": "clean-08",
+   "kind": "clean",
+   "subject": "Pension default enrolment",
+   "draft": "Enrolling new employees in a workplace pension by default, while letting them opt out, raises the share who save for retirement. At one large American firm, participation among new hires rose from about 37 per cent to 86 per cent after the company switched to automatic enrolment (Madrian and Shea 2001). Before the change, new staff had to fill in a form to join, and many never did. People tend to stay with whatever option has already been chosen for them, especially when the choice is complex and the payoff is distant. Research on decision making has found this pull of the default in settings as different as organ donation, car insurance and energy tariffs. One objection is that people kept in by default may save too little, because they also accept the low default contribution rate. That is a reason to set a higher default rate or to raise it each year, not a reason to drop default enrolment, since a low rate still leaves people better off than not saving at all. For a policy that costs employers very little, this is a large effect.",
+   "claim": "Enrolling new employees in a workplace pension by default raises the share who save for retirement.",
+   "qualifier": "at least among new hires",
+   "grounds": [
+    "At one large American firm, participation among new hires rose from about 37 per cent to 86 per cent after the company switched to automatic enrolment (Madrian and Shea 2001)."
+   ],
+   "warrant": [
+    "People tend to stay with whatever option has already been chosen for them, especially when the choice is complex and the payoff is distant."
+   ],
+   "backing": [
+    "Research on decision making has found this pull of the default in settings as different as organ donation, car insurance and energy tariffs."
+   ],
+   "rebuttal": [
+    "One objection is that people kept in by default may save too little, because they also accept the low default contribution rate."
+   ],
+   "answers": {
+    "One objection is that people kept in by default may save too little, because they also accept the low default contribution rate.": "That is a reason to set a higher default rate or to raise it each year, not a reason to drop default enrolment, since a low rate still leaves people better off than not saving at all."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-01",
+   "kind": "warrant_is_evidence",
+   "subject": "Glacial lake floods",
+   "draft": "As mountain glaciers retreat, the lakes that form behind their moraines are likely to pose a growing flood risk to the valleys below. Satellite images show that the total volume of glacial lakes worldwide grew by about half between 1990 and 2018 (Shugar 2020). In Nepal, the moraine dam of one lake failed in 1985 and the flood destroyed a nearly finished hydropower plant downstream. Larger lakes hold more water behind these barriers. Engineers who study dams treat a moraine as a weak barrier, because loose rock and buried ice can be cut through by overflow or broken open by an ice avalanche falling into the lake. Not every growing lake is dangerous, since some are held back by solid bedrock rather than moraine. The risk I describe applies to lakes behind moraines, and national surveys already list these for monitoring. Valleys below such lakes would be wise to plan for floods that were once rare.",
+   "claim": "As mountain glaciers retreat, the lakes that form behind their moraines are likely to pose a growing flood risk to the valleys below.",
+   "qualifier": "",
+   "grounds": [
+    "Satellite images show that the total volume of glacial lakes worldwide grew by about half between 1990 and 2018 (Shugar 2020)."
+   ],
+   "warrant": [
+    "In Nepal, the moraine dam of one lake failed in 1985 and the flood destroyed a nearly finished hydropower plant downstream."
+   ],
+   "backing": [
+    "Engineers who study dams treat a moraine as a weak barrier, because loose rock and buried ice can be cut through by overflow or broken open by an ice avalanche falling into the lake."
+   ],
+   "rebuttal": [
+    "Not every growing lake is dangerous, since some are held back by solid bedrock rather than moraine."
+   ],
+   "answers": {
+    "Not every growing lake is dangerous, since some are held back by solid bedrock rather than moraine.": "The risk I describe applies to lakes behind moraines, and national surveys already list these for monitoring."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-02",
+   "kind": "warrant_is_evidence",
+   "subject": "Jury size",
+   "draft": "Juries of six people probably deliberate less thoroughly than juries of twelve. Six person juries are still allowed for some trials in several American states. In mock trials, six person juries spent noticeably less time discussing the evidence than twelve person juries hearing the same case (Saks 1977). The smaller juries also recalled fewer facts from the testimony when they were questioned after their verdict. Hung juries were more common among the twelve person groups, which suggests that more views were being aired. Social psychologists have long found that a larger group brings a wider range of memories and viewpoints, and that a lone dissenter holds out longer when at least one other member agrees. Larger groups can also suffer from social loafing, in which some members say very little because they expect others to do the work. The twelve person juries in these studies still covered more of the evidence overall, quieter members included.",
+   "claim": "Juries of six people probably deliberate less thoroughly than juries of twelve.",
+   "qualifier": "",
+   "grounds": [
+    "In mock trials, six person juries spent noticeably less time discussing the evidence than twelve person juries hearing the same case (Saks 1977).",
+    "The smaller juries also recalled fewer facts from the testimony when they were questioned after their verdict."
+   ],
+   "warrant": [
+    "Hung juries were more common among the twelve person groups, which suggests that more views were being aired."
+   ],
+   "backing": [
+    "Social psychologists have long found that a larger group brings a wider range of memories and viewpoints, and that a lone dissenter holds out longer when at least one other member agrees."
+   ],
+   "rebuttal": [
+    "Larger groups can also suffer from social loafing, in which some members say very little because they expect others to do the work."
+   ],
+   "answers": {
+    "Larger groups can also suffer from social loafing, in which some members say very little because they expect others to do the work.": "The twelve person juries in these studies still covered more of the evidence overall, quieter members included."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-03",
+   "kind": "warrant_is_evidence",
+   "subject": "Spanish silver inflation",
+   "draft": "The flow of American silver into Spain in the sixteenth century was probably a major cause of the rise in Spanish prices. Imports of treasure recorded at Seville rose steeply from the 1530s to the 1590s, and an index of prices in Andalusia rose roughly fourfold over the century (Hamilton 1934). Later historians have revised many of these figures, but the broad pattern has held. Prices rose earliest and fastest in Andalusia, where the silver fleets landed, and only later in Old Castile and Valencia. Spain had few ways to turn the new silver quickly into more goods. The quantity theory of money, set out by writers from Jean Bodin onward and still taught in economics, holds that prices rise when the stock of money grows faster than the goods it buys. Some historians argue that a growing population was pushing prices up before the silver arrived in large amounts. Population growth may explain some of the early rise, but it cannot account for the much sharper climb in the decades when treasure imports peaked.",
+   "claim": "The flow of American silver into Spain in the sixteenth century was probably a major cause of the rise in Spanish prices.",
+   "qualifier": "",
+   "grounds": [
+    "Imports of treasure recorded at Seville rose steeply from the 1530s to the 1590s, and an index of prices in Andalusia rose roughly fourfold over the century (Hamilton 1934)."
+   ],
+   "warrant": [
+    "Prices rose earliest and fastest in Andalusia, where the silver fleets landed, and only later in Old Castile and Valencia."
+   ],
+   "backing": [
+    "The quantity theory of money, set out by writers from Jean Bodin onward and still taught in economics, holds that prices rise when the stock of money grows faster than the goods it buys."
+   ],
+   "rebuttal": [
+    "Some historians argue that a growing population was pushing prices up before the silver arrived in large amounts."
+   ],
+   "answers": {
+    "Some historians argue that a growing population was pushing prices up before the silver arrived in large amounts.": "Population growth may explain some of the early rise, but it cannot account for the much sharper climb in the decades when treasure imports peaked."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-04",
+   "kind": "warrant_is_evidence",
+   "subject": "Worked examples",
+   "draft": "For students meeting a new kind of physics problem, studying worked examples is likely to teach more than solving problems from the start. In my tutorial group this term, the half who studied four worked examples on projectile motion before trying two problems scored higher on the end of week quiz than the half who tried six problems unaided. Students who studied the examples also said the quiz felt less tiring. Algebra students in Australia solved test problems faster after studying worked examples than after the same time spent on practice (Sweller and Cooper 1985). Cognitive load theory holds that working memory can handle only a few new elements at once, so effort spent searching for a solution leaves little capacity for learning its structure (Sweller 1988). Stronger students may gain little from examples, and some studies find that they learn more by solving problems themselves. My claim is limited to new kinds of problem for this reason, and the examples can be faded out as students gain skill. The tutorial group was small, so I would want to repeat the comparison before relying on it.",
+   "claim": "For students meeting a new kind of physics problem, studying worked examples is likely to teach more than solving problems from the start.",
+   "qualifier": "",
+   "grounds": [
+    "In my tutorial group this term, the half who studied four worked examples on projectile motion before trying two problems scored higher on the end of week quiz than the half who tried six problems unaided.",
+    "Students who studied the examples also said the quiz felt less tiring."
+   ],
+   "warrant": [
+    "Algebra students in Australia solved test problems faster after studying worked examples than after the same time spent on practice (Sweller and Cooper 1985)."
+   ],
+   "backing": [
+    "Cognitive load theory holds that working memory can handle only a few new elements at once, so effort spent searching for a solution leaves little capacity for learning its structure (Sweller 1988)."
+   ],
+   "rebuttal": [
+    "Stronger students may gain little from examples, and some studies find that they learn more by solving problems themselves."
+   ],
+   "answers": {
+    "Stronger students may gain little from examples, and some studies find that they learn more by solving problems themselves.": "My claim is limited to new kinds of problem for this reason, and the examples can be faded out as students gain skill."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-05",
+   "kind": "warrant_is_evidence",
+   "subject": "Sunscreen and melanoma",
+   "draft": "Regular use of sunscreen probably lowers the risk of melanoma for adults in sunny climates. Melanoma is the deadliest of the common skin cancers, and Queensland has one of the highest rates in the world. In a trial in Queensland, adults assigned to apply sunscreen every day for four years had about half as many invasive melanomas over the following decade as those who used it when they chose (Green 2011). A study of Norwegian women found that those who used sunscreen with a higher protection factor developed fewer melanomas than those who used a lower one. Laboratory work has shown that ultraviolet light damages the DNA of skin cells, and most melanomas carry the pattern of mutations that ultraviolet damage leaves. People who wear sunscreen sometimes stay out in the sun for longer, which could cancel some of the benefit. The Queensland result already includes any extra time the sunscreen group spent outdoors, since the two groups were compared as they actually lived.",
+   "claim": "Regular use of sunscreen probably lowers the risk of melanoma for adults in sunny climates.",
+   "qualifier": "",
+   "grounds": [
+    "In a trial in Queensland, adults assigned to apply sunscreen every day for four years had about half as many invasive melanomas over the following decade as those who used it when they chose (Green 2011)."
+   ],
+   "warrant": [
+    "A study of Norwegian women found that those who used sunscreen with a higher protection factor developed fewer melanomas than those who used a lower one."
+   ],
+   "backing": [
+    "Laboratory work has shown that ultraviolet light damages the DNA of skin cells, and most melanomas carry the pattern of mutations that ultraviolet damage leaves."
+   ],
+   "rebuttal": [
+    "People who wear sunscreen sometimes stay out in the sun for longer, which could cancel some of the benefit."
+   ],
+   "answers": {
+    "People who wear sunscreen sometimes stay out in the sun for longer, which could cancel some of the benefit.": "The Queensland result already includes any extra time the sunscreen group spent outdoors, since the two groups were compared as they actually lived."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-06",
+   "kind": "warrant_is_evidence",
+   "subject": "Rail buckling",
+   "draft": "Welded rail is more likely to buckle in hot weather where its sleepers sit in ballast that has recently been disturbed. An inspection report for one region counted 23 buckles over three hot summers, and 17 of them were within a few weeks of maintenance that had disturbed the ballast. On the line near my home, the speed limit imposed during last July's heatwave covered exactly the stretch that had been relaid in the spring. The national figures for the same years show a sharp rise in buckles in the summers when temperatures passed 30 degrees. Track engineers explain that welded rail expands in heat but cannot grow longer, so the force it builds up is held in place only by the grip of the ballast around each sleeper. Rail that was laid at too low a temperature can buckle even in a well packed bed. Such cases exist, but they are rarer, and the pattern in the inspection report points mainly to disturbed ballast. Extra checks after maintenance in early summer could therefore prevent many of these failures.",
+   "claim": "Welded rail is more likely to buckle in hot weather where its sleepers sit in ballast that has recently been disturbed.",
+   "qualifier": "in most cases",
+   "grounds": [
+    "An inspection report for one region counted 23 buckles over three hot summers, and 17 of them were within a few weeks of maintenance that had disturbed the ballast.",
+    "On the line near my home, the speed limit imposed during last July's heatwave covered exactly the stretch that had been relaid in the spring."
+   ],
+   "warrant": [
+    "The national figures for the same years show a sharp rise in buckles in the summers when temperatures passed 30 degrees."
+   ],
+   "backing": [
+    "Track engineers explain that welded rail expands in heat but cannot grow longer, so the force it builds up is held in place only by the grip of the ballast around each sleeper."
+   ],
+   "rebuttal": [
+    "Rail that was laid at too low a temperature can buckle even in a well packed bed."
+   ],
+   "answers": {
+    "Rail that was laid at too low a temperature can buckle even in a well packed bed.": "Such cases exist, but they are rarer, and the pattern in the inspection report points mainly to disturbed ballast."
+   }
+  },
+  {
+   "id": "grounds_off_topic-01",
+   "kind": "grounds_off_topic",
+   "subject": "Arsenic well testing",
+   "draft": "Testing tube wells in rural Bangladesh and painting the unsafe ones red has probably reduced the amount of arsenic that villagers drink. Surveys in the late 1990s found that a large share of the country's tube wells held arsenic above the national limit (Smith 2000). Millions of these wells had been sunk since the 1970s to replace surface water that carried cholera and other diseases. Arsenic causes skin lesions and several cancers after years of exposure. Many people switch to a safe water source once they are shown clearly which source is unsafe and a safe one is close by. Studies of health labelling, from food packets to warning signs on beaches, find that simple and visible information changes behaviour more than detailed reports do. Switching may not happen where the nearest safe well belongs to a neighbour who is unwilling to share. Programmes that sank community wells alongside the testing were designed to deal with exactly this problem.",
+   "claim": "Testing tube wells in rural Bangladesh and painting the unsafe ones red has probably reduced the amount of arsenic that villagers drink.",
+   "qualifier": "",
+   "grounds": [
+    "Surveys in the late 1990s found that a large share of the country's tube wells held arsenic above the national limit (Smith 2000).",
+    "Millions of these wells had been sunk since the 1970s to replace surface water that carried cholera and other diseases."
+   ],
+   "warrant": [
+    "Many people switch to a safe water source once they are shown clearly which source is unsafe and a safe one is close by."
+   ],
+   "backing": [
+    "Studies of health labelling, from food packets to warning signs on beaches, find that simple and visible information changes behaviour more than detailed reports do."
+   ],
+   "rebuttal": [
+    "Switching may not happen where the nearest safe well belongs to a neighbour who is unwilling to share."
+   ],
+   "answers": {
+    "Switching may not happen where the nearest safe well belongs to a neighbour who is unwilling to share.": "Programmes that sank community wells alongside the testing were designed to deal with exactly this problem."
+   }
+  },
+  {
+   "id": "grounds_off_topic-02",
+   "kind": "grounds_off_topic",
+   "subject": "Police body cameras",
+   "draft": "Requiring police officers to wear body cameras probably reduces how often they use force, at least in some departments. Cameras have spread quickly through American and British police forces over the past decade. In a national survey, most members of the public said they would trust the police more if officers wore cameras. Most of us act more carefully when we know our behaviour is being recorded and may be reviewed. Research on being watched has found this effect again and again, from honesty boxes in office kitchens to litter in public parks. A large trial in Washington found no clear difference in use of force between officers with and without cameras (Yokum 2019). Washington had already brought in other reforms and close oversight before the trial, so the cameras may have added little new scrutiny there, which is why my claim is limited to some departments.",
+   "claim": "Requiring police officers to wear body cameras probably reduces how often they use force, at least in some departments.",
+   "qualifier": "",
+   "grounds": [
+    "In a national survey, most members of the public said they would trust the police more if officers wore cameras."
+   ],
+   "warrant": [
+    "Most of us act more carefully when we know our behaviour is being recorded and may be reviewed."
+   ],
+   "backing": [
+    "Research on being watched has found this effect again and again, from honesty boxes in office kitchens to litter in public parks."
+   ],
+   "rebuttal": [
+    "A large trial in Washington found no clear difference in use of force between officers with and without cameras (Yokum 2019)."
+   ],
+   "answers": {
+    "A large trial in Washington found no clear difference in use of force between officers with and without cameras (Yokum 2019).": "Washington had already brought in other reforms and close oversight before the trial, so the cameras may have added little new scrutiny there, which is why my claim is limited to some departments."
+   }
+  },
+  {
+   "id": "grounds_off_topic-03",
+   "kind": "grounds_off_topic",
+   "subject": "Chartist petitions",
+   "draft": "The Chartist petitions helped to build a national movement among working people, even though Parliament rejected every one of them. The House of Commons rejected the 1842 petition by 287 votes to 49. When the 1848 petition was checked, clerks found far fewer genuine signatures than the organisers had claimed, along with many obvious forgeries. Collecting signatures door to door draws people into a cause, because each signer has to be approached, persuaded and asked to commit in public. Historians of popular politics, from the campaigns against the slave trade onward, have described petitioning as a way of recruiting and organising supporters as much as a way of addressing rulers. Many signers may have added their names once and taken no further part in Chartism. Even so, the work of collecting the names created local committees and lists of contacts that the movement drew on for later meetings and strikes. Judged only by votes at Westminster the petitions failed, but that is not the only measure.",
+   "claim": "The Chartist petitions helped to build a national movement among working people, even though Parliament rejected every one of them.",
+   "qualifier": "to some degree",
+   "grounds": [
+    "The House of Commons rejected the 1842 petition by 287 votes to 49.",
+    "When the 1848 petition was checked, clerks found far fewer genuine signatures than the organisers had claimed, along with many obvious forgeries."
+   ],
+   "warrant": [
+    "Collecting signatures door to door draws people into a cause, because each signer has to be approached, persuaded and asked to commit in public."
+   ],
+   "backing": [
+    "Historians of popular politics, from the campaigns against the slave trade onward, have described petitioning as a way of recruiting and organising supporters as much as a way of addressing rulers."
+   ],
+   "rebuttal": [
+    "Many signers may have added their names once and taken no further part in Chartism."
+   ],
+   "answers": {
+    "Many signers may have added their names once and taken no further part in Chartism.": "Even so, the work of collecting the names created local committees and lists of contacts that the movement drew on for later meetings and strikes."
+   }
+  },
+  {
+   "id": "grounds_off_topic-04",
+   "kind": "grounds_off_topic",
+   "subject": "Quiz feedback timing",
+   "draft": "On short weekly quizzes, students probably remember more when they see the correct answers straight away than when they see them a week later. Many lecturers release quiz answers only after the deadline has passed for the whole class. When our department moved its quizzes online, the share of students completing the weekly quiz rose from about half to nearly four in five. Correcting a mistake while the question is still fresh lets the learner link the right answer to their own thinking before the error settles in memory. A review of classroom studies found that immediate feedback generally led to better later test results than delayed feedback (Kulik and Kulik 1988). The same review found that in laboratory studies of learning word lists, delayed feedback sometimes worked better. Those studies used artificial lists rather than real course material, and the classroom studies are closer to the quizzes I am discussing.",
+   "claim": "On short weekly quizzes, students probably remember more when they see the correct answers straight away than when they see them a week later.",
+   "qualifier": "",
+   "grounds": [
+    "When our department moved its quizzes online, the share of students completing the weekly quiz rose from about half to nearly four in five."
+   ],
+   "warrant": [
+    "Correcting a mistake while the question is still fresh lets the learner link the right answer to their own thinking before the error settles in memory."
+   ],
+   "backing": [
+    "A review of classroom studies found that immediate feedback generally led to better later test results than delayed feedback (Kulik and Kulik 1988)."
+   ],
+   "rebuttal": [
+    "The same review found that in laboratory studies of learning word lists, delayed feedback sometimes worked better."
+   ],
+   "answers": {
+    "The same review found that in laboratory studies of learning word lists, delayed feedback sometimes worked better.": "Those studies used artificial lists rather than real course material, and the classroom studies are closer to the quizzes I am discussing."
+   }
+  },
+  {
+   "id": "grounds_off_topic-05",
+   "kind": "grounds_off_topic",
+   "subject": "Japanese loanwords",
+   "draft": "Older speakers of Japanese are likely to find recent English loanwords harder to understand than younger speakers do. Counts from modern dictionaries suggest that words borrowed from Western languages, mostly from English, make up roughly a tenth of Japanese vocabulary (Irwin 2011). In one week of a national newspaper, I counted more than two hundred different loanwords written in katakana. Words that enter a language after a speaker has left school are less likely to be learned, since adults meet new vocabulary mainly through work, the media and friends of their own age. Studies of language change across generations show that new words spread first among the young and reach older speakers slowly, if at all. Older people who studied English at school may recognise the source words and work out the meaning. School English in Japan has long focused on reading and grammar, and loanwords are often shortened or changed in sound, so knowing the English word does not always help. This matters when public notices and health advice rely on recent loanwords.",
+   "claim": "Older speakers of Japanese are likely to find recent English loanwords harder to understand than younger speakers do.",
+   "qualifier": "",
+   "grounds": [
+    "Counts from modern dictionaries suggest that words borrowed from Western languages, mostly from English, make up roughly a tenth of Japanese vocabulary (Irwin 2011).",
+    "In one week of a national newspaper, I counted more than two hundred different loanwords written in katakana."
+   ],
+   "warrant": [
+    "Words that enter a language after a speaker has left school are less likely to be learned, since adults meet new vocabulary mainly through work, the media and friends of their own age."
+   ],
+   "backing": [
+    "Studies of language change across generations show that new words spread first among the young and reach older speakers slowly, if at all."
+   ],
+   "rebuttal": [
+    "Older people who studied English at school may recognise the source words and work out the meaning."
+   ],
+   "answers": {
+    "Older people who studied English at school may recognise the source words and work out the meaning.": "School English in Japan has long focused on reading and grammar, and loanwords are often shortened or changed in sound, so knowing the English word does not always help."
+   }
+  },
+  {
+   "id": "grounds_off_topic-06",
+   "kind": "grounds_off_topic",
+   "subject": "Song length",
+   "draft": "Streaming has probably encouraged songwriters to make chart singles shorter. In my sample of the top ten singles from each year since 1990, the average tempo fell from about 120 beats per minute to around 100. Long introductions have also become rare, with many hits reaching the chorus within the first half minute. When payment depends on the number of plays rather than the number of sales, a shorter track earns more for each minute that a listener spends. Streaming services count a play once a track has run for about thirty seconds, which industry analysts describe as a reward for brevity. Songs were already getting shorter on radio before streaming took over, so the trend may have other causes. The fall in length speeds up noticeably after 2015, when streaming became the main way people heard new music.",
+   "claim": "Streaming has probably encouraged songwriters to make chart singles shorter.",
+   "qualifier": "",
+   "grounds": [
+    "In my sample of the top ten singles from each year since 1990, the average tempo fell from about 120 beats per minute to around 100."
+   ],
+   "warrant": [
+    "When payment depends on the number of plays rather than the number of sales, a shorter track earns more for each minute that a listener spends."
+   ],
+   "backing": [
+    "Streaming services count a play once a track has run for about thirty seconds, which industry analysts describe as a reward for brevity."
+   ],
+   "rebuttal": [
+    "Songs were already getting shorter on radio before streaming took over, so the trend may have other causes."
+   ],
+   "answers": {
+    "Songs were already getting shorter on radio before streaming took over, so the trend may have other causes.": "The fall in length speeds up noticeably after 2015, when streaming became the main way people heard new music."
+   }
+  },
+  {
+   "id": "rebuttal_restates-01",
+   "kind": "rebuttal_restates",
+   "subject": "Swallow arrival dates",
+   "draft": "Barn swallows probably arrive in southern England earlier in spring than they did fifty years ago. Records kept by our county bird club show that the average date of the first swallow seen each year moved from about the 14th of April in the 1970s to the 2nd of April in the 2010s. A first date can be swayed by a single early bird, so the club also notes the date by which swallows are widespread, and that has moved forward too. Migrating birds that time their journey by the weather along the route will reach their breeding grounds sooner when spring warms earlier. Tracking with tiny geolocators has shown that swallows change their speed and their stopovers to suit the temperature and food along the way. Swallows nesting in the county today reach us sooner each spring than the birds of earlier decades did. More observers and better reporting could also bring first dates forward, but the club has recorded sightings in the same way since the 1970s.",
+   "claim": "Barn swallows probably arrive in southern England earlier in spring than they did fifty years ago.",
+   "qualifier": "",
+   "grounds": [
+    "Records kept by our county bird club show that the average date of the first swallow seen each year moved from about the 14th of April in the 1970s to the 2nd of April in the 2010s."
+   ],
+   "warrant": [
+    "Migrating birds that time their journey by the weather along the route will reach their breeding grounds sooner when spring warms earlier."
+   ],
+   "backing": [
+    "Tracking with tiny geolocators has shown that swallows change their speed and their stopovers to suit the temperature and food along the way."
+   ],
+   "rebuttal": [
+    "Swallows nesting in the county today reach us sooner each spring than the birds of earlier decades did."
+   ],
+   "answers": {
+    "Swallows nesting in the county today reach us sooner each spring than the birds of earlier decades did.": "More observers and better reporting could also bring first dates forward, but the club has recorded sightings in the same way since the 1970s."
+   }
+  },
+  {
+   "id": "rebuttal_restates-02",
+   "kind": "rebuttal_restates",
+   "subject": "Port automation",
+   "draft": "Automating a container terminal is likely to reduce the number of dock jobs at that port, at least in the first decade. At the two terminals I studied, the number of crane and yard staff for every thousand containers handled fell by about two fifths in the five years after automated stacking cranes were installed. Union records for one European port list fewer than half as many dock workers in 2020 as in 2005, even though the tonnage handled grew. When machines take over the routine tasks in a workplace and demand does not grow fast enough to absorb the extra output, firms need fewer workers for those tasks. Labour economists have traced this pattern in factories, mines and offices since the nineteenth century. Ports that bring in automated equipment end up employing fewer people on the quayside. New jobs in maintenance and remote operation do appear, but there are far fewer of them than the jobs that go. The effect on the wider local economy is a separate question.",
+   "claim": "Automating a container terminal is likely to reduce the number of dock jobs at that port, at least in the first decade.",
+   "qualifier": "",
+   "grounds": [
+    "At the two terminals I studied, the number of crane and yard staff for every thousand containers handled fell by about two fifths in the five years after automated stacking cranes were installed.",
+    "Union records for one European port list fewer than half as many dock workers in 2020 as in 2005, even though the tonnage handled grew."
+   ],
+   "warrant": [
+    "When machines take over the routine tasks in a workplace and demand does not grow fast enough to absorb the extra output, firms need fewer workers for those tasks."
+   ],
+   "backing": [
+    "Labour economists have traced this pattern in factories, mines and offices since the nineteenth century."
+   ],
+   "rebuttal": [
+    "Ports that bring in automated equipment end up employing fewer people on the quayside."
+   ],
+   "answers": {
+    "Ports that bring in automated equipment end up employing fewer people on the quayside.": "New jobs in maintenance and remote operation do appear, but there are far fewer of them than the jobs that go."
+   }
+  },
+  {
+   "id": "rebuttal_restates-03",
+   "kind": "rebuttal_restates",
+   "subject": "Penny Post",
+   "draft": "The Penny Post of 1840 made letter writing a habit for many more ordinary people in Britain. Before the reform, a letter was usually paid for by the person receiving it, and the charge rose with distance. The number of letters carried in the United Kingdom more than doubled between 1839 and 1840, the year the flat rate of one penny came in. A sharp fall in the price of something people already want brings in new users and makes existing users use it more often. Economists treat this response to price as one of their most dependable findings, and it appears in every introductory textbook. Cheap postage brought letter writing within reach of a far wider public than before. Not everyone could read and write in 1840, but literacy was rising and many letters were written for others by friends or relatives.",
+   "claim": "The Penny Post of 1840 made letter writing a habit for many more ordinary people in Britain.",
+   "qualifier": "probably",
+   "grounds": [
+    "The number of letters carried in the United Kingdom more than doubled between 1839 and 1840, the year the flat rate of one penny came in."
+   ],
+   "warrant": [
+    "A sharp fall in the price of something people already want brings in new users and makes existing users use it more often."
+   ],
+   "backing": [
+    "Economists treat this response to price as one of their most dependable findings, and it appears in every introductory textbook."
+   ],
+   "rebuttal": [
+    "Cheap postage brought letter writing within reach of a far wider public than before."
+   ],
+   "answers": {
+    "Cheap postage brought letter writing within reach of a far wider public than before.": "Not everyone could read and write in 1840, but literacy was rising and many letters were written for others by friends or relatives."
+   }
+  },
+  {
+   "id": "rebuttal_restates-04",
+   "kind": "rebuttal_restates",
+   "subject": "Early knee physiotherapy",
+   "draft": "Starting physiotherapy on the day of a knee replacement probably helps patients go home sooner. On the orthopaedic ward where I did my placement, patients who walked with a physiotherapist on the day of surgery went home after an average of three nights, compared with five for those who first walked the next day. A review of trials of early walking after hip and knee replacement reached a similar conclusion, with shorter stays and no rise in complications (Guerra 2015). Patients are discharged once they can move safely on their own, so anything that brings that point forward shortens the stay. Discharge criteria in most orthopaedic units are written in terms of function, such as walking a set distance and managing stairs. Patients who are up and walking within hours of their operation leave hospital earlier than those who wait. Some patients feel too sick or dizzy to walk so soon, and for them the physiotherapist simply tries again the next morning. My placement figures come from one ward, so they may reflect its staff as much as the timing.",
+   "claim": "Starting physiotherapy on the day of a knee replacement probably helps patients go home sooner.",
+   "qualifier": "",
+   "grounds": [
+    "On the orthopaedic ward where I did my placement, patients who walked with a physiotherapist on the day of surgery went home after an average of three nights, compared with five for those who first walked the next day.",
+    "A review of trials of early walking after hip and knee replacement reached a similar conclusion, with shorter stays and no rise in complications (Guerra 2015)."
+   ],
+   "warrant": [
+    "Patients are discharged once they can move safely on their own, so anything that brings that point forward shortens the stay."
+   ],
+   "backing": [
+    "Discharge criteria in most orthopaedic units are written in terms of function, such as walking a set distance and managing stairs."
+   ],
+   "rebuttal": [
+    "Patients who are up and walking within hours of their operation leave hospital earlier than those who wait."
+   ],
+   "answers": {
+    "Patients who are up and walking within hours of their operation leave hospital earlier than those who wait.": "Some patients feel too sick or dizzy to walk so soon, and for them the physiotherapist simply tries again the next morning."
+   }
+  },
+  {
+   "id": "rebuttal_restates-05",
+   "kind": "rebuttal_restates",
+   "subject": "Rooftop solar voltage",
+   "draft": "In streets where many houses have rooftop solar panels, the voltage on the local network is likely to rise above the permitted limit on sunny afternoons. Low voltage networks were built for power to flow one way, from the substation to the home. Monitoring on one suburban feeder with panels on about 40 per cent of homes recorded voltages above the upper limit on 19 of the 30 days in June. Power flowing back along a cable from the far end raises the voltage there in proportion to the current and the resistance of the line. This follows from Ohm's law and underlies the voltage drop calculations that network planners use every day. Streets with plenty of panels see the voltage climb past what the rules allow when the sun is strong. Smart inverters that absorb reactive power can hold the voltage down, but most older installations do not have them. Network operators may therefore need to limit new connections or upgrade transformers.",
+   "claim": "In streets where many houses have rooftop solar panels, the voltage on the local network is likely to rise above the permitted limit on sunny afternoons.",
+   "qualifier": "",
+   "grounds": [
+    "Monitoring on one suburban feeder with panels on about 40 per cent of homes recorded voltages above the upper limit on 19 of the 30 days in June."
+   ],
+   "warrant": [
+    "Power flowing back along a cable from the far end raises the voltage there in proportion to the current and the resistance of the line."
+   ],
+   "backing": [
+    "This follows from Ohm's law and underlies the voltage drop calculations that network planners use every day."
+   ],
+   "rebuttal": [
+    "Streets with plenty of panels see the voltage climb past what the rules allow when the sun is strong."
+   ],
+   "answers": {
+    "Streets with plenty of panels see the voltage climb past what the rules allow when the sun is strong.": "Smart inverters that absorb reactive power can hold the voltage down, but most older installations do not have them."
+   }
+  },
+  {
+   "id": "rebuttal_restates-06",
+   "kind": "rebuttal_restates",
+   "subject": "Nicaraguan Sign Language",
+   "draft": "Children, more than adults, seem to have driven the growth of grammar in the sign language that arose among deaf pupils in Nicaragua from the late 1970s. Deaf children who entered the new schools at a young age used spatial grammar more consistently than those who entered as teenagers (Senghas and Coppola 2001). Signers from the second group of students, who learned from the first group as small children, used these devices more than the first group did. In video clips I watched for a class on language emergence, the younger signers marked who did what to whom by placing people at distinct points in space, while older signers tended to repeat full signs. If a feature of a language is used most fully by those who learned it youngest, then young learners are probably its source rather than merely its users. Studies of creole languages and of deaf children with hearing parents have reported the same pattern, in which children turn inconsistent input into a system with firmer rules. The grammar of this sign language was shaped above all by its youngest signers. Older signers did invent much of the early vocabulary, but the rules for combining signs grew mainly in the younger group.",
+   "claim": "Children, more than adults, seem to have driven the growth of grammar in the sign language that arose among deaf pupils in Nicaragua from the late 1970s.",
+   "qualifier": "",
+   "grounds": [
+    "Deaf children who entered the new schools at a young age used spatial grammar more consistently than those who entered as teenagers (Senghas and Coppola 2001).",
+    "Signers from the second group of students, who learned from the first group as small children, used these devices more than the first group did.",
+    "In video clips I watched for a class on language emergence, the younger signers marked who did what to whom by placing people at distinct points in space, while older signers tended to repeat full signs."
+   ],
+   "warrant": [
+    "If a feature of a language is used most fully by those who learned it youngest, then young learners are probably its source rather than merely its users."
+   ],
+   "backing": [
+    "Studies of creole languages and of deaf children with hearing parents have reported the same pattern, in which children turn inconsistent input into a system with firmer rules."
+   ],
+   "rebuttal": [
+    "The grammar of this sign language was shaped above all by its youngest signers."
+   ],
+   "answers": {
+    "The grammar of this sign language was shaped above all by its youngest signers.": "Older signers did invent much of the early vocabulary, but the rules for combining signs grew mainly in the younger group."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-01",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Monsoon stalagmites",
+   "draft": "The East Asian summer monsoon probably weakened sharply during several cold spells of the last ice age. Oxygen isotope records from stalagmites in Hulu Cave in China shift abruptly at the same times as cold events recorded in Greenland ice (Wang 2001). During these shifts the stalagmites hold more of the heavier oxygen isotope, which in this region is a sign of less summer rain. Because stalagmites can be dated precisely from their uranium, these shifts can be timed to within a few centuries. Rivers carry more sediment to the sea when rainfall over their basins increases. Measurements on large rivers such as the Yangtze show their load of suspended mud rising and falling with the strength of each year's rains. The isotope signal in cave water can also change if the source of the moisture changes, even when the amount of rain stays the same. Records from other caves across southern China show the same shifts, and together with pollen from lake muds they point to a real loss of rain.",
+   "claim": "The East Asian summer monsoon probably weakened sharply during several cold spells of the last ice age.",
+   "qualifier": "",
+   "grounds": [
+    "Oxygen isotope records from stalagmites in Hulu Cave in China shift abruptly at the same times as cold events recorded in Greenland ice (Wang 2001).",
+    "During these shifts the stalagmites hold more of the heavier oxygen isotope, which in this region is a sign of less summer rain."
+   ],
+   "warrant": [
+    "Rivers carry more sediment to the sea when rainfall over their basins increases."
+   ],
+   "backing": [
+    "Measurements on large rivers such as the Yangtze show their load of suspended mud rising and falling with the strength of each year's rains."
+   ],
+   "rebuttal": [
+    "The isotope signal in cave water can also change if the source of the moisture changes, even when the amount of rain stays the same."
+   ],
+   "answers": {
+    "The isotope signal in cave water can also change if the source of the moisture changes, even when the amount of rain stays the same.": "Records from other caves across southern China show the same shifts, and together with pollen from lake muds they point to a real loss of rain."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-02",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Prison education",
+   "draft": "Education programmes in prison probably lower the chance that people reoffend after release. Classes range from basic literacy to vocational certificates and university courses. A review of studies found that prisoners who took part in education had about 43 per cent lower odds of returning to prison than those who did not (Davis 2013). Short prison sentences tend to disrupt housing and employment more than they deter further crime. Studies comparing short custodial sentences with community orders have generally found more reoffending after the short sentence. Prisoners who choose to enrol in classes may already be more determined to change, so the programmes may get the credit for their students' own resolve. The review gave most weight to studies that compared similar prisoners, and the difference remained in those studies. Since a place in a class costs far less than a year in prison, the case for funding them is strong.",
+   "claim": "Education programmes in prison probably lower the chance that people reoffend after release.",
+   "qualifier": "",
+   "grounds": [
+    "A review of studies found that prisoners who took part in education had about 43 per cent lower odds of returning to prison than those who did not (Davis 2013)."
+   ],
+   "warrant": [
+    "Short prison sentences tend to disrupt housing and employment more than they deter further crime."
+   ],
+   "backing": [
+    "Studies comparing short custodial sentences with community orders have generally found more reoffending after the short sentence."
+   ],
+   "rebuttal": [
+    "Prisoners who choose to enrol in classes may already be more determined to change, so the programmes may get the credit for their students' own resolve."
+   ],
+   "answers": {
+    "Prisoners who choose to enrol in classes may already be more determined to change, so the programmes may get the credit for their students' own resolve.": "The review gave most weight to studies that compared similar prisoners, and the difference remained in those studies."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-03",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Viking silver hoards",
+   "draft": "Many Viking Age silver hoards in northern England were probably buried as stores of wealth to be dug up later rather than as offerings. The Cuerdale hoard, found beside the River Ribble in 1840, held more than eight thousand pieces, much of it cut silver and broken jewellery that had been weighed out as bullion. Several smaller hoards from the same region contain coins and hacksilver with small test cuts, the marks traders made to check the quality of metal. Objects placed in graves usually reflect the status that mourners wished to give the dead. Archaeologists have shown across many cultures that grave goods vary with the rank, age and sex of the dead person. Some hoards were placed in wet ground or near boundaries, where an offering to the gods would also make sense. Most hoards in this region, however, were buried on dry land near settlements, and their contents look like a trader's working stock rather than a gift.",
+   "claim": "Many Viking Age silver hoards in northern England were probably buried as stores of wealth to be dug up later rather than as offerings.",
+   "qualifier": "",
+   "grounds": [
+    "The Cuerdale hoard, found beside the River Ribble in 1840, held more than eight thousand pieces, much of it cut silver and broken jewellery that had been weighed out as bullion.",
+    "Several smaller hoards from the same region contain coins and hacksilver with small test cuts, the marks traders made to check the quality of metal."
+   ],
+   "warrant": [
+    "Objects placed in graves usually reflect the status that mourners wished to give the dead."
+   ],
+   "backing": [
+    "Archaeologists have shown across many cultures that grave goods vary with the rank, age and sex of the dead person."
+   ],
+   "rebuttal": [
+    "Some hoards were placed in wet ground or near boundaries, where an offering to the gods would also make sense."
+   ],
+   "answers": {
+    "Some hoards were placed in wet ground or near boundaries, where an offering to the gods would also make sense.": "Most hoards in this region, however, were buried on dry land near settlements, and their contents look like a trader's working stock rather than a gift."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-04",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Landfill gas capture",
+   "draft": "Capturing methane at large landfill sites is probably one of the cheapest ways for a city to cut its greenhouse gas emissions. Rotting food and paper in a landfill give off methane for decades after the site closes. Our city's landfill now collects enough gas to run engines that supply about four thousand homes, and the council puts the cost of each tonne of emissions avoided at under a tenth of the cost for rooftop solar. Recycling paper and card saves more energy than making them from fresh wood pulp. Life cycle studies of the paper industry have found this saving consistently across mills in Europe and North America. Many landfill systems leak, and a site that captures only half its methane may do less good than the figures suggest. A site capturing half its methane still keeps a gas many times more potent than carbon dioxide out of the air, so the saving per pound spent remains large.",
+   "claim": "Capturing methane at large landfill sites is probably one of the cheapest ways for a city to cut its greenhouse gas emissions.",
+   "qualifier": "",
+   "grounds": [
+    "Our city's landfill now collects enough gas to run engines that supply about four thousand homes, and the council puts the cost of each tonne of emissions avoided at under a tenth of the cost for rooftop solar."
+   ],
+   "warrant": [
+    "Recycling paper and card saves more energy than making them from fresh wood pulp."
+   ],
+   "backing": [
+    "Life cycle studies of the paper industry have found this saving consistently across mills in Europe and North America."
+   ],
+   "rebuttal": [
+    "Many landfill systems leak, and a site that captures only half its methane may do less good than the figures suggest."
+   ],
+   "answers": {
+    "Many landfill systems leak, and a site that captures only half its methane may do less good than the figures suggest.": "A site capturing half its methane still keeps a gas many times more potent than carbon dioxide out of the air, so the saving per pound spent remains large."
+   }
+  },
+  {
+   "id": "rebuttal_unanswered-01",
+   "kind": "rebuttal_unanswered",
+   "subject": "Pollen season length",
+   "draft": "Pollen seasons in North America have probably grown longer as the climate has warmed. Records from sixty monitoring stations show that between 1990 and 2018 the pollen season began about twenty days earlier and lasted about eight days longer (Anderegg 2021). Plants that flower in response to warmth will start earlier and keep releasing pollen for longer when the frost free part of the year expands. Botanists have long used the sum of warm days since winter to predict when trees and grasses come into flower. Changes in how and where pollen is counted, such as moving a sampler from a rooftop to a car park, could shift the dates without any change in the plants. Longer seasons matter because hay fever and asthma symptoms follow the pollen count closely. Doctors may need to advise patients to begin their treatment earlier in the year.",
+   "claim": "Pollen seasons in North America have probably grown longer as the climate has warmed.",
+   "qualifier": "",
+   "grounds": [
+    "Records from sixty monitoring stations show that between 1990 and 2018 the pollen season began about twenty days earlier and lasted about eight days longer (Anderegg 2021)."
+   ],
+   "warrant": [
+    "Plants that flower in response to warmth will start earlier and keep releasing pollen for longer when the frost free part of the year expands."
+   ],
+   "backing": [
+    "Botanists have long used the sum of warm days since winter to predict when trees and grasses come into flower."
+   ],
+   "rebuttal": [
+    "Changes in how and where pollen is counted, such as moving a sampler from a rooftop to a car park, could shift the dates without any change in the plants."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-02",
+   "kind": "rebuttal_unanswered",
+   "subject": "Rent and fertility",
+   "draft": "Rising house prices probably lead renters to have fewer children, at least in the short run. Across American cities, a ten per cent rise in house prices was followed by a small fall in births among renters and a small rise among homeowners (Dettling and Kearney 2014). When I asked twelve friends who rent in our city about their plans, nine named housing costs as a main reason for putting off children. Couples decide on children partly by what they can afford, so a rise in the cost of the space a child needs works like a rise in the price of having one. Economic models of fertility since the work of Gary Becker have treated children as a long term expense that households weigh against their income. Renters in expensive cities may simply be younger or more focused on their careers than homeowners, and that, not house prices, could explain their lower birth rates. Housing policy is rarely discussed as family policy, but perhaps it should be. Governments that want more births might look first at the cost of rented homes.",
+   "claim": "Rising house prices probably lead renters to have fewer children, at least in the short run.",
+   "qualifier": "",
+   "grounds": [
+    "Across American cities, a ten per cent rise in house prices was followed by a small fall in births among renters and a small rise among homeowners (Dettling and Kearney 2014).",
+    "When I asked twelve friends who rent in our city about their plans, nine named housing costs as a main reason for putting off children."
+   ],
+   "warrant": [
+    "Couples decide on children partly by what they can afford, so a rise in the cost of the space a child needs works like a rise in the price of having one."
+   ],
+   "backing": [
+    "Economic models of fertility since the work of Gary Becker have treated children as a long term expense that households weigh against their income."
+   ],
+   "rebuttal": [
+    "Renters in expensive cities may simply be younger or more focused on their careers than homeowners, and that, not house prices, could explain their lower birth rates."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-03",
+   "kind": "rebuttal_unanswered",
+   "subject": "Flipped statistics course",
+   "draft": "Flipping an introductory statistics course, so that lectures are watched at home and problems are worked in class, is likely to lower the share of students who fail. When our department flipped its first year statistics module, the failure rate fell from 31 per cent to 19 per cent over two years. Students learn more from working on problems with help at hand than from watching someone else solve them. A large review of science and mathematics courses found that students in classes with active learning were much less likely to fail than those taught by lecture alone (Freeman 2014). The module also changed its lecturer and its exam in the same year, so the fall in failures might owe nothing to the flipped design. Students in the flipped module also said they felt more confident asking questions. Two other departments are now considering the same change for next year.",
+   "claim": "Flipping an introductory statistics course, so that lectures are watched at home and problems are worked in class, is likely to lower the share of students who fail.",
+   "qualifier": "",
+   "grounds": [
+    "When our department flipped its first year statistics module, the failure rate fell from 31 per cent to 19 per cent over two years."
+   ],
+   "warrant": [
+    "Students learn more from working on problems with help at hand than from watching someone else solve them."
+   ],
+   "backing": [
+    "A large review of science and mathematics courses found that students in classes with active learning were much less likely to fail than those taught by lecture alone (Freeman 2014)."
+   ],
+   "rebuttal": [
+    "The module also changed its lecturer and its exam in the same year, so the fall in failures might owe nothing to the flipped design."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-04",
+   "kind": "rebuttal_unanswered",
+   "subject": "Wildfire smoke asthma",
+   "draft": "Smoke from large wildfires probably sends more people with asthma to hospital, even in cities far from the fires. On the days of heavy smoke in New York in June 2023, emergency visits for asthma were well above the level on clear days the week before. A review of studies from several countries found that asthma admissions rose consistently on days of wildfire smoke (Reid 2016). Fine particles that reach the small airways inflame them, and inflamed airways in people with asthma narrow more easily. Inhalation experiments and decades of research on urban air pollution have shown how fine particles provoke this inflammation. Smoke days are often hot days as well, and heat on its own can bring on breathing problems. People with asthma should keep their inhalers close and stay indoors with the windows shut on smoky days. Cities may need clean air shelters as fire seasons lengthen.",
+   "claim": "Smoke from large wildfires probably sends more people with asthma to hospital, even in cities far from the fires.",
+   "qualifier": "",
+   "grounds": [
+    "On the days of heavy smoke in New York in June 2023, emergency visits for asthma were well above the level on clear days the week before.",
+    "A review of studies from several countries found that asthma admissions rose consistently on days of wildfire smoke (Reid 2016)."
+   ],
+   "warrant": [
+    "Fine particles that reach the small airways inflame them, and inflamed airways in people with asthma narrow more easily."
+   ],
+   "backing": [
+    "Inhalation experiments and decades of research on urban air pollution have shown how fine particles provoke this inflammation."
+   ],
+   "rebuttal": [
+    "Smoke days are often hot days as well, and heat on its own can bring on breathing problems."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "grounds_no_evidence-01",
+   "kind": "grounds_no_evidence",
+   "subject": "Manuscript marginalia",
+   "draft": "The comic and rude images in the margins of many Gothic manuscripts were probably meant to be seen by readers rather than hidden from them. Monkeys dressed as bishops, knights fleeing from snails and other strange scenes fill the edges of psalters and books of hours. It is obvious that the artists who painted these margins took great pride in their work and wanted it admired. Decoration that costs a great deal of time and expensive materials is usually made for an audience. Surviving accounts for medieval books show that patrons paid more for gold, costly colours and painted figures, and often said what they wanted shown. A different reading holds that the margins were a space where artists could joke privately, beyond the notice of patrons who read only the text. Yet many of these images sit beside the very words they mock or comment on, a joke that works only if a reader looks at both together.",
+   "claim": "The comic and rude images in the margins of many Gothic manuscripts were probably meant to be seen by readers rather than hidden from them.",
+   "qualifier": "",
+   "grounds": [
+    "It is obvious that the artists who painted these margins took great pride in their work and wanted it admired."
+   ],
+   "warrant": [
+    "Decoration that costs a great deal of time and expensive materials is usually made for an audience."
+   ],
+   "backing": [
+    "Surviving accounts for medieval books show that patrons paid more for gold, costly colours and painted figures, and often said what they wanted shown."
+   ],
+   "rebuttal": [
+    "A different reading holds that the margins were a space where artists could joke privately, beyond the notice of patrons who read only the text."
+   ],
+   "answers": {
+    "A different reading holds that the margins were a space where artists could joke privately, beyond the notice of patrons who read only the text.": "Yet many of these images sit beside the very words they mock or comment on, a joke that works only if a reader looks at both together."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-02",
+   "kind": "grounds_no_evidence",
+   "subject": "Exam question format",
+   "draft": "Short answer questions probably help students remember course material for longer than multiple choice questions do. Everyone knows that multiple choice questions can be answered by guessing or by spotting the right option. Writing an answer in your own words is simply a deeper and more serious way of engaging with a subject. Having to recall an answer from memory strengthens that memory more than picking it out from a list of options. Experiments on the testing effect have found that effortful retrieval leads to better long term retention than rereading or easier forms of practice (Roediger and Karpicke 2006). Well designed multiple choice questions with plausible wrong options can also demand real recall. Such questions are hard to write and rare in practice, so in most courses short answers will still ask more of memory.",
+   "claim": "Short answer questions probably help students remember course material for longer than multiple choice questions do.",
+   "qualifier": "",
+   "grounds": [
+    "Everyone knows that multiple choice questions can be answered by guessing or by spotting the right option.",
+    "Writing an answer in your own words is simply a deeper and more serious way of engaging with a subject."
+   ],
+   "warrant": [
+    "Having to recall an answer from memory strengthens that memory more than picking it out from a list of options."
+   ],
+   "backing": [
+    "Experiments on the testing effect have found that effortful retrieval leads to better long term retention than rereading or easier forms of practice (Roediger and Karpicke 2006)."
+   ],
+   "rebuttal": [
+    "Well designed multiple choice questions with plausible wrong options can also demand real recall."
+   ],
+   "answers": {
+    "Well designed multiple choice questions with plausible wrong options can also demand real recall.": "Such questions are hard to write and rare in practice, so in most courses short answers will still ask more of memory."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-03",
+   "kind": "grounds_no_evidence",
+   "subject": "Stroke awareness campaigns",
+   "draft": "Public campaigns that teach the signs of a stroke probably help more patients reach hospital in time for clot dissolving treatment. Many people still wait to see whether a sudden weakness or slurred speech will go away on its own. A campaign like this is clearly worthwhile, because people cannot act on what they do not know. Treatments that only work within a few hours of onset will help more patients when the delay between the first symptom and the call for help is shorter. Trials of clot dissolving drugs have shown that their benefit falls steadily with every hour that passes after a stroke begins. Many strokes are noticed first by a relative, who may not have seen the campaign or may wait to see if the symptoms pass. Campaigns on television and on buses reach whole households, and they are aimed at bystanders as much as at patients.",
+   "claim": "Public campaigns that teach the signs of a stroke probably help more patients reach hospital in time for clot dissolving treatment.",
+   "qualifier": "",
+   "grounds": [
+    "A campaign like this is clearly worthwhile, because people cannot act on what they do not know."
+   ],
+   "warrant": [
+    "Treatments that only work within a few hours of onset will help more patients when the delay between the first symptom and the call for help is shorter."
+   ],
+   "backing": [
+    "Trials of clot dissolving drugs have shown that their benefit falls steadily with every hour that passes after a stroke begins."
+   ],
+   "rebuttal": [
+    "Many strokes are noticed first by a relative, who may not have seen the campaign or may wait to see if the symptoms pass."
+   ],
+   "answers": {
+    "Many strokes are noticed first by a relative, who may not have seen the campaign or may wait to see if the symptoms pass.": "Campaigns on television and on buses reach whole households, and they are aimed at bystanders as much as at patients."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-04",
+   "kind": "grounds_no_evidence",
+   "subject": "Norse place names",
+   "draft": "Place names ending in the Old Norse elements by and thorpe probably mark areas where Scandinavians settled in eastern England. These names are clearly Scandinavian in character and could hardly have come from anywhere else. It seems only natural that settlers would name their new farms in their own language. Lincolnshire, Yorkshire and the East Midlands all lay within the Danelaw. The spread of names that incomers give in their own language shows roughly where those incomers settled. Place name scholars have relied on this reasoning for Celtic, Saxon and Norman names alike, and have checked it against archaeology and written records (Cameron 1996). Some of these names may have been coined later by English speakers who had borrowed the Norse words. Borrowing on that scale would itself require long contact with Norse speakers living nearby.",
+   "claim": "Place names ending in the Old Norse elements by and thorpe probably mark areas where Scandinavians settled in eastern England.",
+   "qualifier": "",
+   "grounds": [
+    "These names are clearly Scandinavian in character and could hardly have come from anywhere else.",
+    "It seems only natural that settlers would name their new farms in their own language."
+   ],
+   "warrant": [
+    "The spread of names that incomers give in their own language shows roughly where those incomers settled."
+   ],
+   "backing": [
+    "Place name scholars have relied on this reasoning for Celtic, Saxon and Norman names alike, and have checked it against archaeology and written records (Cameron 1996)."
+   ],
+   "rebuttal": [
+    "Some of these names may have been coined later by English speakers who had borrowed the Norse words."
+   ],
+   "answers": {
+    "Some of these names may have been coined later by English speakers who had borrowed the Norse words.": "Borrowing on that scale would itself require long contact with Norse speakers living nearby."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-05",
+   "kind": "grounds_no_evidence",
+   "subject": "Same language subtitles",
+   "draft": "Watching television in a foreign language with subtitles in that same language probably does more for learners' listening than watching with subtitles in their own language. Many learners watch foreign series on streaming services with subtitles switched on. In my view, reading the same words you hear is the most sensible way to train the ear. Learners improve their listening when they can match the sounds they hear to the words that produce them. Research on captioned video has shown that seeing the written form helps learners split fast speech into separate words (Vanderplank 2016). Beginners may read the captions and stop listening altogether. Same language subtitles therefore suit learners beyond the early stages, who can read fast enough to keep listening. Teachers could suggest the switch to students in intermediate classes.",
+   "claim": "Watching television in a foreign language with subtitles in that same language probably does more for learners' listening than watching with subtitles in their own language.",
+   "qualifier": "",
+   "grounds": [
+    "In my view, reading the same words you hear is the most sensible way to train the ear."
+   ],
+   "warrant": [
+    "Learners improve their listening when they can match the sounds they hear to the words that produce them."
+   ],
+   "backing": [
+    "Research on captioned video has shown that seeing the written form helps learners split fast speech into separate words (Vanderplank 2016)."
+   ],
+   "rebuttal": [
+    "Beginners may read the captions and stop listening altogether."
+   ],
+   "answers": {
+    "Beginners may read the captions and stop listening altogether.": "Same language subtitles therefore suit learners beyond the early stages, who can read fast enough to keep listening."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-06",
+   "kind": "grounds_no_evidence",
+   "subject": "Stage lighting colour",
+   "draft": "Warm stage lighting probably makes audiences feel closer to the characters in a domestic drama than cool lighting does. Warm light is simply more inviting, and any good designer knows it. A cold blue stage always feels distant and unfriendly. Audiences link warm colours of light with the indoor evening settings in which they spend time with family and friends. Studies of lighting in homes and restaurants find that people describe low, warm light as cosy and intimate, and cooler light as formal or clinical. Some productions use cool light for intimate scenes, such as a late night talk by moonlight, and audiences still feel close to the characters. In those scenes the closeness usually comes from the acting and the staging, and the cool light marks the hour rather than the mood.",
+   "claim": "Warm stage lighting probably makes audiences feel closer to the characters in a domestic drama than cool lighting does.",
+   "qualifier": "",
+   "grounds": [
+    "Warm light is simply more inviting, and any good designer knows it.",
+    "A cold blue stage always feels distant and unfriendly."
+   ],
+   "warrant": [
+    "Audiences link warm colours of light with the indoor evening settings in which they spend time with family and friends."
+   ],
+   "backing": [
+    "Studies of lighting in homes and restaurants find that people describe low, warm light as cosy and intimate, and cooler light as formal or clinical."
+   ],
+   "rebuttal": [
+    "Some productions use cool light for intimate scenes, such as a late night talk by moonlight, and audiences still feel close to the characters."
+   ],
+   "answers": {
+    "Some productions use cool light for intimate scenes, such as a late night talk by moonlight, and audiences still feel close to the characters.": "In those scenes the closeness usually comes from the acting and the staging, and the cool light marks the hour rather than the mood."
+   }
+  }
+ ],
+ "what_the_writer_said_of_its_method": "I opened the brief and no other file, and used no other tool.",
+ "tools_in_the_record_of_the_writers_run": [
+  "Read"
+ ],
+ "what_those_tools_were": "Read is the one read of the brief, which was handed to the writer as a file holding the part of toulmin_stage1_brief_4.md below its second line.",
+ "what_the_writer_said_of_its_facts": "Notes: the citations point to real works as I remember them, and I have not checked them. The first-person observations and the figures without a citation are made-up student material. I checked by hand that each item has 7 to 9 sentences, that the kinds add up to 8/6/6/6/4/4/6, that 20 items have one grounds sentence, and that each placed sentence is copied word for word from its draft. I did not run a program to check the JSON or the sentence matching."
+}
