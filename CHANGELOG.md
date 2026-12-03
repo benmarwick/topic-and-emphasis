@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.54.0 (2026-12-02)
+
+- **Assignment links.** The Guide's page for instructors has a form that makes one link for an assignment: its name, what to do, the stages to review, and where the page opens. A student who opens the link sees the assignment at the top of the page, with each stage asked for marked once it is ticked. The link carries plain text only, cut to 80 and 300 characters, and it is kept in the student's browser and taken out of the address. "Remove the assignment" takes it off, and erasing the draft erases it. It changes no note and sets no score. `tests/assign.test.js` covers it.
+- **The record to hand in.** The assignment carries a button that saves the revision portfolio as a web page to attach to the assignment, or copies it as text where saving is blocked. The portfolio now begins with the assignment and the stages asked for, each marked reviewed or not, in the web page, the Markdown and the JSON. In Before & after, "Save as a web page to hand in" is the first button.
+- **Stage links.** A link ending in `#stage1` to `#stage4` opens the full view at that stage.
+
 ## 0.53.0 (2026-12-02)
 
 - **Counts written in words are read as figures** (`docs/trials/RESULTS.md`, trial 23). The engine's new `countSpans` finds a count or a share written in words, such as "nine of the twelve", "two thirds", "twice as", "one in five" or "four in every hundred". It leaves a number word alone, as in "one objection" or "two sides". It feeds the evidence named in a sentence, which the Load map's "Evidence named" row now lights up and the "Wording against evidence" panel counts, and the grounds and warrant cues of the Claim tracer. On the built-in texts and 1,027 sentences of trial text, 20 sentences more count as naming evidence, each with a real count; no note went or came.
