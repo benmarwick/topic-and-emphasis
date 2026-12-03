@@ -1,4 +1,6 @@
 // The rules that news3, the fourth set of job 1 cases, must meet before any model reads it (docs/surprise-model-plan.md).
+// Phrases are matched without regard to case where the brief allows the first letter to change between the two orders
+// (a fix made on 3 December 2026 after the set came back: the first version matched the case and so failed six phrases that open the order "last").
 // Run:  node tools/trials/news3_check.js      prints the problems found, if any, as JSON. tests/news3_cases.test.js fails on any problem.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), j = f => JSON.stringify(rd(f).split(/\s+/).join(' '));
@@ -43,7 +45,7 @@ N.forEach((it, n) => {
       const re = outside.filter(c => c.old); if (re.length) say(id, order + ': words outside the news repeat sentences 1 or 2: ' + re.map(c => c.w).join(', '));
       const pb = it.points_back || {}, keys = Object.keys(pb);
       if (!keys.length) say(id, 'has no points_back');
-      for (const c of outside) if (!keys.some(k => { const i = R.text.indexOf(k); return i >= 0 && c.s >= i && c.e <= i + k.length; })) say(id, order + ': "' + c.w + '" is outside the news and no points_back phrase covers it');
+      for (const c of outside) if (!keys.some(k => { const i = R.text.toLowerCase().indexOf(k.toLowerCase()); return i >= 0 && c.s >= i && c.e <= i + k.length; })) say(id, order + ': "' + c.w + '" is outside the news and no points_back phrase covers it');
     }
   }
   if (it.old === 'other words') for (const [k, v] of Object.entries(it.points_back || {})) { if (!it.last.includes(k) || !it.early.toLowerCase().includes(k.toLowerCase())) say(id, 'points_back phrase "' + k + '" is not in both orders'); if (!it.context.join(' ').includes(v)) say(id, 'points_back value "' + v + '" is not in sentences 1 or 2'); }
