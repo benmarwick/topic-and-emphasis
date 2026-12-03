@@ -52,7 +52,7 @@ The plan does not say what agreement is for each job, or how a mark is counted o
 
 ## Job 9, proposed: who each sentence is about
 
-Job 9 was added to the plan on 1 December 2026 and has not been taken up. Its sheet can be drawn, and nothing has been drawn. Drawing needs the folder of SKILL-IR-Discourse, which is on the trial computer and not in the repository:
+Job 9 was added to the plan on 1 December 2026. **Its sheet was set aside on 2 December 2026, and nothing was drawn:** GUM's academic documents, already labelled by experts, served as its natural test (T3 of route S), and route S has been closed. The tools and the guide below are kept in case the sheet is wanted later. Its sheet can be drawn, and nothing has been drawn. Drawing needs the folder of SKILL-IR-Discourse, which is on the trial computer and not in the repository:
 
 ```sh
 python3 tools/trials/label_sheets_refs.py draw --skill-ir FOLDER --sheets FOLDER-OUTSIDE-THE-REPOSITORY --avoid docs/trials/natural-sets.json --out docs/trials/natural-sets-refs.json

@@ -1,6 +1,8 @@
 # Plan: a decision model for job 9
 
-A plan for route S of job 9 in the [plan for a language model](local-llm-plan.md): who each sentence is about. Nothing in it has been built or run. Written on 1 December 2026, after trial 14.
+A plan for route S of job 9 in the [plan for a language model](local-llm-plan.md): who each sentence is about. Written on 1 December 2026, after trial 14.
+
+**Closed on 2 December 2026.** Route S was run through trials 15 to 19. The best result, Qwen3.5-4B trained, met four of six marks and missed two narrowly (trial 18), and it is about 2 GB at 4 bits, far beyond what the page loads. The rule with no model failed at development (trial 19). The trained adapters and the copy of GUM on the trial computer have been deleted. Nothing is to be built. The rest of this plan is kept as the record of what was planned and tried; antecedent switching and KnowRef, the steps left in option 3, were not run.
 
 ## What exists
 
