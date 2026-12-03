@@ -20,7 +20,7 @@ Every mark and note comes from a **fixed rule**. The same text always gets the s
 
 If you use Topic & Emphasis in teaching or research, please cite it:
 
-> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.53.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
+> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.54.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
 
 In text: (Marwick 2026).
 
@@ -29,7 +29,7 @@ In text: (Marwick 2026).
   author  = {Marwick, Ben},
   title   = {Topic \& Emphasis: A revision workbench for research writing},
   year    = {2026},
-  version = {0.53.0},
+  version = {0.54.0},
   url     = {https://github.com/benmarwick/topic-and-emphasis}
 }
 ```
@@ -264,14 +264,15 @@ An optional **entailment model** ([nli-deberta-v3-xsmall](https://huggingface.co
 | Unpack the noun | A fill-in template that turns a noun such as "implementation" back into a verb and leaves the actor for the writer to supply |
 | Phrases | 592 sentence frames in 57 groups, opening on the group that fits the paragraph's job or the sentence's move (optional data) |
 | Phrase look-up | Sends the words you select, eight at most, to SkELL or Linggle to see them in real use, or copies them for Ludwig |
-| Four stages | Narrow the page to argument, flow, polish or calibration, and record each stage as reviewed |
+| Four stages | Narrow the page to argument, flow, polish or calibration, and record each stage as reviewed. A link ending in `#stage1` to `#stage4` opens the page at that stage |
+| Assignment links | An instructor names an assignment on the [Guide's page for instructors](https://benmarwick.github.io/topic-and-emphasis/#guide-teach), adds what to do and the stages to review, and posts the one link it makes. Each student who opens it sees the assignment at the top of the page and a button that saves their revision portfolio, with the assignment at the top, as a file to hand in. The assignment is kept in the student's browser. Nothing is sent to anyone, and no note changes |
 | Focus timer and quiet drafting | A timer for 10, 15, 25 or 45 minutes that reports what changed; a switch that hides the live counts while you write |
 | Guided and timed passes | Walk through the notes one at a time, or work for 5, 10 or 20 minutes |
 | [Before & after](https://benmarwick.github.io/topic-and-emphasis/#lens-before-after) | A revision receipt, counts by lens, and the starting text against the current one |
 | Export | The text as a Word file with each open note as a margin comment, as a Word file with no comments, or as a plain file; the revision portfolio as a web page, Markdown, JSON or print |
 | [Practice](https://benmarwick.github.io/topic-and-emphasis/#lens-practice) | Short drills on the principles, some built from your own draft |
 | Reading comfort | Text size, spacing and colour settings, and “Still pictures”, which stops the pictures drawing themselves in |
-| For instructors | [A one-page section of the Guide](https://benmarwick.github.io/topic-and-emphasis/#guide-teach) on using the page in a class, with the links that open a set step, a lens, a card or the [Guide](https://benmarwick.github.io/topic-and-emphasis/#guide) itself |
+| For instructors | [A one-page section of the Guide](https://benmarwick.github.io/topic-and-emphasis/#guide-teach) on using the page in a class, with the links that open a set step, a stage, a lens, a card or the [Guide](https://benmarwick.github.io/topic-and-emphasis/#guide) itself, and a form that makes an assignment link |
 
 Each citation above links to its DOI or to the full text where one could be confirmed. Books, and articles whose DOI could not be confirmed, are named without a link. All the sources are listed at the foot of the application.
 

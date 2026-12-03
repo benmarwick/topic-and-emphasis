@@ -204,7 +204,7 @@ ol.keys .kn{font:400 11px var(--f-mono);color:var(--blue);white-space:nowrap}
 .readout .btn+.btn{margin-left:0}
 .clean .ms .para .mk{background:none!important;box-shadow:none!important;text-decoration:none!important;font-weight:inherit!important;animation:none!important}
 .clean .ms .para .sent{background:none!important;text-decoration:none!important;animation:none!important}
-.clean .ms .sn,.clean .padorn,.clean .tstring,.clean .pdone,.clean .moves,.clean #extra,.clean .legend,.clean .strip{display:none}
+.clean #assignBox,.clean .ms .sn,.clean .padorn,.clean .tstring,.clean .pdone,.clean .moves,.clean #extra,.clean .legend,.clean .strip{display:none}
 .clean .ms .para.settled{border-left:0;padding-left:0;margin-left:0}
 .panel.start{border:1px solid var(--ink3);border-left:6px solid var(--ink);padding:18px 20px;gap:11px;box-shadow:0 3px 0 var(--line)}
 .starth{font:500 1.7rem/1.1 var(--f-text);letter-spacing:-.01em;margin:0;color:var(--ink);cursor:help}
@@ -994,6 +994,7 @@ details.panel.res{display:block}details.panel>summary{cursor:pointer;list-style-
 
 /* 0.31.0 */
 .panel.stagebar,.panel.stagenudge{padding-left:14px}
+#assignBox .panel.asg{border-left:3px solid var(--teal);padding-left:14px;margin-bottom:10px}#assignBox .panel.asg p{margin:.3em 0 .5em;max-width:70ch}.asgst .asgs{display:inline-block;font-size:12px;padding:2px 8px;margin:0 4px 4px 0;border:1px solid var(--line);border-radius:999px}.asgst .asgs.done{border-color:var(--teal)}.asgb{margin:.8em 0 1em;padding:10px 14px;border-left:3px solid var(--teal)}.asgb .cap{display:block;margin-top:.6em}.asgb input[type=text],.asgb textarea,.asgb select{width:100%;max-width:60ch;box-sizing:border-box}.asgf{border:0;padding:0;margin:.4em 0}.asgf label{display:inline-flex;gap:4px;align-items:center;margin:0 12px 4px 0;font-size:13px}
 .tools .tyflip{font-size:13px;padding:4px 2px;margin-left:6px}
 /* the tutorial: whatever is not in play for the step is faded. Nothing is switched off, so the reader can still leave the path. */
 body[data-tour="sent"] #ms .para .sent:not(.tour-target){opacity:.35}body[data-tour] #ms .sent{transition:opacity .35s ease}
