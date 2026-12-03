@@ -71,9 +71,12 @@ const across = { diagrams_with_a_real_rebuttal: realR.length, of_those_asked_whe
   diagrams_whose_grounds_are_not_the_planted_fault: rows.filter(x => x.kind !== 'grounds_off_topic').length, of_those_asked_whether_the_grounds_bear_on_the_claim: rows.filter(x => x.kind !== 'grounds_off_topic' && has(x, 'g:join')).length };
 const M = F.mark, judged = F.judged, Q = F.quiet_marks || null, marks = {};
 judged.forEach(k => { marks[k] = by[k].diagrams === M.of && by[k].asked >= M.at_least; });
-if (Q) { const s = Q.sound_layouts_with_no_question, r = Q.real_rebuttals_asked_whether_they_restate;
-  marks.sound_layouts_with_no_question = by.clean.diagrams === s.of && by.clean.with_no_question >= s.at_least;
-  marks.real_rebuttals_asked_whether_they_restate = across.diagrams_with_a_real_rebuttal === r.of && across.of_those_asked_whether_the_rebuttal_restates_the_claim <= r.at_most; }
+if (Q) { const s = Q.sound_layouts_with_no_question, r = Q.real_rebuttals_asked_whether_they_restate, g = Q.grounds_with_evidence_asked_about_evidence;
+  if (s) marks.sound_layouts_with_no_question = by.clean.diagrams === s.of && by.clean.with_no_question >= s.at_least;
+  if (r) marks.real_rebuttals_asked_whether_they_restate = across.diagrams_with_a_real_rebuttal === r.of && across.of_those_asked_whether_the_rebuttal_restates_the_claim <= r.at_most;
+  // third set: the grounds of every diagram but those written with no evidence carry some, so the question about evidence should not be asked of them
+  if (g) { const withEv = rows.filter(x => x.kind !== 'grounds_no_evidence'); across.diagrams_whose_grounds_carry_evidence = withEv.length; across.of_those_asked_about_evidence = withEv.filter(x => has(x, 'g:cue')).length;
+    marks.grounds_with_evidence_asked_about_evidence = withEv.length === g.of && across.of_those_asked_about_evidence <= g.at_most; } }
 const passes = Object.values(marks).every(Boolean);
 const TUNED = DIAG !== CASES;
 const OUT = { note: 'The cues of stage 1 of the Toulmin plan on invented diagrams, from tools/trials/toulmin_stage1_trial.js. Invented diagrams can fail the cues and cannot pass them.' +

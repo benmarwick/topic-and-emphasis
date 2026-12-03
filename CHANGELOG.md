@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Claim tracer: two changes, on a branch until they pass a test** (`docs/toulmin-feedback-plan.md`). The author decided that the question about evidence in the grounds is asked only when no grounds sentence names a figure, a source or an observation, and that a rebuttal far in meaning from the claim draws an observation with the meaning model on, at the lines trial 13 froze. The rebuttal's wording check stays as it is. A third set of 40 diagrams, to be written without sight of the cues (`tools/trials/toulmin_stage1_brief_3.md`), will test both; its marks and the hash of the changed cue code are fixed in `tools/trials/toulmin_stage1_cases_3.json` before any diagram exists. `tools/trials/toulmin_far_set3.py` runs the frozen stage 2 runner, unchanged, on that set.
+
 ## 0.51.0 (2026-12-02)
 
 - `docs/trials/LOCAL.md`: how to run the trials on a computer that can download the models, with what the runner does as it stands (`--nli-model`, `--embed-model`) and what is still to write. `model/trial/` is ignored by git. `CLAUDE.md` holds the project's working rules for Claude Code, and `tools/diff_engine.js` lists what a change to the rule engine does to the notes.

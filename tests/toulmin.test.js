@@ -51,10 +51,16 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   const bare = 'Tenants value predictable rent.';
   const lay = mk({g: [S[1], S[2], bare], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {[S[3]]: S[4]}});
   const C = T.toulCheck(A, lay, S[0]);
-  const gc = byId(C, 'g:cue');
-  assert.ok(gc && gc.kind === 'ask', 'partial grounds cue should ask a question');
-  assert.strictEqual(gc.seen, 'Two of your three grounds name a figure, a source or an observation.');
-  assert.strictEqual(gc.q, 'What would a doubtful reader accept in the third?');
+  // since the author's decision of 2 December 2026, one grounds sentence with evidence is enough: no question, and the ok row counts them
+  assert.ok(!byId(C, 'g:cue'), 'grounds with some evidence should not ask about evidence');
+  const gk = byId(C, 'g:ok');
+  assert.ok(gk && gk.kind === 'ok' && /^Two of your three grounds name a figure, a source or an observation/.test(gk.seen), 'the ok row says how many grounds carry evidence: ' + (gk && gk.seen));
+  // grounds with no evidence at all still ask
+  const none = T.toulCheck(A, mk({g: [bare, 'Rent matters a great deal to tenants.'], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {[S[3]]: S[4]}}), S[0]);
+  const gn = byId(none, 'g:cue');
+  assert.ok(gn && gn.kind === 'ask', 'grounds with no evidence should ask');
+  assert.strictEqual(gn.seen, 'None of your two grounds names a figure, a source or an observation.');
+  assert.strictEqual(gn.q, 'What in them would a doubtful reader accept as evidence?');
 }
 
 // 4. Constructed fault: grounds about the wrong thing (shares no content term with claim or warrant)
@@ -190,7 +196,7 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
 // 11. "I checked this" and writer reason settle open questions and appear in Copy the layout as text
 {
   const bare = 'Tenants value predictable rent.';
-  const lay = mk({g: [S[1], bare], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {}});
+  const lay = mk({g: [bare], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {}});
   const C0 = T.toulCheck(A, lay, S[0]);
   assert.strictEqual(C0.open, 2, 'should start with two open cue questions (g:cue and r:ans)');
   const gKey = byId(C0, 'g:cue').key, rKey = byId(C0, 'r:ans').key;
@@ -296,6 +302,21 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.strictEqual(argObjObs({sup: 2, qual: 1, con: 0, bg: 0, none: 0}), 'No paragraph answers an objection.' + Q, 'a paragraph that qualifies the claim no longer hides the question');
   assert.strictEqual(argObjObs({sup: 2, qual: 0, con: 1, bg: 0, none: 0}), ''); assert.strictEqual(argObjObs({sup: 1, qual: 0, con: 0, bg: 0, none: 2}), '', 'not asked while a paragraph is still unplaced');
   assert.ok(ui.includes('{const o=argObjObs(cnt);if(o)obs.push(o);}'), 'the board uses the question');
+}
+
+// 14. A rebuttal far in meaning from the claim (the author's decision of 2 December 2026): an observation, only with the meaning model on
+{
+  const withMean = MEAN => new Function('E', 'MEAN', numBlk + '\n' + toulBlk + '\nreturn {toulCheck};')(E, MEAN);
+  const lay = () => mk({g: [S[1]], wt: 'Fewer forced moves mean a more stable tenancy.', r: [S[3]], ra: {[S[3]]: S[4]}});
+  const cs = v => A.sents.map((x, i) => i === 3 ? v : 0.5);
+  const far = (MEAN) => withMean(MEAN).toulCheck(A, lay(), S[0]).checks.find(c => c.id === 'r:far');
+  assert.ok(!byId(T.toulCheck(A, lay(), S[0]), 'r:far'), 'no observation without the meaning model');
+  assert.ok(!far({on: false, dev: 'wasm', M: {cs: cs(0.1)}}), 'no observation with the meaning model off');
+  const f = far({on: true, dev: 'wasm', M: {cs: cs(0.20)}});
+  assert.ok(f && f.kind === 'note' && /below this page’s working line of 0\.24/.test(f.seen) && f.q === 'Does it object to this claim, or to another one?', 'a far rebuttal draws an observation: ' + (f && f.seen));
+  assert.ok(!far({on: true, dev: 'wasm', M: {cs: cs(0.25)}}), 'at 0.25 the 8-bit line of 0.24 is not crossed');
+  assert.ok(far({on: true, dev: 'webgpu', M: {cs: cs(0.25)}}), 'at 0.25 the 16-bit line of 0.26 is crossed');
+  assert.strictEqual(withMean({on: true, dev: 'wasm', M: {cs: cs(0.20)}}).toulCheck(A, lay(), S[0]).open, 0, 'an observation is not an open question');
 }
 
 console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, tutor text record, and the guidance for a missing objection and a missing answer passed.');

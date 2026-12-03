@@ -1,0 +1,68 @@
+{
+ "note": "A third set of diagrams for the cues of stage 1 of docs/toulmin-feedback-plan.md, to test the two changes the author decided on 2 December 2026 before they ship: the question about evidence in the grounds is asked only when no grounds sentence names a figure, a source or an observation; and, with the meaning model on, a rebuttal far in meaning from the claim draws an observation. Everything above \"diagrams\" was fixed, and the cue code was fixed at the hash given here, before any diagram of this set was written. The diagrams are written to the brief in toulmin_stage1_brief_3.md by a writer that is given no cue word and no name of a question and is told to open no file. Invented diagrams can fail the cues and cannot pass them.",
+ "cue_code_sha256": "d76c51c380472f81cfdf5f9e2e0056758e7be0bdcf62e2d4e0a555861ab554e5",
+ "cue_code": "src/ui.js between TOULMIN-START and TOULMIN-END, at the commit that adds this file. The engine and the number code it calls are as at that commit.",
+ "judged": [
+  "grounds_no_evidence"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "grounds that give no evidence: asked the question about evidence",
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "quiet_marks": {
+  "grounds_with_evidence_asked_about_evidence": {
+   "at_most": 3,
+   "of": 34,
+   "what_is_counted": "diagrams of every other kind, whose grounds carry some evidence, that are asked the question about evidence"
+  },
+  "sound_layouts_with_no_question": {
+   "at_least": 6,
+   "of": 8,
+   "what_is_counted": "sound diagrams of which the cues ask no question at all, as in trial 12"
+  },
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "the_far_rebuttal_observation": "Tested on this set by tools/trials/toulmin_far_set3.py, which runs the frozen tools/trials/toulmin_stage2_blind.py unchanged, with the lines and marks frozen in toulmin_stage2_marks.json for trial 13: in the 8-bit file, at most 11 in 100 of the real rebuttals flagged (3 of the 28 in the six kinds the marks file names) and at least 91 in 100 of the swapped rebuttals (37 of 40). It ships only if it meets both.",
+ "what_ships": "The change to the grounds cue ships if it meets all three marks above. The far-rebuttal observation ships if it meets both of its marks. Either can ship without the other.",
+ "reported_apart": {
+  "warrant_is_evidence": "Code not changed; trial 12 met its mark.",
+  "rebuttal_restates": "Code not changed; the author kept it after trial 12, where it asked 3 of 6. Counted, no mark.",
+  "real_rebuttals_asked_whether_they_restate": "Code not changed. Counted, no mark.",
+  "grounds_off_topic": "Code not changed. Counted, no mark.",
+  "warrant_not_about_grounds": "Code not changed. Counted, no mark.",
+  "rebuttal_unanswered": "Code not changed. Counted, no mark."
+ },
+ "if_a_diagram_fails_the_check_by_rule": "The writer is asked once to write that diagram again, and is told only what the check found. A diagram that still fails is left out, and the mark that counts its kind is then missed.",
+ "the_question_that_belongs_to_each_fault": {
+  "warrant_is_evidence": {
+   "id": "w:evid",
+   "question": "Is this warrant a general rule, or a second piece of evidence?"
+  },
+  "grounds_off_topic": {
+   "id": "g:join",
+   "question": "Do these grounds bear on this claim, or on a neighbouring one?"
+  },
+  "rebuttal_restates": {
+   "id": "r:rest",
+   "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+  },
+  "warrant_not_about_grounds": {
+   "id": "w:join",
+   "kind": "note",
+   "question": "What in your grounds does this rule apply to?",
+   "counts": "the observation on the joins of the warrant, with either of its two questions"
+  },
+  "rebuttal_unanswered": {
+   "id": "r:ans",
+   "question": "Where do you answer this?"
+  },
+  "grounds_no_evidence": {
+   "id": "g:cue",
+   "question": "What in it would a doubtful reader accept as evidence?",
+   "counts": "the question about evidence in the grounds, in either of its two wordings"
+  }
+ },
+ "diagrams": []
+}
