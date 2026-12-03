@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Claim tracer: evidence in the grounds, and a rebuttal far from the claim** (`docs/toulmin-feedback-plan.md`; `docs/trials/RESULTS.md`, trial 22). The question about evidence in the grounds is now asked only when no grounds sentence names a figure, a source or an observation; one sentence with evidence is enough, and the green row says how many have it. With the meaning model on, a rebuttal far in meaning from the claim draws an observation that asks for no answer, at the lines trial 13 froze (0.24 for the 8-bit file, 0.26 for the 16-bit file); it is a working value of this page. Both were tested on a third set of 40 diagrams written without sight of the cues. The far-rebuttal flag met both marks (0 of 28 real rebuttals flagged, 37 of 40 swapped). The grounds change met two of three and missed one by one (4 of 34 diagrams with evidence asked, against at most 3, where the old cue asked 14); the author shipped it, and the write-up records the miss. The rebuttal's wording check is unchanged. `tests/toulmin.test.js` covers both.
+
 ## 0.51.0 (2026-12-02)
 
 - `docs/trials/LOCAL.md`: how to run the trials on a computer that can download the models, with what the runner does as it stands (`--nli-model`, `--embed-model`) and what is still to write. `model/trial/` is ignored by git. `CLAUDE.md` holds the project's working rules for Claude Code, and `tools/diff_engine.js` lists what a change to the rule engine does to the notes.

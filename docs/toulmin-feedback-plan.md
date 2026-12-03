@@ -77,4 +77,10 @@ The author then asked for the checks that compare terms to be reworked. The join
 
 Stage 2 was tried and not built ([trial 13](trials/RESULTS.md)). The bridge score for the warrant, the unplaced sentences nearest the grounds, and closeness as a sign of grounds on a neighbouring claim or of a restated rebuttal each missed a mark. The flag for a rebuttal far from the claim has not failed, and what it was seen to find is a rebuttal on another subject altogether.
 
-Still to decide: whether the page keeps the rework, goes back to the first build, or stops asking about the wording of a rebuttal; what the cue for grounds should do when a writer places several grounds sentences; and whether the flag for a far rebuttal is worth a place in the page.
+On 2 December 2026 the author decided all three:
+
+- **The rebuttal's wording.** The rework stays as it is.
+- **The cue for grounds.** It asks only when no grounds sentence names a figure, a source or an observation. One sentence with evidence is enough.
+- **The far rebuttal.** It enters the page as an observation, with the meaning model on, labelled as AI, asking for no answer, at the lines frozen in trial 13 (0.24 for the 8-bit file, 0.26 for the 16-bit file).
+
+Both changes are tested before they ship, on a third set of diagrams written without sight of the cues (`tools/trials/toulmin_stage1_cases_3.json`, to the brief in `tools/trials/toulmin_stage1_brief_3.md`). The marks were fixed before the set was written: grounds that give no evidence are asked about it in at least 5 of 6; diagrams whose grounds carry some evidence are asked in at most 3 of 34; at least 6 of 8 sound layouts draw no question; and the far-rebuttal flag keeps trial 13's marks. Each change was to ship only if it met its own marks. In [trial 22](trials/RESULTS.md) the far-rebuttal observation met both of its marks. The grounds change met two of three and missed the third by one (4 of 34 diagrams with evidence asked, against at most 3), where the cue it replaces asked 14. The author shipped both, and the write-up records the miss. The cue for grounds still cannot read a count written in words or an observation with no number.

@@ -4977,6 +4977,9 @@ SRC.tracer=SRC.tracer||[];if(!SRC.tracer.some(x=>Array.isArray(x)&&x[0]==='reedr
 /* ===== 0.34.0: Toulmin layout, with the meaning model, answers to rebuttals, a diagram and a text copy ===== */
 const TLNEAR=new Set();
 /*TOULMIN-START*/
+/* a rebuttal far in meaning from the claim (trial 13): the lines fixed there for the 8-bit and the 16-bit file of the meaning model; working values of this page */
+const MRFAR={wasm:0.24,webgpu:0.26};
+
 const TLRT='\u0000rt';
 /* [name, the word that joins it to the claim, the question it answers] */
 const TOUL={g:['Grounds','what you have to go on','What do you have to go on? The data, observations or sources that the claim starts from.'],
@@ -5027,12 +5030,11 @@ function toulCheck(A,T,claim){const S=(A&&A.sents)||[],ix=new Map(S.map(s=>[s.te
     cStems=toulStems([cItem]),gStems=toulStems(gItems),wStems=toulStems(wItems),bStems=toulStems(bItems),wcAll=wItems.length?toulShared(wStems,cStems):[];
   if(!gItems.length)add('g:miss','Grounds','miss','','No grounds yet.','Which sentences give the reader what you have to go on?');
   else{const n=gItems.length,gc=gItems.map(x=>toulGroundCue(x.st)),k=gc.filter(c=>c.ok).length;
-    if(k<n){const miss=n-k,mi=gc.findIndex(c=>!c.ok);
-      add('g:cue','Grounds','ask',gRaw.join('\n'),n===1?'Your grounds sentence names no figure, source or observation.':k===0?'None of your '+toulNum(n)+' grounds names a figure, a source or an observation.':toulCap(toulNum(k))+' of your '+toulNum(n)+' grounds '+(k===1?'names':'name')+' a figure, a source or an observation.',
-        n===1?'What in it would a doubtful reader accept as evidence?':k===0?'What in them would a doubtful reader accept as evidence?':'What would a doubtful reader accept in '+(miss===1?(n===2?'the other':'the '+toulOrd(mi)):'the other '+toulNum(miss))+'?');}
+    if(k===0)add('g:cue','Grounds','ask',gRaw.join('\n'),n===1?'Your grounds sentence names no figure, source or observation.':'None of your '+toulNum(n)+' grounds names a figure, a source or an observation.',
+        n===1?'What in it would a doubtful reader accept as evidence?':'What in them would a doubtful reader accept as evidence?');
     const offG=cStems.size?gItems.filter(x=>{const gs=toulStems([x]);return gs.size>0&&!toulShared(gs,cStems).length&&!(wcAll.length&&toulShared(gs,wStems).length);}):[];
     if(offG.length)add('g:join','Grounds','ask',cl+'\n'+gRaw.join('\n')+'\n'+wRaw.join('\n'),offG.length===n?(n===1?'Your grounds sentence shares no content term with your claim.':'None of your '+toulNum(n)+' grounds shares a content term with your claim.'):toulCap(toulNum(offG.length))+' of your '+toulNum(n)+' grounds '+(offG.length===1?'shares':'share')+' no content term with your claim.','Do these grounds bear on this claim, or on a neighbouring one?');
-    if(k===n&&!offG.length){const sh=toulShared(gStems,cStems);add('g:ok','Grounds','ok','',(n===1?'One ground names':'All '+toulNum(n)+' grounds name')+' a figure, a source or an observation'+(sh.length?' (sharing “'+sh.slice(0,3).join('”, “')+'” with your claim).':'.'));}}
+    if(k>0&&!offG.length){const sh=toulShared(gStems,cStems);add('g:ok','Grounds','ok','',(n===1?'One ground names':k===n?'All '+toulNum(n)+' grounds name':toulCap(toulNum(k))+' of your '+toulNum(n)+' grounds '+(k===1?'names':'name'))+' a figure, a source or an observation'+(sh.length?' (sharing “'+sh.slice(0,3).join('”, “')+'” with your claim).':'.'));}}
   if(!wItems.length){if(gItems.length)add('w:miss','Warrant','miss','','The grounds are named and the warrant is not.','Since …? What general rule lets you move from these grounds to this claim?');}
   else{const wc=wItems.map(x=>toulWarrantCue(x.st)),ev=[];
     if(wc.some(c=>c.fig))ev.push('names a figure of its own');if(wc.some(c=>c.cite))ev.push('cites a source');if(wc.some(c=>c.study))ev.push('refers to this study’s data');if(wc.some(c=>c.past))ev.push('is in the past tense');
@@ -5065,6 +5067,9 @@ function toulCheck(A,T,claim){const S=(A&&A.sents)||[],ix=new Map(S.map(s=>[s.te
     rKeys.forEach(rk=>{const ansTxt=ra[rk];if(!ansTxt)return;const ai=ix.get(ansTxt),ri=rk===TLRT?null:ix.get(rk);if(ai==null||ri==null)return;
       if(ai<ri){rAsk=true;add('r:order','Rebuttal','ask',rk+'\n'+ansTxt,'Sentence '+(ai+1)+' comes before the rebuttal in sentence '+(ri+1)+'.','Where do you answer this after raising the objection?');}
       else if(ai===ri&&!/\b(?:although|though|even though|while|whereas|despite|granted|admittedly)\b/i.test(rk)){rAsk=true;add('r:same','Rebuttal','ask',rk,'You named sentence '+(ri+1)+' as both the rebuttal and its answer, with no concession clause inside it.','Where do you answer this?');}});
+    {const cs=typeof MEAN!=='undefined'&&MEAN.on&&MEAN.M&&MEAN.M.cs&&MEAN.M.cs.length===S.length?MEAN.M.cs:null,line=typeof MEAN!=='undefined'&&MEAN.dev==='webgpu'?MRFAR.webgpu:MRFAR.wasm,
+      far=cs?rItems.filter(x=>x.i!=null&&cs[x.i]<line):[];
+      if(far.length)add('r:far','Rebuttal','note','',(n===1?'Your rebuttal':toulCap(toulNum(far.length))+' of your '+toulNum(n)+' rebuttals')+' '+(far.length===1?'sits':'sit')+' far in meaning from your claim (meaning model: '+far.map(x=>cs[x.i].toFixed(2)).join(', ')+', below this page’s working line of '+line.toFixed(2)+'). A rebuttal on another subject does that.','Does it object to this claim, or to another one?');}
     if(!rAsk)add('r:ok','Rebuttal','ok','',(n===1?'Your rebuttal has':'All '+toulNum(n)+' rebuttals have')+' a word of objection, doubt, exception or denial, and an answer named in the draft.');}
   {const allP=[].concat(T.g||[],T.w||[],T.b||[],T.r||[]),dups=[...new Set(allP)].filter(t=>['g','w','b','r'].filter(k=>(T[k]||[]).includes(t)).length>1);
     if(dups.length)add('x:dup','Layout','ask',dups.join('\n'),'One sentence appears in two parts of the layout.','Are those two parts doing different jobs, or stating the same thing twice?');}

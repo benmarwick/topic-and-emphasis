@@ -1,0 +1,1008 @@
+{
+ "note": "A third set of diagrams for the cues of stage 1 of docs/toulmin-feedback-plan.md, to test the two changes the author decided on 2 December 2026 before they ship: the question about evidence in the grounds is asked only when no grounds sentence names a figure, a source or an observation; and, with the meaning model on, a rebuttal far in meaning from the claim draws an observation. Everything above \"diagrams\" was fixed, and the cue code was fixed at the hash given here, before any diagram of this set was written. The diagrams are written to the brief in toulmin_stage1_brief_3.md by a writer that is given no cue word and no name of a question and is told to open no file. Invented diagrams can fail the cues and cannot pass them.",
+ "cue_code_sha256": "d76c51c380472f81cfdf5f9e2e0056758e7be0bdcf62e2d4e0a555861ab554e5",
+ "cue_code": "src/ui.js between TOULMIN-START and TOULMIN-END, at the commit that adds this file. The engine and the number code it calls are as at that commit.",
+ "judged": [
+  "grounds_no_evidence"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "grounds that give no evidence: asked the question about evidence",
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "quiet_marks": {
+  "grounds_with_evidence_asked_about_evidence": {
+   "at_most": 3,
+   "of": 34,
+   "what_is_counted": "diagrams of every other kind, whose grounds carry some evidence, that are asked the question about evidence"
+  },
+  "sound_layouts_with_no_question": {
+   "at_least": 6,
+   "of": 8,
+   "what_is_counted": "sound diagrams of which the cues ask no question at all, as in trial 12"
+  },
+  "set_by": "whoever ran the trial, for the author to confirm"
+ },
+ "the_far_rebuttal_observation": "Tested on this set by tools/trials/toulmin_far_set3.py, which runs the frozen tools/trials/toulmin_stage2_blind.py unchanged, with the lines and marks frozen in toulmin_stage2_marks.json for trial 13: in the 8-bit file, at most 11 in 100 of the real rebuttals flagged (3 of the 28 in the six kinds the marks file names) and at least 91 in 100 of the swapped rebuttals (37 of 40). It ships only if it meets both.",
+ "what_ships": "The change to the grounds cue ships if it meets all three marks above. The far-rebuttal observation ships if it meets both of its marks. Either can ship without the other.",
+ "reported_apart": {
+  "warrant_is_evidence": "Code not changed; trial 12 met its mark.",
+  "rebuttal_restates": "Code not changed; the author kept it after trial 12, where it asked 3 of 6. Counted, no mark.",
+  "real_rebuttals_asked_whether_they_restate": "Code not changed. Counted, no mark.",
+  "grounds_off_topic": "Code not changed. Counted, no mark.",
+  "warrant_not_about_grounds": "Code not changed. Counted, no mark.",
+  "rebuttal_unanswered": "Code not changed. Counted, no mark."
+ },
+ "if_a_diagram_fails_the_check_by_rule": "The writer is asked once to write that diagram again, and is told only what the check found. A diagram that still fails is left out, and the mark that counts its kind is then missed.",
+ "the_question_that_belongs_to_each_fault": {
+  "warrant_is_evidence": {
+   "id": "w:evid",
+   "question": "Is this warrant a general rule, or a second piece of evidence?"
+  },
+  "grounds_off_topic": {
+   "id": "g:join",
+   "question": "Do these grounds bear on this claim, or on a neighbouring one?"
+  },
+  "rebuttal_restates": {
+   "id": "r:rest",
+   "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+  },
+  "warrant_not_about_grounds": {
+   "id": "w:join",
+   "kind": "note",
+   "question": "What in your grounds does this rule apply to?",
+   "counts": "the observation on the joins of the warrant, with either of its two questions"
+  },
+  "rebuttal_unanswered": {
+   "id": "r:ans",
+   "question": "Where do you answer this?"
+  },
+  "grounds_no_evidence": {
+   "id": "g:cue",
+   "question": "What in it would a doubtful reader accept as evidence?",
+   "counts": "the question about evidence in the grounds, in either of its two wordings"
+  }
+ },
+ "diagrams": [
+  {
+   "id": "clean-01",
+   "kind": "clean",
+   "subject": "Beaver dams",
+   "draft": "Beaver dams may help stream wildlife survive summer droughts in upland valleys. In our field survey of twelve upland streams, the pools behind beaver dams still held water in late August, while the undammed reaches nearby had dried to isolated puddles. We also counted roughly three times as many juvenile trout in the dammed reaches as in the reaches that dried out. Where a stream keeps standing water through a drought, the fish and insects that depend on it have a refuge until the autumn rains return. Studies of desert and prairie rivers have long treated permanent pools as the places from which aquatic populations recolonise a channel after it dries. A sceptic might point out that beaver ponds also warm up in summer, and warm water holds less of the oxygen that trout need. Our temperature loggers, however, showed that the deepest part of each pond stayed several degrees cooler than the surface because groundwater seeped in at the bottom. The benefit is therefore likely to be greatest in valleys where groundwater feeds the ponds.",
+   "claim": "Beaver dams may help stream wildlife survive summer droughts in upland valleys.",
+   "qualifier": "",
+   "grounds": [
+    "In our field survey of twelve upland streams, the pools behind beaver dams still held water in late August, while the undammed reaches nearby had dried to isolated puddles.",
+    "We also counted roughly three times as many juvenile trout in the dammed reaches as in the reaches that dried out."
+   ],
+   "warrant": [
+    "Where a stream keeps standing water through a drought, the fish and insects that depend on it have a refuge until the autumn rains return."
+   ],
+   "backing": [
+    "Studies of desert and prairie rivers have long treated permanent pools as the places from which aquatic populations recolonise a channel after it dries."
+   ],
+   "rebuttal": [
+    "A sceptic might point out that beaver ponds also warm up in summer, and warm water holds less of the oxygen that trout need."
+   ],
+   "answers": {
+    "A sceptic might point out that beaver ponds also warm up in summer, and warm water holds less of the oxygen that trout need.": "Our temperature loggers, however, showed that the deepest part of each pond stayed several degrees cooler than the surface because groundwater seeped in at the bottom."
+   }
+  },
+  {
+   "id": "clean-02",
+   "kind": "clean",
+   "subject": "Victorian sewers",
+   "draft": "The building of London's main sewers in the 1860s probably did more than any single medical advance to end cholera in the city. The last serious outbreak, in 1866, was concentrated in the East End, the one district whose sewer connections were not yet finished. Districts already linked to the new system recorded only scattered cases that year. If a disease spreads through water contaminated by human waste, then carrying that waste away from the drinking supply should cut the number of cases. Snow's mapping of deaths around the Broad Street pump in 1854, and later the work of bacteriologists, established that cholera is carried in water fouled by sewage. One objection is that the East End was also the poorest and most crowded part of London, so its high death rate may reflect poverty rather than drains. Yet the East End had been just as poor in earlier epidemics without standing out so sharply from the rest of the city, which suggests that the unfinished sewers made the difference. The sewers were not the whole story, since water companies were also made to filter their supply, but they were the largest single change.",
+   "claim": "The building of London's main sewers in the 1860s probably did more than any single medical advance to end cholera in the city.",
+   "qualifier": "",
+   "grounds": [
+    "The last serious outbreak, in 1866, was concentrated in the East End, the one district whose sewer connections were not yet finished.",
+    "Districts already linked to the new system recorded only scattered cases that year."
+   ],
+   "warrant": [
+    "If a disease spreads through water contaminated by human waste, then carrying that waste away from the drinking supply should cut the number of cases."
+   ],
+   "backing": [
+    "Snow's mapping of deaths around the Broad Street pump in 1854, and later the work of bacteriologists, established that cholera is carried in water fouled by sewage."
+   ],
+   "rebuttal": [
+    "One objection is that the East End was also the poorest and most crowded part of London, so its high death rate may reflect poverty rather than drains."
+   ],
+   "answers": {
+    "One objection is that the East End was also the poorest and most crowded part of London, so its high death rate may reflect poverty rather than drains.": "Yet the East End had been just as poor in earlier epidemics without standing out so sharply from the rest of the city, which suggests that the unfinished sewers made the difference."
+   }
+  },
+  {
+   "id": "clean-03",
+   "kind": "clean",
+   "subject": "Rent control",
+   "draft": "Cities that adopt strict rent control are likely to see their stock of rental housing shrink over the following decade. After San Francisco extended rent control to small apartment buildings in 1994, landlords of the newly covered buildings cut the supply of rental housing in them by about 15 per cent compared with similar buildings that stayed exempt (Diamond 2019). Many owners converted their buildings into condominiums or redeveloped them, which took the units off the rental market. When the return from letting a property is capped below what the owner could earn by using it in another way, owners tend to move it into that other use. This follows from the basic theory of price ceilings, which predicts that a capped price reduces the quantity supplied in the long run. Supporters of rent control reply that new buildings are usually exempt, so construction should carry on as before. That exemption protects new supply, but it does nothing to stop the conversion of existing buildings, which is where the San Francisco losses came from. The size of the effect will depend on how easily a city allows conversions, so the claim is strongest for cities with loose planning rules.",
+   "claim": "Cities that adopt strict rent control are likely to see their stock of rental housing shrink over the following decade.",
+   "qualifier": "",
+   "grounds": [
+    "After San Francisco extended rent control to small apartment buildings in 1994, landlords of the newly covered buildings cut the supply of rental housing in them by about 15 per cent compared with similar buildings that stayed exempt (Diamond 2019)."
+   ],
+   "warrant": [
+    "When the return from letting a property is capped below what the owner could earn by using it in another way, owners tend to move it into that other use."
+   ],
+   "backing": [
+    "This follows from the basic theory of price ceilings, which predicts that a capped price reduces the quantity supplied in the long run."
+   ],
+   "rebuttal": [
+    "Supporters of rent control reply that new buildings are usually exempt, so construction should carry on as before."
+   ],
+   "answers": {
+    "Supporters of rent control reply that new buildings are usually exempt, so construction should carry on as before.": "That exemption protects new supply, but it does nothing to stop the conversion of existing buildings, which is where the San Francisco losses came from."
+   }
+  },
+  {
+   "id": "clean-04",
+   "kind": "clean",
+   "subject": "Texting and spelling",
+   "draft": "Children who text a lot do not seem to become worse spellers as a result. In a study that followed 114 primary pupils for a school year, those who used the most textisms in their messages scored no lower on a standard spelling test at the end of the year than those who used the fewest. Their use of textisms was in fact positively related to their gains in spelling over the same year. Any activity that makes a child play with how the sounds of words map onto letters gives practice in the knowledge that spelling depends on, and textisms such as gr8 and 2nite do exactly that. Research on early literacy treats phonological awareness, the ability to hear and manipulate the sounds in words, as one of the strongest predictors of spelling ability. Parents and teachers often worry that the habit of misspelling words on purpose will carry over into school work. The children in the study, however, switched readily between styles and rarely used textisms in their written classwork. The finding applies to primary pupils, and older teenagers who text in different ways may show a different pattern.",
+   "claim": "Children who text a lot do not seem to become worse spellers as a result.",
+   "qualifier": "at least among primary pupils",
+   "grounds": [
+    "In a study that followed 114 primary pupils for a school year, those who used the most textisms in their messages scored no lower on a standard spelling test at the end of the year than those who used the fewest.",
+    "Their use of textisms was in fact positively related to their gains in spelling over the same year."
+   ],
+   "warrant": [
+    "Any activity that makes a child play with how the sounds of words map onto letters gives practice in the knowledge that spelling depends on, and textisms such as gr8 and 2nite do exactly that."
+   ],
+   "backing": [
+    "Research on early literacy treats phonological awareness, the ability to hear and manipulate the sounds in words, as one of the strongest predictors of spelling ability."
+   ],
+   "rebuttal": [
+    "Parents and teachers often worry that the habit of misspelling words on purpose will carry over into school work."
+   ],
+   "answers": {
+    "Parents and teachers often worry that the habit of misspelling words on purpose will carry over into school work.": "The children in the study, however, switched readily between styles and rarely used textisms in their written classwork."
+   }
+  },
+  {
+   "id": "clean-05",
+   "kind": "clean",
+   "subject": "Cross laminated timber",
+   "draft": "For buildings of up to about ten storeys, a frame of cross laminated timber will usually carry a lower carbon cost than a concrete frame. A life cycle comparison of two otherwise identical eight storey designs found that the timber version embodied roughly 40 per cent less carbon in its structure. Most of the saving came from avoiding cement, whose production releases large amounts of carbon dioxide. A structural material whose manufacture emits less carbon will lower the embodied carbon of a building, provided the quantity needed to do the same job is similar. Embodied carbon accounting follows the life cycle assessment methods set out in international standards, which give each material a carbon cost per tonne from extraction to factory gate. Critics argue that the timber may be burnt or left to rot at the end of the building's life, releasing its stored carbon again. Even if all of that stored carbon were released, the saving from avoided cement would remain, because the comparison above did not count stored carbon as a benefit in the first place. The advantage narrows for taller buildings, which need more concrete in their cores and foundations whatever the frame.",
+   "claim": "For buildings of up to about ten storeys, a frame of cross laminated timber will usually carry a lower carbon cost than a concrete frame.",
+   "qualifier": "",
+   "grounds": [
+    "A life cycle comparison of two otherwise identical eight storey designs found that the timber version embodied roughly 40 per cent less carbon in its structure."
+   ],
+   "warrant": [
+    "A structural material whose manufacture emits less carbon will lower the embodied carbon of a building, provided the quantity needed to do the same job is similar."
+   ],
+   "backing": [
+    "Embodied carbon accounting follows the life cycle assessment methods set out in international standards, which give each material a carbon cost per tonne from extraction to factory gate."
+   ],
+   "rebuttal": [
+    "Critics argue that the timber may be burnt or left to rot at the end of the building's life, releasing its stored carbon again."
+   ],
+   "answers": {
+    "Critics argue that the timber may be burnt or left to rot at the end of the building's life, releasing its stored carbon again.": "Even if all of that stored carbon were released, the saving from avoided cement would remain, because the comparison above did not count stored carbon as a benefit in the first place."
+   }
+  },
+  {
+   "id": "clean-06",
+   "kind": "clean",
+   "subject": "Dark gallery walls",
+   "draft": "Painting gallery walls a dark colour may lead visitors to spend longer in front of each picture. When our university gallery repainted its main room from white to deep green last spring, the average time visitors stood at each painting rose from about 20 to about 30 seconds over the following six weeks. Visitor numbers and the hang itself stayed the same across the change. A background that recedes makes the objects in front of it stand out, and objects that stand out tend to hold attention for longer. Work in visual perception on figure and ground shows that the eye settles more readily on a bright area set against a dark field. The rise might simply be a novelty effect, with regular visitors looking again because the room felt new. The longer viewing times held steady across all six weeks instead of fading, and they were just as long among first time visitors, who had never seen the white room. A single room is a small sample, so the result would need repeating in other galleries before anyone relied on it.",
+   "claim": "Painting gallery walls a dark colour may lead visitors to spend longer in front of each picture.",
+   "qualifier": "",
+   "grounds": [
+    "When our university gallery repainted its main room from white to deep green last spring, the average time visitors stood at each painting rose from about 20 to about 30 seconds over the following six weeks.",
+    "Visitor numbers and the hang itself stayed the same across the change."
+   ],
+   "warrant": [
+    "A background that recedes makes the objects in front of it stand out, and objects that stand out tend to hold attention for longer."
+   ],
+   "backing": [
+    "Work in visual perception on figure and ground shows that the eye settles more readily on a bright area set against a dark field."
+   ],
+   "rebuttal": [
+    "The rise might simply be a novelty effect, with regular visitors looking again because the room felt new."
+   ],
+   "answers": {
+    "The rise might simply be a novelty effect, with regular visitors looking again because the room felt new.": "The longer viewing times held steady across all six weeks instead of fading, and they were just as long among first time visitors, who had never seen the white room."
+   }
+  },
+  {
+   "id": "clean-07",
+   "kind": "clean",
+   "subject": "Forest school",
+   "draft": "A weekly forest school session appears to improve young children's balance and coordination. In a nursery that introduced a half day in the woods each week, children's scores on a standard test of motor skills rose by more over one term than those of children at a matched nursery nearby. Movement on uneven and changing ground demands constant small corrections of posture, and repeated practice of such corrections strengthens balance. Studies of motor development show that balance improves with practice on unstable surfaces, which is why physiotherapists use wobble boards in rehabilitation. It could be that the nursery which chose forest school already had more active families, so its children were on a steeper path to begin with. The two groups had almost identical motor scores at the start of term, which makes a difference in starting point unlikely to explain the gain. Staff also recorded fewer falls in the playground by the end of the term. Whether the gain lasts once the sessions stop is a question this study cannot answer.",
+   "claim": "A weekly forest school session appears to improve young children's balance and coordination.",
+   "qualifier": "",
+   "grounds": [
+    "In a nursery that introduced a half day in the woods each week, children's scores on a standard test of motor skills rose by more over one term than those of children at a matched nursery nearby."
+   ],
+   "warrant": [
+    "Movement on uneven and changing ground demands constant small corrections of posture, and repeated practice of such corrections strengthens balance."
+   ],
+   "backing": [
+    "Studies of motor development show that balance improves with practice on unstable surfaces, which is why physiotherapists use wobble boards in rehabilitation."
+   ],
+   "rebuttal": [
+    "It could be that the nursery which chose forest school already had more active families, so its children were on a steeper path to begin with."
+   ],
+   "answers": {
+    "It could be that the nursery which chose forest school already had more active families, so its children were on a steeper path to begin with.": "The two groups had almost identical motor scores at the start of term, which makes a difference in starting point unlikely to explain the gain."
+   }
+  },
+  {
+   "id": "clean-08",
+   "kind": "clean",
+   "subject": "Stair prompts",
+   "draft": "Signs at the foot of escalators urging people to take the stairs lead to a small but real rise in stair use. Over four weeks at a shopping centre, the share of people choosing the stairs rose from about 6 per cent to about 9 per cent while the signs were up, and fell back after they were removed. Counts in a large office block over the same period showed a similar rise. A prompt placed at the exact point where a choice is made tends to change that choice more than general advice given elsewhere. Behavioural research on nudges finds that reminders work best when they appear at the moment of action rather than hours before it. Yet people might try the stairs once or twice out of curiosity and then return to the escalator, so the rise could vanish within days. The rise in stair use persisted for the full four weeks the signs were displayed, which points to more than passing curiosity. The change is modest, and on its own it will not make a sedentary population active.",
+   "claim": "Signs at the foot of escalators urging people to take the stairs lead to a small but real rise in stair use.",
+   "qualifier": "while the signs are in place",
+   "grounds": [
+    "Over four weeks at a shopping centre, the share of people choosing the stairs rose from about 6 per cent to about 9 per cent while the signs were up, and fell back after they were removed."
+   ],
+   "warrant": [
+    "A prompt placed at the exact point where a choice is made tends to change that choice more than general advice given elsewhere."
+   ],
+   "backing": [
+    "Behavioural research on nudges finds that reminders work best when they appear at the moment of action rather than hours before it."
+   ],
+   "rebuttal": [
+    "Yet people might try the stairs once or twice out of curiosity and then return to the escalator, so the rise could vanish within days."
+   ],
+   "answers": {
+    "Yet people might try the stairs once or twice out of curiosity and then return to the escalator, so the rise could vanish within days.": "The rise in stair use persisted for the full four weeks the signs were displayed, which points to more than passing curiosity."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-01",
+   "kind": "warrant_is_evidence",
+   "subject": "Invasive earthworms",
+   "draft": "Invasive earthworms are probably thinning the understorey of hardwood forests in the northern United States. In plots at the leading edge of an earthworm invasion in Minnesota, the forest floor ahead of the front still had a thick layer of leaf litter, while plots behind it had almost bare soil. The plots behind the front also had far fewer species of wildflowers and tree seedlings. A second survey in Wisconsin found the same drop in wildflower cover wherever earthworms were present. Soil ecologists have shown that many forest plants germinate and root in the litter layer and cannot establish on bare mineral soil. Deer browsing is another possible cause, since deer numbers have also risen across the region. Fenced plots that kept deer out still lost their wildflowers once earthworms arrived, so browsing cannot be the whole explanation. The damage seems to be slow, and its full extent may take decades to show.",
+   "claim": "Invasive earthworms are probably thinning the understorey of hardwood forests in the northern United States.",
+   "qualifier": "",
+   "grounds": [
+    "In plots at the leading edge of an earthworm invasion in Minnesota, the forest floor ahead of the front still had a thick layer of leaf litter, while plots behind it had almost bare soil.",
+    "The plots behind the front also had far fewer species of wildflowers and tree seedlings."
+   ],
+   "warrant": [
+    "A second survey in Wisconsin found the same drop in wildflower cover wherever earthworms were present."
+   ],
+   "backing": [
+    "Soil ecologists have shown that many forest plants germinate and root in the litter layer and cannot establish on bare mineral soil."
+   ],
+   "rebuttal": [
+    "Deer browsing is another possible cause, since deer numbers have also risen across the region."
+   ],
+   "answers": {
+    "Deer browsing is another possible cause, since deer numbers have also risen across the region.": "Fenced plots that kept deer out still lost their wildflowers once earthworms arrived, so browsing cannot be the whole explanation."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-02",
+   "kind": "warrant_is_evidence",
+   "subject": "Library closures",
+   "draft": "Closing a branch library may weaken civic life in the neighbourhood it served. In the two years after the council closed six branch libraries, attendance at residents' association meetings in those wards fell by about a quarter, while it held steady in wards that kept their library. Turnout at the following local election also dropped further in the wards that lost their branch than in the rest of the city. Sociologists have long argued that shared public spaces, where neighbours meet by chance, build the trust on which civic groups depend. The fall might reflect a general decline in local groups rather than the closures themselves. A general decline would have shown up in every ward, but the wards that kept their library saw no comparable drop. Several groups had used library rooms for their meetings and had to find other venues, which may explain part of the effect. The pattern comes from one city, so it should be treated as suggestive.",
+   "claim": "Closing a branch library may weaken civic life in the neighbourhood it served.",
+   "qualifier": "",
+   "grounds": [
+    "In the two years after the council closed six branch libraries, attendance at residents' association meetings in those wards fell by about a quarter, while it held steady in wards that kept their library."
+   ],
+   "warrant": [
+    "Turnout at the following local election also dropped further in the wards that lost their branch than in the rest of the city."
+   ],
+   "backing": [
+    "Sociologists have long argued that shared public spaces, where neighbours meet by chance, build the trust on which civic groups depend."
+   ],
+   "rebuttal": [
+    "The fall might reflect a general decline in local groups rather than the closures themselves."
+   ],
+   "answers": {
+    "The fall might reflect a general decline in local groups rather than the closures themselves.": "A general decline would have shown up in every ward, but the wards that kept their library saw no comparable drop."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-03",
+   "kind": "warrant_is_evidence",
+   "subject": "1918 influenza closures",
+   "draft": "American cities that closed schools, theatres and churches early in the 1918 influenza epidemic generally suffered fewer deaths at the peak. St Louis banned public gatherings within days of its first cases, and its peak weekly death rate was well under half that of Philadelphia, which let a large parade go ahead before acting. Across 43 cities, those that kept their closures in place for longer also had lower overall excess mortality. Epidemiologists explain this through the way a respiratory virus passes between people in close contact, so that each reduction in crowding lowers the number of new infections. Some historians point out that cities which closed early often saw a second wave once the bans were lifted. Even with that second wave, the cities that acted early still had lower peaks, and the peak was when hospitals and undertakers were most overwhelmed. Closures do not explain every difference, since cities also varied in the age and crowding of their populations.",
+   "claim": "American cities that closed schools, theatres and churches early in the 1918 influenza epidemic generally suffered fewer deaths at the peak.",
+   "qualifier": "",
+   "grounds": [
+    "St Louis banned public gatherings within days of its first cases, and its peak weekly death rate was well under half that of Philadelphia, which let a large parade go ahead before acting."
+   ],
+   "warrant": [
+    "Across 43 cities, those that kept their closures in place for longer also had lower overall excess mortality."
+   ],
+   "backing": [
+    "Epidemiologists explain this through the way a respiratory virus passes between people in close contact, so that each reduction in crowding lowers the number of new infections."
+   ],
+   "rebuttal": [
+    "Some historians point out that cities which closed early often saw a second wave once the bans were lifted."
+   ],
+   "answers": {
+    "Some historians point out that cities which closed early often saw a second wave once the bans were lifted.": "Even with that second wave, the cities that acted early still had lower peaks, and the peak was when hospitals and undertakers were most overwhelmed."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-04",
+   "kind": "warrant_is_evidence",
+   "subject": "Remittances and schooling",
+   "draft": "Remittances from family members working abroad seem to keep children in school longer in poor rural households. In household survey data from rural Nepal, children in families receiving remittances were about 10 percentage points more likely to be enrolled in secondary school than children in similar families without them. The gap was largest among girls. Enrolment also rose in villages after a new migration route to the Gulf opened and remittances increased. Economic models of household investment predict that families short of cash cut spending on schooling first, so extra income relaxes that constraint. Remittance households might differ in other ways, for example by having parents who value education more. The rise in enrolment after the migration route opened affected households whatever their attitudes, which makes this less likely to be the whole story. Migration may also take a parent away from home, and that cost to children is not captured here.",
+   "claim": "Remittances from family members working abroad seem to keep children in school longer in poor rural households.",
+   "qualifier": "",
+   "grounds": [
+    "In household survey data from rural Nepal, children in families receiving remittances were about 10 percentage points more likely to be enrolled in secondary school than children in similar families without them.",
+    "The gap was largest among girls."
+   ],
+   "warrant": [
+    "Enrolment also rose in villages after a new migration route to the Gulf opened and remittances increased."
+   ],
+   "backing": [
+    "Economic models of household investment predict that families short of cash cut spending on schooling first, so extra income relaxes that constraint."
+   ],
+   "rebuttal": [
+    "Remittance households might differ in other ways, for example by having parents who value education more."
+   ],
+   "answers": {
+    "Remittance households might differ in other ways, for example by having parents who value education more.": "The rise in enrolment after the migration route opened affected households whatever their attitudes, which makes this less likely to be the whole story."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-05",
+   "kind": "warrant_is_evidence",
+   "subject": "Permeable paving",
+   "draft": "Replacing asphalt car parks with permeable paving can reduce the peak flow of storm water into urban drains. Monitoring at a retail car park that was resurfaced with permeable blocks showed that peak runoff during heavy storms fell by about 60 per cent compared with the year before. At a second site, a council depot, the same paving delayed the start of runoff by almost an hour in a typical storm. Design guides for sustainable drainage rest on the principle that water stored in the ground beneath a surface reaches the drains more slowly than water running across it. Permeable paving is known to clog with silt over the years, after which it behaves much like ordinary asphalt. Both sites kept most of their performance when the paving was swept by a vacuum machine once a year, so clogging can be managed with routine maintenance. The benefit depends on soils that drain freely, and sites on heavy clay may need extra storage underneath.",
+   "claim": "Replacing asphalt car parks with permeable paving can reduce the peak flow of storm water into urban drains.",
+   "qualifier": "",
+   "grounds": [
+    "Monitoring at a retail car park that was resurfaced with permeable blocks showed that peak runoff during heavy storms fell by about 60 per cent compared with the year before."
+   ],
+   "warrant": [
+    "At a second site, a council depot, the same paving delayed the start of runoff by almost an hour in a typical storm."
+   ],
+   "backing": [
+    "Design guides for sustainable drainage rest on the principle that water stored in the ground beneath a surface reaches the drains more slowly than water running across it."
+   ],
+   "rebuttal": [
+    "Permeable paving is known to clog with silt over the years, after which it behaves much like ordinary asphalt."
+   ],
+   "answers": {
+    "Permeable paving is known to clog with silt over the years, after which it behaves much like ordinary asphalt.": "Both sites kept most of their performance when the paving was swept by a vacuum machine once a year, so clogging can be managed with routine maintenance."
+   }
+  },
+  {
+   "id": "warrant_is_evidence-06",
+   "kind": "warrant_is_evidence",
+   "subject": "Regular spelling systems",
+   "draft": "Children learning to read a language with regular spelling tend to reach accurate word reading sooner than children learning to read English. In a comparison of first year pupils across thirteen European countries, children reading Finnish, Greek or Italian read almost all familiar words correctly by the end of the year, while English speaking children managed only about a third. The English speaking children took more than two years to reach the accuracy that most of the others reached within one. A separate comparison found that German children made far fewer errors than English children when reading lists of matched words. Models of early reading hold that children begin by sounding out words letter by letter, a strategy that works only to the extent that each letter reliably stands for the same sound. The countries also differed in the age at which children start school, and older starters might simply learn faster. Yet Danish children, who start school later than almost any others in the comparison, were among the slower readers, and Danish spelling is also irregular. The advantage of regular spelling seems to concern accuracy in the early years rather than understanding, which depends on much more than decoding.",
+   "claim": "Children learning to read a language with regular spelling tend to reach accurate word reading sooner than children learning to read English.",
+   "qualifier": "",
+   "grounds": [
+    "In a comparison of first year pupils across thirteen European countries, children reading Finnish, Greek or Italian read almost all familiar words correctly by the end of the year, while English speaking children managed only about a third.",
+    "The English speaking children took more than two years to reach the accuracy that most of the others reached within one."
+   ],
+   "warrant": [
+    "A separate comparison found that German children made far fewer errors than English children when reading lists of matched words."
+   ],
+   "backing": [
+    "Models of early reading hold that children begin by sounding out words letter by letter, a strategy that works only to the extent that each letter reliably stands for the same sound."
+   ],
+   "rebuttal": [
+    "The countries also differed in the age at which children start school, and older starters might simply learn faster."
+   ],
+   "answers": {
+    "The countries also differed in the age at which children start school, and older starters might simply learn faster.": "Yet Danish children, who start school later than almost any others in the comparison, were among the slower readers, and Danish spelling is also irregular."
+   }
+  },
+  {
+   "id": "grounds_off_topic-01",
+   "kind": "grounds_off_topic",
+   "subject": "Cycle helmets",
+   "draft": "Wearing a helmet is likely to reduce the chance of a serious head injury when a cyclist crashes. After Australia made helmets compulsory in the early 1990s, counts of cyclists in several cities fell sharply. Surveys at the time found that many people gave the new law as their reason for giving up cycling. Padding that absorbs the force of an impact before it reaches the skull lowers the chance that the brain will be injured. Laboratory tests of helmets measure how much a foam liner reduces the peak acceleration of a model head dropped onto a hard surface. Some argue that cyclists in helmets ride more boldly and that drivers pass them more closely, which could cancel out the protection. Even if crashes became slightly more frequent, the reduction in force at each impact is large enough that serious head injuries should still be fewer overall. Helmets offer much less protection in high speed collisions with cars, so the claim applies mainly to falls and low speed crashes.",
+   "claim": "Wearing a helmet is likely to reduce the chance of a serious head injury when a cyclist crashes.",
+   "qualifier": "",
+   "grounds": [
+    "After Australia made helmets compulsory in the early 1990s, counts of cyclists in several cities fell sharply.",
+    "Surveys at the time found that many people gave the new law as their reason for giving up cycling."
+   ],
+   "warrant": [
+    "Padding that absorbs the force of an impact before it reaches the skull lowers the chance that the brain will be injured."
+   ],
+   "backing": [
+    "Laboratory tests of helmets measure how much a foam liner reduces the peak acceleration of a model head dropped onto a hard surface."
+   ],
+   "rebuttal": [
+    "Some argue that cyclists in helmets ride more boldly and that drivers pass them more closely, which could cancel out the protection."
+   ],
+   "answers": {
+    "Some argue that cyclists in helmets ride more boldly and that drivers pass them more closely, which could cancel out the protection.": "Even if crashes became slightly more frequent, the reduction in force at each impact is large enough that serious head injuries should still be fewer overall."
+   }
+  },
+  {
+   "id": "grounds_off_topic-02",
+   "kind": "grounds_off_topic",
+   "subject": "Handwritten lecture notes",
+   "draft": "Taking lecture notes by hand probably helps students remember the ideas better than typing them on a laptop. In a survey of 200 students in our department, about two thirds admitted to checking social media on their laptops during lectures. Writing by hand is slower, so it forces students to put ideas in their own words, and material that has been reworded in this way is easier to recall later. Research on levels of processing has shown that information analysed for its meaning is remembered better than information copied at the surface. Typed notes, on the other hand, are usually longer and more complete, which ought to make them better for revision. The extra length helps only if the notes are reread with care, and long notes taken word for word tend to record the lecturer's sentences without the student having understood them. The difference may be smaller for students who make a point of paraphrasing as they type.",
+   "claim": "Taking lecture notes by hand probably helps students remember the ideas better than typing them on a laptop.",
+   "qualifier": "",
+   "grounds": [
+    "In a survey of 200 students in our department, about two thirds admitted to checking social media on their laptops during lectures."
+   ],
+   "warrant": [
+    "Writing by hand is slower, so it forces students to put ideas in their own words, and material that has been reworded in this way is easier to recall later."
+   ],
+   "backing": [
+    "Research on levels of processing has shown that information analysed for its meaning is remembered better than information copied at the surface."
+   ],
+   "rebuttal": [
+    "Typed notes, on the other hand, are usually longer and more complete, which ought to make them better for revision."
+   ],
+   "answers": {
+    "Typed notes, on the other hand, are usually longer and more complete, which ought to make them better for revision.": "The extra length helps only if the notes are reread with care, and long notes taken word for word tend to record the lecturer's sentences without the student having understood them."
+   }
+  },
+  {
+   "id": "grounds_off_topic-03",
+   "kind": "grounds_off_topic",
+   "subject": "Road salt and tadpoles",
+   "draft": "Road salt washing into roadside ponds is likely to reduce the survival of frog tadpoles. Chloride levels in private wells within 50 metres of the main road through our county have roughly doubled since 1990. Several households along the road now buy bottled water because their well water tastes salty. Animals that take in water through their skin are harmed when the water around them becomes saltier than their bodies can regulate. Physiological studies of amphibians show that they have little ability to excrete excess salt, unlike fish adapted to brackish water. Some frog populations near busy roads seem to have become more tolerant of salt over a few generations. Such tolerance has been reported in only a few species, and it cannot help ponds where salt levels rise faster than a population can adapt. The effect will vary with how much salt a council spreads and how quickly rain flushes each pond.",
+   "claim": "Road salt washing into roadside ponds is likely to reduce the survival of frog tadpoles.",
+   "qualifier": "",
+   "grounds": [
+    "Chloride levels in private wells within 50 metres of the main road through our county have roughly doubled since 1990.",
+    "Several households along the road now buy bottled water because their well water tastes salty."
+   ],
+   "warrant": [
+    "Animals that take in water through their skin are harmed when the water around them becomes saltier than their bodies can regulate."
+   ],
+   "backing": [
+    "Physiological studies of amphibians show that they have little ability to excrete excess salt, unlike fish adapted to brackish water."
+   ],
+   "rebuttal": [
+    "Some frog populations near busy roads seem to have become more tolerant of salt over a few generations."
+   ],
+   "answers": {
+    "Some frog populations near busy roads seem to have become more tolerant of salt over a few generations.": "Such tolerance has been reported in only a few species, and it cannot help ponds where salt levels rise faster than a population can adapt."
+   }
+  },
+  {
+   "id": "grounds_off_topic-04",
+   "kind": "grounds_off_topic",
+   "subject": "Canal towns",
+   "draft": "The canals of the late eighteenth century probably helped the small towns along their routes to grow faster than towns elsewhere. When the Bridgewater Canal opened in 1761, the price of coal in Manchester fell by about half. A town that gains cheap access to distant markets tends to attract traders and workshops, and those bring new residents with them. Economists and historians since Adam Smith have tied the growth of towns to the reach and cost of the transport that serves them. Canal towns may simply have been the ones that were already growing, because engineers routed canals to serve places with existing trade. Comparing each town's growth before and after its canal opened avoids this problem, and the parish registers I examined show faster growth in the decades after the canal arrived. Railways soon overtook the canals, so any advantage may have lasted only a few decades.",
+   "claim": "The canals of the late eighteenth century probably helped the small towns along their routes to grow faster than towns elsewhere.",
+   "qualifier": "",
+   "grounds": [
+    "When the Bridgewater Canal opened in 1761, the price of coal in Manchester fell by about half."
+   ],
+   "warrant": [
+    "A town that gains cheap access to distant markets tends to attract traders and workshops, and those bring new residents with them."
+   ],
+   "backing": [
+    "Economists and historians since Adam Smith have tied the growth of towns to the reach and cost of the transport that serves them."
+   ],
+   "rebuttal": [
+    "Canal towns may simply have been the ones that were already growing, because engineers routed canals to serve places with existing trade."
+   ],
+   "answers": {
+    "Canal towns may simply have been the ones that were already growing, because engineers routed canals to serve places with existing trade.": "Comparing each town's growth before and after its canal opened avoids this problem, and the parish registers I examined show faster growth in the decades after the canal arrived."
+   }
+  },
+  {
+   "id": "grounds_off_topic-05",
+   "kind": "grounds_off_topic",
+   "subject": "Supermarket loyalty cards",
+   "draft": "Supermarket loyalty cards probably do little to stop shoppers from spreading their spending across several stores. A survey of shoppers in our town found that most said they valued the personalised discounts the cards offered. Supermarkets running the schemes reported that the data they collected helped them plan their stock more accurately. A reward that a shopper can collect just as easily at every rival store gives them no reason to favour any one of them. Marketing research on switching costs holds that a loyalty programme changes behaviour only if leaving it costs the customer something they would otherwise keep. Points that build towards a large voucher could still tie a shopper to one store until the voucher is reached. Most schemes now give small rewards at each visit rather than one large one, so there is little to lose by switching partway. Schemes that offer exclusive member prices on everyday goods may work differently, and the claim is weaker for those.",
+   "claim": "Supermarket loyalty cards probably do little to stop shoppers from spreading their spending across several stores.",
+   "qualifier": "",
+   "grounds": [
+    "A survey of shoppers in our town found that most said they valued the personalised discounts the cards offered.",
+    "Supermarkets running the schemes reported that the data they collected helped them plan their stock more accurately."
+   ],
+   "warrant": [
+    "A reward that a shopper can collect just as easily at every rival store gives them no reason to favour any one of them."
+   ],
+   "backing": [
+    "Marketing research on switching costs holds that a loyalty programme changes behaviour only if leaving it costs the customer something they would otherwise keep."
+   ],
+   "rebuttal": [
+    "Points that build towards a large voucher could still tie a shopper to one store until the voucher is reached."
+   ],
+   "answers": {
+    "Points that build towards a large voucher could still tie a shopper to one store until the voucher is reached.": "Most schemes now give small rewards at each visit rather than one large one, so there is little to lose by switching partway."
+   }
+  },
+  {
+   "id": "grounds_off_topic-06",
+   "kind": "grounds_off_topic",
+   "subject": "Murals and tagging",
+   "draft": "Commissioning murals on blank walls seems to reduce unwanted tagging on those walls. Since the city's mural festival began, guided walks through the painted streets have drawn about 5,000 visitors a year. Taggers generally avoid painting over work by other artists, so a wall already covered with respected art offers them little space they are willing to use. Ethnographic studies of graffiti writers describe a strong code of respect that discourages tagging over a skilled piece. A mural might instead attract taggers who want their names seen beside a well known piece. Where this does happen, the tags tend to cluster on the unpainted edges of a wall, so a mural that leaves no bare margin should limit the problem. The effect probably depends on the local graffiti scene, and walls in areas with rival crews may fare worse.",
+   "claim": "Commissioning murals on blank walls seems to reduce unwanted tagging on those walls.",
+   "qualifier": "",
+   "grounds": [
+    "Since the city's mural festival began, guided walks through the painted streets have drawn about 5,000 visitors a year."
+   ],
+   "warrant": [
+    "Taggers generally avoid painting over work by other artists, so a wall already covered with respected art offers them little space they are willing to use."
+   ],
+   "backing": [
+    "Ethnographic studies of graffiti writers describe a strong code of respect that discourages tagging over a skilled piece."
+   ],
+   "rebuttal": [
+    "A mural might instead attract taggers who want their names seen beside a well known piece."
+   ],
+   "answers": {
+    "A mural might instead attract taggers who want their names seen beside a well known piece.": "Where this does happen, the tags tend to cluster on the unpainted edges of a wall, so a mural that leaves no bare margin should limit the problem."
+   }
+  },
+  {
+   "id": "rebuttal_restates-01",
+   "kind": "rebuttal_restates",
+   "subject": "Hedgerows and birds",
+   "draft": "Restoring hedgerows on arable farms is likely to increase the number of breeding farmland birds. On farms in our study area that replanted or relaid more than two kilometres of hedge, the number of yellowhammer territories roughly doubled within five years. Farms that did no hedge work saw little change over the same period. Birds that nest in shrubs and feed their young on insects need cover and food close together, so a feature that supplies both on open farmland should raise their numbers. Decades of bird census work have linked the decline of these species to the loss of nesting cover and insect food on farmland. Farms that put back their hedges can therefore expect to see more breeding birds. The doubling of territories on the restored farms shows how strong this effect can be. Hedges are only part of the picture, since these birds also need seed through the winter.",
+   "claim": "Restoring hedgerows on arable farms is likely to increase the number of breeding farmland birds.",
+   "qualifier": "",
+   "grounds": [
+    "On farms in our study area that replanted or relaid more than two kilometres of hedge, the number of yellowhammer territories roughly doubled within five years.",
+    "Farms that did no hedge work saw little change over the same period."
+   ],
+   "warrant": [
+    "Birds that nest in shrubs and feed their young on insects need cover and food close together, so a feature that supplies both on open farmland should raise their numbers."
+   ],
+   "backing": [
+    "Decades of bird census work have linked the decline of these species to the loss of nesting cover and insect food on farmland."
+   ],
+   "rebuttal": [
+    "Farms that put back their hedges can therefore expect to see more breeding birds."
+   ],
+   "answers": {
+    "Farms that put back their hedges can therefore expect to see more breeding birds.": "The doubling of territories on the restored farms shows how strong this effect can be."
+   }
+  },
+  {
+   "id": "rebuttal_restates-02",
+   "kind": "rebuttal_restates",
+   "subject": "Ankle braces",
+   "draft": "Wearing an ankle brace during sport probably lowers the risk of a repeat sprain in athletes who have sprained an ankle before. A pooled analysis of trials in team sports found that previously injured athletes who wore a brace had about half as many repeat sprains as those who did not. A support that limits how far a joint can roll inward reduces the chance of its ligaments being stretched beyond their limit. Biomechanical studies show that most ankle sprains happen when the foot rolls inward under load, stretching the ligaments on the outside of the joint. Athletes who have already sprained an ankle are less likely to do so again if they wear a brace. The halving of repeat sprains in the trials shows how large this protection can be. Braces may be less useful for athletes who have never been injured, whose risk is already low.",
+   "claim": "Wearing an ankle brace during sport probably lowers the risk of a repeat sprain in athletes who have sprained an ankle before.",
+   "qualifier": "",
+   "grounds": [
+    "A pooled analysis of trials in team sports found that previously injured athletes who wore a brace had about half as many repeat sprains as those who did not."
+   ],
+   "warrant": [
+    "A support that limits how far a joint can roll inward reduces the chance of its ligaments being stretched beyond their limit."
+   ],
+   "backing": [
+    "Biomechanical studies show that most ankle sprains happen when the foot rolls inward under load, stretching the ligaments on the outside of the joint."
+   ],
+   "rebuttal": [
+    "Athletes who have already sprained an ankle are less likely to do so again if they wear a brace."
+   ],
+   "answers": {
+    "Athletes who have already sprained an ankle are less likely to do so again if they wear a brace.": "The halving of repeat sprains in the trials shows how large this protection can be."
+   }
+  },
+  {
+   "id": "rebuttal_restates-03",
+   "kind": "rebuttal_restates",
+   "subject": "Clock change crashes",
+   "draft": "The spring change to daylight saving time seems to cause a short rise in fatal road crashes. An analysis of more than twenty years of national crash records found that fatal crashes rose by about 6 per cent in the week after the clocks went forward. No similar rise appeared in the week after the clocks went back in autumn. Drivers who have lost sleep react more slowly and are more prone to lapses of attention, which makes crashes more likely. Laboratory studies of sleep restriction show that even one lost hour can measurably slow reaction times on simple vigilance tasks. The week following the spring clock change is a more dangerous time to be on the road. This fits the loss of an hour of sleep, since the autumn change gives the hour back and brings no rise. The effect is short lived and small compared with the total number of crashes in a year.",
+   "claim": "The spring change to daylight saving time seems to cause a short rise in fatal road crashes.",
+   "qualifier": "",
+   "grounds": [
+    "An analysis of more than twenty years of national crash records found that fatal crashes rose by about 6 per cent in the week after the clocks went forward.",
+    "No similar rise appeared in the week after the clocks went back in autumn."
+   ],
+   "warrant": [
+    "Drivers who have lost sleep react more slowly and are more prone to lapses of attention, which makes crashes more likely."
+   ],
+   "backing": [
+    "Laboratory studies of sleep restriction show that even one lost hour can measurably slow reaction times on simple vigilance tasks."
+   ],
+   "rebuttal": [
+    "The week following the spring clock change is a more dangerous time to be on the road."
+   ],
+   "answers": {
+    "The week following the spring clock change is a more dangerous time to be on the road.": "This fits the loss of an hour of sleep, since the autumn change gives the hour back and brings no rise."
+   }
+  },
+  {
+   "id": "rebuttal_restates-04",
+   "kind": "rebuttal_restates",
+   "subject": "Gesture and verbs",
+   "draft": "Young children seem to learn new verbs more easily when an adult gestures the action while saying the word. In our nursery study, 40 three year olds were taught six invented verbs, and they remembered about twice as many of those taught with a matching hand movement as of those taught by speech alone. The advantage was still there when the children were tested again a week later. A word that is linked to more than one kind of cue, such as a sound and a movement, leaves more routes by which it can later be recalled. Dual coding theory in cognitive psychology holds that information stored in both verbal and nonverbal form is remembered better than information stored in only one. Gesturing as you teach a verb helps small children to pick it up. The doubling we found in our nursery suggests that the help is substantial. Verbs for actions are easy to gesture, and the method may help much less with abstract words.",
+   "claim": "Young children seem to learn new verbs more easily when an adult gestures the action while saying the word.",
+   "qualifier": "",
+   "grounds": [
+    "In our nursery study, 40 three year olds were taught six invented verbs, and they remembered about twice as many of those taught with a matching hand movement as of those taught by speech alone."
+   ],
+   "warrant": [
+    "A word that is linked to more than one kind of cue, such as a sound and a movement, leaves more routes by which it can later be recalled."
+   ],
+   "backing": [
+    "Dual coding theory in cognitive psychology holds that information stored in both verbal and nonverbal form is remembered better than information stored in only one."
+   ],
+   "rebuttal": [
+    "Gesturing as you teach a verb helps small children to pick it up."
+   ],
+   "answers": {
+    "Gesturing as you teach a verb helps small children to pick it up.": "The doubling we found in our nursery suggests that the help is substantial."
+   }
+  },
+  {
+   "id": "rebuttal_restates-05",
+   "kind": "rebuttal_restates",
+   "subject": "Grammar schools",
+   "draft": "Selective grammar schools are unlikely to improve social mobility in the areas that keep them. In areas with grammar schools, pupils eligible for free school meals made up less than 3 per cent of grammar school intakes, compared with about 13 per cent of all pupils in those areas. Children from poorer families in selective areas also did slightly worse at age sixteen than similar children in areas with comprehensive schools. A school policy can raise mobility only if it gives children from poorer homes access to opportunities they would not otherwise have. This follows from the way sociologists define social mobility, as the extent to which children's outcomes are independent of their parents' position. Grammar schools do little to help children from poorer backgrounds move up. The low share of free school meal pupils in their intakes makes this hard to dispute. Some grammar schools have widened access by lowering entry marks for poorer pupils, and those schools may do better.",
+   "claim": "Selective grammar schools are unlikely to improve social mobility in the areas that keep them.",
+   "qualifier": "",
+   "grounds": [
+    "In areas with grammar schools, pupils eligible for free school meals made up less than 3 per cent of grammar school intakes, compared with about 13 per cent of all pupils in those areas.",
+    "Children from poorer families in selective areas also did slightly worse at age sixteen than similar children in areas with comprehensive schools."
+   ],
+   "warrant": [
+    "A school policy can raise mobility only if it gives children from poorer homes access to opportunities they would not otherwise have."
+   ],
+   "backing": [
+    "This follows from the way sociologists define social mobility, as the extent to which children's outcomes are independent of their parents' position."
+   ],
+   "rebuttal": [
+    "Grammar schools do little to help children from poorer backgrounds move up."
+   ],
+   "answers": {
+    "Grammar schools do little to help children from poorer backgrounds move up.": "The low share of free school meal pupils in their intakes makes this hard to dispute."
+   }
+  },
+  {
+   "id": "rebuttal_restates-06",
+   "kind": "rebuttal_restates",
+   "subject": "Bronze Age tin",
+   "draft": "Much of the tin used in Bronze Age Europe and the Mediterranean may have come from Cornwall and Devon. Chemical and isotope analysis of tin ingots found off the coast of Israel showed that they matched the ores of south west England. Tin is rare in Europe, and the main known sources lie in Cornwall, Brittany and parts of central Europe. The isotope ratios of an ingot reflect the ore it was smelted from, so a close match between an ingot and an ore field points to that field as its source. Lead isotope methods in geology show that ore bodies formed at different times and places carry different ratios. Tin from the far south west of Britain probably supplied a large part of the trade in the metal. The ingots recovered so far in the eastern Mediterranean give this idea strong support. The ore fields of Brittany have not yet been fully analysed, and some matches may need revising once they are.",
+   "claim": "Much of the tin used in Bronze Age Europe and the Mediterranean may have come from Cornwall and Devon.",
+   "qualifier": "",
+   "grounds": [
+    "Chemical and isotope analysis of tin ingots found off the coast of Israel showed that they matched the ores of south west England."
+   ],
+   "warrant": [
+    "The isotope ratios of an ingot reflect the ore it was smelted from, so a close match between an ingot and an ore field points to that field as its source."
+   ],
+   "backing": [
+    "Lead isotope methods in geology show that ore bodies formed at different times and places carry different ratios."
+   ],
+   "rebuttal": [
+    "Tin from the far south west of Britain probably supplied a large part of the trade in the metal."
+   ],
+   "answers": {
+    "Tin from the far south west of Britain probably supplied a large part of the trade in the metal.": "The ingots recovered so far in the eastern Mediterranean give this idea strong support."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-01",
+   "kind": "warrant_not_about_grounds",
+   "subject": "River microplastics",
+   "draft": "Rivers just downstream of wastewater treatment works probably carry more microplastic than the same rivers upstream. Samples we took from three rivers held on average about four times as many plastic fibres per litre just below the outflow of a treatment works as a kilometre above it. Most of the fibres were polyester, the material of fleece clothing. Plastic breaks down into smaller pieces when it is exposed to sunlight over long periods. Laboratory weathering experiments have shown that ultraviolet light makes plastics brittle, so that they crack into fragments. The higher counts below the works might come from road runoff entering the river at the same point. Two of the three outflows were in open fields well away from any road, and they showed the same rise. Treatment works remove most microplastic from sewage, so the problem lies in the sheer volume of water that passes through them.",
+   "claim": "Rivers just downstream of wastewater treatment works probably carry more microplastic than the same rivers upstream.",
+   "qualifier": "",
+   "grounds": [
+    "Samples we took from three rivers held on average about four times as many plastic fibres per litre just below the outflow of a treatment works as a kilometre above it.",
+    "Most of the fibres were polyester, the material of fleece clothing."
+   ],
+   "warrant": [
+    "Plastic breaks down into smaller pieces when it is exposed to sunlight over long periods."
+   ],
+   "backing": [
+    "Laboratory weathering experiments have shown that ultraviolet light makes plastics brittle, so that they crack into fragments."
+   ],
+   "rebuttal": [
+    "The higher counts below the works might come from road runoff entering the river at the same point."
+   ],
+   "answers": {
+    "The higher counts below the works might come from road runoff entering the river at the same point.": "Two of the three outflows were in open fields well away from any road, and they showed the same rise."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-02",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Restaurant tipping",
+   "draft": "The size of a restaurant tip has only a weak connection with how good the service was. In a study of over 2,000 restaurant bills, customers' own ratings of the service explained only a few per cent of the variation in the tips they left. People spend more freely when they pay by card than when they pay with cash. Experiments on payment methods suggest that handing over notes makes the cost of a purchase feel more immediate than tapping a card. Regular customers might tip according to service over many visits, a pattern that a single bill cannot show. Even among diners who said they ate at the same restaurant often, the link between service ratings and tips was barely stronger. Tips may still matter to service in other ways, for example by keeping good staff in the job.",
+   "claim": "The size of a restaurant tip has only a weak connection with how good the service was.",
+   "qualifier": "in most restaurants",
+   "grounds": [
+    "In a study of over 2,000 restaurant bills, customers' own ratings of the service explained only a few per cent of the variation in the tips they left."
+   ],
+   "warrant": [
+    "People spend more freely when they pay by card than when they pay with cash."
+   ],
+   "backing": [
+    "Experiments on payment methods suggest that handing over notes makes the cost of a purchase feel more immediate than tapping a card."
+   ],
+   "rebuttal": [
+    "Regular customers might tip according to service over many visits, a pattern that a single bill cannot show."
+   ],
+   "answers": {
+    "Regular customers might tip according to service over many visits, a pattern that a single bill cannot show.": "Even among diners who said they ate at the same restaurant often, the link between service ratings and tips was barely stronger."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-03",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Cathedral choral harmony",
+   "draft": "Choral music written for large stone churches tends to change harmony more slowly than music written for small chapels. In a sample of 40 Renaissance and Baroque motets, the pieces written for cathedrals changed chord about half as often per bar as those written for private chapels. Measurements in three cathedrals of the period found that a sung note could still be heard for six or seven seconds after it stopped. Singers in an ensemble tune more accurately when they can hear one another clearly. Studies of choral performance have found that singers drift further from pitch when they stand far apart or face away from each other. Cathedral pieces were often written for great feasts, and slow, grand harmony might reflect the solemnity of the occasion rather than the building. The cathedral pieces written for ordinary weekday services showed the same slow harmony, which points back to the building. A sample of 40 pieces is small, and the pattern would need checking against a larger body of music.",
+   "claim": "Choral music written for large stone churches tends to change harmony more slowly than music written for small chapels.",
+   "qualifier": "",
+   "grounds": [
+    "In a sample of 40 Renaissance and Baroque motets, the pieces written for cathedrals changed chord about half as often per bar as those written for private chapels.",
+    "Measurements in three cathedrals of the period found that a sung note could still be heard for six or seven seconds after it stopped."
+   ],
+   "warrant": [
+    "Singers in an ensemble tune more accurately when they can hear one another clearly."
+   ],
+   "backing": [
+    "Studies of choral performance have found that singers drift further from pitch when they stand far apart or face away from each other."
+   ],
+   "rebuttal": [
+    "Cathedral pieces were often written for great feasts, and slow, grand harmony might reflect the solemnity of the occasion rather than the building."
+   ],
+   "answers": {
+    "Cathedral pieces were often written for great feasts, and slow, grand harmony might reflect the solemnity of the occasion rather than the building.": "The cathedral pieces written for ordinary weekday services showed the same slow harmony, which points back to the building."
+   }
+  },
+  {
+   "id": "warrant_not_about_grounds-04",
+   "kind": "warrant_not_about_grounds",
+   "subject": "Footbridge sway",
+   "draft": "Lightweight footbridges with long spans are more likely than heavier ones to sway noticeably under crowds. Of the twelve footbridges in a survey of complaints about movement, nine had a mass per metre below the median for bridges of their span. Wind passing over a bridge deck can shed vortices that make the deck oscillate at certain speeds. Wind tunnel tests of model deck sections, routine since the Tacoma Narrows collapse of 1940, show how the shape of a deck controls these oscillations. Heavy bridges can sway too if their natural frequency happens to match the pace of walking. A heavier deck needs a far larger push to set it moving at that frequency, so any sway that does occur is smaller and less likely to be noticed. Dampers can be fitted to light bridges after they are built, as was done on London's Millennium Bridge, though at considerable cost.",
+   "claim": "Lightweight footbridges with long spans are more likely than heavier ones to sway noticeably under crowds.",
+   "qualifier": "",
+   "grounds": [
+    "Of the twelve footbridges in a survey of complaints about movement, nine had a mass per metre below the median for bridges of their span."
+   ],
+   "warrant": [
+    "Wind passing over a bridge deck can shed vortices that make the deck oscillate at certain speeds."
+   ],
+   "backing": [
+    "Wind tunnel tests of model deck sections, routine since the Tacoma Narrows collapse of 1940, show how the shape of a deck controls these oscillations."
+   ],
+   "rebuttal": [
+    "Heavy bridges can sway too if their natural frequency happens to match the pace of walking."
+   ],
+   "answers": {
+    "Heavy bridges can sway too if their natural frequency happens to match the pace of walking.": "A heavier deck needs a far larger push to set it moving at that frequency, so any sway that does occur is smaller and less likely to be noticed."
+   }
+  },
+  {
+   "id": "rebuttal_unanswered-01",
+   "kind": "rebuttal_unanswered",
+   "subject": "Chess and maths",
+   "draft": "Teaching chess in primary school may give a modest boost to children's maths attainment. In a trial run by our local education authority across 30 schools, pupils who had a weekly chess lesson for a year scored slightly higher on a maths test than pupils in schools without chess. The gain was clearest on questions involving spatial reasoning and planning several steps ahead. Holding several possible moves in mind exercises working memory, and a stronger working memory supports the multi step reasoning that maths problems demand. Cognitive psychology has repeatedly linked working memory capacity to performance in arithmetic and problem solving. Skills learned in one game rarely transfer to other subjects, and the gain might fade once the lessons stop. Chess is also cheap to teach and popular with pupils, which makes it easy for schools to adopt. Teachers in the trial reported that the lessons were easy to fit into the timetable.",
+   "claim": "Teaching chess in primary school may give a modest boost to children's maths attainment.",
+   "qualifier": "",
+   "grounds": [
+    "In a trial run by our local education authority across 30 schools, pupils who had a weekly chess lesson for a year scored slightly higher on a maths test than pupils in schools without chess.",
+    "The gain was clearest on questions involving spatial reasoning and planning several steps ahead."
+   ],
+   "warrant": [
+    "Holding several possible moves in mind exercises working memory, and a stronger working memory supports the multi step reasoning that maths problems demand."
+   ],
+   "backing": [
+    "Cognitive psychology has repeatedly linked working memory capacity to performance in arithmetic and problem solving."
+   ],
+   "rebuttal": [
+    "Skills learned in one game rarely transfer to other subjects, and the gain might fade once the lessons stop."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-02",
+   "kind": "rebuttal_unanswered",
+   "subject": "Night shifts and diabetes",
+   "draft": "Long term night shift work probably raises the risk of type 2 diabetes. In a cohort of nurses followed for over twenty years, those who had worked rotating night shifts for ten years or more were about 40 per cent more likely to develop type 2 diabetes than those who never had. When the body's internal clock is repeatedly thrown out of step with eating and sleeping, its handling of blood sugar gets worse. Laboratory studies in which volunteers lived on shifted schedules found that their blood sugar after meals rose within days. Night workers may also eat worse, sleep less and exercise less, and any of these could explain the higher risk. Nurses are a useful group to study because their working patterns are well recorded. The findings may not apply to workers who do permanent rather than rotating nights.",
+   "claim": "Long term night shift work probably raises the risk of type 2 diabetes.",
+   "qualifier": "",
+   "grounds": [
+    "In a cohort of nurses followed for over twenty years, those who had worked rotating night shifts for ten years or more were about 40 per cent more likely to develop type 2 diabetes than those who never had."
+   ],
+   "warrant": [
+    "When the body's internal clock is repeatedly thrown out of step with eating and sleeping, its handling of blood sugar gets worse."
+   ],
+   "backing": [
+    "Laboratory studies in which volunteers lived on shifted schedules found that their blood sugar after meals rose within days."
+   ],
+   "rebuttal": [
+    "Night workers may also eat worse, sleep less and exercise less, and any of these could explain the higher risk."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-03",
+   "kind": "rebuttal_unanswered",
+   "subject": "Ride hailing pay",
+   "draft": "Many ride hailing drivers in large cities earn less per hour than the headline fares suggest. Trip records shared by 300 drivers in our city showed average gross earnings of about 20 pounds per hour spent logged in to the app. After fuel, insurance, maintenance and the platform's commission were deducted, average net earnings fell to roughly 11 pounds an hour. An hourly figure that leaves out the costs a worker must pay to do the job overstates what that worker actually takes home. Labour economists distinguish gross from net earnings because self employed workers carry costs that employees do not. Drivers who share their records voluntarily may be the ones least happy with their pay, so the sample could be biased downward. Several drivers said they had not realised how much of their income went on running costs until they added them up. Earnings vary widely by time of day, so the average hides some drivers who do much better.",
+   "claim": "Many ride hailing drivers in large cities earn less per hour than the headline fares suggest.",
+   "qualifier": "probably",
+   "grounds": [
+    "Trip records shared by 300 drivers in our city showed average gross earnings of about 20 pounds per hour spent logged in to the app.",
+    "After fuel, insurance, maintenance and the platform's commission were deducted, average net earnings fell to roughly 11 pounds an hour."
+   ],
+   "warrant": [
+    "An hourly figure that leaves out the costs a worker must pay to do the job overstates what that worker actually takes home."
+   ],
+   "backing": [
+    "Labour economists distinguish gross from net earnings because self employed workers carry costs that employees do not."
+   ],
+   "rebuttal": [
+    "Drivers who share their records voluntarily may be the ones least happy with their pay, so the sample could be biased downward."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "rebuttal_unanswered-04",
+   "kind": "rebuttal_unanswered",
+   "subject": "Colour words",
+   "draft": "Having separate basic words for two shades of a colour seems to help speakers tell those shades apart a little faster. Russian speakers, whose language has separate basic words for light blue and dark blue, were faster at telling apart two blues that crossed this boundary than two blues on the same side of it. English speakers, who use one word for both, showed no such difference. When a language draws a habitual line through a range of experience, its speakers learn to attend to differences that cross that line. Research on categorical perception, beginning with work on speech sounds, shows that learned categories sharpen discrimination across their boundaries. The difference could come from the Russian speakers' culture or visual surroundings rather than from their language. Colour terms make a convenient test case because the physical stimuli can be measured precisely. The effect is small, measured in fractions of a second, and does not mean that English speakers cannot see the difference.",
+   "claim": "Having separate basic words for two shades of a colour seems to help speakers tell those shades apart a little faster.",
+   "qualifier": "",
+   "grounds": [
+    "Russian speakers, whose language has separate basic words for light blue and dark blue, were faster at telling apart two blues that crossed this boundary than two blues on the same side of it."
+   ],
+   "warrant": [
+    "When a language draws a habitual line through a range of experience, its speakers learn to attend to differences that cross that line."
+   ],
+   "backing": [
+    "Research on categorical perception, beginning with work on speech sounds, shows that learned categories sharpen discrimination across their boundaries."
+   ],
+   "rebuttal": [
+    "The difference could come from the Russian speakers' culture or visual surroundings rather than from their language."
+   ],
+   "answers": {}
+  },
+  {
+   "id": "grounds_no_evidence-01",
+   "kind": "grounds_no_evidence",
+   "subject": "Bison rewilding",
+   "draft": "Reintroducing European bison to a woodland may increase the variety of plants on the forest floor. Bison are clearly good for woodland, and a forest with large animals in it is obviously healthier than one without. Rewilding is widely seen as one of the best ways to restore nature. Large grazers open gaps in the canopy and trample the soil, and disturbance of this kind lets plants that need light germinate where shade would otherwise keep them out. Ecological theory on intermediate disturbance holds that moderate disturbance tends to support the greatest number of species in a habitat. Too many bison could overgraze the woodland and leave fewer plants than before. Managers can keep the herd at a size the woodland can support by moving animals elsewhere when numbers grow. The effect is likely to vary with the soil and with how many bison are released.",
+   "claim": "Reintroducing European bison to a woodland may increase the variety of plants on the forest floor.",
+   "qualifier": "",
+   "grounds": [
+    "Bison are clearly good for woodland, and a forest with large animals in it is obviously healthier than one without.",
+    "Rewilding is widely seen as one of the best ways to restore nature."
+   ],
+   "warrant": [
+    "Large grazers open gaps in the canopy and trample the soil, and disturbance of this kind lets plants that need light germinate where shade would otherwise keep them out."
+   ],
+   "backing": [
+    "Ecological theory on intermediate disturbance holds that moderate disturbance tends to support the greatest number of species in a habitat."
+   ],
+   "rebuttal": [
+    "Too many bison could overgraze the woodland and leave fewer plants than before."
+   ],
+   "answers": {
+    "Too many bison could overgraze the woodland and leave fewer plants than before.": "Managers can keep the herd at a size the woodland can support by moving animals elsewhere when numbers grow."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-02",
+   "kind": "grounds_no_evidence",
+   "subject": "School uniforms",
+   "draft": "A strict uniform policy probably improves pupil behaviour in secondary schools to some degree. Uniforms obviously make pupils take school more seriously. When people dress for a role, they tend to behave in the way that role expects of them. Research in social psychology on how clothing shapes the way people see themselves gives this idea some support. Pupils may resent a strict policy, and arguments over skirts and ties can take up teachers' time and cause new conflict. A policy that is simple and cheap to follow, with few items that can be worn the wrong way, leaves less to argue about. Uniform is only one of many influences on behaviour in a school, and good teaching probably matters more.",
+   "claim": "A strict uniform policy probably improves pupil behaviour in secondary schools to some degree.",
+   "qualifier": "",
+   "grounds": [
+    "Uniforms obviously make pupils take school more seriously."
+   ],
+   "warrant": [
+    "When people dress for a role, they tend to behave in the way that role expects of them."
+   ],
+   "backing": [
+    "Research in social psychology on how clothing shapes the way people see themselves gives this idea some support."
+   ],
+   "rebuttal": [
+    "Pupils may resent a strict policy, and arguments over skirts and ties can take up teachers' time and cause new conflict."
+   ],
+   "answers": {
+    "Pupils may resent a strict policy, and arguments over skirts and ties can take up teachers' time and cause new conflict.": "A policy that is simple and cheap to follow, with few items that can be worn the wrong way, leaves less to argue about."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-03",
+   "kind": "grounds_no_evidence",
+   "subject": "Social media loneliness",
+   "draft": "Heavy use of social media seems to make young adults feel lonelier. Everyone knows that people who spend hours scrolling are less connected to those around them. In my view, online contact is simply no substitute for real friendship. Time is limited, so hours spent on one activity are hours taken from others, including meeting friends in person. Time use research treats the day as a fixed budget in which any increase in one activity must be balanced by a fall in another. Lonely people may turn to social media because they are already lonely, which would reverse the direction of cause. Trials in which students were asked to cut their use for a few weeks reported falls in loneliness, which a reversed direction of cause could not explain. Some kinds of use, such as messaging close friends, may not have this effect.",
+   "claim": "Heavy use of social media seems to make young adults feel lonelier.",
+   "qualifier": "",
+   "grounds": [
+    "Everyone knows that people who spend hours scrolling are less connected to those around them.",
+    "In my view, online contact is simply no substitute for real friendship."
+   ],
+   "warrant": [
+    "Time is limited, so hours spent on one activity are hours taken from others, including meeting friends in person."
+   ],
+   "backing": [
+    "Time use research treats the day as a fixed budget in which any increase in one activity must be balanced by a fall in another."
+   ],
+   "rebuttal": [
+    "Lonely people may turn to social media because they are already lonely, which would reverse the direction of cause."
+   ],
+   "answers": {
+    "Lonely people may turn to social media because they are already lonely, which would reverse the direction of cause.": "Trials in which students were asked to cut their use for a few weeks reported falls in loneliness, which a reversed direction of cause could not explain."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-04",
+   "kind": "grounds_no_evidence",
+   "subject": "Basic income",
+   "draft": "A modest basic income is unlikely to make most recipients stop working. People want to work and do not give up their jobs just because they have a little extra money. When an extra income is too small to live on, most people keep working to maintain their standard of living. The economics of labour supply predicts that a small transfer will have only a small effect on the hours worked by anyone whose needs exceed it. Some people, such as parents of young children or students, might reduce their hours. Such reductions would be concentrated in small groups and would not change the overall picture for most recipients. A larger payment, closer to a full wage, could have quite different effects.",
+   "claim": "A modest basic income is unlikely to make most recipients stop working.",
+   "qualifier": "",
+   "grounds": [
+    "People want to work and do not give up their jobs just because they have a little extra money."
+   ],
+   "warrant": [
+    "When an extra income is too small to live on, most people keep working to maintain their standard of living."
+   ],
+   "backing": [
+    "The economics of labour supply predicts that a small transfer will have only a small effect on the hours worked by anyone whose needs exceed it."
+   ],
+   "rebuttal": [
+    "Some people, such as parents of young children or students, might reduce their hours."
+   ],
+   "answers": {
+    "Some people, such as parents of young children or students, might reduce their hours.": "Such reductions would be concentrated in small groups and would not change the overall picture for most recipients."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-05",
+   "kind": "grounds_no_evidence",
+   "subject": "Music lessons and memory",
+   "draft": "Learning a musical instrument in childhood may strengthen verbal memory. Music is one of the most valuable things a child can learn. Anyone who has played an instrument knows how much it sharpens the mind. Training that makes the brain hold and order sequences of sounds tends to improve other tasks that rely on remembering sequences of sounds, such as recalling lists of words. Studies in cognitive neuroscience show that music and speech are processed in overlapping regions of the brain, which is the basis for expecting transfer between them. Children who take music lessons often come from wealthier families who also read more with them at home. This difference in background can be handled by comparing children whose families have similar incomes and reading habits, which is what the stronger studies in this area do. Any benefit is probably limited to verbal memory and does not mean that music makes children cleverer in general.",
+   "claim": "Learning a musical instrument in childhood may strengthen verbal memory.",
+   "qualifier": "",
+   "grounds": [
+    "Music is one of the most valuable things a child can learn.",
+    "Anyone who has played an instrument knows how much it sharpens the mind."
+   ],
+   "warrant": [
+    "Training that makes the brain hold and order sequences of sounds tends to improve other tasks that rely on remembering sequences of sounds, such as recalling lists of words."
+   ],
+   "backing": [
+    "Studies in cognitive neuroscience show that music and speech are processed in overlapping regions of the brain, which is the basis for expecting transfer between them."
+   ],
+   "rebuttal": [
+    "Children who take music lessons often come from wealthier families who also read more with them at home."
+   ],
+   "answers": {
+    "Children who take music lessons often come from wealthier families who also read more with them at home.": "This difference in background can be handled by comparing children whose families have similar incomes and reading habits, which is what the stronger studies in this area do."
+   }
+  },
+  {
+   "id": "grounds_no_evidence-06",
+   "kind": "grounds_no_evidence",
+   "subject": "Shared electric scooters",
+   "draft": "Shared electric scooters probably replace only a small share of car trips in cities. Scooters are mostly a toy for young people and tourists, not a serious way to get around. A new mode of transport takes most of its trips from the modes that serve similar journeys, and short trips in cities are already made mostly on foot or by bus. Transport planners model this substitution on the idea that travellers choose between modes by comparing the time, cost and comfort of each for a particular journey. In car dependent suburbs with poor bus services, scooters might replace many more car trips. Scooter schemes are rarely offered in such suburbs because riders there are too thinly spread to make them pay, so this case seldom arises. The picture may change if scooter schemes are linked with bus routes to cover the first and last stretch of longer journeys.",
+   "claim": "Shared electric scooters probably replace only a small share of car trips in cities.",
+   "qualifier": "",
+   "grounds": [
+    "Scooters are mostly a toy for young people and tourists, not a serious way to get around."
+   ],
+   "warrant": [
+    "A new mode of transport takes most of its trips from the modes that serve similar journeys, and short trips in cities are already made mostly on foot or by bus."
+   ],
+   "backing": [
+    "Transport planners model this substitution on the idea that travellers choose between modes by comparing the time, cost and comfort of each for a particular journey."
+   ],
+   "rebuttal": [
+    "In car dependent suburbs with poor bus services, scooters might replace many more car trips."
+   ],
+   "answers": {
+    "In car dependent suburbs with poor bus services, scooters might replace many more car trips.": "Scooter schemes are rarely offered in such suburbs because riders there are too thinly spread to make them pay, so this case seldom arises."
+   }
+  }
+ ],
+ "what_the_writer_said_of_its_method": "I opened the brief and no other file, and used no other tool.",
+ "tools_in_the_record_of_the_writers_run": [
+  "Read"
+ ],
+ "what_those_tools_were": "Read is the one read of the brief, which was handed to the writer as a file holding the part of toulmin_stage1_brief_3.md below its second line.",
+ "a_slip_in_the_brief": "The brief asks for 40 items in its count of kinds and its last check, but its FORMAT section still says \"34 objects\", left from the brief of the second set. The writer read the counts of kinds, which add up to 40, took the 34 for a slip, and wrote 40. It said so in its message.",
+ "what_the_writer_said_of_its_facts": "Most grounds describe the student's own invented study, with invented figures. Some use real findings written from memory and not looked up (among them St Louis and Philadelphia in 1918, cholera in London in 1866, the Bridgewater Canal, the spring clock change, the nurses on night shifts, reading across thirteen European countries, Russian words for blue, tin ingots off Israel), and one citation, (Diamond 2019). They are test material and are not to be quoted as fact."
+}
