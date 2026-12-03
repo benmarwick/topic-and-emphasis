@@ -2022,14 +2022,17 @@ function toulStems(items){const out=new Map();items.forEach(x=>{const st=x.st;if
   [c.k,toulNorm(raw)].forEach(k=>{if(k&&k.length>2&&!TLMETA.has(k)&&!out.has(k))out.set(k,raw);});});});return out;}
 function toulShared(mA,mB){const hits=[];for(const [ka,wa] of mA)for(const [kb] of mB){const n=Math.min(ka.length,kb.length);let p=0;while(p<n&&ka[p]===kb[p])p++;
   if(ka===kb||(n>=5&&p>=5&&p>=0.8*n)){if(!hits.includes(wa))hits.push(wa);break;}}return hits;}
-function toulGroundCue(st){const fig=numSpans(st).length>0||/\b(?:doubled|tripled|quadrupled|halved|half|quarter|third|fifth|tenth|percent|percentage)\b/i.test(st.text),
-  src=!!(st.cite||st.T.some(t=>t.cite)),obs=!!(st.sig&&(st.sig.result||st.sig.method))||/\b(?:measured|observed|recorded|interviewed|surveyed|sampled|collected|counted|coded|tested|compared|examined|analyzed|analysed|found|showed|revealed|detected|rose|fell|increased|decreased|declined|grew|dropped)\b/i.test(st.text);
+/* an observation with no number: what was seen in a sample, a site or a study ("In plots at the leading edge ..."), or a comparison reported in the past tense ("... were faster at ... than ...") */
+const TLOBS=[/\bin (?:our |the |a |an |these |those |each |both |all )?(?:[\p{L}-]+ ){0,3}(?:plots?|samples?|sites?|surveys?|trials?|study|studies|records|interviews|cohorts?|experiments?|fieldwork|archives?|registers?|census|panel)\b/iu,
+  /\b(?:was|were|had|showed|scored|recalled|read|took|made)\b(?:\s+[\p{L}'-]+){0,8}?\s+(?:\p{L}+er|more|fewer|less)\s+(?:[\p{L}'-]+\s+){0,10}?than\b/iu];
+function toulGroundCue(st){const fig=numSpans(st).length>0||E.countSpans(st.text).length>0||/\b(?:doubled|tripled|quadrupled|halved|half|quarter|third|fifth|tenth|percent|percentage)\b/i.test(st.text),
+  src=!!(st.cite||st.T.some(t=>t.cite)),obs=!!(st.sig&&(st.sig.result||st.sig.method))||/\b(?:measured|observed|recorded|interviewed|surveyed|sampled|collected|counted|coded|tested|compared|examined|analyzed|analysed|found|showed|revealed|detected|rose|fell|increased|decreased|declined|grew|dropped)\b/i.test(st.text)||TLOBS.some(re=>re.test(st.text));
   return{ok:fig||src||obs,fig,src,obs};}
 function toulWarrantCue(st){const W=st.T.filter(t=>t.w&&!t.cite),hasAux=W.some(t=>/^(is|are|am|has|have|do|does|can|cannot|may|might|will|would|should|must|ought)$/.test(t.l)),
   hasPres=st.tense==='present'||hasAux||W.some((t,i)=>{if(i===0)return false;const prev=W[i-1].l;if(prev==='to')return false;const vb=E.verbBase(t.l);
     if(vb!==t.l&&/s$/.test(t.l)&&!/ss$/.test(t.l)&&E.wordTier(vb)<=3&&!/^(the|a|an|this|that|these|those|our|their|its|of|in|on|at|for|with|from|by)$/.test(prev))return true;
     return vb===t.l&&/s$/.test(prev)&&!/^(is|was|has|as|this)$/.test(prev)&&/^(mean|lead|make|keep|give|take|show|allow|help|cause|reduce|increase|protect|prevent|produce|require|imply|reflect|count|matter|tend|work|fail|depend)$/.test(t.l);}),
-  fig=numSpans(st).length>0||/\b(?:doubled|tripled|quadrupled|halved)\b/i.test(st.text),cite=!!(st.cite||st.T.some(t=>t.cite)),
+  fig=numSpans(st).length>0||E.countSpans(st.text).length>0||/\b(?:doubled|tripled|quadrupled|halved)\b/i.test(st.text),cite=!!(st.cite||st.T.some(t=>t.cite)),
   study=/\b(?:we|our (?:study|survey|sample|data|interviews|results|findings)|in this (?:study|paper))\b/i.test(st.text),past=st.tense==='past'&&!hasPres;
   return{general:!fig&&!cite&&!study&&!past,fig,cite,study,past};}
 function toulRebutCue(st){const t=st.text,con=!!((st.conn||[]).some(c=>c.type==='con')||(st.sig&&(st.sig.limit||st.sig.contrast||st.sig.gap))),

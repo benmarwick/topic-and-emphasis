@@ -1,0 +1,68 @@
+{
+ "note": "A fourth set of diagrams for the cues of stage 1 of docs/toulmin-feedback-plan.md, to test one change before it ships: the grounds cue, and the warrant cue that shares its test for a figure, now read a count or a share written in words (\"nine of the twelve\", \"two thirds\", \"twice as\", \"four in every hundred\"), and the grounds cue also reads an observation with no number (\"in our plots\", \"those who had a mentor were more likely than\"). Everything above \"diagrams\" was fixed, and the cue code was fixed at the hash given here, before any diagram of this set was written. The new code was tuned on the third set, where it asked none of the 34 diagrams with evidence; that run is a record of the tuning (docs/trials/results-toulmin-stage1-set3-counts-tuning.json), not a test. The diagrams are written to the brief in toulmin_stage1_brief_4.md by a writer that is given no cue word and no name of a question and is told to open no file. Invented diagrams can fail the cues and cannot pass them.",
+ "cue_code_sha256": "2cab6bb2598343e3e976084c7f8b656087e003a2dd533ae2e5d07d4ceb518b52",
+ "cue_code": "src/ui.js between TOULMIN-START and TOULMIN-END, at the commit that adds this file. The engine (with its countSpans) and the number code it calls are as at that commit.",
+ "judged": [
+  "grounds_no_evidence"
+ ],
+ "mark": {
+  "at_least": 5,
+  "of": 6,
+  "for": "grounds that give no evidence: asked the question about evidence",
+  "set_by": "whoever ran the trial, the same as trial 22's, for the author to confirm"
+ },
+ "quiet_marks": {
+  "grounds_with_evidence_asked_about_evidence": {
+   "at_most": 3,
+   "of": 34,
+   "what_is_counted": "diagrams of every other kind, whose grounds carry some evidence, that are asked the question about evidence"
+  },
+  "sound_layouts_with_no_question": {
+   "at_least": 6,
+   "of": 8,
+   "what_is_counted": "sound diagrams of which the cues ask no question at all, as in trials 12 and 22. It also guards the warrant cue: a sound warrant read as a second piece of evidence counts against it."
+  },
+  "set_by": "whoever ran the trial, the same as trial 22's, for the author to confirm"
+ },
+ "what_ships": "The change ships if it meets all three marks above. If it misses one, it is written up as a failed trial and the cue stays as in 0.52.0.",
+ "reported_apart": {
+  "warrant_is_evidence": "The warrant cue changed only by reading counts in words, which can only add questions. Counted against trial 12's mark of at least 5 of 6, for the record; not a mark of this trial.",
+  "rebuttal_restates": "Code not changed. Counted, no mark.",
+  "real_rebuttals_asked_whether_they_restate": "Code not changed. Counted, no mark.",
+  "grounds_off_topic": "Code not changed. Counted, no mark.",
+  "warrant_not_about_grounds": "Code not changed. Counted, no mark.",
+  "rebuttal_unanswered": "Code not changed. Counted, no mark.",
+  "the_far_rebuttal_observation": "Shipped in 0.52.0 and not changed. Not run on this set."
+ },
+ "if_a_diagram_fails_the_check_by_rule": "The writer is asked once to write that diagram again, and is told only what the check found. A diagram that still fails is left out, and the mark that counts its kind is then missed.",
+ "the_question_that_belongs_to_each_fault": {
+  "warrant_is_evidence": {
+   "id": "w:evid",
+   "question": "Is this warrant a general rule, or a second piece of evidence?"
+  },
+  "grounds_off_topic": {
+   "id": "g:join",
+   "question": "Do these grounds bear on this claim, or on a neighbouring one?"
+  },
+  "rebuttal_restates": {
+   "id": "r:rest",
+   "question": "Does the rebuttal name a condition under which the claim fails, or restate the claim?"
+  },
+  "warrant_not_about_grounds": {
+   "id": "w:join",
+   "kind": "note",
+   "question": "What in your grounds does this rule apply to?",
+   "counts": "the observation on the joins of the warrant, with either of its two questions"
+  },
+  "rebuttal_unanswered": {
+   "id": "r:ans",
+   "question": "Where do you answer this?"
+  },
+  "grounds_no_evidence": {
+   "id": "g:cue",
+   "question": "What in it would a doubtful reader accept as evidence?",
+   "counts": "the question about evidence in the grounds, in either of its two wordings"
+  }
+ },
+ "diagrams": []
+}

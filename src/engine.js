@@ -1,5 +1,12 @@
 
 const E=(()=>{
+/* counts written in words, as a figure is ("nine of the twelve", "four times as many", "one in five", "twice as likely"). Used where the page asks whether a sentence names a figure: the evidence named in a sentence, and the cues of the Toulmin layout. A number word alone ("one objection", "two sides") is not counted. */
+const CW_N='(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?',
+  CW_NUM='(?:'+CW_N+'|\\d+(?:,\\d{3})*)',
+  COUNTW=new RegExp(['\\b'+CW_N+'\\s+of\\s+(?:the|these|those|our|their|its|all)\\s+'+CW_NUM+'\\b','\\bof\\s+(?:the|these|those|our|their|its)\\s+'+CW_NUM+'\\s+\\p{L}+s\\b',
+    '\\b(?:'+CW_N+'|\\d+)\\s+times\\s+(?:as|more|fewer|less|higher|lower|larger|smaller|greater|the)\\b','\\b(?:twice|half|thrice)\\s+as\\b','\\b(?:two|three)\\s+(?:thirds|quarters|fifths)\\b',
+    '\\b'+CW_NUM+'\\s+in\\s+(?:every\\s+)?'+CW_NUM+'\\b'].join('|'),'giu');
+function countSpans(t){const out=[];let m;COUNTW.lastIndex=0;while((m=COUNTW.exec(String(t||''))))out.push([m.index,m.index+m[0].length]);return out;}
 const S=s=>new Set(s.trim().split(/\s+/));
 const BE=S('is are was were am be been being'),BEF=S('is are was were am'),HAVE=S('has have had'),DO=S('do does did');
 const MODAL=S('will would can could may might shall should must cannot');
@@ -1371,7 +1378,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
     /* sentence-by-sentence series for the load map, and lexical density: the share of words that carry content (Ure 1971) */
     {const ser={len:[],pre:[],ld:[],long:[],fresh:[],nom:[],conn:[],pas:[],hedge:[],force:[],evid:[],claim:[]},CK=new Set(claimTerms.map(t=>t.k)),FIG=/\d+(?:\.\d+)?\s*%|\bper ?cent\b|\bp\s*[<=>]\s*0?\.\d|\b[nN]\s*=\s*\d|\b\d+\.\d+\b/;let cwT=0;
       /* where the argument sits, sentence by sentence: hedges, strong wording, evidence named in the sentence, and words from the claim */
-      sents.forEach(st=>{const strong=(st.marks.claims||[]).filter(m=>m.f!=null).length;st.evid=(st.cite||st.T.some(t=>t.cite)||CITE.test(st.text)?1:0)+(FIG.test(st.text)?1:0);
+      sents.forEach(st=>{const strong=(st.marks.claims||[]).filter(m=>m.f!=null).length;st.evid=(st.cite||st.T.some(t=>t.cite)||CITE.test(st.text)?1:0)+(FIG.test(st.text)||countSpans(st.text).length?1:0);
         ser.hedge.push(st.hedgeN||0);ser.force.push(strong+(st.boostN||0));ser.evid.push(st.evid);ser.claim.push(CK.size?new Set(st.cw.filter(c=>CK.has(c.k)).map(c=>c.k)).size:0);});
       sents.forEach(st=>{let lg=0,nm=0;st.longI=[];st.nomI=[];st.T.forEach((tk,ti)=>{if(!tk.w||tk.cite)return;if((tk.t.match(/\p{L}/gu)||[]).length>6){lg++;st.longI.push(ti);}if(isNom(tk.l)){nm++;st.nomI.push(ti);}});
         const nw=st.nW||1,fr=st.cw.filter(c=>!c.old).length;st.ld=st.cw.length/nw;cwT+=st.cw.length;
@@ -1533,5 +1540,5 @@ function rates(text){const T=rgTokens(String(text||'')),W=T.filter(t=>!t.p),N=W.
   {const WL=W.map(t=>t.w),Wn=100;v.mattr=null;if(N>=Wn){const m=new Map();let types=0,sum=0,k=0;for(let i=0;i<N;i++){const w=WL[i];m.set(w,(m.get(w)||0)+1);if(m.get(w)===1)types++;if(i>=Wn){const o=WL[i-Wn];m.set(o,m.get(o)-1);if(m.get(o)===0)types--;}if(i>=Wn-1){sum+=types/Wn;k++;}}v.mattr=sum/k;}}
   v.wlen=nl?len/nl:null;
   return{n:N,counts:c,v};}
-return{rates,analyze,parse,stem,isFunc,lemmas,revKind,parseNorms,norms,parsePos,pos,wordTier,isNom,verbBase:w=>{const f=FORMS.get(String(w||'').toLowerCase());return f?f.b:String(w||'').toLowerCase();},syl,sylGuess,docx,crc32,parseWordList,parseFormulas,HYPE,EVID,JOBS,PB,JOBPB,MOVES};
+return{countSpans,rates,analyze,parse,stem,isFunc,lemmas,revKind,parseNorms,norms,parsePos,pos,wordTier,isNom,verbBase:w=>{const f=FORMS.get(String(w||'').toLowerCase());return f?f.b:String(w||'').toLowerCase();},syl,sylGuess,docx,crc32,parseWordList,parseFormulas,HYPE,EVID,JOBS,PB,JOBPB,MOVES};
 })();
