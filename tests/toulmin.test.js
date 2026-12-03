@@ -319,4 +319,18 @@ const byId = (C, id) => C.checks.find(c => c.id === id);
   assert.strictEqual(withMean({on: true, dev: 'wasm', M: {cs: cs(0.20)}}).toulCheck(A, lay(), S[0]).open, 0, 'an observation is not an open question');
 }
 
+// 15. Trial 22: the write-up's table says what the results files of the third set say
+{
+  const doc = read('docs/trials/RESULTS.md'), J = f => JSON.parse(read('docs/trials/' + f));
+  const r = J('results-toulmin-stage1-set3.json'), o = J('results-toulmin-stage1-set3-cues-of-trial-12.json'), q8 = J('results-toulmin-stage2-blind-set3.json').by_file.q8.idea_3;
+  assert.strictEqual(r.the_cue_code_is_the_code_that_was_fixed, true, 'the cue code that ran is the code fixed before the set was written');
+  const row = (lab, mark, x, y) => '| ' + lab + ' | ' + mark + ' | ' + x + ' | ' + y + ' |';
+  const cell = (n, of, bold) => (bold ? '**' : '') + n + ' of ' + of + (bold ? '**' : '');
+  assert.ok(doc.includes(row('Grounds that give no evidence, asked about it', 'at least 5 of 6', cell(r.by_kind.grounds_no_evidence.asked, 6), cell(o.by_kind.grounds_no_evidence.asked, 6))));
+  assert.ok(doc.includes(row('Grounds that carry some evidence, asked about it', 'at most 3 of 34', cell(r.across_kinds.of_those_asked_about_evidence, 34, !r.each_mark_met.grounds_with_evidence_asked_about_evidence), cell(o.across_kinds.of_those_asked_about_evidence, 34))));
+  assert.ok(doc.includes(row('Sound layouts that draw no question', 'at least 6 of 8', cell(r.by_kind.clean.with_no_question, 8), cell(o.by_kind.clean.with_no_question, 8))));
+  assert.ok(doc.includes('| Far rebuttal, 8-bit file: real rebuttals flagged | at most 3 of 28 | ' + q8.real_rebuttals.flagged + ' of 28 |') && doc.includes('| Far rebuttal, 8-bit file: swapped rebuttals flagged | at least 37 of 40 | ' + q8.swapped_rebuttals.flagged + ' of 40 |'));
+  assert.ok(q8.meets_every_mark_on_this_set, 'the far-rebuttal flag met its marks, as the write-up says');
+}
+
 console.log('toulmin.test.js: clean diagram, missing warrant/rebuttal prompts + 28 reason frames, partial grounds count, wrong-topic grounds, reporting-verb trap, evidence-as-warrant, joins as observations, circular warrant, rebuttal faults and the pinned choices on conditions and hedges, qualifier mismatch, tutor text record, and the guidance for a missing objection and a missing answer passed.');

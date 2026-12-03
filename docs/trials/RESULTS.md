@@ -950,6 +950,37 @@ L1 missed the stop rule (2 more right, against 3). L2 met it, with 5 more, and w
 
 **Decision: none of the three is to be built.** Job 6 of the plan for a local language model, a claim against a paragraph, has now been failed by five entailment models of 17 million to 150 million parameters. No check of a claim against a section is built, and nothing in the page is changed.
 
+## 22. Do two changes to the Toulmin layout pass on a third set of diagrams?
+
+**The idea.** On 2 December 2026 the author decided three questions left open after trials 12 and 13. The check on a rebuttal's wording stays as it is. The question about evidence in the grounds is asked only when no grounds sentence names a figure, a source or an observation. And a rebuttal far in meaning from the claim draws an observation, with the meaning model on, at the lines trial 13 froze (0.24 for the 8-bit file, 0.26 for the 16-bit file). Both changes were to be tested before they ship, on diagrams written without sight of the cues.
+
+**The cases.** 40 diagrams in `tools/trials/toulmin_stage1_cases_3.json`, on subjects the first two sets did not use. The brief (`tools/trials/toulmin_stage1_brief_3.md`) is the second set's with four changes: 40 items; the 68 subjects already taken; a seventh kind, six diagrams whose grounds give no evidence; and one grounds sentence in about half the diagrams and two or three in the others. The writer, a language model started for this one job, read the brief and no other file, and the record of its run shows one tool, that read. The brief still said "34 objects" in one line, a slip from the second set's; the writer took the count of kinds, 40, and said so. All 40 diagrams passed the check by rule. The marks and the hash of the changed cue code were committed before any diagram was written.
+
+**The marks**, set by whoever ran the trial before the set was written: grounds that give no evidence are asked about it in at least 5 of 6; diagrams whose grounds carry some evidence are asked in at most 3 of 34; at least 6 of the 8 sound layouts draw no question; and the far-rebuttal flag keeps trial 13's shares, which for this set are at most 3 of 28 real rebuttals and at least 37 of 40 swapped ones, in the 8-bit file. Each change ships only if it meets its own marks.
+
+**The result.** A figure in bold misses its mark (`results-toulmin-stage1-set3.json`, `results-toulmin-stage2-blind-set3.json`).
+
+| What was counted | Mark | Changed cues | Cues now in the page (not planned; made after the run) |
+|---|---|---|---|
+| Grounds that give no evidence, asked about it | at least 5 of 6 | 6 of 6 | 6 of 6 |
+| Grounds that carry some evidence, asked about it | at most 3 of 34 | **4 of 34** | 14 of 34 |
+| Sound layouts that draw no question | at least 6 of 8 | 6 of 8 | 4 of 8 |
+| Questions asked in all | | 43 | 53 |
+| Far rebuttal, 8-bit file: real rebuttals flagged | at most 3 of 28 | 0 of 28 | |
+| Far rebuttal, 8-bit file: swapped rebuttals flagged | at least 37 of 40 | 37 of 40 | |
+
+The 16-bit file flagged no real rebuttal and 38 of 40 swapped ones. The six real rebuttals of the new kind, which the marks file leaves out, were not flagged, nor was any restatement.
+
+**The far-rebuttal flag met both marks, one with nothing to spare.** The three swapped rebuttals it missed came from diagrams on close subjects, and one scored 0.249, just above the line. The lowest real rebuttal scored 0.31. As in trial 13, what it has been seen to find is a rebuttal on another subject altogether.
+
+**The grounds change missed one mark, by one.** It asked about evidence in 4 of the 34 diagrams whose grounds carry some. In each, the cue could not read the evidence that is there: a count in words ("nine had a mass per metre below the median", "about four times as many plastic fibres"), or an observation with no number ("the forest floor ahead of the front still had a thick layer of leaf litter"). On the same set the cue now in the page asked 14 of the 34 and left 4 of the 8 sound layouts without a question.
+
+**Reported, with no mark.** The code for the other cues was not changed. A warrant that is evidence was asked about in 6 of 6. A restated rebuttal was asked about in 6 of 6, and 6 of the 34 real rebuttals were asked the same question. Grounds about the wrong thing drew their question in 1 of 6. A warrant about something else drew its observation in 4 of 4, and an unanswered rebuttal its question in 4 of 4.
+
+**What it does not show.** Forty invented diagrams from one writer, a language model. They can fail the cues and cannot pass them. Whether each fault is the fault it is meant to be is the writer's judgement, checked by nobody. This set is now spent for any change to these cues.
+
+**Decision: by the author.** The far-rebuttal observation met its marks and enters the page. The grounds change missed one mark by one; the author decided to ship it anyway, since on this set it does better than the cue it replaces on every count, and this write-up records the miss. The rule set beforehand said it would not ship, and that is the rule this decision sets aside.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -1002,3 +1033,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 20. A rule with no model, holding back route S's answer wherever two options that fit are mentioned just before the pronoun, failed at development (trial 19). On GUM's development questions it removed most wrong answers but hid about three in five right ones. Two candidates that fit, close before a pronoun, are the ordinary case in attested prose, and most of the hard cases do not have that shape.
 21. A copy of the meaning model trained on GUM's coreference chains changed almost nothing on GUM's academic writing (trial 20). The shipped model already reads 20 of 24 openings that link back in other words as linked; the trained one read 19, against a mark of 26. Both read only 20 of 72 openings with no link as fresh starts: an opening that names nothing from the sentence before is most often still on the same subject, and the meaning model reads the subject.
 22. Three small entailment models built on the Ettin encoders, with windows of 7,999 tokens, failed trial 2's marks on two sets of claims at both precisions (trial 21). On a whole paragraph they found few supports and lost most contradictions; the two EttinX models read every long section as support, the unrelated ones too. On single sentences they were nearly as good as the shipped model. A long window is not the same as reading a section.
+23. On a third set of 40 diagrams written blind, the far-rebuttal flag met both its marks (0 of 28 real rebuttals, 37 of 40 swapped), and asking about evidence only when no grounds sentence has any met two of three, missing by one: 4 of 34 diagrams with evidence were asked, where the cue it replaces asked 14 (trial 22). The author shipped both. The four misses are evidence the cue cannot read: counts in words, and observations with no number.
