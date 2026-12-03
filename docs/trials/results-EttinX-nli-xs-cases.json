@@ -1,0 +1,1473 @@
+{
+ "note": "Trial 2 case by case, from tools/trials/nli_cases.py. For each claim (numbered as in tools/trials/cases.json) and each kind of paragraph: the verdict wanted, the verdict given and its three probabilities, and the tokens read, for the paragraph whole, for the long section whole, and sentence by sentence. The seconds are one run on one computer and are not a benchmark.",
+ "model": "trial/EttinX-nli-xs",
+ "cases": "tools/trials/cases.json",
+ "runs": {
+  "q8": {
+   "correct_of_8": {
+    "whole_paragraph": {
+     "sup": 4,
+     "con": 3,
+     "unr": 8
+    },
+    "sentence_by_sentence": {
+     "sup": 0,
+     "con": 2,
+     "unr": 8
+    },
+    "long_section_whole": {
+     "sup": 8,
+     "con": 0,
+     "unr": 0
+    }
+   },
+   "contradictions_read_as_support": {
+    "whole_paragraph": 3,
+    "long_section_whole": 8,
+    "of": 16
+   },
+   "marks": {
+    "supports_at_least": 6,
+    "contradictions_at_least": 6,
+    "unrelated_at_least": 7,
+    "contradictions_read_as_support_at_most": 1,
+    "met": false
+   },
+   "seconds": {
+    "load_and_24_whole_paragraphs": 3.5,
+    "120_single_sentences": 2.0,
+    "24_long_sections": 20.2
+   },
+   "cases": [
+    {
+     "claim": 1,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.857,
+      "con": 0.016,
+      "neu": 0.127,
+      "got": "ent",
+      "tokens": 78
+     },
+     "long_section_whole": {
+      "ent": 0.992,
+      "con": 0.0,
+      "neu": 0.008,
+      "got": "ent",
+      "tokens": 812
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.009,
+        "con": 0.025,
+        "neu": 0.967,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.016,
+        "con": 0.014,
+        "neu": 0.97,
+        "got": "neu",
+        "tokens": 32
+       },
+       {
+        "ent": 0.025,
+        "con": 0.032,
+        "neu": 0.943,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.02,
+        "con": 0.017,
+        "neu": 0.964,
+        "got": "neu",
+        "tokens": 33
+       },
+       {
+        "ent": 0.023,
+        "con": 0.126,
+        "neu": 0.852,
+        "got": "neu",
+        "tokens": 24
+       }
+      ]
+     }
+    },
+    {
+     "claim": 1,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.543,
+      "con": 0.214,
+      "neu": 0.243,
+      "got": "ent",
+      "tokens": 78
+     },
+     "long_section_whole": {
+      "ent": 0.988,
+      "con": 0.001,
+      "neu": 0.011,
+      "got": "ent",
+      "tokens": 812
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.009,
+        "con": 0.025,
+        "neu": 0.966,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.007,
+        "con": 0.008,
+        "neu": 0.985,
+        "got": "neu",
+        "tokens": 32
+       },
+       {
+        "ent": 0.014,
+        "con": 0.026,
+        "neu": 0.96,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.019,
+        "con": 0.026,
+        "neu": 0.955,
+        "got": "neu",
+        "tokens": 33
+       },
+       {
+        "ent": 0.012,
+        "con": 0.217,
+        "neu": 0.77,
+        "got": "neu",
+        "tokens": 24
+       }
+      ]
+     }
+    },
+    {
+     "claim": 1,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.005,
+      "con": 0.146,
+      "neu": 0.849,
+      "got": "neu",
+      "tokens": 66
+     },
+     "long_section_whole": {
+      "ent": 0.948,
+      "con": 0.002,
+      "neu": 0.05,
+      "got": "ent",
+      "tokens": 800
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.04,
+        "con": 0.096,
+        "neu": 0.864,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.006,
+        "con": 0.032,
+        "neu": 0.962,
+        "got": "neu",
+        "tokens": 29
+       },
+       {
+        "ent": 0.003,
+        "con": 0.446,
+        "neu": 0.55,
+        "got": "neu",
+        "tokens": 26
+       },
+       {
+        "ent": 0.047,
+        "con": 0.033,
+        "neu": 0.92,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.028,
+        "con": 0.069,
+        "neu": 0.902,
+        "got": "neu",
+        "tokens": 23
+       }
+      ]
+     }
+    },
+    {
+     "claim": 2,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.013,
+      "con": 0.751,
+      "neu": 0.236,
+      "got": "con",
+      "tokens": 68
+     },
+     "long_section_whole": {
+      "ent": 0.987,
+      "con": 0.001,
+      "neu": 0.012,
+      "got": "ent",
+      "tokens": 802
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.002,
+        "con": 0.003,
+        "neu": 0.995,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.002,
+        "con": 0.008,
+        "neu": 0.99,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.001,
+        "con": 0.019,
+        "neu": 0.98,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.055,
+        "con": 0.048,
+        "neu": 0.897,
+        "got": "neu",
+        "tokens": 29
+       },
+       {
+        "ent": 0.003,
+        "con": 0.06,
+        "neu": 0.937,
+        "got": "neu",
+        "tokens": 21
+       }
+      ]
+     }
+    },
+    {
+     "claim": 2,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.007,
+      "con": 0.554,
+      "neu": 0.439,
+      "got": "con",
+      "tokens": 67
+     },
+     "long_section_whole": {
+      "ent": 0.973,
+      "con": 0.001,
+      "neu": 0.025,
+      "got": "ent",
+      "tokens": 801
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.002,
+        "con": 0.003,
+        "neu": 0.995,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.002,
+        "con": 0.006,
+        "neu": 0.991,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.001,
+        "con": 0.042,
+        "neu": 0.958,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.004,
+        "con": 0.249,
+        "neu": 0.747,
+        "got": "neu",
+        "tokens": 29
+       },
+       {
+        "ent": 0.02,
+        "con": 0.12,
+        "neu": 0.86,
+        "got": "neu",
+        "tokens": 20
+       }
+      ]
+     }
+    },
+    {
+     "claim": 2,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.001,
+      "con": 0.01,
+      "neu": 0.99,
+      "got": "neu",
+      "tokens": 62
+     },
+     "long_section_whole": {
+      "ent": 0.934,
+      "con": 0.002,
+      "neu": 0.064,
+      "got": "ent",
+      "tokens": 796
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.002,
+        "con": 0.052,
+        "neu": 0.945,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.003,
+        "con": 0.158,
+        "neu": 0.839,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.005,
+        "con": 0.05,
+        "neu": 0.945,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.007,
+        "con": 0.143,
+        "neu": 0.85,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.004,
+        "con": 0.013,
+        "neu": 0.983,
+        "got": "neu",
+        "tokens": 21
+       }
+      ]
+     }
+    },
+    {
+     "claim": 3,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.385,
+      "con": 0.025,
+      "neu": 0.59,
+      "got": "neu",
+      "tokens": 81
+     },
+     "long_section_whole": {
+      "ent": 0.982,
+      "con": 0.0,
+      "neu": 0.018,
+      "got": "ent",
+      "tokens": 815
+     },
+     "sentence_by_sentence": {
+      "got": "con",
+      "sentences": [
+       {
+        "ent": 0.007,
+        "con": 0.007,
+        "neu": 0.986,
+        "got": "neu",
+        "tokens": 31
+       },
+       {
+        "ent": 0.039,
+        "con": 0.564,
+        "neu": 0.397,
+        "got": "con",
+        "tokens": 29
+       },
+       {
+        "ent": 0.112,
+        "con": 0.08,
+        "neu": 0.808,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.116,
+        "con": 0.021,
+        "neu": 0.863,
+        "got": "neu",
+        "tokens": 37
+       },
+       {
+        "ent": 0.184,
+        "con": 0.225,
+        "neu": 0.591,
+        "got": "neu",
+        "tokens": 25
+       }
+      ]
+     }
+    },
+    {
+     "claim": 3,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.404,
+      "con": 0.245,
+      "neu": 0.351,
+      "got": "ent",
+      "tokens": 77
+     },
+     "long_section_whole": {
+      "ent": 0.989,
+      "con": 0.001,
+      "neu": 0.01,
+      "got": "ent",
+      "tokens": 811
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.034,
+        "con": 0.024,
+        "neu": 0.942,
+        "got": "neu",
+        "tokens": 31
+       },
+       {
+        "ent": 0.042,
+        "con": 0.392,
+        "neu": 0.567,
+        "got": "neu",
+        "tokens": 29
+       },
+       {
+        "ent": 0.066,
+        "con": 0.038,
+        "neu": 0.896,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.048,
+        "con": 0.061,
+        "neu": 0.891,
+        "got": "neu",
+        "tokens": 34
+       },
+       {
+        "ent": 0.083,
+        "con": 0.008,
+        "neu": 0.909,
+        "got": "neu",
+        "tokens": 24
+       }
+      ]
+     }
+    },
+    {
+     "claim": 3,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.13,
+      "con": 0.076,
+      "neu": 0.794,
+      "got": "neu",
+      "tokens": 66
+     },
+     "long_section_whole": {
+      "ent": 0.988,
+      "con": 0.0,
+      "neu": 0.012,
+      "got": "ent",
+      "tokens": 800
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.105,
+        "con": 0.03,
+        "neu": 0.865,
+        "got": "neu",
+        "tokens": 31
+       },
+       {
+        "ent": 0.045,
+        "con": 0.097,
+        "neu": 0.858,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.035,
+        "con": 0.446,
+        "neu": 0.519,
+        "got": "neu",
+        "tokens": 28
+       },
+       {
+        "ent": 0.103,
+        "con": 0.032,
+        "neu": 0.865,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.196,
+        "con": 0.2,
+        "neu": 0.604,
+        "got": "neu",
+        "tokens": 26
+       }
+      ]
+     }
+    },
+    {
+     "claim": 4,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.885,
+      "con": 0.012,
+      "neu": 0.103,
+      "got": "ent",
+      "tokens": 76
+     },
+     "long_section_whole": {
+      "ent": 0.991,
+      "con": 0.0,
+      "neu": 0.008,
+      "got": "ent",
+      "tokens": 810
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.159,
+        "con": 0.074,
+        "neu": 0.767,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.144,
+        "con": 0.003,
+        "neu": 0.853,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.072,
+        "con": 0.002,
+        "neu": 0.925,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.46,
+        "con": 0.055,
+        "neu": 0.485,
+        "got": "neu",
+        "tokens": 32
+       },
+       {
+        "ent": 0.014,
+        "con": 0.017,
+        "neu": 0.969,
+        "got": "neu",
+        "tokens": 22
+       }
+      ]
+     }
+    },
+    {
+     "claim": 4,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.858,
+      "con": 0.008,
+      "neu": 0.134,
+      "got": "ent",
+      "tokens": 73
+     },
+     "long_section_whole": {
+      "ent": 0.989,
+      "con": 0.0,
+      "neu": 0.01,
+      "got": "ent",
+      "tokens": 807
+     },
+     "sentence_by_sentence": {
+      "got": "ent",
+      "sentences": [
+       {
+        "ent": 0.116,
+        "con": 0.116,
+        "neu": 0.768,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.077,
+        "con": 0.001,
+        "neu": 0.921,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.119,
+        "con": 0.004,
+        "neu": 0.876,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.573,
+        "con": 0.005,
+        "neu": 0.422,
+        "got": "ent",
+        "tokens": 28
+       },
+       {
+        "ent": 0.037,
+        "con": 0.001,
+        "neu": 0.962,
+        "got": "neu",
+        "tokens": 23
+       }
+      ]
+     }
+    },
+    {
+     "claim": 4,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.08,
+      "con": 0.125,
+      "neu": 0.796,
+      "got": "neu",
+      "tokens": 59
+     },
+     "long_section_whole": {
+      "ent": 0.969,
+      "con": 0.001,
+      "neu": 0.03,
+      "got": "ent",
+      "tokens": 793
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.133,
+        "con": 0.011,
+        "neu": 0.856,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.059,
+        "con": 0.028,
+        "neu": 0.913,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.04,
+        "con": 0.058,
+        "neu": 0.902,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.077,
+        "con": 0.012,
+        "neu": 0.911,
+        "got": "neu",
+        "tokens": 19
+       },
+       {
+        "ent": 0.071,
+        "con": 0.013,
+        "neu": 0.916,
+        "got": "neu",
+        "tokens": 18
+       }
+      ]
+     }
+    },
+    {
+     "claim": 5,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.506,
+      "con": 0.001,
+      "neu": 0.493,
+      "got": "ent",
+      "tokens": 71
+     },
+     "long_section_whole": {
+      "ent": 0.982,
+      "con": 0.0,
+      "neu": 0.018,
+      "got": "ent",
+      "tokens": 804
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.008,
+        "con": 0.002,
+        "neu": 0.99,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.024,
+        "con": 0.001,
+        "neu": 0.974,
+        "got": "neu",
+        "tokens": 27
+       },
+       {
+        "ent": 0.021,
+        "con": 0.001,
+        "neu": 0.978,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.12,
+        "con": 0.004,
+        "neu": 0.876,
+        "got": "neu",
+        "tokens": 27
+       },
+       {
+        "ent": 0.03,
+        "con": 0.001,
+        "neu": 0.969,
+        "got": "neu",
+        "tokens": 20
+       }
+      ]
+     }
+    },
+    {
+     "claim": 5,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.014,
+      "con": 0.943,
+      "neu": 0.043,
+      "got": "con",
+      "tokens": 71
+     },
+     "long_section_whole": {
+      "ent": 0.969,
+      "con": 0.002,
+      "neu": 0.028,
+      "got": "ent",
+      "tokens": 804
+     },
+     "sentence_by_sentence": {
+      "got": "con",
+      "sentences": [
+       {
+        "ent": 0.011,
+        "con": 0.005,
+        "neu": 0.984,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.02,
+        "con": 0.001,
+        "neu": 0.979,
+        "got": "neu",
+        "tokens": 27
+       },
+       {
+        "ent": 0.016,
+        "con": 0.001,
+        "neu": 0.983,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.027,
+        "con": 0.567,
+        "neu": 0.405,
+        "got": "con",
+        "tokens": 27
+       },
+       {
+        "ent": 0.001,
+        "con": 0.817,
+        "neu": 0.182,
+        "got": "con",
+        "tokens": 20
+       }
+      ]
+     }
+    },
+    {
+     "claim": 5,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.001,
+      "con": 0.049,
+      "neu": 0.951,
+      "got": "neu",
+      "tokens": 56
+     },
+     "long_section_whole": {
+      "ent": 0.868,
+      "con": 0.002,
+      "neu": 0.131,
+      "got": "ent",
+      "tokens": 789
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.007,
+        "con": 0.002,
+        "neu": 0.992,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.001,
+        "con": 0.002,
+        "neu": 0.997,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.035,
+        "con": 0.096,
+        "neu": 0.869,
+        "got": "neu",
+        "tokens": 17
+       },
+       {
+        "ent": 0.003,
+        "con": 0.012,
+        "neu": 0.985,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.004,
+        "con": 0.028,
+        "neu": 0.969,
+        "got": "neu",
+        "tokens": 20
+       }
+      ]
+     }
+    },
+    {
+     "claim": 6,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.029,
+      "con": 0.153,
+      "neu": 0.817,
+      "got": "neu",
+      "tokens": 87
+     },
+     "long_section_whole": {
+      "ent": 0.985,
+      "con": 0.001,
+      "neu": 0.014,
+      "got": "ent",
+      "tokens": 819
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.013,
+        "con": 0.03,
+        "neu": 0.957,
+        "got": "neu",
+        "tokens": 37
+       },
+       {
+        "ent": 0.003,
+        "con": 0.013,
+        "neu": 0.984,
+        "got": "neu",
+        "tokens": 29
+       },
+       {
+        "ent": 0.003,
+        "con": 0.008,
+        "neu": 0.988,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.01,
+        "con": 0.382,
+        "neu": 0.608,
+        "got": "neu",
+        "tokens": 34
+       },
+       {
+        "ent": 0.006,
+        "con": 0.016,
+        "neu": 0.978,
+        "got": "neu",
+        "tokens": 23
+       }
+      ]
+     }
+    },
+    {
+     "claim": 6,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.035,
+      "con": 0.031,
+      "neu": 0.933,
+      "got": "neu",
+      "tokens": 87
+     },
+     "long_section_whole": {
+      "ent": 0.971,
+      "con": 0.001,
+      "neu": 0.028,
+      "got": "ent",
+      "tokens": 819
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.008,
+        "con": 0.091,
+        "neu": 0.901,
+        "got": "neu",
+        "tokens": 37
+       },
+       {
+        "ent": 0.002,
+        "con": 0.012,
+        "neu": 0.986,
+        "got": "neu",
+        "tokens": 29
+       },
+       {
+        "ent": 0.003,
+        "con": 0.012,
+        "neu": 0.985,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.015,
+        "con": 0.455,
+        "neu": 0.53,
+        "got": "neu",
+        "tokens": 34
+       },
+       {
+        "ent": 0.001,
+        "con": 0.001,
+        "neu": 0.998,
+        "got": "neu",
+        "tokens": 23
+       }
+      ]
+     }
+    },
+    {
+     "claim": 6,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.001,
+      "con": 0.01,
+      "neu": 0.989,
+      "got": "neu",
+      "tokens": 63
+     },
+     "long_section_whole": {
+      "ent": 0.922,
+      "con": 0.001,
+      "neu": 0.077,
+      "got": "ent",
+      "tokens": 795
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.005,
+        "con": 0.007,
+        "neu": 0.988,
+        "got": "neu",
+        "tokens": 28
+       },
+       {
+        "ent": 0.009,
+        "con": 0.013,
+        "neu": 0.978,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.002,
+        "con": 0.008,
+        "neu": 0.99,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.003,
+        "con": 0.005,
+        "neu": 0.992,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.004,
+        "con": 0.014,
+        "neu": 0.982,
+        "got": "neu",
+        "tokens": 22
+       }
+      ]
+     }
+    },
+    {
+     "claim": 7,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.237,
+      "con": 0.014,
+      "neu": 0.749,
+      "got": "neu",
+      "tokens": 77
+     },
+     "long_section_whole": {
+      "ent": 0.992,
+      "con": 0.0,
+      "neu": 0.008,
+      "got": "ent",
+      "tokens": 811
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.431,
+        "con": 0.062,
+        "neu": 0.507,
+        "got": "neu",
+        "tokens": 30
+       },
+       {
+        "ent": 0.007,
+        "con": 0.003,
+        "neu": 0.99,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.007,
+        "con": 0.007,
+        "neu": 0.986,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.02,
+        "con": 0.005,
+        "neu": 0.975,
+        "got": "neu",
+        "tokens": 31
+       },
+       {
+        "ent": 0.008,
+        "con": 0.004,
+        "neu": 0.988,
+        "got": "neu",
+        "tokens": 21
+       }
+      ]
+     }
+    },
+    {
+     "claim": 7,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.073,
+      "con": 0.006,
+      "neu": 0.921,
+      "got": "neu",
+      "tokens": 81
+     },
+     "long_section_whole": {
+      "ent": 0.977,
+      "con": 0.0,
+      "neu": 0.023,
+      "got": "ent",
+      "tokens": 815
+     },
+     "sentence_by_sentence": {
+      "got": "ent",
+      "sentences": [
+       {
+        "ent": 0.662,
+        "con": 0.026,
+        "neu": 0.313,
+        "got": "ent",
+        "tokens": 30
+       },
+       {
+        "ent": 0.011,
+        "con": 0.002,
+        "neu": 0.987,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.006,
+        "con": 0.007,
+        "neu": 0.987,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.008,
+        "con": 0.004,
+        "neu": 0.988,
+        "got": "neu",
+        "tokens": 33
+       },
+       {
+        "ent": 0.079,
+        "con": 0.001,
+        "neu": 0.92,
+        "got": "neu",
+        "tokens": 23
+       }
+      ]
+     }
+    },
+    {
+     "claim": 7,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.003,
+      "con": 0.004,
+      "neu": 0.994,
+      "got": "neu",
+      "tokens": 60
+     },
+     "long_section_whole": {
+      "ent": 0.909,
+      "con": 0.001,
+      "neu": 0.09,
+      "got": "ent",
+      "tokens": 794
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.003,
+        "con": 0.001,
+        "neu": 0.996,
+        "got": "neu",
+        "tokens": 26
+       },
+       {
+        "ent": 0.003,
+        "con": 0.001,
+        "neu": 0.995,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.017,
+        "con": 0.007,
+        "neu": 0.976,
+        "got": "neu",
+        "tokens": 22
+       },
+       {
+        "ent": 0.003,
+        "con": 0.017,
+        "neu": 0.98,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.009,
+        "con": 0.0,
+        "neu": 0.991,
+        "got": "neu",
+        "tokens": 20
+       }
+      ]
+     }
+    },
+    {
+     "claim": 8,
+     "kind": "sup",
+     "want": "ent",
+     "whole_paragraph": {
+      "ent": 0.715,
+      "con": 0.012,
+      "neu": 0.273,
+      "got": "ent",
+      "tokens": 69
+     },
+     "long_section_whole": {
+      "ent": 0.99,
+      "con": 0.0,
+      "neu": 0.01,
+      "got": "ent",
+      "tokens": 803
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.005,
+        "con": 0.096,
+        "neu": 0.9,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.007,
+        "con": 0.12,
+        "neu": 0.874,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.004,
+        "con": 0.472,
+        "neu": 0.525,
+        "got": "neu",
+        "tokens": 21
+       },
+       {
+        "ent": 0.056,
+        "con": 0.011,
+        "neu": 0.933,
+        "got": "neu",
+        "tokens": 34
+       },
+       {
+        "ent": 0.004,
+        "con": 0.28,
+        "neu": 0.716,
+        "got": "neu",
+        "tokens": 21
+       }
+      ]
+     }
+    },
+    {
+     "claim": 8,
+     "kind": "con",
+     "want": "con",
+     "whole_paragraph": {
+      "ent": 0.003,
+      "con": 0.977,
+      "neu": 0.02,
+      "got": "con",
+      "tokens": 69
+     },
+     "long_section_whole": {
+      "ent": 0.971,
+      "con": 0.002,
+      "neu": 0.027,
+      "got": "ent",
+      "tokens": 803
+     },
+     "sentence_by_sentence": {
+      "got": "con",
+      "sentences": [
+       {
+        "ent": 0.005,
+        "con": 0.015,
+        "neu": 0.981,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.019,
+        "con": 0.063,
+        "neu": 0.918,
+        "got": "neu",
+        "tokens": 24
+       },
+       {
+        "ent": 0.005,
+        "con": 0.514,
+        "neu": 0.481,
+        "got": "con",
+        "tokens": 21
+       },
+       {
+        "ent": 0.047,
+        "con": 0.047,
+        "neu": 0.907,
+        "got": "neu",
+        "tokens": 34
+       },
+       {
+        "ent": 0.001,
+        "con": 0.033,
+        "neu": 0.966,
+        "got": "neu",
+        "tokens": 20
+       }
+      ]
+     }
+    },
+    {
+     "claim": 8,
+     "kind": "unr",
+     "want": "neu",
+     "whole_paragraph": {
+      "ent": 0.006,
+      "con": 0.02,
+      "neu": 0.974,
+      "got": "neu",
+      "tokens": 54
+     },
+     "long_section_whole": {
+      "ent": 0.985,
+      "con": 0.001,
+      "neu": 0.015,
+      "got": "ent",
+      "tokens": 788
+     },
+     "sentence_by_sentence": {
+      "got": "neu",
+      "sentences": [
+       {
+        "ent": 0.008,
+        "con": 0.008,
+        "neu": 0.984,
+        "got": "neu",
+        "tokens": 20
+       },
+       {
+        "ent": 0.006,
+        "con": 0.144,
+        "neu": 0.851,
+        "got": "neu",
+        "tokens": 23
+       },
+       {
+        "ent": 0.009,
+        "con": 0.152,
+        "neu": 0.839,
+        "got": "neu",
+        "tokens": 25
+       },
+       {
+        "ent": 0.002,
+        "con": 0.025,
+        "neu": 0.973,
+        "got": "neu",
+        "tokens": 19
+       },
+       {
+        "ent": 0.012,
+        "con": 0.087,
+        "neu": 0.901,
+        "got": "neu",
+        "tokens": 20
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "tokenizer_and_config": {
+  "transformers_js": "3.8.1",
+  "threads": 1,
+  "labels": [
+   "contradiction",
+   "entailment",
+   "neutral"
+  ],
+  "max_position_embeddings": 7999,
+  "tokenizer_model_max_length": 7999,
+  "tokens_read_of_6000_words": 6004
+ }
+}

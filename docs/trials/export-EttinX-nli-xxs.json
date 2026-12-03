@@ -1,0 +1,31 @@
+{
+ "note": "A run of tools/trials/export_nli.py (docs/entailment-ettin-plan.md, gate 2).",
+ "model": "dleemiller/EttinX-nli-xxs",
+ "name": "EttinX-nli-xxs",
+ "files": "downloaded from onnx-community/EttinX-nli-xxs-ONNX",
+ "labels": [
+  "contradiction",
+  "entailment",
+  "neutral"
+ ],
+ "max_position_embeddings": 7999,
+ "tokenizer_model_max_length": 7999,
+ "inputs": 48,
+ "tokens_longest_input": 819,
+ "seconds": 5.5,
+ "files_checked": {
+  "model.onnx": {
+   "megabytes": 67.6,
+   "verdicts_as_pytorch": 48,
+   "of": 48,
+   "largest_probability_difference": 0.0
+  },
+  "model_quantized.onnx": {
+   "megabytes": 17.1,
+   "verdicts_as_pytorch": 43,
+   "of": 48,
+   "largest_probability_difference": 0.3448
+  }
+ },
+ "export_sound": true
+}

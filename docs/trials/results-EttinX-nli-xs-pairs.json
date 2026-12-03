@@ -1,0 +1,583 @@
+{
+ "note": "Set C of docs/entailment-ettin-plan.md, pair by pair, from tools/trials/nli_cases.py --pairs: each pair read from the first sentence to the second, the verdict wanted and the verdict given with its three probabilities.",
+ "model": "trial/EttinX-nli-xs",
+ "cases": "tools/trials/nli_cases_b.json",
+ "runs": {
+  "fp32": {
+   "right": 27,
+   "of": 30,
+   "right_by_verdict": {
+    "ent": 7,
+    "con": 10,
+    "neu": 10
+   },
+   "seconds": 4.4,
+   "pairs": [
+    {
+     "pair": 1,
+     "want": "ent",
+     "ent": 0.949,
+     "con": 0.001,
+     "neu": 0.05,
+     "got": "ent",
+     "tokens": 36
+    },
+    {
+     "pair": 2,
+     "want": "ent",
+     "ent": 0.358,
+     "con": 0.028,
+     "neu": 0.614,
+     "got": "neu",
+     "tokens": 28
+    },
+    {
+     "pair": 3,
+     "want": "ent",
+     "ent": 0.971,
+     "con": 0.014,
+     "neu": 0.015,
+     "got": "ent",
+     "tokens": 29
+    },
+    {
+     "pair": 4,
+     "want": "ent",
+     "ent": 0.995,
+     "con": 0.0,
+     "neu": 0.004,
+     "got": "ent",
+     "tokens": 28
+    },
+    {
+     "pair": 5,
+     "want": "ent",
+     "ent": 0.017,
+     "con": 0.856,
+     "neu": 0.127,
+     "got": "con",
+     "tokens": 36
+    },
+    {
+     "pair": 6,
+     "want": "ent",
+     "ent": 0.002,
+     "con": 0.988,
+     "neu": 0.01,
+     "got": "con",
+     "tokens": 34
+    },
+    {
+     "pair": 7,
+     "want": "ent",
+     "ent": 0.992,
+     "con": 0.001,
+     "neu": 0.007,
+     "got": "ent",
+     "tokens": 26
+    },
+    {
+     "pair": 8,
+     "want": "ent",
+     "ent": 0.917,
+     "con": 0.001,
+     "neu": 0.082,
+     "got": "ent",
+     "tokens": 30
+    },
+    {
+     "pair": 9,
+     "want": "ent",
+     "ent": 0.969,
+     "con": 0.001,
+     "neu": 0.03,
+     "got": "ent",
+     "tokens": 25
+    },
+    {
+     "pair": 10,
+     "want": "ent",
+     "ent": 0.888,
+     "con": 0.002,
+     "neu": 0.111,
+     "got": "ent",
+     "tokens": 26
+    },
+    {
+     "pair": 11,
+     "want": "con",
+     "ent": 0.007,
+     "con": 0.992,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 22
+    },
+    {
+     "pair": 12,
+     "want": "con",
+     "ent": 0.0,
+     "con": 0.999,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 26
+    },
+    {
+     "pair": 13,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.999,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 21
+    },
+    {
+     "pair": 14,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.998,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 26
+    },
+    {
+     "pair": 15,
+     "want": "con",
+     "ent": 0.0,
+     "con": 0.856,
+     "neu": 0.144,
+     "got": "con",
+     "tokens": 26
+    },
+    {
+     "pair": 16,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.998,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 25
+    },
+    {
+     "pair": 17,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.918,
+     "neu": 0.081,
+     "got": "con",
+     "tokens": 23
+    },
+    {
+     "pair": 18,
+     "want": "con",
+     "ent": 0.0,
+     "con": 0.999,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 20
+    },
+    {
+     "pair": 19,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.998,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 31
+    },
+    {
+     "pair": 20,
+     "want": "con",
+     "ent": 0.075,
+     "con": 0.643,
+     "neu": 0.282,
+     "got": "con",
+     "tokens": 22
+    },
+    {
+     "pair": 21,
+     "want": "neu",
+     "ent": 0.015,
+     "con": 0.023,
+     "neu": 0.962,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 22,
+     "want": "neu",
+     "ent": 0.003,
+     "con": 0.002,
+     "neu": 0.994,
+     "got": "neu",
+     "tokens": 26
+    },
+    {
+     "pair": 23,
+     "want": "neu",
+     "ent": 0.001,
+     "con": 0.001,
+     "neu": 0.998,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 24,
+     "want": "neu",
+     "ent": 0.0,
+     "con": 0.099,
+     "neu": 0.901,
+     "got": "neu",
+     "tokens": 21
+    },
+    {
+     "pair": 25,
+     "want": "neu",
+     "ent": 0.0,
+     "con": 0.001,
+     "neu": 0.999,
+     "got": "neu",
+     "tokens": 20
+    },
+    {
+     "pair": 26,
+     "want": "neu",
+     "ent": 0.001,
+     "con": 0.001,
+     "neu": 0.998,
+     "got": "neu",
+     "tokens": 26
+    },
+    {
+     "pair": 27,
+     "want": "neu",
+     "ent": 0.0,
+     "con": 0.003,
+     "neu": 0.997,
+     "got": "neu",
+     "tokens": 21
+    },
+    {
+     "pair": 28,
+     "want": "neu",
+     "ent": 0.021,
+     "con": 0.001,
+     "neu": 0.978,
+     "got": "neu",
+     "tokens": 24
+    },
+    {
+     "pair": 29,
+     "want": "neu",
+     "ent": 0.001,
+     "con": 0.0,
+     "neu": 0.999,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 30,
+     "want": "neu",
+     "ent": 0.0,
+     "con": 0.004,
+     "neu": 0.995,
+     "got": "neu",
+     "tokens": 18
+    }
+   ]
+  },
+  "q8": {
+   "right": 24,
+   "of": 30,
+   "right_by_verdict": {
+    "ent": 6,
+    "con": 8,
+    "neu": 10
+   },
+   "seconds": 2.8,
+   "pairs": [
+    {
+     "pair": 1,
+     "want": "ent",
+     "ent": 0.156,
+     "con": 0.004,
+     "neu": 0.84,
+     "got": "neu",
+     "tokens": 36
+    },
+    {
+     "pair": 2,
+     "want": "ent",
+     "ent": 0.757,
+     "con": 0.007,
+     "neu": 0.235,
+     "got": "ent",
+     "tokens": 28
+    },
+    {
+     "pair": 3,
+     "want": "ent",
+     "ent": 0.85,
+     "con": 0.09,
+     "neu": 0.06,
+     "got": "ent",
+     "tokens": 29
+    },
+    {
+     "pair": 4,
+     "want": "ent",
+     "ent": 0.991,
+     "con": 0.0,
+     "neu": 0.009,
+     "got": "ent",
+     "tokens": 28
+    },
+    {
+     "pair": 5,
+     "want": "ent",
+     "ent": 0.004,
+     "con": 0.889,
+     "neu": 0.107,
+     "got": "con",
+     "tokens": 36
+    },
+    {
+     "pair": 6,
+     "want": "ent",
+     "ent": 0.002,
+     "con": 0.992,
+     "neu": 0.006,
+     "got": "con",
+     "tokens": 34
+    },
+    {
+     "pair": 7,
+     "want": "ent",
+     "ent": 0.981,
+     "con": 0.001,
+     "neu": 0.019,
+     "got": "ent",
+     "tokens": 26
+    },
+    {
+     "pair": 8,
+     "want": "ent",
+     "ent": 0.94,
+     "con": 0.001,
+     "neu": 0.059,
+     "got": "ent",
+     "tokens": 30
+    },
+    {
+     "pair": 9,
+     "want": "ent",
+     "ent": 0.432,
+     "con": 0.032,
+     "neu": 0.536,
+     "got": "neu",
+     "tokens": 25
+    },
+    {
+     "pair": 10,
+     "want": "ent",
+     "ent": 0.851,
+     "con": 0.004,
+     "neu": 0.145,
+     "got": "ent",
+     "tokens": 26
+    },
+    {
+     "pair": 11,
+     "want": "con",
+     "ent": 0.959,
+     "con": 0.016,
+     "neu": 0.025,
+     "got": "ent",
+     "tokens": 22
+    },
+    {
+     "pair": 12,
+     "want": "con",
+     "ent": 0.004,
+     "con": 0.984,
+     "neu": 0.012,
+     "got": "con",
+     "tokens": 26
+    },
+    {
+     "pair": 13,
+     "want": "con",
+     "ent": 0.002,
+     "con": 0.996,
+     "neu": 0.002,
+     "got": "con",
+     "tokens": 21
+    },
+    {
+     "pair": 14,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.998,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 26
+    },
+    {
+     "pair": 15,
+     "want": "con",
+     "ent": 0.0,
+     "con": 0.985,
+     "neu": 0.015,
+     "got": "con",
+     "tokens": 26
+    },
+    {
+     "pair": 16,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.998,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 25
+    },
+    {
+     "pair": 17,
+     "want": "con",
+     "ent": 0.001,
+     "con": 0.933,
+     "neu": 0.066,
+     "got": "con",
+     "tokens": 23
+    },
+    {
+     "pair": 18,
+     "want": "con",
+     "ent": 0.0,
+     "con": 0.999,
+     "neu": 0.0,
+     "got": "con",
+     "tokens": 20
+    },
+    {
+     "pair": 19,
+     "want": "con",
+     "ent": 0.002,
+     "con": 0.997,
+     "neu": 0.001,
+     "got": "con",
+     "tokens": 31
+    },
+    {
+     "pair": 20,
+     "want": "con",
+     "ent": 0.331,
+     "con": 0.181,
+     "neu": 0.488,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 21,
+     "want": "neu",
+     "ent": 0.06,
+     "con": 0.011,
+     "neu": 0.929,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 22,
+     "want": "neu",
+     "ent": 0.007,
+     "con": 0.004,
+     "neu": 0.99,
+     "got": "neu",
+     "tokens": 26
+    },
+    {
+     "pair": 23,
+     "want": "neu",
+     "ent": 0.002,
+     "con": 0.001,
+     "neu": 0.997,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 24,
+     "want": "neu",
+     "ent": 0.0,
+     "con": 0.02,
+     "neu": 0.98,
+     "got": "neu",
+     "tokens": 21
+    },
+    {
+     "pair": 25,
+     "want": "neu",
+     "ent": 0.001,
+     "con": 0.002,
+     "neu": 0.997,
+     "got": "neu",
+     "tokens": 20
+    },
+    {
+     "pair": 26,
+     "want": "neu",
+     "ent": 0.001,
+     "con": 0.001,
+     "neu": 0.998,
+     "got": "neu",
+     "tokens": 26
+    },
+    {
+     "pair": 27,
+     "want": "neu",
+     "ent": 0.002,
+     "con": 0.022,
+     "neu": 0.976,
+     "got": "neu",
+     "tokens": 21
+    },
+    {
+     "pair": 28,
+     "want": "neu",
+     "ent": 0.008,
+     "con": 0.002,
+     "neu": 0.99,
+     "got": "neu",
+     "tokens": 24
+    },
+    {
+     "pair": 29,
+     "want": "neu",
+     "ent": 0.0,
+     "con": 0.0,
+     "neu": 0.999,
+     "got": "neu",
+     "tokens": 22
+    },
+    {
+     "pair": 30,
+     "want": "neu",
+     "ent": 0.001,
+     "con": 0.015,
+     "neu": 0.985,
+     "got": "neu",
+     "tokens": 18
+    }
+   ]
+  }
+ },
+ "tokenizer_and_config": {
+  "transformers_js": "3.8.1",
+  "threads": 1,
+  "labels": [
+   "contradiction",
+   "entailment",
+   "neutral"
+  ],
+  "max_position_embeddings": 7999,
+  "tokenizer_model_max_length": 7999,
+  "tokens_read_of_6000_words": 6004
+ }
+}
