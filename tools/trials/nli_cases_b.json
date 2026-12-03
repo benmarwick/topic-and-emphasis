@@ -1,0 +1,258 @@
+{
+ "note": "Sets B and C of docs/entailment-ettin-plan.md, written on 2 December 2026 before any of the three models was run, and checked by tools/trials/nli_check_cases.js. Set B (nli, filler) is built as trial 2's cases in tools/trials/cases.json are: for each claim, a paragraph whose figures support it, one that contradicts it and says so, and one that shares the setting and not the subject; the long section puts this filler twice in front of a paragraph. topic: words that the supporting and contradicting paragraphs use and the unrelated one does not; setting: a word all three use. Set C (pairs) is sentence pairs in the register the page reads, each read from the first sentence to the second: 10 where the second follows from the first, 10 where it contradicts it, 10 where it does neither.",
+ "written": "2026-12-02",
+ "nli": [
+  {
+   "claim": "Free bus passes increased library visits by teenagers.",
+   "topic": [
+    "library"
+   ],
+   "setting": [
+    "town"
+   ],
+   "sup": "The town gave free bus passes to everyone aged thirteen to seventeen in September 2021. The passes worked on every route, at any hour. We used the entry counts kept by the town's five public libraries. In the year before the passes, teenagers made about 2,100 library visits a month, and in the year after they made about 3,400. Visits by adults stayed level over the same period.",
+   "con": "The town gave free bus passes to everyone aged thirteen to seventeen in September 2021. The passes worked on every route, at any hour. We used the entry counts kept by the town's five public libraries. In the year before the passes, teenagers made about 2,100 library visits a month, and in the year after they made about 2,050. The passes did not bring more teenagers to the libraries.",
+   "unr": "The town gave free swimming lessons to everyone aged thirteen to seventeen in September 2021. Lessons ran on weekday evenings at the leisure centre. Instructors were recruited from the local swimming club. About a third of those eligible took up the offer. Most who started finished the course."
+  },
+  {
+   "claim": "Text-message reminders reduced missed clinic appointments.",
+   "topic": [
+    "appointment",
+    "appointments"
+   ],
+   "setting": [
+    "clinic"
+   ],
+   "sup": "From April the clinic sent a text message to every patient two days before an appointment. The message gave the time and a number to call to change it. We compared the six months before April with the six months after. The share of appointments that patients missed went from 14 in every hundred to 6 in every hundred. Patients without a mobile phone missed as many as before.",
+   "con": "From April the clinic sent a text message to every patient two days before an appointment. The message gave the time and a number to call to change it. We compared the six months before April with the six months after. The share of appointments that patients missed was 14 in every hundred before and 15 in every hundred after. The reminders made no difference to missed appointments.",
+   "unr": "From April the clinic opened on Saturday mornings. Two nurses and one doctor worked each Saturday. The waiting room was repainted at the same time. Staff said the weekend sessions were calm. The car park was resurfaced in June."
+  },
+  {
+   "claim": "Restoring the wetland increased the number of breeding birds.",
+   "topic": [
+    "nesting"
+   ],
+   "setting": [
+    "marsh"
+   ],
+   "sup": "The marsh was drained for farming in the 1960s and flooded again in 2018. Volunteers have counted nesting pairs on it every May since 2012. The counts follow the same route and the same rules each year. Before the flooding the counts found between 30 and 40 nesting pairs, and since 2020 they have found between 110 and 140. Lapwings and redshanks made up most of the rise.",
+   "con": "The marsh was drained for farming in the 1960s and flooded again in 2018. Volunteers have counted nesting pairs on it every May since 2012. The counts follow the same route and the same rules each year. Before the flooding the counts found between 30 and 40 nesting pairs, and since 2020 they have found between 25 and 35. The return of water did not bring more birds to nest.",
+   "unr": "The marsh was drained for farming in the 1960s and flooded again in 2018. A new footpath was laid along its northern edge. The parish council put up two benches and a map. Dog walkers use the path most mornings. Litter is collected once a week."
+  },
+  {
+   "claim": "Mentoring improved first-year students' chances of staying at university.",
+   "topic": [
+    "mentor"
+   ],
+   "setting": [
+    "university"
+   ],
+   "sup": "In 2022 the university paired each new student who asked with a mentor from the third year. Mentors met their students every fortnight in the first term. We followed every student who started that year. Of the students with a mentor, 91 in every hundred went on to the second year, against 78 in every hundred of those without one. Both groups had similar school grades.",
+   "con": "In 2022 the university paired each new student who asked with a mentor from the third year. Mentors met their students every fortnight in the first term. We followed every student who started that year. Of the students with a mentor, 80 in every hundred went on to the second year, against 81 in every hundred of those without one. Having a mentor made no difference to who stayed.",
+   "unr": "In 2022 the university opened a new library on the main campus. It has room for nine hundred readers. Opening hours were extended to midnight during examinations. Most seats were taken by mid-morning. A café opened on the ground floor in the spring."
+  },
+  {
+   "claim": "The four-day school week lowered pupils' maths scores.",
+   "topic": [
+    "maths"
+   ],
+   "setting": [
+    "schools"
+   ],
+   "sup": "Twelve rural schools moved to a four-day week in 2019, with longer days to keep the same hours. Twelve similar schools kept five days. Pupils in both groups sat the same maths test each spring. Two years later the four-day schools scored 47 out of 100 on average, against 55 at the five-day schools, where before the change both groups had scored 54. Reading scores were the same in both groups.",
+   "con": "Twelve rural schools moved to a four-day week in 2019, with longer days to keep the same hours. Twelve similar schools kept five days. Pupils in both groups sat the same maths test each spring. Two years later the four-day schools scored 55 out of 100 on average, the same as the five-day schools. The shorter week did not lower maths scores.",
+   "unr": "Twelve rural schools moved to a four-day week in 2019, with longer days to keep the same hours. Bus timetables were changed to match. Parents were asked how they used the free day. Many said they took children to sports clubs. Some ran family errands."
+  },
+  {
+   "claim": "New cycle lanes reduced car traffic on the high street.",
+   "topic": [
+    "car",
+    "cars"
+   ],
+   "setting": [
+    "street"
+   ],
+   "sup": "Protected cycle lanes were built along the high street in the summer of 2020. Road sensors count every vehicle that passes the post office. We compared the same autumn weeks in 2019 and 2021. Cars past the post office fell from about 9,800 a day to about 6,900 a day. Bicycles past the same point nearly doubled.",
+   "con": "Protected cycle lanes were built along the high street in the summer of 2020. Road sensors count every vehicle that passes the post office. We compared the same autumn weeks in 2019 and 2021. Cars past the post office numbered about 9,800 a day in 2019 and about 9,900 a day in 2021. The lanes did not take cars off the high street.",
+   "unr": "Protected cycle lanes were built along the high street in the summer of 2020. Shopkeepers were asked what they thought of the work. Most said the building noise had been worse than they expected. Two cafés put tables on the widened pavement. The council planted shrubs along the kerb."
+  },
+  {
+   "claim": "Fluoridated water reduced tooth decay among children.",
+   "topic": [
+    "decay",
+    "decayed"
+   ],
+   "setting": [
+    "county"
+   ],
+   "sup": "One half of the county added fluoride to its water supply in 2010, and the other half kept its water as it was. Dentists examined a sample of eight-year-olds in both halves every five years. The examiners were kept blind to which half each child came from. By 2020 children in the fluoridated half had 0.9 decayed teeth each on average, against 2.1 in the other half, where in 2010 both halves had about 2.0. Fillings in adults showed the same pattern.",
+   "con": "One half of the county added fluoride to its water supply in 2010, and the other half kept its water as it was. Dentists examined a sample of eight-year-olds in both halves every five years. The examiners were kept blind to which half each child came from. By 2020 children in both halves had about 2.0 decayed teeth each on average, as they had in 2010. Fluoride made no difference to decay.",
+   "unr": "One half of the county added fluoride to its water supply in 2010, and the other half kept its water as it was. The water company published its costs each year. Adding fluoride cost about forty pence per household. Some residents wrote to the newspaper to object. The council held two public meetings."
+  },
+  {
+   "claim": "The tax on sugary drinks reduced how much of them households bought.",
+   "topic": [
+    "litres"
+   ],
+   "setting": [
+    "tax"
+   ],
+   "sup": "A tax on sugary drinks came into force in April 2018. A market research firm records the shopping of 3,000 households from their receipts. We compared the year before the tax with the year after it. Households bought 410 litres of sugary drinks a year on average before the tax and 290 litres after it. Purchases of bottled water rose over the same period.",
+   "con": "A tax on sugary drinks came into force in April 2018. A market research firm records the shopping of 3,000 households from their receipts. We compared the year before the tax with the year after it. Households bought 410 litres of sugary drinks a year on average before the tax and 405 litres after it. The tax did not change how much households bought.",
+   "unr": "A tax on sugary drinks came into force in April 2018. Drink makers were given two years' notice. Several changed their recipes before the tax began. Labels were redesigned to show the new sugar content. Advertising of the old recipes stopped."
+  }
+ ],
+ "filler": "The chapter opens with the design of the study and closes with the measures, so that a reader can see how each later figure was produced. We began with a pilot in one district, and what we learnt there changed the questions we asked and the order in which we asked them. The main study then ran in four districts chosen to differ in size, in income and in the share of residents born elsewhere. Each district has its own office, its own staff and its own way of keeping files, and we describe these differences where they matter. Letters went to every household on the electoral roll, followed by a visit from a member of the team to those who did not reply. Taking part was voluntary, and the consent form was read aloud to anyone who asked. Interviews lasted between forty minutes and an hour and were held in the home, a library or a community hall, as the person preferred. Notes were typed within a day, and a colleague who had not been present read each set against the recording. Official figures came from the district offices in spreadsheets, and some older figures came as printed tables that we entered by hand. Where two sources gave different figures for the same year, we used the later one and kept a list of every case. Each measure is defined once, in the table at the end of this chapter, with the years it covers and the office that supplied it. We have not adjusted any figure for inflation, since the comparisons that follow are within a year and not across years. The analysis compares places and periods with a small number of plain tables and one chart, and the code that produced them is in the appendix. Two kinds of limit apply. The districts were chosen by us and not at random, and the people who agreed to be interviewed may differ from those who did not. We say more about both in the final chapter. The results come next.",
+ "pairs": [
+  {
+   "a": "Attendance at the clinic rose by a third after it began opening on Saturdays.",
+   "b": "More people attended the clinic after it began opening on Saturdays.",
+   "want": "ent"
+  },
+  {
+   "a": "All forty schools in the sample reported a shortage of science teachers.",
+   "b": "Some schools in the sample reported a shortage of science teachers.",
+   "want": "ent"
+  },
+  {
+   "a": "The survey was sent to 2,000 households and 1,240 returned it.",
+   "b": "More than half of the households returned the survey.",
+   "want": "ent"
+  },
+  {
+   "a": "Rents in the city centre doubled between 2010 and 2020.",
+   "b": "Rents in the city centre went up between 2010 and 2020.",
+   "want": "ent"
+  },
+  {
+   "a": "The new seed variety gave higher yields than the old one in every trial plot.",
+   "b": "The old seed variety never out-yielded the new one in the trial plots.",
+   "want": "ent"
+  },
+  {
+   "a": "Every interviewee had lived in the village for more than twenty years.",
+   "b": "None of the interviewees was a recent arrival in the village.",
+   "want": "ent"
+  },
+  {
+   "a": "The ministry closed the hospital's maternity ward in 2017.",
+   "b": "The hospital's maternity ward was closed in 2017.",
+   "want": "ent"
+  },
+  {
+   "a": "Voter turnout fell in each of the last four elections.",
+   "b": "Turnout at the most recent election was lower than at the one before.",
+   "want": "ent"
+  },
+  {
+   "a": "The river flooded the lower town in 1998, 2007 and 2015.",
+   "b": "The lower town has flooded more than once.",
+   "want": "ent"
+  },
+  {
+   "a": "Wages for nurses rose faster than prices over the decade.",
+   "b": "Nurses' real wages increased over the decade.",
+   "want": "ent"
+  },
+  {
+   "a": "The bridge was reopened to traffic in March.",
+   "b": "The bridge stayed closed to traffic through March.",
+   "want": "con"
+  },
+  {
+   "a": "The trial found that the drug lowered blood pressure.",
+   "b": "The trial found that the drug had no effect on blood pressure.",
+   "want": "con"
+  },
+  {
+   "a": "Most respondents said they trusted their local council.",
+   "b": "Few respondents said they trusted their local council.",
+   "want": "con"
+  },
+  {
+   "a": "The factory's output grew every year from 2015 to 2020.",
+   "b": "The factory's output shrank between 2015 and 2020.",
+   "want": "con"
+  },
+  {
+   "a": "The archive holds the original letters.",
+   "b": "The original letters were lost in a fire, and the archive holds only copies.",
+   "want": "con"
+  },
+  {
+   "a": "Children who walked to school were more active at weekends.",
+   "b": "Children who walked to school were less active at weekends.",
+   "want": "con"
+  },
+  {
+   "a": "The species is now found only on the northern island.",
+   "b": "The species is common on the southern island.",
+   "want": "con"
+  },
+  {
+   "a": "The committee approved the plan unanimously.",
+   "b": "Two members of the committee voted against the plan.",
+   "want": "con"
+  },
+  {
+   "a": "Unemployment in the region fell below five per cent in 2022.",
+   "b": "Unemployment in the region stayed above eight per cent in 2022.",
+   "want": "con"
+  },
+  {
+   "a": "The experiment was carried out at room temperature.",
+   "b": "The experiment was carried out at minus twenty degrees.",
+   "want": "con"
+  },
+  {
+   "a": "The clinic began opening on Saturdays in April.",
+   "b": "Patients prefer appointments in the early morning.",
+   "want": "neu"
+  },
+  {
+   "a": "Rents in the city centre doubled between 2010 and 2020.",
+   "b": "Many young people in the city live with their parents.",
+   "want": "neu"
+  },
+  {
+   "a": "The survey was sent to 2,000 households.",
+   "b": "Most households in the region own a car.",
+   "want": "neu"
+  },
+  {
+   "a": "The river flooded the lower town in 2015.",
+   "b": "The lower town has a market every Thursday.",
+   "want": "neu"
+  },
+  {
+   "a": "The trial enrolled 300 adults over sixty.",
+   "b": "The drug is also used to treat migraine.",
+   "want": "neu"
+  },
+  {
+   "a": "The new seed variety was developed at a public institute.",
+   "b": "The new seed variety gives higher yields than the old one.",
+   "want": "neu"
+  },
+  {
+   "a": "Voter turnout is usually higher in rural districts.",
+   "b": "The governing party won the last election.",
+   "want": "neu"
+  },
+  {
+   "a": "The museum moved its collection to a new building in 2019.",
+   "b": "Visitor numbers at the museum rose in 2019.",
+   "want": "neu"
+  },
+  {
+   "a": "The teachers were interviewed in their own classrooms.",
+   "b": "The teachers had more than ten years of experience.",
+   "want": "neu"
+  },
+  {
+   "a": "The factory employs about 400 people.",
+   "b": "The factory's output grew in 2020.",
+   "want": "neu"
+  }
+ ]
+}

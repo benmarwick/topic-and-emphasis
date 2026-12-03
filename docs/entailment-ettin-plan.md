@@ -1,6 +1,6 @@
 # Plan: three small long-window entailment models, on trial
 
-A plan, with the tests that decide it. Written on 2 December 2026. Nothing has been run. The marks below are proposals, for the author to set before any run.
+A plan, with the tests that decide it. Written on 2 December 2026. On the same day the author set the marks below, decided that a model that passes is added as a second model and is the default for the check it does better than the shipped model, and asked for finecat to be tested first. Sets B and C, their rules, the export script and the runner's options are written. No candidate has been run.
 
 Three entailment models built on the Ettin encoders appeared after the trials were planned. The model scan of 2 December 2026 found them. Each is a fraction of the size of the model the page ships, and each reads 8,192 tokens where the shipped model reads 512. This plan tests whether any of them can do the job two models have failed: weighing a claim against a whole paragraph, or a long section ([trials 2 and 4](trials/RESULTS.md); job 6 of the [plan for a local language model](local-llm-plan.md)).
 
@@ -10,7 +10,7 @@ Three entailment models built on the Ettin encoders appeared after the trials we
 2. **The three models.** EttinX-nli-xxs (17M parameters), EttinX-nli-xs (32M) and finecat-nli-v2-xs (32M). At 8 bits each would be roughly 20 to 35 MB, against 87 MB for the shipped model. Only the first has a browser copy already. The other two have to be exported.
 3. **The test.** Trial 2's cases, with its marks, and a second set of 8 claims written and frozen before any of the three is run. Eight cases of a kind is small, and trial 2's cases have now been read by two models, so a pass has to hold on both sets.
 4. **How a winner is chosen.** A model passes only if it meets every mark on both sets. If more than one passes, the smallest is kept. This rule is fixed now, so that no model is chosen for scoring a little higher on the tests.
-5. **What it would be.** By default, a second entailment model, opt-in, for a new check of a claim against a section. It would replace the shipped model in the page's sentence-pair uses only if it also passes a third set of sentence pairs with no loss.
+5. **What it would be.** A second entailment model, opt-in, and the default for the new check of a claim against a section, which the shipped model cannot do. The shipped model stays the default for the page's sentence-pair uses, unless the new model does better on a third set of sentence pairs; then it becomes the default there too.
 6. **What it cannot show.** Constructed cases are not student drafts. Thirty-two claims cannot pin down a rate. The publishers' benchmark figures are their own.
 
 ## The three models
@@ -54,9 +54,9 @@ No claim of Set A is reused or reworded. The long section uses method text of it
 
 ModernBERT-base-nli read three contradicting inputs as support at 8 bits. Trial 2's marks did not count that. Proposed: on each set, no more than one of the 16 contradicting inputs (8 paragraphs, 8 long sections) read as support.
 
-### Set C: sentence pairs, only for a replacement
+### Set C: sentence pairs, to decide the default there
 
-The page now uses its entailment model on pairs of single sentences: the Claim tracer, the "said twice" pairs in Clutter, repetitions, and the opening against the ending. A model that replaces the shipped one must not do worse there. Set C is 30 pairs in the register the page reads, 10 that entail, 10 that contradict and 10 neither, written and frozen with Set B. The proposed mark: no fewer right than the shipped model, less one. Set C is read only if a model passes Sets A and B and the author wants it to replace the shipped model.
+The page now uses its entailment model on pairs of single sentences: the Claim tracer, the "said twice" pairs in Clutter, repetitions, and the opening against the ending. Set C is 30 pairs in the register the page reads, 10 that entail, 10 that contradict and 10 neither, written and frozen with Set B (`tools/trials/nli_cases_b.json`, `pairs`). It is read for a model that passes Sets A and B, and for the shipped model. The new model becomes the default for the sentence-pair uses only if it is right on at least 3 more of the 30 than the shipped model. A difference of one or two in 30 is within chance. This line is this plan's own working value, set with the author's decision and before any reading.
 
 ### What else is recorded
 
@@ -67,26 +67,26 @@ The page now uses its entailment model on pairs of single sentences: the Claim t
 
 ## The gates, in order
 
-0. **Decisions.** The marks; whether a model that passes is offered as a second model or may replace the shipped one; and whether finecat is tested before its data's licences are read.
+0. **Decisions.** Taken by the author on 2 December 2026: the marks below; a model that passes is a second model and the default for the check it does better; finecat is tested first, before its data's licences are read.
 1. **Set B and Set C written, checked by rule, and committed** before any of the three models runs.
 2. **The files.** EttinX-nli-xxs from its onnx-community copy. EttinX-nli-xs and finecat exported to ONNX and cut to 8 bits on the trial computer. For each export, the verdicts of the ONNX files are compared with the model in PyTorch on Set A's 24 paragraphs. If a full-precision file disagrees with PyTorch on any paragraph, the export is at fault and is not judged.
 3. **The page loads each file.** With its own library (Transformers.js 3.8.1, WebAssembly, one thread), as it loaded ModernBERT-base-nli in trial 4.
-4. **Set A, then Set B, each read once,** for each model at 8 bits. `nli_cases.py` keeps every verdict and its probabilities.
+4. **Set A, then Set B, each read once,** for each model at 8 bits, finecat first, then EttinX-nli-xs, then EttinX-nli-xxs. `nli_cases.py` keeps every verdict and its probabilities, counts the contradictions read as support, and says whether the marks are met. The order does not change the decision rule: all three are read.
 5. **The decision rule.** A model passes if it meets every mark on both sets. If more than one passes, the smallest is kept. If none passes, the write-up says which mark each missed.
-6. **Set C,** only if a model passes and the author wants a replacement.
+6. **Set C,** for the model kept and for the shipped model, to decide the default for the sentence-pair uses.
 7. **Write-up.** A trial of its own in `docs/trials/RESULTS.md`, passed or failed, with the three models side by side.
 
-## Proposed marks
+## The marks
 
-For the author to set before any run.
+Set by the author on 2 December 2026, before any run.
 
-| Set | Measure | Proposed mark |
+| Set | Measure | Mark |
 |---|---|---|
 | A and B | Supports found, read whole, of 8: paragraph and long section | at least 6 on each |
 | A and B | Contradictions found, read whole, of 8: paragraph and long section | at least 6 on each |
 | A and B | Unrelated given no verdict, read whole, of 8: paragraph and long section | at least 7 on each |
 | A and B | Contradicting inputs read as support, of 16 | no more than 1 |
-| C | Sentence pairs right, of 30 | no fewer than the shipped model, less one |
+| C | Sentence pairs right, of 30 | at least 3 more than the shipped model, for the new model to be the default for sentence pairs |
 
 Sentence by sentence is reported, with no mark, as in trial 4.
 
@@ -96,35 +96,35 @@ Sentence by sentence is reported, with no mark, as in trial 4.
 
 Only after a pass, and only if the author says so.
 
-- A new check, "Does this section support the claim?", in the Claim tracer, beside the optional entailment model and labelled as AI. It answers with counts and the passage it read, as a question to the writer. It never creates a note and never changes the revision receipt.
+- A new check, "Does this section support the claim?", in the Claim tracer, labelled as AI, with the new model as its default. It answers with counts and the passage it read, as a question to the writer. It never creates a note and never changes the revision receipt.
 - A second switch and download, of about 20 to 35 MB. Its tooltip says what it is, what it was tested on, and what it cannot tell.
-- If it also passes Set C and the author chooses, it replaces the shipped model, and the page has one entailment model again, smaller than now.
+- The shipped model stays the default for the sentence-pair uses unless the new model is right on at least 3 more of Set C's 30 pairs. If it is, it becomes the default there too, and the shipped model remains a choice.
 
 ## What has to be written
 
 | File | Where it runs | What it does |
 |---|---|---|
-| `tools/trials/nli_cases_b.json` | here | Sets B and C, written before any run |
-| `tools/trials/nli_check_cases.js` | here and in CI | The rules that Sets B and C must meet |
-| `tools/trials/export_nli.py` | the Mac | Exports a model to ONNX, cuts it to 8 bits, and compares its verdicts with PyTorch on Set A |
-| `run_trials.py` and `nli_cases.py` | the Mac | Gain `--cases` to read Set B and its own method text; nothing else changes |
-| `tests/entailment.test.js` | here and in CI | Sets B and C meet their rules; the write-up's tables match the results files |
+| `tools/trials/nli_cases_b.json` | here | Sets B and C, written before any run. Written. |
+| `tools/trials/nli_check_cases.js` | here and in CI | The rules that Sets B and C must meet. Written; no problems found. |
+| `tools/trials/export_nli.py` | the Mac | Exports a model to ONNX, cuts it to 8 bits, and compares its verdicts with PyTorch on Set A's inputs. Written. |
+| `nli_cases.py` | the Mac | Gains `--cases` to read Set B and its own method text, `--pairs` to read Set C, the count of contradictions read as support, and the marks. Written. |
+| `tests/entailment.test.js` | here and in CI | Sets B and C meet their rules; the checker catches broken cases; the runner's marks are the author's. Written; the write-up's tables are added after the run. |
 
 The models go under `model/trial/`, which git ignores. No model file is committed unless the author asks.
 
 ## Order of work
 
-1. The author sets the marks and the decisions.
-2. Write Sets B and C and their rules, here, and commit them.
-3. Write the export script and the `--cases` option, here.
+1. The author sets the marks and the decisions. Done on 2 December 2026.
+2. Write Sets B and C and their rules, here, and commit them. Done on 2 December 2026, before any model read them.
+3. Write the export script and the runner's options, here. Done.
 4. On the Mac: download the three models, export two, run gates 2 to 4.
 5. Apply the decision rule. Write up.
 
-## Decisions needed
+## Decisions
 
-1. **The marks**, as proposed above or changed.
-2. **Second model or replacement.** Proposed: a second model, for the new check alone, unless one also passes Set C and the author chooses to replace the shipped model.
-3. **finecat's licences.** Proposed: test it now, and read the licences of its data and teacher only if it passes.
+1. **The marks**, as in the table above (the author, 2 December 2026).
+2. **A second model,** the default for the check it does better than the shipped model (the author, 2 December 2026). Set C decides whether that includes the sentence-pair uses.
+3. **finecat first,** before the licences of its data and teacher are read; they are read only if it passes (the author, 2 December 2026).
 
 ## Sources
 
