@@ -1,0 +1,3559 @@
+{
+ "note": "Stage 2 of docs/toulmin-feedback-plan.md on diagrams written without sight of any code, from tools/trials/toulmin_stage2_blind.py. Numbers and ids, and no words of the diagrams.",
+ "set": "3",
+ "cases": "tools/trials/toulmin_stage1_cases_3.json",
+ "diagrams": 40,
+ "by_kind": {
+  "clean": 8,
+  "warrant_is_evidence": 6,
+  "grounds_off_topic": 6,
+  "rebuttal_restates": 6,
+  "warrant_not_about_grounds": 4,
+  "rebuttal_unanswered": 4
+ },
+ "kinds_not_named_in_the_marks": [
+  "grounds_no_evidence"
+ ],
+ "unique_sentences_embedded": 180,
+ "the_file_that_decides": "q8",
+ "sha256": {
+  "runner": "230c2afaa08f2c958c07592164cff337f38204d42b2ca1385fa54c0e900793c8",
+  "marks_when_run": "ae77faffe434ad9a5b04a4cee370c5fdb9989e010bd28d595c50ee7f07571d3d",
+  "cases": "9a6d9fe959dfbd919c9c87209f2be27dec639883876b41943e69c7ee6e174ff3",
+  "index.html": "b2859cd230998f3beac1e33b06e8ecdbbf14e1df2971c61c7deece5fda9b71a6",
+  "the_earlier_runner": "8272fb2d8da55c735b72bba35baa541a45f92db136c2e29013a3bbebe0534253",
+  "the_earlier_tuning_results": "02c7b29cfa4c6bf76f8b71108cb8350bd3ff3cf6862a626bd22594a1d5186df8"
+ },
+ "run": "2026-12-02 18:25",
+ "by_file": {
+  "q8": {
+   "model": {
+    "name": "all-MiniLM-L6-v2",
+    "file": "model_quantized.onnx",
+    "bytes": 22972370,
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "pooling": "mean",
+    "run_on": "WebAssembly, one thread, in batches of eight"
+   },
+   "seconds_for_180_sentences": 5.29,
+   "idea_1": {
+    "formula": {
+     "formula": "balanced_min",
+     "tau": 0.23,
+     "max_gap": 0.1
+    },
+    "sound_warrants": {
+     "accepted": 11,
+     "of": 18,
+     "mark_at_least": 14,
+     "met": false
+    },
+    "planted_rules_about_something_else": {
+     "accepted": 1,
+     "of": 4,
+     "mark_at_most": 1,
+     "met": true
+    },
+    "swapped_warrants": {
+     "accepted": 2,
+     "of": 40,
+     "mark_at_most": 1,
+     "met": false
+    },
+    "reported_apart": {
+     "warrant_is_evidence": {
+      "accepted": 3,
+      "of": 6
+     },
+     "grounds_off_topic": {
+      "accepted": 0,
+      "of": 6
+     }
+    },
+    "mean_of_the_lower_closeness": {
+     "sound": 0.355,
+     "planted": 0.189,
+     "swapped": 0.058
+    },
+    "the_other_formulas_of_the_earlier_run_for_comparison": {
+     "min_cos": {
+      "spec": {
+       "formula": "min_cos",
+       "tau": 0.35
+      },
+      "sound_accepted": 8,
+      "planted_accepted": 0,
+      "swapped_accepted": 1
+     },
+     "balanced_min": {
+      "spec": {
+       "formula": "balanced_min",
+       "tau": 0.23,
+       "max_gap": 0.1
+      },
+      "sound_accepted": 11,
+      "planted_accepted": 1,
+      "swapped_accepted": 2
+     },
+     "partial_cos": {
+      "spec": {
+       "formula": "partial_cos",
+       "tau_floor": 0.26,
+       "gamma": 0.18
+      },
+      "sound_accepted": 5,
+      "planted_accepted": 0,
+      "swapped_accepted": 0
+     }
+    },
+    "meets_every_mark_on_this_set": false
+   },
+   "idea_3": {
+    "flagged_below": 0.24,
+    "real_rebuttals": {
+     "flagged": 0,
+     "of": 28,
+     "mark_at_most": 3,
+     "met": true
+    },
+    "swapped_rebuttals": {
+     "flagged": 37,
+     "of": 40,
+     "mark_at_least": 37,
+     "met": true
+    },
+    "reported_apart": {
+     "rebuttal_restates": {
+      "flagged": 0,
+      "of": 6
+     }
+    },
+    "mean_closeness_to_the_claim": {
+     "real": 0.54,
+     "swapped": 0.102,
+     "restatements": 0.704
+    },
+    "lowest_and_highest": {
+     "real": [
+      0.31,
+      0.794
+     ],
+     "swapped": [
+      -0.111,
+      0.436
+     ]
+    },
+    "meets_every_mark_on_this_set": true
+   },
+   "idea_4": {
+    "line": 0.49,
+    "the_line_was": "chosen on set 1 and frozen",
+    "off_topic_grounds": {
+     "flagged": 4,
+     "of": 6,
+     "mark_at_least": 5,
+     "met": false
+    },
+    "sound_grounds": {
+     "flagged": 4,
+     "of": 28,
+     "mark_at_most": 3,
+     "met": false
+    },
+    "mean_closeness_to_the_claim": {
+     "off_topic": 0.436,
+     "sound": 0.575
+    },
+    "lowest_and_highest": {
+     "off_topic": [
+      0.327,
+      0.551
+     ],
+     "sound": [
+      0.367,
+      0.759
+     ]
+    },
+    "chance_an_off_topic_ground_is_further_from_its_claim_than_a_sound_one": 0.869,
+    "meets_every_mark_on_this_set": false
+   },
+   "idea_5": {
+    "a_the_page_line": {
+     "line": 0.72,
+     "restatements": {
+      "flagged": 2,
+      "of": 6,
+      "mark_at_least": 5,
+      "met": false
+     },
+     "real_rebuttals": {
+      "flagged": 3,
+      "of": 28,
+      "mark_at_most": 3,
+      "met": true
+     },
+     "meets_every_mark_on_this_set": false
+    },
+    "b_the_line_from_set_1": {
+     "line": 0.69,
+     "restatements": {
+      "flagged": 2,
+      "of": 6,
+      "mark_at_least": 5,
+      "met": false
+     },
+     "real_rebuttals": {
+      "flagged": 4,
+      "of": 28,
+      "mark_at_most": 3,
+      "met": false
+     },
+     "meets_every_mark_on_this_set": false,
+     "the_line_was": "chosen on set 1 and frozen"
+    },
+    "mean_closeness_to_the_claim": {
+     "restatements": 0.704,
+     "real": 0.54
+    },
+    "lowest_and_highest": {
+     "restatements": [
+      0.634,
+      0.874
+     ],
+     "real": [
+      0.31,
+      0.794
+     ]
+    },
+    "chance_a_restatement_is_closer_to_its_claim_than_a_real_rebuttal": 0.821
+   },
+   "rows": [
+    {
+     "id": "clean-01",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5469,
+     "warrant": {
+      "sg": 0.4548,
+      "sc": 0.531,
+      "sgc": 0.5469,
+      "min_cos": 0.4548,
+      "gap": 0.0761,
+      "balanced_min_05": 0.4168,
+      "partial_wg_given_c": 0.2318,
+      "partial_wc_given_g": 0.3785,
+      "min_partial": 0.2318,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1329,
+      "sc": 0.262,
+      "sgc": 0.5469,
+      "min_cos": 0.1329,
+      "gap": 0.129,
+      "balanced_min_05": 0.0684,
+      "partial_wg_given_c": -0.0128,
+      "partial_wc_given_g": 0.2281,
+      "min_partial": -0.0128,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5914,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.2489,
+     "swapped_rebuttal_flagged_far": false
+    },
+    {
+     "id": "clean-02",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-02",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4389,
+     "warrant": {
+      "sg": 0.3225,
+      "sc": 0.393,
+      "sgc": 0.4389,
+      "min_cos": 0.3225,
+      "gap": 0.0705,
+      "balanced_min_05": 0.2873,
+      "partial_wg_given_c": 0.1816,
+      "partial_wc_given_g": 0.2956,
+      "min_partial": 0.1816,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0527,
+      "sc": 0.0543,
+      "sgc": 0.4389,
+      "min_cos": 0.0527,
+      "gap": 0.0016,
+      "balanced_min_05": 0.0519,
+      "partial_wg_given_c": 0.0322,
+      "partial_wc_given_g": 0.0347,
+      "min_partial": 0.0322,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4777,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0241,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-03",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-03",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.474,
+     "warrant": {
+      "sg": 0.2908,
+      "sc": 0.3119,
+      "sgc": 0.474,
+      "min_cos": 0.2908,
+      "gap": 0.0211,
+      "balanced_min_05": 0.2802,
+      "partial_wg_given_c": 0.1708,
+      "partial_wc_given_g": 0.2066,
+      "min_partial": 0.1708,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0476,
+      "sc": 0.1951,
+      "sgc": 0.474,
+      "min_cos": 0.0476,
+      "gap": 0.1475,
+      "balanced_min_05": -0.0262,
+      "partial_wg_given_c": -0.052,
+      "partial_wc_given_g": 0.1962,
+      "min_partial": -0.052,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4669,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.093,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-04",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-04",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6052,
+     "warrant": {
+      "sg": 0.523,
+      "sc": 0.5102,
+      "sgc": 0.6052,
+      "min_cos": 0.5102,
+      "gap": 0.0128,
+      "balanced_min_05": 0.5038,
+      "partial_wg_given_c": 0.3128,
+      "partial_wc_given_g": 0.2855,
+      "min_partial": 0.2855,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1762,
+      "sc": 0.1016,
+      "sgc": 0.6052,
+      "min_cos": 0.1016,
+      "gap": 0.0746,
+      "balanced_min_05": 0.0643,
+      "partial_wg_given_c": 0.1448,
+      "partial_wc_given_g": -0.0064,
+      "min_partial": -0.0064,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5824,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.2849,
+     "swapped_rebuttal_flagged_far": false
+    },
+    {
+     "id": "clean-05",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-05",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6838,
+     "warrant": {
+      "sg": 0.5944,
+      "sc": 0.5833,
+      "sgc": 0.6838,
+      "min_cos": 0.5833,
+      "gap": 0.0111,
+      "balanced_min_05": 0.5778,
+      "partial_wg_given_c": 0.3299,
+      "partial_wc_given_g": 0.3014,
+      "min_partial": 0.3014,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0439,
+      "sc": 0.1192,
+      "sgc": 0.6838,
+      "min_cos": 0.0439,
+      "gap": 0.0753,
+      "balanced_min_05": 0.0062,
+      "partial_wg_given_c": -0.0519,
+      "partial_wc_given_g": 0.1223,
+      "min_partial": -0.0519,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4183,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0868,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-06",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-06",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4916,
+     "warrant": {
+      "sg": 0.312,
+      "sc": 0.3833,
+      "sgc": 0.4916,
+      "min_cos": 0.312,
+      "gap": 0.0714,
+      "balanced_min_05": 0.2763,
+      "partial_wg_given_c": 0.1536,
+      "partial_wc_given_g": 0.278,
+      "min_partial": 0.1536,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0651,
+      "sc": 0.0057,
+      "sgc": 0.4916,
+      "min_cos": 0.0057,
+      "gap": 0.0595,
+      "balanced_min_05": -0.0241,
+      "partial_wg_given_c": 0.0716,
+      "partial_wc_given_g": -0.0303,
+      "min_partial": -0.0303,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4145,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.0257,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-07",
+     "kind": "clean",
+     "swapped_with": "warrant_not_about_grounds-01",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5856,
+     "warrant": {
+      "sg": 0.2847,
+      "sc": 0.4153,
+      "sgc": 0.5856,
+      "min_cos": 0.2847,
+      "gap": 0.1306,
+      "balanced_min_05": 0.2194,
+      "partial_wg_given_c": 0.0562,
+      "partial_wc_given_g": 0.3199,
+      "min_partial": 0.0562,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0547,
+      "sc": 0.0343,
+      "sgc": 0.5856,
+      "min_cos": 0.0343,
+      "gap": 0.0204,
+      "balanced_min_05": 0.0241,
+      "partial_wg_given_c": 0.0428,
+      "partial_wc_given_g": 0.0028,
+      "min_partial": 0.0028,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6145,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.126,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-08",
+     "kind": "clean",
+     "swapped_with": "warrant_not_about_grounds-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5484,
+     "warrant": {
+      "sg": 0.2545,
+      "sc": 0.1977,
+      "sgc": 0.5484,
+      "min_cos": 0.1977,
+      "gap": 0.0569,
+      "balanced_min_05": 0.1692,
+      "partial_wg_given_c": 0.1783,
+      "partial_wc_given_g": 0.0718,
+      "min_partial": 0.0718,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1068,
+      "sc": 0.0329,
+      "sgc": 0.5484,
+      "min_cos": 0.0329,
+      "gap": 0.0739,
+      "balanced_min_05": -0.0041,
+      "partial_wg_given_c": 0.1062,
+      "partial_wc_given_g": -0.0309,
+      "min_partial": -0.0309,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6727,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1598,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-01",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "warrant_not_about_grounds-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5788,
+     "warrant": {
+      "sg": 0.6156,
+      "sc": 0.6521,
+      "sgc": 0.5788,
+      "min_cos": 0.6156,
+      "gap": 0.0365,
+      "balanced_min_05": 0.5973,
+      "partial_wg_given_c": 0.3852,
+      "partial_wc_given_g": 0.4603,
+      "min_partial": 0.3852,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": -0.0433,
+      "sc": -0.0571,
+      "sgc": 0.5788,
+      "min_cos": -0.0571,
+      "gap": 0.0138,
+      "balanced_min_05": -0.0639,
+      "partial_wg_given_c": -0.0126,
+      "partial_wc_given_g": -0.0393,
+      "min_partial": -0.0393,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.3258,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.1114,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-02",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "warrant_not_about_grounds-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5665,
+     "warrant": {
+      "sg": 0.5128,
+      "sc": 0.3301,
+      "sgc": 0.5665,
+      "min_cos": 0.3301,
+      "gap": 0.1827,
+      "balanced_min_05": 0.2387,
+      "partial_wg_given_c": 0.4189,
+      "partial_wc_given_g": 0.0559,
+      "min_partial": 0.0559,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0288,
+      "sc": 0.0371,
+      "sgc": 0.5665,
+      "min_cos": 0.0288,
+      "gap": 0.0083,
+      "balanced_min_05": 0.0246,
+      "partial_wg_given_c": 0.0094,
+      "partial_wc_given_g": 0.0252,
+      "min_partial": 0.0094,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4045,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1878,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-03",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-01",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.3671,
+     "warrant": {
+      "sg": 0.3467,
+      "sc": 0.5248,
+      "sgc": 0.3671,
+      "min_cos": 0.3467,
+      "gap": 0.1781,
+      "balanced_min_05": 0.2577,
+      "partial_wg_given_c": 0.1946,
+      "partial_wc_given_g": 0.4556,
+      "min_partial": 0.1946,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": -0.0338,
+      "sc": -0.017,
+      "sgc": 0.3671,
+      "min_cos": -0.0338,
+      "gap": 0.0168,
+      "balanced_min_05": -0.0422,
+      "partial_wg_given_c": -0.0296,
+      "partial_wc_given_g": -0.0049,
+      "min_partial": -0.0296,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.3307,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0793,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-04",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-02",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6078,
+     "warrant": {
+      "sg": 0.3385,
+      "sc": 0.4687,
+      "sgc": 0.6078,
+      "min_cos": 0.3385,
+      "gap": 0.1302,
+      "balanced_min_05": 0.2734,
+      "partial_wg_given_c": 0.0765,
+      "partial_wc_given_g": 0.3519,
+      "min_partial": 0.0765,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0447,
+      "sc": 0.0886,
+      "sgc": 0.6078,
+      "min_cos": 0.0447,
+      "gap": 0.0438,
+      "balanced_min_05": 0.0228,
+      "partial_wg_given_c": -0.0115,
+      "partial_wc_given_g": 0.0774,
+      "min_partial": -0.0115,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7676,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.2133,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-05",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-03",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5731,
+     "warrant": {
+      "sg": 0.4257,
+      "sc": 0.4431,
+      "sgc": 0.5731,
+      "min_cos": 0.4257,
+      "gap": 0.0174,
+      "balanced_min_05": 0.417,
+      "partial_wg_given_c": 0.2338,
+      "partial_wc_given_g": 0.2685,
+      "min_partial": 0.2338,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.032,
+      "sc": 0.074,
+      "sgc": 0.5731,
+      "min_cos": 0.032,
+      "gap": 0.042,
+      "balanced_min_05": 0.011,
+      "partial_wg_given_c": -0.0127,
+      "partial_wc_given_g": 0.068,
+      "min_partial": -0.0127,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5989,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-06",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-04",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7503,
+     "warrant": {
+      "sg": 0.6263,
+      "sc": 0.5866,
+      "sgc": 0.7503,
+      "min_cos": 0.5866,
+      "gap": 0.0397,
+      "balanced_min_05": 0.5667,
+      "partial_wg_given_c": 0.3478,
+      "partial_wc_given_g": 0.2264,
+      "min_partial": 0.2264,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.34,
+      "sc": 0.305,
+      "sgc": 0.7503,
+      "min_cos": 0.305,
+      "gap": 0.0349,
+      "balanced_min_05": 0.2875,
+      "partial_wg_given_c": 0.1765,
+      "partial_wc_given_g": 0.0803,
+      "min_partial": 0.0803,
+      "accepted_as_a_bridge": true
+     },
+     "rebuttal_to_claim": 0.466,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1996,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-01",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5097,
+     "warrant": {
+      "sg": 0.1158,
+      "sc": 0.397,
+      "sgc": 0.5097,
+      "min_cos": 0.1158,
+      "gap": 0.2813,
+      "balanced_min_05": -0.0249,
+      "partial_wg_given_c": -0.1097,
+      "partial_wc_given_g": 0.3956,
+      "min_partial": -0.1097,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.024,
+      "sc": -0.0482,
+      "sgc": 0.5097,
+      "min_cos": -0.0482,
+      "gap": 0.0722,
+      "balanced_min_05": -0.0843,
+      "partial_wg_given_c": 0.0565,
+      "partial_wc_given_g": -0.0702,
+      "min_partial": -0.0702,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7016,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.0292,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-02",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4825,
+     "warrant": {
+      "sg": 0.2111,
+      "sc": 0.6583,
+      "sgc": 0.4825,
+      "min_cos": 0.2111,
+      "gap": 0.4472,
+      "balanced_min_05": -0.0124,
+      "partial_wg_given_c": -0.1615,
+      "partial_wc_given_g": 0.65,
+      "min_partial": -0.1615,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0495,
+      "sc": -0.0159,
+      "sgc": 0.4825,
+      "min_cos": -0.0159,
+      "gap": 0.0654,
+      "balanced_min_05": -0.0486,
+      "partial_wg_given_c": 0.0653,
+      "partial_wc_given_g": -0.0455,
+      "min_partial": -0.0455,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5247,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1439,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-03",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4106,
+     "warrant": {
+      "sg": 0.4112,
+      "sc": 0.5472,
+      "sgc": 0.4106,
+      "min_cos": 0.4112,
+      "gap": 0.136,
+      "balanced_min_05": 0.3432,
+      "partial_wg_given_c": 0.2444,
+      "partial_wc_given_g": 0.4552,
+      "min_partial": 0.2444,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1018,
+      "sc": 0.0031,
+      "sgc": 0.4106,
+      "min_cos": 0.0031,
+      "gap": 0.0987,
+      "balanced_min_05": -0.0463,
+      "partial_wg_given_c": 0.1103,
+      "partial_wc_given_g": -0.0427,
+      "min_partial": -0.0427,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7938,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0527,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-04",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.3265,
+     "warrant": {
+      "sg": 0.1135,
+      "sc": 0.4104,
+      "sgc": 0.3265,
+      "min_cos": 0.1135,
+      "gap": 0.2969,
+      "balanced_min_05": -0.0349,
+      "partial_wg_given_c": -0.0238,
+      "partial_wc_given_g": 0.3976,
+      "min_partial": -0.0238,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0521,
+      "sc": 0.1914,
+      "sgc": 0.3265,
+      "min_cos": 0.0521,
+      "gap": 0.1394,
+      "balanced_min_05": -0.0176,
+      "partial_wg_given_c": -0.0113,
+      "partial_wc_given_g": 0.1848,
+      "min_partial": -0.0113,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7259,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1321,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-05",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5508,
+     "warrant": {
+      "sg": 0.2897,
+      "sc": 0.4934,
+      "sgc": 0.5508,
+      "min_cos": 0.2897,
+      "gap": 0.2037,
+      "balanced_min_05": 0.1879,
+      "partial_wg_given_c": 0.0247,
+      "partial_wc_given_g": 0.4179,
+      "min_partial": 0.0247,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1018,
+      "sc": -0.0468,
+      "sgc": 0.5508,
+      "min_cos": -0.0468,
+      "gap": 0.1486,
+      "balanced_min_05": -0.1211,
+      "partial_wg_given_c": 0.153,
+      "partial_wc_given_g": -0.1239,
+      "min_partial": -0.1239,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5122,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1152,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-06",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.3359,
+     "warrant": {
+      "sg": 0.3156,
+      "sc": 0.7249,
+      "sgc": 0.3359,
+      "min_cos": 0.3156,
+      "gap": 0.4093,
+      "balanced_min_05": 0.1109,
+      "partial_wg_given_c": 0.1111,
+      "partial_wc_given_g": 0.6925,
+      "min_partial": 0.1111,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.3146,
+      "sc": 0.0451,
+      "sgc": 0.3359,
+      "min_cos": 0.0451,
+      "gap": 0.2694,
+      "balanced_min_05": -0.0896,
+      "partial_wg_given_c": 0.3182,
+      "partial_wc_given_g": -0.0677,
+      "min_partial": -0.0677,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6449,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0604,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-01",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5557,
+     "warrant": {
+      "sg": 0.29,
+      "sc": 0.4536,
+      "sgc": 0.5557,
+      "min_cos": 0.29,
+      "gap": 0.1636,
+      "balanced_min_05": 0.2082,
+      "partial_wg_given_c": 0.0512,
+      "partial_wc_given_g": 0.3676,
+      "min_partial": 0.0512,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.12,
+      "sc": 0.1122,
+      "sgc": 0.5557,
+      "min_cos": 0.1122,
+      "gap": 0.0078,
+      "balanced_min_05": 0.1084,
+      "partial_wg_given_c": 0.0697,
+      "partial_wc_given_g": 0.0552,
+      "min_partial": 0.0552,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7426,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0981,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-02",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7485,
+     "warrant": {
+      "sg": 0.3801,
+      "sc": 0.4028,
+      "sgc": 0.7485,
+      "min_cos": 0.3801,
+      "gap": 0.0227,
+      "balanced_min_05": 0.3687,
+      "partial_wg_given_c": 0.1295,
+      "partial_wc_given_g": 0.1929,
+      "min_partial": 0.1295,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0457,
+      "sc": -0.027,
+      "sgc": 0.7485,
+      "min_cos": -0.027,
+      "gap": 0.0727,
+      "balanced_min_05": -0.0633,
+      "partial_wg_given_c": 0.0994,
+      "partial_wc_given_g": -0.0924,
+      "min_partial": -0.0924,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.874,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.047,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-03",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5901,
+     "warrant": {
+      "sg": 0.4143,
+      "sc": 0.5182,
+      "sgc": 0.5901,
+      "min_cos": 0.4143,
+      "gap": 0.1038,
+      "balanced_min_05": 0.3624,
+      "partial_wg_given_c": 0.1572,
+      "partial_wc_given_g": 0.3724,
+      "min_partial": 0.1572,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1148,
+      "sc": 0.1889,
+      "sgc": 0.5901,
+      "min_cos": 0.1148,
+      "gap": 0.0741,
+      "balanced_min_05": 0.0778,
+      "partial_wg_given_c": 0.0042,
+      "partial_wc_given_g": 0.151,
+      "min_partial": 0.0042,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6418,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1256,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-04",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6479,
+     "warrant": {
+      "sg": 0.2459,
+      "sc": 0.38,
+      "sgc": 0.6479,
+      "min_cos": 0.2459,
+      "gap": 0.1341,
+      "balanced_min_05": 0.1789,
+      "partial_wg_given_c": -0.0004,
+      "partial_wc_given_g": 0.2989,
+      "min_partial": -0.0004,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.4,
+      "sc": 0.5207,
+      "sgc": 0.6479,
+      "min_cos": 0.4,
+      "gap": 0.1207,
+      "balanced_min_05": 0.3396,
+      "partial_wg_given_c": 0.0963,
+      "partial_wc_given_g": 0.3746,
+      "min_partial": 0.0963,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6338,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.4359,
+     "swapped_rebuttal_flagged_far": false
+    },
+    {
+     "id": "rebuttal_restates-05",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5973,
+     "warrant": {
+      "sg": 0.4827,
+      "sc": 0.5182,
+      "sgc": 0.5973,
+      "min_cos": 0.4827,
+      "gap": 0.0355,
+      "balanced_min_05": 0.465,
+      "partial_wg_given_c": 0.2525,
+      "partial_wc_given_g": 0.3272,
+      "min_partial": 0.2525,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0257,
+      "sc": 0.0671,
+      "sgc": 0.5973,
+      "min_cos": 0.0257,
+      "gap": 0.0414,
+      "balanced_min_05": 0.0051,
+      "partial_wg_given_c": -0.0179,
+      "partial_wc_given_g": 0.0645,
+      "min_partial": -0.0179,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6483,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0463,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-06",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6351,
+     "warrant": {
+      "sg": 0.5584,
+      "sc": 0.2754,
+      "sgc": 0.6351,
+      "min_cos": 0.2754,
+      "gap": 0.283,
+      "balanced_min_05": 0.1339,
+      "partial_wg_given_c": 0.5165,
+      "partial_wc_given_g": -0.1237,
+      "min_partial": -0.1237,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": -0.0137,
+      "sc": -0.0147,
+      "sgc": 0.6351,
+      "min_cos": -0.0147,
+      "gap": 0.001,
+      "balanced_min_05": -0.0152,
+      "partial_wg_given_c": -0.0057,
+      "partial_wc_given_g": -0.0078,
+      "min_partial": -0.0078,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6807,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1173,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-01",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "clean-07",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4032,
+     "warrant": {
+      "sg": 0.2271,
+      "sc": 0.2248,
+      "sgc": 0.4032,
+      "min_cos": 0.2248,
+      "gap": 0.0023,
+      "balanced_min_05": 0.2237,
+      "partial_wg_given_c": 0.153,
+      "partial_wc_given_g": 0.1495,
+      "min_partial": 0.1495,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0215,
+      "sc": 0.0242,
+      "sgc": 0.4032,
+      "min_cos": 0.0215,
+      "gap": 0.0027,
+      "balanced_min_05": 0.0202,
+      "partial_wg_given_c": 0.0129,
+      "partial_wc_given_g": 0.017,
+      "min_partial": 0.0129,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4859,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0925,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-02",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "clean-08",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6268,
+     "warrant": {
+      "sg": 0.2411,
+      "sc": 0.0987,
+      "sgc": 0.6268,
+      "min_cos": 0.0987,
+      "gap": 0.1424,
+      "balanced_min_05": 0.0275,
+      "partial_wg_given_c": 0.2311,
+      "partial_wc_given_g": -0.0693,
+      "min_partial": -0.0693,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1817,
+      "sc": 0.0704,
+      "sgc": 0.6268,
+      "min_cos": 0.0704,
+      "gap": 0.1114,
+      "balanced_min_05": 0.0147,
+      "partial_wg_given_c": 0.1771,
+      "partial_wc_given_g": -0.0568,
+      "min_partial": -0.0568,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5752,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0919,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-03",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "warrant_is_evidence-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.526,
+     "warrant": {
+      "sg": 0.2972,
+      "sc": 0.3639,
+      "sgc": 0.526,
+      "min_cos": 0.2972,
+      "gap": 0.0667,
+      "balanced_min_05": 0.2638,
+      "partial_wg_given_c": 0.1335,
+      "partial_wc_given_g": 0.2556,
+      "min_partial": 0.1335,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": -0.0496,
+      "sc": 0.0166,
+      "sgc": 0.526,
+      "min_cos": -0.0496,
+      "gap": 0.0662,
+      "balanced_min_05": -0.0827,
+      "partial_wg_given_c": -0.0686,
+      "partial_wc_given_g": 0.0503,
+      "min_partial": -0.0686,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5315,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0545,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-04",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "warrant_is_evidence-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5106,
+     "warrant": {
+      "sg": 0.1343,
+      "sc": 0.2116,
+      "sgc": 0.5106,
+      "min_cos": 0.1343,
+      "gap": 0.0773,
+      "balanced_min_05": 0.0956,
+      "partial_wg_given_c": 0.0312,
+      "partial_wc_given_g": 0.1679,
+      "min_partial": 0.0312,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1138,
+      "sc": 0.1575,
+      "sgc": 0.5106,
+      "min_cos": 0.1138,
+      "gap": 0.0437,
+      "balanced_min_05": 0.0919,
+      "partial_wg_given_c": 0.0393,
+      "partial_wc_given_g": 0.1164,
+      "min_partial": 0.0393,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6888,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.177,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-01",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5629,
+     "warrant": {
+      "sg": 0.4172,
+      "sc": 0.3362,
+      "sgc": 0.5629,
+      "min_cos": 0.3362,
+      "gap": 0.0811,
+      "balanced_min_05": 0.2956,
+      "partial_wg_given_c": 0.2929,
+      "partial_wc_given_g": 0.1349,
+      "min_partial": 0.1349,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1057,
+      "sc": -0.0107,
+      "sgc": 0.5629,
+      "min_cos": -0.0107,
+      "gap": 0.1164,
+      "balanced_min_05": -0.0689,
+      "partial_wg_given_c": 0.1352,
+      "partial_wc_given_g": -0.0854,
+      "min_partial": -0.0854,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4219,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0124,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-02",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7586,
+     "warrant": {
+      "sg": 0.4518,
+      "sc": 0.4929,
+      "sgc": 0.7586,
+      "min_cos": 0.4518,
+      "gap": 0.0411,
+      "balanced_min_05": 0.4313,
+      "partial_wg_given_c": 0.1374,
+      "partial_wc_given_g": 0.2584,
+      "min_partial": 0.1374,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1303,
+      "sc": 0.1388,
+      "sgc": 0.7586,
+      "min_cos": 0.1303,
+      "gap": 0.0085,
+      "balanced_min_05": 0.1261,
+      "partial_wg_given_c": 0.0388,
+      "partial_wc_given_g": 0.0618,
+      "min_partial": 0.0388,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6756,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.089,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-03",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4935,
+     "warrant": {
+      "sg": 0.3584,
+      "sc": 0.2052,
+      "sgc": 0.4935,
+      "min_cos": 0.2052,
+      "gap": 0.1532,
+      "balanced_min_05": 0.1287,
+      "partial_wg_given_c": 0.302,
+      "partial_wc_given_g": 0.035,
+      "min_partial": 0.035,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1687,
+      "sc": 0.2601,
+      "sgc": 0.4935,
+      "min_cos": 0.1687,
+      "gap": 0.0914,
+      "balanced_min_05": 0.123,
+      "partial_wg_given_c": 0.048,
+      "partial_wc_given_g": 0.2063,
+      "min_partial": 0.048,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.3982,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1226,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-04",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.635,
+     "warrant": {
+      "sg": 0.3513,
+      "sc": 0.3988,
+      "sgc": 0.635,
+      "min_cos": 0.3513,
+      "gap": 0.0475,
+      "balanced_min_05": 0.3275,
+      "partial_wg_given_c": 0.1384,
+      "partial_wc_given_g": 0.243,
+      "min_partial": 0.1384,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.2474,
+      "sc": 0.2834,
+      "sgc": 0.635,
+      "min_cos": 0.2474,
+      "gap": 0.036,
+      "balanced_min_05": 0.2294,
+      "partial_wg_given_c": 0.0911,
+      "partial_wc_given_g": 0.1687,
+      "min_partial": 0.0911,
+      "accepted_as_a_bridge": true
+     },
+     "rebuttal_to_claim": 0.3101,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1766,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-01",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.622,
+     "warrant": {
+      "sg": 0.2623,
+      "sc": 0.4199,
+      "sgc": 0.622,
+      "min_cos": 0.2623,
+      "gap": 0.1577,
+      "balanced_min_05": 0.1834,
+      "partial_wg_given_c": 0.0015,
+      "partial_wc_given_g": 0.3398,
+      "min_partial": 0.0015,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0938,
+      "sc": 0.0495,
+      "sgc": 0.622,
+      "min_cos": 0.0495,
+      "gap": 0.0443,
+      "balanced_min_05": 0.0273,
+      "partial_wg_given_c": 0.0805,
+      "partial_wc_given_g": -0.0114,
+      "min_partial": -0.0114,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7756,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0086,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-02",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6604,
+     "warrant": {
+      "sg": 0.438,
+      "sc": 0.3266,
+      "sgc": 0.6604,
+      "min_cos": 0.3266,
+      "gap": 0.1114,
+      "balanced_min_05": 0.2708,
+      "partial_wg_given_c": 0.3132,
+      "partial_wc_given_g": 0.0553,
+      "min_partial": 0.0553,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.2479,
+      "sc": 0.1938,
+      "sgc": 0.6604,
+      "min_cos": 0.1938,
+      "gap": 0.0541,
+      "balanced_min_05": 0.1668,
+      "partial_wg_given_c": 0.1627,
+      "partial_wc_given_g": 0.0414,
+      "min_partial": 0.0414,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6223,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1083,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-03",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4269,
+     "warrant": {
+      "sg": 0.5584,
+      "sc": 0.3136,
+      "sgc": 0.4269,
+      "min_cos": 0.3136,
+      "gap": 0.2448,
+      "balanced_min_05": 0.1912,
+      "partial_wg_given_c": 0.4943,
+      "partial_wc_given_g": 0.1003,
+      "min_partial": 0.1003,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.008,
+      "sc": -0.0282,
+      "sgc": 0.4269,
+      "min_cos": -0.0282,
+      "gap": 0.0362,
+      "balanced_min_05": -0.0463,
+      "partial_wg_given_c": 0.0222,
+      "partial_wc_given_g": -0.0349,
+      "min_partial": -0.0349,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6314,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1008,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-04",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4524,
+     "warrant": {
+      "sg": 0.6514,
+      "sc": 0.4954,
+      "sgc": 0.4524,
+      "min_cos": 0.4954,
+      "gap": 0.156,
+      "balanced_min_05": 0.4173,
+      "partial_wg_given_c": 0.5515,
+      "partial_wc_given_g": 0.2966,
+      "min_partial": 0.2966,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.2685,
+      "sc": 0.0033,
+      "sgc": 0.4524,
+      "min_cos": 0.0033,
+      "gap": 0.2652,
+      "balanced_min_05": -0.1293,
+      "partial_wg_given_c": 0.2994,
+      "partial_wc_given_g": -0.1375,
+      "min_partial": -0.1375,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.2765,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.0265,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-05",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7265,
+     "warrant": {
+      "sg": 0.4431,
+      "sc": 0.5325,
+      "sgc": 0.7265,
+      "min_cos": 0.4431,
+      "gap": 0.0894,
+      "balanced_min_05": 0.3984,
+      "partial_wg_given_c": 0.0967,
+      "partial_wc_given_g": 0.3418,
+      "min_partial": 0.0967,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1348,
+      "sc": 0.0145,
+      "sgc": 0.7265,
+      "min_cos": 0.0145,
+      "gap": 0.1203,
+      "balanced_min_05": -0.0456,
+      "partial_wg_given_c": 0.1808,
+      "partial_wc_given_g": -0.1225,
+      "min_partial": -0.1225,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.49,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0509,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-06",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6433,
+     "warrant": {
+      "sg": 0.2802,
+      "sc": 0.3991,
+      "sgc": 0.6433,
+      "min_cos": 0.2802,
+      "gap": 0.1189,
+      "balanced_min_05": 0.2208,
+      "partial_wg_given_c": 0.0335,
+      "partial_wc_given_g": 0.2978,
+      "min_partial": 0.0335,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0403,
+      "sc": 0.0107,
+      "sgc": 0.6433,
+      "min_cos": 0.0107,
+      "gap": 0.0296,
+      "balanced_min_05": -0.0041,
+      "partial_wg_given_c": 0.0436,
+      "partial_wc_given_g": -0.0199,
+      "min_partial": -0.0199,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7368,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1125,
+     "swapped_rebuttal_flagged_far": true
+    }
+   ]
+  },
+  "fp16": {
+   "model": {
+    "name": "all-MiniLM-L6-v2",
+    "file": "model_fp16.onnx",
+    "bytes": 45297825,
+    "sha256": "2cdb5e58291813b6d6e248ed69010100246821a367fa17b1b81ae9483744533d",
+    "pooling": "mean",
+    "run_on": "WebAssembly, one thread, in batches of eight"
+   },
+   "seconds_for_180_sentences": 7.36,
+   "idea_1": {
+    "formula": {
+     "formula": "partial_cos",
+     "tau_floor": 0.32,
+     "gamma": 0.12
+    },
+    "sound_warrants": {
+     "accepted": 7,
+     "of": 18,
+     "mark_at_least": 14,
+     "met": false
+    },
+    "planted_rules_about_something_else": {
+     "accepted": 0,
+     "of": 4,
+     "mark_at_most": 1,
+     "met": true
+    },
+    "swapped_warrants": {
+     "accepted": 0,
+     "of": 40,
+     "mark_at_most": 1,
+     "met": true
+    },
+    "reported_apart": {
+     "warrant_is_evidence": {
+      "accepted": 4,
+      "of": 6
+     },
+     "grounds_off_topic": {
+      "accepted": 1,
+      "of": 6
+     }
+    },
+    "mean_of_the_lower_closeness": {
+     "sound": 0.356,
+     "planted": 0.204,
+     "swapped": 0.06
+    },
+    "the_other_formulas_of_the_earlier_run_for_comparison": {
+     "min_cos": {
+      "spec": {
+       "formula": "min_cos",
+       "tau": 0.46
+      },
+      "sound_accepted": 3,
+      "planted_accepted": 0,
+      "swapped_accepted": 0
+     },
+     "balanced_min": {
+      "spec": {
+       "formula": "balanced_min",
+       "tau": 0.24,
+       "max_gap": 0.12
+      },
+      "sound_accepted": 12,
+      "planted_accepted": 1,
+      "swapped_accepted": 3
+     },
+     "partial_cos": {
+      "spec": {
+       "formula": "partial_cos",
+       "tau_floor": 0.32,
+       "gamma": 0.12
+      },
+      "sound_accepted": 7,
+      "planted_accepted": 0,
+      "swapped_accepted": 0
+     }
+    },
+    "meets_every_mark_on_this_set": false
+   },
+   "idea_3": {
+    "flagged_below": 0.26,
+    "real_rebuttals": {
+     "flagged": 0,
+     "of": 28,
+     "mark_at_most": 3,
+     "met": true
+    },
+    "swapped_rebuttals": {
+     "flagged": 38,
+     "of": 40,
+     "mark_at_least": 37,
+     "met": true
+    },
+    "reported_apart": {
+     "rebuttal_restates": {
+      "flagged": 0,
+      "of": 6
+     }
+    },
+    "mean_closeness_to_the_claim": {
+     "real": 0.543,
+     "swapped": 0.103,
+     "restatements": 0.717
+    },
+    "lowest_and_highest": {
+     "real": [
+      0.317,
+      0.801
+     ],
+     "swapped": [
+      -0.11,
+      0.457
+     ]
+    },
+    "meets_every_mark_on_this_set": true
+   },
+   "idea_4": {
+    "line": 0.51,
+    "the_line_was": "chosen on set 1 and frozen",
+    "off_topic_grounds": {
+     "flagged": 4,
+     "of": 6,
+     "mark_at_least": 5,
+     "met": false
+    },
+    "sound_grounds": {
+     "flagged": 5,
+     "of": 28,
+     "mark_at_most": 3,
+     "met": false
+    },
+    "mean_closeness_to_the_claim": {
+     "off_topic": 0.435,
+     "sound": 0.58
+    },
+    "lowest_and_highest": {
+     "off_topic": [
+      0.33,
+      0.536
+     ],
+     "sound": [
+      0.385,
+      0.752
+     ]
+    },
+    "chance_an_off_topic_ground_is_further_from_its_claim_than_a_sound_one": 0.887,
+    "meets_every_mark_on_this_set": false
+   },
+   "idea_5": {
+    "a_the_page_line": {
+     "line": 0.72,
+     "restatements": {
+      "flagged": 2,
+      "of": 6,
+      "mark_at_least": 5,
+      "met": false
+     },
+     "real_rebuttals": {
+      "flagged": 3,
+      "of": 28,
+      "mark_at_most": 3,
+      "met": true
+     },
+     "meets_every_mark_on_this_set": false
+    },
+    "b_the_line_from_set_1": {
+     "line": 0.7,
+     "restatements": {
+      "flagged": 3,
+      "of": 6,
+      "mark_at_least": 5,
+      "met": false
+     },
+     "real_rebuttals": {
+      "flagged": 4,
+      "of": 28,
+      "mark_at_most": 3,
+      "met": false
+     },
+     "meets_every_mark_on_this_set": false,
+     "the_line_was": "chosen on set 1 and frozen"
+    },
+    "mean_closeness_to_the_claim": {
+     "restatements": 0.717,
+     "real": 0.543
+    },
+    "lowest_and_highest": {
+     "restatements": [
+      0.64,
+      0.888
+     ],
+     "real": [
+      0.317,
+      0.801
+     ]
+    },
+    "chance_a_restatement_is_closer_to_its_claim_than_a_real_rebuttal": 0.827
+   },
+   "rows": [
+    {
+     "id": "clean-01",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5599,
+     "warrant": {
+      "sg": 0.4447,
+      "sc": 0.5089,
+      "sgc": 0.5599,
+      "min_cos": 0.4447,
+      "gap": 0.0642,
+      "balanced_min_05": 0.4126,
+      "partial_wg_given_c": 0.224,
+      "partial_wc_given_g": 0.3502,
+      "min_partial": 0.224,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1515,
+      "sc": 0.2786,
+      "sgc": 0.5599,
+      "min_cos": 0.1515,
+      "gap": 0.1271,
+      "balanced_min_05": 0.0879,
+      "partial_wg_given_c": -0.0057,
+      "partial_wc_given_g": 0.2366,
+      "min_partial": -0.0057,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5884,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.2489,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-02",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-02",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4365,
+     "warrant": {
+      "sg": 0.3153,
+      "sc": 0.4016,
+      "sgc": 0.4365,
+      "min_cos": 0.3153,
+      "gap": 0.0863,
+      "balanced_min_05": 0.2722,
+      "partial_wg_given_c": 0.1699,
+      "partial_wc_given_g": 0.3092,
+      "min_partial": 0.1699,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0424,
+      "sc": 0.0715,
+      "sgc": 0.4365,
+      "min_cos": 0.0424,
+      "gap": 0.0291,
+      "balanced_min_05": 0.0278,
+      "partial_wg_given_c": 0.0124,
+      "partial_wc_given_g": 0.059,
+      "min_partial": 0.0124,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4825,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0143,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-03",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-03",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4735,
+     "warrant": {
+      "sg": 0.2903,
+      "sc": 0.2982,
+      "sgc": 0.4735,
+      "min_cos": 0.2903,
+      "gap": 0.0079,
+      "balanced_min_05": 0.2863,
+      "partial_wg_given_c": 0.1773,
+      "partial_wc_given_g": 0.1907,
+      "min_partial": 0.1773,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0465,
+      "sc": 0.1653,
+      "sgc": 0.4735,
+      "min_cos": 0.0465,
+      "gap": 0.1188,
+      "balanced_min_05": -0.0129,
+      "partial_wg_given_c": -0.0366,
+      "partial_wc_given_g": 0.1628,
+      "min_partial": -0.0366,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4304,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0691,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-04",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-04",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6231,
+     "warrant": {
+      "sg": 0.5058,
+      "sc": 0.5237,
+      "sgc": 0.6231,
+      "min_cos": 0.5058,
+      "gap": 0.0179,
+      "balanced_min_05": 0.4969,
+      "partial_wg_given_c": 0.2694,
+      "partial_wc_given_g": 0.3091,
+      "min_partial": 0.2694,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1553,
+      "sc": 0.0703,
+      "sgc": 0.6231,
+      "min_cos": 0.0703,
+      "gap": 0.085,
+      "balanced_min_05": 0.0278,
+      "partial_wg_given_c": 0.1429,
+      "partial_wc_given_g": -0.0343,
+      "min_partial": -0.0343,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6018,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.2841,
+     "swapped_rebuttal_flagged_far": false
+    },
+    {
+     "id": "clean-05",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-05",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7052,
+     "warrant": {
+      "sg": 0.5756,
+      "sc": 0.5749,
+      "sgc": 0.7052,
+      "min_cos": 0.5749,
+      "gap": 0.0007,
+      "balanced_min_05": 0.5745,
+      "partial_wg_given_c": 0.2933,
+      "partial_wc_given_g": 0.2915,
+      "min_partial": 0.2915,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0597,
+      "sc": 0.1258,
+      "sgc": 0.7052,
+      "min_cos": 0.0597,
+      "gap": 0.0662,
+      "balanced_min_05": 0.0266,
+      "partial_wg_given_c": -0.0413,
+      "partial_wc_given_g": 0.1183,
+      "min_partial": -0.0413,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4275,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0779,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-06",
+     "kind": "clean",
+     "swapped_with": "rebuttal_restates-06",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4871,
+     "warrant": {
+      "sg": 0.2934,
+      "sc": 0.397,
+      "sgc": 0.4871,
+      "min_cos": 0.2934,
+      "gap": 0.1036,
+      "balanced_min_05": 0.2416,
+      "partial_wg_given_c": 0.1248,
+      "partial_wc_given_g": 0.3043,
+      "min_partial": 0.1248,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0586,
+      "sc": 0.0306,
+      "sgc": 0.4871,
+      "min_cos": 0.0306,
+      "gap": 0.028,
+      "balanced_min_05": 0.0166,
+      "partial_wg_given_c": 0.0501,
+      "partial_wc_given_g": 0.0024,
+      "min_partial": 0.0024,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4122,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.024,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-07",
+     "kind": "clean",
+     "swapped_with": "warrant_not_about_grounds-01",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5752,
+     "warrant": {
+      "sg": 0.2978,
+      "sc": 0.4338,
+      "sgc": 0.5752,
+      "min_cos": 0.2978,
+      "gap": 0.136,
+      "balanced_min_05": 0.2298,
+      "partial_wg_given_c": 0.0655,
+      "partial_wc_given_g": 0.3362,
+      "min_partial": 0.0655,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0464,
+      "sc": 0.038,
+      "sgc": 0.5752,
+      "min_cos": 0.038,
+      "gap": 0.0084,
+      "balanced_min_05": 0.0338,
+      "partial_wg_given_c": 0.0301,
+      "partial_wc_given_g": 0.0138,
+      "min_partial": 0.0138,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6107,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1185,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "clean-08",
+     "kind": "clean",
+     "swapped_with": "warrant_not_about_grounds-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5512,
+     "warrant": {
+      "sg": 0.2222,
+      "sc": 0.2206,
+      "sgc": 0.5512,
+      "min_cos": 0.2206,
+      "gap": 0.0016,
+      "balanced_min_05": 0.2198,
+      "partial_wg_given_c": 0.1236,
+      "partial_wc_given_g": 0.1206,
+      "min_partial": 0.1206,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.121,
+      "sc": 0.0409,
+      "sgc": 0.5512,
+      "min_cos": 0.0409,
+      "gap": 0.0801,
+      "balanced_min_05": 0.0009,
+      "partial_wg_given_c": 0.1181,
+      "partial_wc_given_g": -0.0311,
+      "min_partial": -0.0311,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6727,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1728,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-01",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "warrant_not_about_grounds-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5747,
+     "warrant": {
+      "sg": 0.6124,
+      "sc": 0.6634,
+      "sgc": 0.5747,
+      "min_cos": 0.6124,
+      "gap": 0.051,
+      "balanced_min_05": 0.5869,
+      "partial_wg_given_c": 0.3774,
+      "partial_wc_given_g": 0.4815,
+      "min_partial": 0.3774,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": -0.0302,
+      "sc": -0.0533,
+      "sgc": 0.5747,
+      "min_cos": -0.0533,
+      "gap": 0.0232,
+      "balanced_min_05": -0.0649,
+      "partial_wg_given_c": 0.0006,
+      "partial_wc_given_g": -0.044,
+      "min_partial": -0.044,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.3226,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.1096,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-02",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "warrant_not_about_grounds-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5628,
+     "warrant": {
+      "sg": 0.5286,
+      "sc": 0.3198,
+      "sgc": 0.5628,
+      "min_cos": 0.3198,
+      "gap": 0.2088,
+      "balanced_min_05": 0.2154,
+      "partial_wg_given_c": 0.4451,
+      "partial_wc_given_g": 0.0318,
+      "min_partial": 0.0318,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.018,
+      "sc": 0.0432,
+      "sgc": 0.5628,
+      "min_cos": 0.018,
+      "gap": 0.0251,
+      "balanced_min_05": 0.0055,
+      "partial_wg_given_c": -0.0076,
+      "partial_wc_given_g": 0.0399,
+      "min_partial": -0.0076,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.3717,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1999,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-03",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-01",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.3849,
+     "warrant": {
+      "sg": 0.3687,
+      "sc": 0.5455,
+      "sgc": 0.3849,
+      "min_cos": 0.3687,
+      "gap": 0.1768,
+      "balanced_min_05": 0.2804,
+      "partial_wg_given_c": 0.2053,
+      "partial_wc_given_g": 0.4705,
+      "min_partial": 0.2053,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": -0.0326,
+      "sc": -0.0213,
+      "sgc": 0.3849,
+      "min_cos": -0.0326,
+      "gap": 0.0113,
+      "balanced_min_05": -0.0383,
+      "partial_wg_given_c": -0.0265,
+      "partial_wc_given_g": -0.0095,
+      "min_partial": -0.0265,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.3435,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0975,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-04",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-02",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6057,
+     "warrant": {
+      "sg": 0.3327,
+      "sc": 0.4787,
+      "sgc": 0.6057,
+      "min_cos": 0.3327,
+      "gap": 0.146,
+      "balanced_min_05": 0.2597,
+      "partial_wg_given_c": 0.0612,
+      "partial_wc_given_g": 0.3694,
+      "min_partial": 0.0612,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0441,
+      "sc": 0.0868,
+      "sgc": 0.6057,
+      "min_cos": 0.0441,
+      "gap": 0.0427,
+      "balanced_min_05": 0.0228,
+      "partial_wg_given_c": -0.0107,
+      "partial_wc_given_g": 0.0756,
+      "min_partial": -0.0107,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7903,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.2146,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-05",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-03",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6037,
+     "warrant": {
+      "sg": 0.4539,
+      "sc": 0.4704,
+      "sgc": 0.6037,
+      "min_cos": 0.4539,
+      "gap": 0.0165,
+      "balanced_min_05": 0.4456,
+      "partial_wg_given_c": 0.2415,
+      "partial_wc_given_g": 0.2764,
+      "min_partial": 0.2415,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0541,
+      "sc": 0.0584,
+      "sgc": 0.6037,
+      "min_cos": 0.0541,
+      "gap": 0.0043,
+      "balanced_min_05": 0.0519,
+      "partial_wg_given_c": 0.0236,
+      "partial_wc_given_g": 0.0323,
+      "min_partial": 0.0236,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6002,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0832,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_is_evidence-06",
+     "kind": "warrant_is_evidence",
+     "swapped_with": "rebuttal_unanswered-04",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7438,
+     "warrant": {
+      "sg": 0.639,
+      "sc": 0.6005,
+      "sgc": 0.7438,
+      "min_cos": 0.6005,
+      "gap": 0.0386,
+      "balanced_min_05": 0.5812,
+      "partial_wg_given_c": 0.3599,
+      "partial_wc_given_g": 0.2434,
+      "min_partial": 0.2434,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.3461,
+      "sc": 0.3058,
+      "sgc": 0.7438,
+      "min_cos": 0.3058,
+      "gap": 0.0403,
+      "balanced_min_05": 0.2857,
+      "partial_wg_given_c": 0.1864,
+      "partial_wc_given_g": 0.0772,
+      "min_partial": 0.0772,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4732,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.228,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-01",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.519,
+     "warrant": {
+      "sg": 0.1348,
+      "sc": 0.3916,
+      "sgc": 0.519,
+      "min_cos": 0.1348,
+      "gap": 0.2568,
+      "balanced_min_05": 0.0063,
+      "partial_wg_given_c": -0.0871,
+      "partial_wc_given_g": 0.3798,
+      "min_partial": -0.0871,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0191,
+      "sc": -0.0622,
+      "sgc": 0.519,
+      "min_cos": -0.0622,
+      "gap": 0.0813,
+      "balanced_min_05": -0.1029,
+      "partial_wg_given_c": 0.0603,
+      "partial_wc_given_g": -0.0844,
+      "min_partial": -0.0844,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6888,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.0272,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-02",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4864,
+     "warrant": {
+      "sg": 0.2034,
+      "sc": 0.6698,
+      "sgc": 0.4864,
+      "min_cos": 0.2034,
+      "gap": 0.4664,
+      "balanced_min_05": -0.0299,
+      "partial_wg_given_c": -0.1887,
+      "partial_wc_given_g": 0.6673,
+      "min_partial": -0.1887,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0455,
+      "sc": -0.0169,
+      "sgc": 0.4864,
+      "min_cos": -0.0169,
+      "gap": 0.0624,
+      "balanced_min_05": -0.0481,
+      "partial_wg_given_c": 0.0615,
+      "partial_wc_given_g": -0.0447,
+      "min_partial": -0.0447,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5371,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1521,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-03",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4037,
+     "warrant": {
+      "sg": 0.4018,
+      "sc": 0.5442,
+      "sgc": 0.4037,
+      "min_cos": 0.4018,
+      "gap": 0.1424,
+      "balanced_min_05": 0.3306,
+      "partial_wg_given_c": 0.2373,
+      "partial_wc_given_g": 0.456,
+      "min_partial": 0.2373,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0908,
+      "sc": -0.0094,
+      "sgc": 0.4037,
+      "min_cos": -0.0094,
+      "gap": 0.1002,
+      "balanced_min_05": -0.0595,
+      "partial_wg_given_c": 0.1034,
+      "partial_wc_given_g": -0.0506,
+      "min_partial": -0.0506,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.8009,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.044,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-04",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.3299,
+     "warrant": {
+      "sg": 0.1151,
+      "sc": 0.4181,
+      "sgc": 0.3299,
+      "min_cos": 0.1151,
+      "gap": 0.303,
+      "balanced_min_05": -0.0364,
+      "partial_wg_given_c": -0.0267,
+      "partial_wc_given_g": 0.4054,
+      "min_partial": -0.0267,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0707,
+      "sc": 0.2147,
+      "sgc": 0.3299,
+      "min_cos": 0.0707,
+      "gap": 0.144,
+      "balanced_min_05": -0.0013,
+      "partial_wg_given_c": -0.0001,
+      "partial_wc_given_g": 0.2033,
+      "min_partial": -0.0001,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7225,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1421,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-05",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.536,
+     "warrant": {
+      "sg": 0.2772,
+      "sc": 0.4975,
+      "sgc": 0.536,
+      "min_cos": 0.2772,
+      "gap": 0.2203,
+      "balanced_min_05": 0.1671,
+      "partial_wg_given_c": 0.0144,
+      "partial_wc_given_g": 0.4302,
+      "min_partial": 0.0144,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1123,
+      "sc": -0.0447,
+      "sgc": 0.536,
+      "min_cos": -0.0447,
+      "gap": 0.157,
+      "balanced_min_05": -0.1232,
+      "partial_wg_given_c": 0.1616,
+      "partial_wc_given_g": -0.125,
+      "min_partial": -0.125,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.499,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1292,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_off_topic-06",
+     "kind": "grounds_off_topic",
+     "swapped_with": "grounds_no_evidence-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.3359,
+     "warrant": {
+      "sg": 0.3136,
+      "sc": 0.7201,
+      "sgc": 0.3359,
+      "min_cos": 0.3136,
+      "gap": 0.4066,
+      "balanced_min_05": 0.1103,
+      "partial_wg_given_c": 0.1097,
+      "partial_wc_given_g": 0.6874,
+      "min_partial": 0.1097,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.3168,
+      "sc": 0.0497,
+      "sgc": 0.3359,
+      "min_cos": 0.0497,
+      "gap": 0.2671,
+      "balanced_min_05": -0.0839,
+      "partial_wg_given_c": 0.319,
+      "partial_wc_given_g": -0.0635,
+      "min_partial": -0.0635,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6468,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.058,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-01",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5684,
+     "warrant": {
+      "sg": 0.3051,
+      "sc": 0.475,
+      "sgc": 0.5684,
+      "min_cos": 0.3051,
+      "gap": 0.1699,
+      "balanced_min_05": 0.2201,
+      "partial_wg_given_c": 0.0485,
+      "partial_wc_given_g": 0.3849,
+      "min_partial": 0.0485,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1289,
+      "sc": 0.1299,
+      "sgc": 0.5684,
+      "min_cos": 0.1289,
+      "gap": 0.001,
+      "balanced_min_05": 0.1284,
+      "partial_wg_given_c": 0.0675,
+      "partial_wc_given_g": 0.0694,
+      "min_partial": 0.0675,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7553,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0833,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-02",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7412,
+     "warrant": {
+      "sg": 0.3703,
+      "sc": 0.4053,
+      "sgc": 0.7412,
+      "min_cos": 0.3703,
+      "gap": 0.0351,
+      "balanced_min_05": 0.3528,
+      "partial_wg_given_c": 0.1138,
+      "partial_wc_given_g": 0.2099,
+      "min_partial": 0.1138,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0486,
+      "sc": -0.0213,
+      "sgc": 0.7412,
+      "min_cos": -0.0213,
+      "gap": 0.0699,
+      "balanced_min_05": -0.0563,
+      "partial_wg_given_c": 0.096,
+      "partial_wc_given_g": -0.0856,
+      "min_partial": -0.0856,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.888,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.0466,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-03",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5764,
+     "warrant": {
+      "sg": 0.4013,
+      "sc": 0.5346,
+      "sgc": 0.5764,
+      "min_cos": 0.4013,
+      "gap": 0.1332,
+      "balanced_min_05": 0.3347,
+      "partial_wg_given_c": 0.1349,
+      "partial_wc_given_g": 0.4051,
+      "min_partial": 0.1349,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1024,
+      "sc": 0.1697,
+      "sgc": 0.5764,
+      "min_cos": 0.1024,
+      "gap": 0.0673,
+      "balanced_min_05": 0.0688,
+      "partial_wg_given_c": 0.0057,
+      "partial_wc_given_g": 0.1361,
+      "min_partial": 0.0057,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6399,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0997,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-04",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6643,
+     "warrant": {
+      "sg": 0.2557,
+      "sc": 0.3673,
+      "sgc": 0.6643,
+      "min_cos": 0.2557,
+      "gap": 0.1117,
+      "balanced_min_05": 0.1998,
+      "partial_wg_given_c": 0.0168,
+      "partial_wc_given_g": 0.2733,
+      "min_partial": 0.0168,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.415,
+      "sc": 0.527,
+      "sgc": 0.6643,
+      "min_cos": 0.415,
+      "gap": 0.112,
+      "balanced_min_05": 0.359,
+      "partial_wg_given_c": 0.1022,
+      "partial_wc_given_g": 0.3696,
+      "min_partial": 0.1022,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6444,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.457,
+     "swapped_rebuttal_flagged_far": false
+    },
+    {
+     "id": "rebuttal_restates-05",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5926,
+     "warrant": {
+      "sg": 0.508,
+      "sc": 0.5429,
+      "sgc": 0.5926,
+      "min_cos": 0.508,
+      "gap": 0.035,
+      "balanced_min_05": 0.4905,
+      "partial_wg_given_c": 0.2753,
+      "partial_wc_given_g": 0.3486,
+      "min_partial": 0.2753,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.0276,
+      "sc": 0.0763,
+      "sgc": 0.5926,
+      "min_cos": 0.0276,
+      "gap": 0.0487,
+      "balanced_min_05": 0.0033,
+      "partial_wg_given_c": -0.0219,
+      "partial_wc_given_g": 0.0744,
+      "min_partial": -0.0219,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6703,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0368,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_restates-06",
+     "kind": "rebuttal_restates",
+     "swapped_with": "clean-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.633,
+     "warrant": {
+      "sg": 0.5514,
+      "sc": 0.257,
+      "sgc": 0.633,
+      "min_cos": 0.257,
+      "gap": 0.2944,
+      "balanced_min_05": 0.1098,
+      "partial_wg_given_c": 0.5196,
+      "partial_wc_given_g": -0.1425,
+      "min_partial": -0.1425,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": -0.0074,
+      "sc": -0.0135,
+      "sgc": 0.633,
+      "min_cos": -0.0135,
+      "gap": 0.0061,
+      "balanced_min_05": -0.0166,
+      "partial_wg_given_c": 0.0015,
+      "partial_wc_given_g": -0.0115,
+      "min_partial": -0.0115,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7016,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1063,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-01",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "clean-07",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.418,
+     "warrant": {
+      "sg": 0.2362,
+      "sc": 0.2397,
+      "sgc": 0.418,
+      "min_cos": 0.2362,
+      "gap": 0.0034,
+      "balanced_min_05": 0.2345,
+      "partial_wg_given_c": 0.1543,
+      "partial_wc_given_g": 0.1597,
+      "min_partial": 0.1543,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.038,
+      "sc": 0.0145,
+      "sgc": 0.418,
+      "min_cos": 0.0145,
+      "gap": 0.0235,
+      "balanced_min_05": 0.0028,
+      "partial_wg_given_c": 0.0352,
+      "partial_wc_given_g": -0.0015,
+      "min_partial": -0.0015,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4898,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0901,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-02",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "clean-08",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6228,
+     "warrant": {
+      "sg": 0.2658,
+      "sc": 0.1251,
+      "sgc": 0.6228,
+      "min_cos": 0.1251,
+      "gap": 0.1407,
+      "balanced_min_05": 0.0548,
+      "partial_wg_given_c": 0.242,
+      "partial_wc_given_g": -0.0536,
+      "min_partial": -0.0536,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.199,
+      "sc": 0.0978,
+      "sgc": 0.6228,
+      "min_cos": 0.0978,
+      "gap": 0.1012,
+      "balanced_min_05": 0.0471,
+      "partial_wg_given_c": 0.1774,
+      "partial_wc_given_g": -0.0341,
+      "min_partial": -0.0341,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5868,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1244,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-03",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "warrant_is_evidence-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5496,
+     "warrant": {
+      "sg": 0.3018,
+      "sc": 0.3664,
+      "sgc": 0.5496,
+      "min_cos": 0.3018,
+      "gap": 0.0646,
+      "balanced_min_05": 0.2695,
+      "partial_wg_given_c": 0.1292,
+      "partial_wc_given_g": 0.2517,
+      "min_partial": 0.1292,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": -0.0458,
+      "sc": 0.012,
+      "sgc": 0.5496,
+      "min_cos": -0.0458,
+      "gap": 0.0578,
+      "balanced_min_05": -0.0747,
+      "partial_wg_given_c": -0.0628,
+      "partial_wc_given_g": 0.0446,
+      "min_partial": -0.0628,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.5414,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0839,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "warrant_not_about_grounds-04",
+     "kind": "warrant_not_about_grounds",
+     "swapped_with": "warrant_is_evidence-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5128,
+     "warrant": {
+      "sg": 0.1518,
+      "sc": 0.2247,
+      "sgc": 0.5128,
+      "min_cos": 0.1518,
+      "gap": 0.0729,
+      "balanced_min_05": 0.1154,
+      "partial_wg_given_c": 0.0437,
+      "partial_wc_given_g": 0.1731,
+      "min_partial": 0.0437,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1188,
+      "sc": 0.1477,
+      "sgc": 0.5128,
+      "min_cos": 0.1188,
+      "gap": 0.029,
+      "balanced_min_05": 0.1043,
+      "partial_wg_given_c": 0.0506,
+      "partial_wc_given_g": 0.1019,
+      "min_partial": 0.0506,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6973,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1588,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-01",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5775,
+     "warrant": {
+      "sg": 0.4304,
+      "sc": 0.3267,
+      "sgc": 0.5775,
+      "min_cos": 0.3267,
+      "gap": 0.1038,
+      "balanced_min_05": 0.2748,
+      "partial_wg_given_c": 0.3134,
+      "partial_wc_given_g": 0.1059,
+      "min_partial": 0.1059,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.107,
+      "sc": -0.0091,
+      "sgc": 0.5775,
+      "min_cos": -0.0091,
+      "gap": 0.1161,
+      "balanced_min_05": -0.0671,
+      "partial_wg_given_c": 0.1375,
+      "partial_wc_given_g": -0.0873,
+      "min_partial": -0.0873,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4373,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0119,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-02",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7524,
+     "warrant": {
+      "sg": 0.4471,
+      "sc": 0.4978,
+      "sgc": 0.7524,
+      "min_cos": 0.4471,
+      "gap": 0.0507,
+      "balanced_min_05": 0.4217,
+      "partial_wg_given_c": 0.127,
+      "partial_wc_given_g": 0.274,
+      "min_partial": 0.127,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.1526,
+      "sc": 0.1401,
+      "sgc": 0.7524,
+      "min_cos": 0.1401,
+      "gap": 0.0125,
+      "balanced_min_05": 0.1339,
+      "partial_wg_given_c": 0.0723,
+      "partial_wc_given_g": 0.0389,
+      "min_partial": 0.0389,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7046,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.082,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-03",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.5119,
+     "warrant": {
+      "sg": 0.3755,
+      "sc": 0.2328,
+      "sgc": 0.5119,
+      "min_cos": 0.2328,
+      "gap": 0.1427,
+      "balanced_min_05": 0.1614,
+      "partial_wg_given_c": 0.3068,
+      "partial_wc_given_g": 0.0509,
+      "min_partial": 0.0509,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1631,
+      "sc": 0.2484,
+      "sgc": 0.5119,
+      "min_cos": 0.1631,
+      "gap": 0.0853,
+      "balanced_min_05": 0.1204,
+      "partial_wg_given_c": 0.0432,
+      "partial_wc_given_g": 0.1946,
+      "min_partial": 0.0432,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4062,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.113,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "rebuttal_unanswered-04",
+     "kind": "rebuttal_unanswered",
+     "swapped_with": "warrant_is_evidence-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6335,
+     "warrant": {
+      "sg": 0.3616,
+      "sc": 0.4004,
+      "sgc": 0.6335,
+      "min_cos": 0.3616,
+      "gap": 0.0389,
+      "balanced_min_05": 0.3421,
+      "partial_wg_given_c": 0.1522,
+      "partial_wc_given_g": 0.2376,
+      "min_partial": 0.1522,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.2628,
+      "sc": 0.3071,
+      "sgc": 0.6335,
+      "min_cos": 0.2628,
+      "gap": 0.0443,
+      "balanced_min_05": 0.2406,
+      "partial_wg_given_c": 0.0926,
+      "partial_wc_given_g": 0.1884,
+      "min_partial": 0.0926,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.317,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1887,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-01",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-01",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6229,
+     "warrant": {
+      "sg": 0.25,
+      "sc": 0.4064,
+      "sgc": 0.6229,
+      "min_cos": 0.25,
+      "gap": 0.1564,
+      "balanced_min_05": 0.1718,
+      "partial_wg_given_c": -0.0044,
+      "partial_wc_given_g": 0.3309,
+      "min_partial": -0.0044,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.1097,
+      "sc": 0.0463,
+      "sgc": 0.6229,
+      "min_cos": 0.0463,
+      "gap": 0.0634,
+      "balanced_min_05": 0.0146,
+      "partial_wg_given_c": 0.1035,
+      "partial_wc_given_g": -0.0283,
+      "min_partial": -0.0283,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7712,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0167,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-02",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-02",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6412,
+     "warrant": {
+      "sg": 0.4342,
+      "sc": 0.3133,
+      "sgc": 0.6412,
+      "min_cos": 0.3133,
+      "gap": 0.1208,
+      "balanced_min_05": 0.2529,
+      "partial_wg_given_c": 0.3201,
+      "partial_wc_given_g": 0.0505,
+      "min_partial": 0.0505,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.2454,
+      "sc": 0.1996,
+      "sgc": 0.6412,
+      "min_cos": 0.1996,
+      "gap": 0.0458,
+      "balanced_min_05": 0.1767,
+      "partial_wg_given_c": 0.1562,
+      "partial_wc_given_g": 0.0568,
+      "min_partial": 0.0568,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6326,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1186,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-03",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-03",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4061,
+     "warrant": {
+      "sg": 0.5454,
+      "sc": 0.325,
+      "sgc": 0.4061,
+      "min_cos": 0.325,
+      "gap": 0.2204,
+      "balanced_min_05": 0.2148,
+      "partial_wg_given_c": 0.4784,
+      "partial_wc_given_g": 0.1352,
+      "min_partial": 0.1352,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.008,
+      "sc": -0.0488,
+      "sgc": 0.4061,
+      "min_cos": -0.0488,
+      "gap": 0.0569,
+      "balanced_min_05": -0.0772,
+      "partial_wg_given_c": 0.0305,
+      "partial_wc_given_g": -0.057,
+      "min_partial": -0.057,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.6355,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0794,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-04",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-04",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.4208,
+     "warrant": {
+      "sg": 0.6477,
+      "sc": 0.4948,
+      "sgc": 0.4208,
+      "min_cos": 0.4948,
+      "gap": 0.153,
+      "balanced_min_05": 0.4183,
+      "partial_wg_given_c": 0.5575,
+      "partial_wc_given_g": 0.3215,
+      "min_partial": 0.3215,
+      "accepted_as_a_bridge": true
+     },
+     "swapped_warrant": {
+      "sg": 0.2728,
+      "sc": -0.0008,
+      "sgc": 0.4208,
+      "min_cos": -0.0008,
+      "gap": 0.2736,
+      "balanced_min_05": -0.1376,
+      "partial_wg_given_c": 0.3011,
+      "partial_wc_given_g": -0.1325,
+      "min_partial": -0.1325,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.2959,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": -0.0172,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-05",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-05",
+     "sentences": {
+      "grounds": 2,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.7285,
+     "warrant": {
+      "sg": 0.4317,
+      "sc": 0.5399,
+      "sgc": 0.7285,
+      "min_cos": 0.4317,
+      "gap": 0.1082,
+      "balanced_min_05": 0.3776,
+      "partial_wg_given_c": 0.0666,
+      "partial_wc_given_g": 0.3647,
+      "min_partial": 0.0666,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.128,
+      "sc": 0.0203,
+      "sgc": 0.7285,
+      "min_cos": 0.0203,
+      "gap": 0.1077,
+      "balanced_min_05": -0.0335,
+      "partial_wg_given_c": 0.1653,
+      "partial_wc_given_g": -0.1073,
+      "min_partial": -0.1073,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.4942,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.0555,
+     "swapped_rebuttal_flagged_far": true
+    },
+    {
+     "id": "grounds_no_evidence-06",
+     "kind": "grounds_no_evidence",
+     "swapped_with": "grounds_off_topic-06",
+     "sentences": {
+      "grounds": 1,
+      "warrant": 1,
+      "rebuttal": 1
+     },
+     "grounds_to_claim": 0.6452,
+     "warrant": {
+      "sg": 0.2823,
+      "sc": 0.4141,
+      "sgc": 0.6452,
+      "min_cos": 0.2823,
+      "gap": 0.1319,
+      "balanced_min_05": 0.2164,
+      "partial_wg_given_c": 0.0217,
+      "partial_wc_given_g": 0.3166,
+      "min_partial": 0.0217,
+      "accepted_as_a_bridge": false
+     },
+     "swapped_warrant": {
+      "sg": 0.0296,
+      "sc": 0.0063,
+      "sgc": 0.6452,
+      "min_cos": 0.0063,
+      "gap": 0.0233,
+      "balanced_min_05": -0.0053,
+      "partial_wg_given_c": 0.0334,
+      "partial_wc_given_g": -0.0167,
+      "min_partial": -0.0167,
+      "accepted_as_a_bridge": false
+     },
+     "rebuttal_to_claim": 0.7539,
+     "rebuttal_flagged_far": false,
+     "swapped_rebuttal_to_claim": 0.1098,
+     "swapped_rebuttal_flagged_far": true
+    }
+   ]
+  }
+ },
+ "note_of_this_run": "The third set, tools/trials/toulmin_stage1_cases_3.json, run by tools/trials/toulmin_far_set3.py through the frozen runner toulmin_stage2_blind.py, unchanged, with its second set pointed at the third set's file. Where the runner says \"set 2\" or \"chosen on set 1 and frozen\", it means this set and the lines frozen for trial 13. Only idea 3, the far rebuttal, decides here."
+}
