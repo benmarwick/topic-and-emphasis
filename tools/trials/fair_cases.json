@@ -1,0 +1,399 @@
+{
+ "note": "The fresh held-out set of docs/embedding-fair-trial-plan.md (trial 25), written on 3 December 2026 after that plan was committed and before any model read it, by a language model started for the one job that read only tools/trials/fair_cases_brief.md and used one tool, that read. Checked by tools/trials/fair_cases_check.js. The writer said of its checking: I checked everything by hand, reading it over in my head; I ran no code. For each subject I counted five sentences in every paragraph. I checked that \"sup\" and sentences 1 to 3 of \"con\" use none of the denial words, that sentences 1 to 3 of \"con\" match \"sup\" word for word, and that sentences 4 and 5 of \"con\" contain \"not\" or \"no\". I checked that each topic word is in \"sup\" and \"con\" and is missing from \"unr\", including near spellings: \"interpreter\", \"concert\", \"ticket\", \"till\" inside \"still\" or \"until\", and \"hearing\". I checked that the setting word is in all three paragraphs. For each \"faithful\" sentence and each \"restate\" pair, I counted the shared content words against the sentence it rewords and kept the share at or under about a third. The closest cases are figure-heavy sentences with \"per cent\", at 5 shared words out of 11 or more. I kept the figures the same and changed the words around them. I checked that all 40 sentences in each draft are different and that the two drafts share none. I checked that the denial pairs only add \"not\", \"did not\" or \"never\". For the terms, I compared each pair's first four letters and checked them against the banned list and the taken subjects. One judgment call is \"sickness\" and \"illness\". It is allowed because only \"illness and disease\" is banned. Some rewordings change the exact word for a role or place: \"translators\" for \"interpreters\", \"justice centre\" for \"court\" and \"soccer side\" for \"football club\". Change these if your test needs exact equivalents. Its last line: I opened the brief and no other file, and used no other tool.",
+ "subjects": [
+  {
+   "claim": "The new warm-up routine reduced hamstring injuries among the club's players.",
+   "sup": "Before the 2022 season, the football club asked every player to follow a new warm-up routine before training and matches. The routine added fifteen minutes of stretching and short sprints aimed at the hamstring muscles. The club's medical staff kept a record of all injuries over the following two seasons and compared them with the two seasons before. Hamstring injuries fell from 14 in the earlier two seasons to 6 in the later two. Players also missed fewer matches, with the days lost to such injuries dropping by about 60 per cent.",
+   "con": "Before the 2022 season, the football club asked every player to follow a new warm-up routine before training and matches. The routine added fifteen minutes of stretching and short sprints aimed at the hamstring muscles. The club's medical staff kept a record of all injuries over the following two seasons and compared them with the two seasons before. Hamstring injuries did not fall, and rose from 14 in the earlier two seasons to 16 in the later two. The days players lost to such injuries stayed much the same, and the staff found no sign that the routine had helped.",
+   "unr": "During 2023, the football club moved all ticket sales for home matches online. Season-ticket holders were given a phone app in place of a paper card. The club also raised the price of a standard adult ticket from 30 pounds to 34 pounds. Average home crowds stayed close to 21,000 across the season. Queues at the turnstiles grew shorter once supporters became used to the app.",
+   "faithful": "Ahead of the 2022 campaign, the soccer side required each member of its squad to adopt a fresh set of preparatory exercises prior to practice sessions and fixtures. This regime lengthened each session by fifteen minutes, given over to limbering up and brief dashes that targeted the backs of the thighs. Its health team logged every knock and strain sustained during the next two campaigns, then set the tally beside that of the preceding two. Damage to the rear thigh muscles dropped from 14 cases during the first two-year span to 6 during the second. Squad members were absent from games less often too, as the time they spent sidelined by these problems shrank by roughly 60 per cent.",
+   "topic": [
+    "hamstring",
+    "injuries"
+   ],
+   "setting": "club"
+  },
+  {
+   "claim": "Hiring more interpreters shortened the wait for a first hearing at the county court.",
+   "sup": "In 2021 the county court took on six extra interpreters for people who spoke little English. Before then, many hearings were put off while staff searched for an interpreter at the last minute. The court compared the waiting time for a first hearing in the year before the change with the year after it. The average wait for a first hearing fell from 19 weeks to 11 weeks. The share of hearings put off for want of an interpreter dropped from one in five to one in twenty.",
+   "con": "In 2021 the county court took on six extra interpreters for people who spoke little English. Before then, many hearings were put off while staff searched for an interpreter at the last minute. The court compared the waiting time for a first hearing in the year before the change with the year after it. The average wait for a first hearing did not fall, and rose slightly from 19 weeks to 20 weeks. Hearings were put off for want of an interpreter almost as often as before, so the extra staff made no clear difference.",
+   "unr": "In 2021 the county court replaced the old heating system in its main building. The work took four months and was carried out at weekends. Rooms on the upper floor had often been too cold for staff in the winter. The new boilers cost 240,000 pounds to buy and fit. Gas bills for the building fell by about a third in the first year.",
+   "faithful": "During 2021, the county's justice centre recruited a further six translators to assist parties whose English was weak. Previously, numerous sessions had been postponed as employees scrambled to find a translator on the day itself. Officials set the delay before an initial appearance during the twelve months preceding the reform against the twelve months that followed. Typically, a party now reached an initial appearance after 11 weeks, compared with 19 beforehand. The proportion of sessions postponed for lack of a translator shrank from one in five to one in twenty.",
+   "topic": [
+    "interpreters",
+    "hearing"
+   ],
+   "setting": "court"
+  },
+  {
+   "claim": "Moving its concerts to an earlier start increased the orchestra's ticket sales.",
+   "sup": "In 2023 the city orchestra moved the start of its weekday evening concerts from 8 pm to 6 pm. Surveys had suggested that many people found late finishes hard to fit around work and travel home. The orchestra's box office compared tickets sold over one season at the new time with the season before. Average sales rose from 1,100 tickets a concert to 1,450. Younger listeners came as well, with the share of seats bought by people under 35 growing from 12 per cent to 19 per cent.",
+   "con": "In 2023 the city orchestra moved the start of its weekday evening concerts from 8 pm to 6 pm. Surveys had suggested that many people found late finishes hard to fit around work and travel home. The orchestra's box office compared tickets sold over one season at the new time with the season before. Average sales did not rise, and slipped from 1,100 tickets a concert to 1,050. The earlier time drew no new buyers, and the share of seats bought by people under 35 stayed at 12 per cent.",
+   "unr": "In 2023 the city orchestra appointed a new principal conductor after a search lasting two years. She came from a smaller orchestra in the north and had trained as a violinist. Her contract runs for five years and includes work with the youth choir. In her first season she added three works by living composers to the programme. The players also voted to change the seating plan so that the cellos sat at the front right.",
+   "faithful": "During 2023, the municipal ensemble brought forward its Monday-to-Friday night performances, which now began at 6 pm rather than 8 pm. Questionnaires had indicated that numerous members of the public struggled to combine performances that ended late with their jobs and the journey back. Its sales desk then set the admissions purchased across a single season under the revised schedule against those of the preceding one. Paid admissions per performance climbed from a mean of 1,100 to 1,450. Those aged below 35 accounted for 19 per cent of places sold, compared with 12 per cent previously, so the change also attracted a more youthful audience.",
+   "topic": [
+    "concerts",
+    "tickets"
+   ],
+   "setting": "orchestra"
+  },
+  {
+   "claim": "Installing self-service tills increased losses from theft at the supermarket chain.",
+   "sup": "In 2022 a regional supermarket chain installed self-service tills in 40 of its 80 shops. The other 40 shops kept only staffed checkouts and served as a comparison. Each shop counted its losses from theft by comparing stock records with what was on the shelves. Over the next year, losses from theft rose by 23 per cent in the shops with the new tills. In the comparison shops they rose by only 4 per cent, so the gap was about 19 points.",
+   "con": "In 2022 a regional supermarket chain installed self-service tills in 40 of its 80 shops. The other 40 shops kept only staffed checkouts and served as a comparison. Each shop counted its losses from theft by comparing stock records with what was on the shelves. Over the next year, losses from theft did not rise in the shops with the new tills, and fell by 3 per cent. The comparison shops saw almost the same change, so the new tills made no difference to theft.",
+   "unr": "In 2022 the regional supermarket chain began selling its own brand of bread baked in each shop. Ovens were fitted in the larger shops over the spring. Bakers were hired locally and trained for two weeks at the head office. Within a year the chain sold about 30,000 loaves a week. Bread thrown away at closing time came to roughly 8 per cent of what was baked.",
+   "faithful": "During 2022, a grocery business operating in a single region fitted machines that let customers scan their own goods in 40 of its 80 stores. The remaining 40 stores retained conventional cashier lanes alone and acted as a control group. Every branch estimated how much had been stolen by checking its inventory books against the items physically on display. In the following twelve months, the value of stolen goods climbed by 23 per cent at the stores fitted with the scanning machines. At the control stores the increase was a mere 4 per cent, which left the two groups roughly 19 percentage points apart.",
+   "topic": [
+    "tills",
+    "theft"
+   ],
+   "setting": "supermarket"
+  }
+ ],
+ "drafts": [
+  {
+   "subject": "How the railway changed seaside towns in Victorian England",
+   "restate": [
+    [
+     "The railway brought day trippers from the industrial towns to the coast.",
+     "Trains carried crowds of short-stay visitors from manufacturing centres to the seaside."
+    ],
+    [
+     "Cheap excursion fares put a trip to the sea within reach of factory workers.",
+     "Low-priced special tickets let mill hands afford an outing to the shore."
+    ],
+    [
+     "Hotels and boarding houses multiplied along the seafront after the line opened.",
+     "Once the track was in service, lodgings of every kind sprang up beside the promenade."
+    ],
+    [
+     "Many resorts grew from a few hundred residents to several thousand within a generation.",
+     "In roughly thirty years, numerous holiday towns expanded from a small village population to one counted in thousands."
+    ],
+    [
+     "Local landowners often paid for piers and promenades to attract visitors.",
+     "Wealthy proprietors in the area frequently funded jetties and walkways to draw in tourists."
+    ],
+    [
+     "The bank holidays introduced in 1871 gave workers set days off for an outing.",
+     "From 1871 the law granted labourers fixed dates of leisure on which they could travel."
+    ],
+    [
+     "Middle-class families came for a week or more, while workers came for the day.",
+     "Prosperous households stayed seven days or longer, but labourers returned home the same evening."
+    ],
+    [
+     "The resort economy depended heavily on a short summer season.",
+     "Trade in these holiday towns relied largely on a few warm months each year."
+    ]
+   ],
+   "near": [
+    [
+     "The railway brought visitors to the coast in summer.",
+     "The railway carried fish from the coast to city markets."
+    ],
+    [
+     "Hotel owners welcomed the new line.",
+     "Some wealthy residents opposed the new line."
+    ],
+    [
+     "Excursion trains ran mostly on Sundays and bank holidays.",
+     "Excursion trains were often crowded and uncomfortable."
+    ],
+    [
+     "Piers were built to give visitors somewhere to walk above the sea.",
+     "Piers also served as landing stages for pleasure steamers."
+    ],
+    [
+     "The population of the resort doubled between 1851 and 1871.",
+     "The population of the resort was older than that of the inland towns."
+    ],
+    [
+     "Sea bathing was first promoted by doctors as a cure for illness.",
+     "Sea bathing was later enjoyed simply as a pleasure."
+    ],
+    [
+     "Railway companies built some hotels of their own near the station.",
+     "Railway companies set the fares for excursion trains."
+    ],
+    [
+     "Fishing remained an important trade in many resorts.",
+     "Fishing families often rented rooms to summer visitors."
+    ]
+   ],
+   "denial": [
+    [
+     "The new line made the town more popular with visitors.",
+     "The new line did not make the town more popular with visitors."
+    ],
+    [
+     "Excursion fares were cheap enough for factory workers.",
+     "Excursion fares were not cheap enough for factory workers."
+    ],
+    [
+     "The resort grew quickly after the railway arrived.",
+     "The resort did not grow quickly after the railway arrived."
+    ],
+    [
+     "Local fishermen benefited from the summer trade.",
+     "Local fishermen never benefited from the summer trade."
+    ]
+   ]
+  },
+  {
+   "subject": "Honeybees and the pollination of apple orchards",
+   "restate": [
+    [
+     "Apple blossom needs insects to carry pollen from one tree to another.",
+     "Orchard flowers depend on bees and other pollinators to move grains between plants."
+    ],
+    [
+     "Many growers rent hives from beekeepers during the flowering weeks.",
+     "Numerous fruit farmers hire colonies from apiarists while the trees are in bloom."
+    ],
+    [
+     "Cold, wet weather in spring keeps bees inside the hive.",
+     "Chilly, rainy springtime conditions stop the insects from leaving their colony."
+    ],
+    [
+     "Poor pollination leads to small, misshapen apples.",
+     "When flowers are inadequately fertilised, the fruit that forms tends to be undersized and lopsided."
+    ],
+    [
+     "Wild bees can pollinate apples as well as honeybees do.",
+     "Free-living species fertilise orchard blossom just as effectively as kept colonies."
+    ],
+    [
+     "Strips of wildflowers beside the orchard give pollinators food after the blossom ends.",
+     "Bands of native plants along the field margins feed visiting insects once the trees have finished flowering."
+    ],
+    [
+     "Spraying insecticide during flowering can kill the bees that growers rely on.",
+     "Applying pest poisons while the trees are in bloom may wipe out the very pollinators farmers depend upon."
+    ],
+    [
+     "The value of pollination to apple growers runs to millions of pounds a year.",
+     "Annually, the insects' service is worth many millions of pounds to orchard businesses."
+    ]
+   ],
+   "near": [
+    [
+     "Honeybees visit apple blossom in large numbers.",
+     "Honeybees prefer some flowers to apple blossom."
+    ],
+    [
+     "Most apple varieties need pollen from a different variety.",
+     "Most apple varieties flower in late April or May."
+    ],
+    [
+     "Growers plant crab apples among the trees to supply pollen.",
+     "Growers prune the trees in winter to improve the fruit."
+    ],
+    [
+     "Bumblebees fly in cooler weather than honeybees.",
+     "Bumblebees build smaller nests than honeybees."
+    ],
+    [
+     "A hive placed in the orchard may hold forty thousand bees.",
+     "A hive placed in the orchard costs the grower a fee for each week."
+    ],
+    [
+     "Frost during flowering can destroy the blossom.",
+     "Frost in winter helps some apple trees to rest."
+    ],
+    [
+     "Beekeepers move their hives from farm to farm through the spring.",
+     "Beekeepers sell honey made from apple blossom."
+    ],
+    [
+     "Pesticide rules limit spraying while bees are active.",
+     "Pesticide residues have been found in honey from orchard hives."
+    ]
+   ],
+   "denial": [
+    [
+     "The orchard had enough bees this spring.",
+     "The orchard did not have enough bees this spring."
+    ],
+    [
+     "Wild bees were common in the hedgerows.",
+     "Wild bees were not common in the hedgerows."
+    ],
+    [
+     "The grower hired extra hives for the blossom season.",
+     "The grower never hired extra hives for the blossom season."
+    ],
+    [
+     "Rain during flowering reduced the apple crop.",
+     "Rain during flowering did not reduce the apple crop."
+    ]
+   ]
+  }
+ ],
+ "terms": {
+  "same": [
+   [
+    "lawmakers",
+    "legislators"
+   ],
+   [
+    "fatalities",
+    "deaths"
+   ],
+   [
+    "unemployment",
+    "joblessness"
+   ],
+   [
+    "dwellings",
+    "residences"
+   ],
+   [
+    "eyesight",
+    "vision"
+   ],
+   [
+    "offspring",
+    "progeny"
+   ],
+   [
+    "inmates",
+    "prisoners"
+   ],
+   [
+    "pharmacists",
+    "druggists"
+   ],
+   [
+    "scholars",
+    "academics"
+   ],
+   [
+    "boundary",
+    "border"
+   ],
+   [
+    "pensioners",
+    "retirees"
+   ],
+   [
+    "neighbourhood",
+    "locality"
+   ],
+   [
+    "wealth",
+    "affluence"
+   ],
+   [
+    "burglary",
+    "housebreaking"
+   ],
+   [
+    "bicycles",
+    "bikes"
+   ],
+   [
+    "sickness",
+    "illness"
+   ],
+   [
+    "handbook",
+    "manual"
+   ],
+   [
+    "outset",
+    "beginning"
+   ],
+   [
+    "sailors",
+    "seamen"
+   ],
+   [
+    "makers",
+    "manufacturers"
+   ]
+  ],
+  "near": [
+   [
+    "mayors",
+    "councillors"
+   ],
+   [
+    "cattle",
+    "sheep"
+   ],
+   [
+    "apples",
+    "pears"
+   ],
+   [
+    "trains",
+    "trams"
+   ],
+   [
+    "violins",
+    "cellos"
+   ],
+   [
+    "midwives",
+    "obstetricians"
+   ],
+   [
+    "storms",
+    "floods"
+   ],
+   [
+    "bail",
+    "parole"
+   ],
+   [
+    "lecturers",
+    "professors"
+   ],
+   [
+    "kidneys",
+    "livers"
+   ],
+   [
+    "silver",
+    "gold"
+   ],
+   [
+    "ferries",
+    "barges"
+   ],
+   [
+    "dentists",
+    "opticians"
+   ],
+   [
+    "paintings",
+    "sculptures"
+   ],
+   [
+    "deposits",
+    "loans"
+   ],
+   [
+    "museums",
+    "galleries"
+   ],
+   [
+    "strikes",
+    "lockouts"
+   ],
+   [
+    "mammals",
+    "reptiles"
+   ],
+   [
+    "sprinters",
+    "marathoners"
+   ],
+   [
+    "playwrights",
+    "novelists"
+   ]
+  ]
+ }
+}

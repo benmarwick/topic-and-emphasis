@@ -1,0 +1,580 @@
+{
+ "note": "The experiment of docs/embedding-model-plan.md, from tools/trials/embed_trial.py. Constructed cases, which can fail a model and cannot pass one, and one set marked by people. The seconds are one run on one computer.",
+ "set": "heldout",
+ "model": {
+  "name": "mxbai-embed-xsmall-v1",
+  "as_shipped": false,
+  "dtype": "q8",
+  "pooling": "mean",
+  "prefix": "",
+  "licence": "apache-2.0",
+  "source": "mixedbread-ai/mxbai-embed-xsmall-v1 at e6ac24e",
+  "read_by": "Transformers.js on WebAssembly, one thread, one text at a time",
+  "files": [
+   "model_quantized.onnx"
+  ],
+  "bytes": 24448010,
+  "sha256": "952f996d8cf46c311ee8654a750fa942b71c8b94aabe69d043dbb2bcaff5528e"
+ },
+ "seconds_to_load_and_read_the_pairs": 3.6,
+ "seconds": {
+  "24_sentences": 0.12,
+  "200_sentences": 1.01
+ },
+ "renderer_memory_mb_at_the_end": 696,
+ "sets": {
+  "1 twice": {
+   "count": 5,
+   "of": 16,
+   "drafts": [
+    {
+     "planted_among_the_8_closest": 2,
+     "denials_among_the_8_closest": 4,
+     "the_8_closest": [
+      "denial",
+      "denial",
+      "denial",
+      "near",
+      "other",
+      "restate",
+      "denial",
+      "restate"
+     ],
+     "places_of_the_planted_pairs": [
+      6,
+      8,
+      10,
+      12,
+      16,
+      26,
+      29,
+      46
+     ],
+     "places_of_the_denials": [
+      1,
+      2,
+      3,
+      7
+     ],
+     "places_of_the_near_pairs": [
+      4,
+      11,
+      18,
+      19,
+      23,
+      40,
+      51,
+      110
+     ],
+     "pairs_ranked": 741
+    },
+    {
+     "planted_among_the_8_closest": 3,
+     "denials_among_the_8_closest": 3,
+     "the_8_closest": [
+      "denial",
+      "denial",
+      "near",
+      "restate",
+      "restate",
+      "restate",
+      "near",
+      "denial"
+     ],
+     "places_of_the_planted_pairs": [
+      4,
+      5,
+      6,
+      15,
+      21,
+      24,
+      32,
+      121
+     ],
+     "places_of_the_denials": [
+      1,
+      2,
+      8,
+      11
+     ],
+     "places_of_the_near_pairs": [
+      3,
+      7,
+      9,
+      10,
+      16,
+      27,
+      71,
+      114
+     ],
+     "pairs_ranked": 741
+    }
+   ]
+  },
+  "2 denial": {
+   "count": 7,
+   "of": 8,
+   "fewer_is_better": true
+  },
+  "3 flow": {
+   "count": 18,
+   "of": 28,
+   "sets": {
+    "link_heldout": {
+     "fresh_start_below": 0.177,
+     "could_be_measured": {
+      "front": 7,
+      "late": 7,
+      "none": 6
+     },
+     "unrelated_seen_as_a_fresh_start": 3,
+     "front_links_seen_as_linked": 6,
+     "marks_by_kind": {
+      "front": {
+       "same": 2,
+       "chain": 4,
+       "na": 1,
+       "cold": 1
+      },
+      "late": {
+       "both": 3,
+       "chain": 1,
+       "na": 1,
+       "same": 3
+      },
+      "none": {
+       "same": 3,
+       "cold": 3,
+       "na": 2
+      }
+     }
+    },
+    "link_third": {
+     "fresh_start_below": 0.168,
+     "could_be_measured": {
+      "front": 8,
+      "late": 8,
+      "none": 7
+     },
+     "unrelated_seen_as_a_fresh_start": 1,
+     "front_links_seen_as_linked": 8,
+     "marks_by_kind": {
+      "front": {
+       "chain": 5,
+       "same": 1,
+       "both": 2
+      },
+      "late": {
+       "same": 4,
+       "both": 2,
+       "chain": 2
+      },
+      "none": {
+       "same": 6,
+       "na": 1,
+       "cold": 1
+      }
+     }
+    }
+   }
+  },
+  "4 outline": {
+   "count": 5,
+   "of": 12,
+   "picked": [
+    3,
+    4,
+    1,
+    2,
+    3,
+    1,
+    3,
+    3,
+    3,
+    1,
+    1,
+    5
+   ],
+   "planted": [
+    1,
+    1,
+    1,
+    1,
+    3,
+    3,
+    3,
+    3,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "5 claim": {
+   "count": 8,
+   "of": 8,
+   "places_of_its_two_paragraphs": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "6 source": {
+   "count": 69,
+   "of": 80,
+   "by_kind": {
+    "faithful": 38,
+    "changed": 31
+   }
+  },
+  "7 rewrite": {
+   "count": 8,
+   "of": 8,
+   "faithful_less_changed": [
+    0.027,
+    0.017,
+    0.023,
+    0.013,
+    0.013,
+    0.01,
+    0.033,
+    0.08
+   ]
+  },
+  "8 terms": {
+   "count": 6,
+   "of": 10,
+   "the_10_closest": [
+    "same",
+    "same",
+    "same",
+    "same",
+    "same",
+    "near",
+    "near",
+    "near",
+    "same",
+    "other"
+   ],
+   "near_pairs_among_them": 3,
+   "places_of_the_planted_pairs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    11,
+    16,
+    18,
+    23
+   ]
+  },
+  "9 people": {
+   "rank_correlation": 0.827,
+   "pairs": 100,
+   "set": "BIOSSES",
+   "closeness_of_each_pair": [
+    0.5904,
+    0.7704,
+    0.658,
+    0.5994,
+    0.503,
+    0.7481,
+    0.2595,
+    0.6947,
+    0.7149,
+    0.6126,
+    0.6603,
+    0.4527,
+    0.3168,
+    0.8204,
+    0.424,
+    0.4513,
+    0.181,
+    0.2055,
+    0.6531,
+    0.6166,
+    0.6338,
+    0.7712,
+    0.6356,
+    0.2467,
+    0.7542,
+    0.6639,
+    0.5966,
+    0.3471,
+    0.755,
+    0.2877,
+    0.9252,
+    0.6352,
+    0.7439,
+    0.5187,
+    0.6863,
+    0.8074,
+    0.761,
+    0.4758,
+    0.7736,
+    0.4294,
+    0.5733,
+    0.4337,
+    0.8912,
+    0.7392,
+    0.4752,
+    0.8317,
+    0.7603,
+    0.1806,
+    0.7988,
+    0.4118,
+    0.5072,
+    0.4361,
+    0.6373,
+    0.7339,
+    0.2365,
+    0.6414,
+    0.4618,
+    0.4667,
+    0.4198,
+    0.6096,
+    0.7425,
+    0.7984,
+    0.7344,
+    0.4488,
+    0.5318,
+    0.6767,
+    0.3352,
+    0.3105,
+    0.5552,
+    0.7065,
+    0.5842,
+    0.6372,
+    0.7213,
+    0.1583,
+    0.2579,
+    0.5917,
+    0.486,
+    0.398,
+    0.5403,
+    0.7858,
+    0.2433,
+    0.5684,
+    0.3806,
+    0.641,
+    0.1874,
+    0.5941,
+    0.7363,
+    0.887,
+    0.461,
+    0.3242,
+    0.4986,
+    0.2124,
+    0.1847,
+    0.3843,
+    0.5934,
+    0.6673,
+    0.631,
+    0.4407,
+    0.5713,
+    0.8222
+   ],
+   "marks": [
+    2.200000047683716,
+    3.200000047683716,
+    2.0,
+    2.799999952316284,
+    2.4000000953674316,
+    3.0,
+    0.20000000298023224,
+    4.0,
+    3.0,
+    3.200000047683716,
+    3.0,
+    1.7999999523162842,
+    0.0,
+    4.0,
+    0.6000000238418579,
+    2.0,
+    0.20000000298023224,
+    0.0,
+    3.200000047683716,
+    3.0,
+    2.0,
+    3.5999999046325684,
+    2.4000000953674316,
+    0.20000000298023224,
+    3.799999952316284,
+    2.0,
+    1.7999999523162842,
+    1.399999976158142,
+    3.0,
+    3.0,
+    4.0,
+    3.4000000953674316,
+    3.5999999046325684,
+    3.0,
+    3.0,
+    4.0,
+    3.0,
+    2.5999999046325684,
+    3.200000047683716,
+    1.0,
+    2.0,
+    1.7999999523162842,
+    4.0,
+    3.4000000953674316,
+    0.800000011920929,
+    3.4000000953674316,
+    3.0,
+    0.6000000238418579,
+    3.799999952316284,
+    0.6000000238418579,
+    2.0,
+    2.4000000953674316,
+    3.4000000953674316,
+    3.200000047683716,
+    0.0,
+    3.0,
+    1.399999976158142,
+    2.200000047683716,
+    1.399999976158142,
+    2.4000000953674316,
+    3.0,
+    3.200000047683716,
+    2.799999952316284,
+    2.0,
+    3.0,
+    3.200000047683716,
+    0.20000000298023224,
+    1.2000000476837158,
+    3.0,
+    2.0,
+    1.7999999523162842,
+    3.4000000953674316,
+    3.4000000953674316,
+    0.20000000298023224,
+    0.0,
+    2.799999952316284,
+    1.600000023841858,
+    0.20000000298023224,
+    1.600000023841858,
+    3.5999999046325684,
+    0.20000000298023224,
+    3.5999999046325684,
+    1.7999999523162842,
+    2.0,
+    0.0,
+    1.2000000476837158,
+    3.0,
+    2.799999952316284,
+    1.0,
+    0.20000000298023224,
+    3.200000047683716,
+    0.20000000298023224,
+    1.7999999523162842,
+    1.7999999523162842,
+    2.200000047683716,
+    2.0,
+    1.7999999523162842,
+    1.399999976158142,
+    1.7999999523162842,
+    3.0
+   ]
+  }
+ },
+ "against_the_shipped_model": {
+  "baseline": "results-embed-all-MiniLM-L6-v2-one-at-a-time.json",
+  "by_set": {
+   "1 twice": {
+    "this": 5,
+    "shipped": 5,
+    "of": 16,
+    "better_by": 0
+   },
+   "2 denial": {
+    "this": 7,
+    "shipped": 7,
+    "of": 8,
+    "better_by": 0
+   },
+   "3 flow": {
+    "this": 18,
+    "shipped": 18,
+    "of": 28,
+    "better_by": 0
+   },
+   "4 outline": {
+    "this": 5,
+    "shipped": 5,
+    "of": 12,
+    "better_by": 0
+   },
+   "5 claim": {
+    "this": 8,
+    "shipped": 8,
+    "of": 8,
+    "better_by": 0
+   },
+   "6 source": {
+    "this": 69,
+    "shipped": 70,
+    "of": 80,
+    "better_by": -1
+   },
+   "7 rewrite": {
+    "this": 8,
+    "shipped": 6,
+    "of": 8,
+    "better_by": 2
+   },
+   "8 terms": {
+    "this": 6,
+    "shipped": 6,
+    "of": 10,
+    "better_by": 0
+   },
+   "9 people": {
+    "this": 0.827,
+    "shipped": 0.796,
+    "higher_by": 0.031,
+    "middle_95_of_2000_resamples_of_the_pairs": [
+     -0.001,
+     0.072
+    ]
+   }
+  },
+  "sets_better_by_two_or_more": 1,
+  "sets_worse_by_more_than_one": 0,
+  "the_page_could_serve_it": true,
+  "sets_a_gain_needs": 3,
+  "no_loss": true,
+  "gain": false
+ }
+}

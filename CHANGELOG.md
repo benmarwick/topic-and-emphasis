@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.54.3 (2026-12-03)
+
+- **Trial 25: the meaning model judged on equal terms; all-MiniLM-L6-v2 stays** (`docs/trials/RESULTS.md`; plan in `docs/embedding-fair-trial-plan.md`). Stage 1 read eight candidates on trial 8's nine sets by rank. It gave trial 8's counts again for MiniLM and the five candidates read before. None of the three newer models, mdbr-leaf-mt, mxbai-embed-xsmall-v1 and granite-embedding-small-english-r2, met the marks. Stage 2 chose MiniLM's five lines by the same rule as the candidate's. bge-small-en-v1.5 then met every mark on trial 10's held-out cases, where trial 10 had failed it against MiniLM's hand-set lines. On the fresh set (`tools/trials/fair_cases.json`, written blind to its brief) it missed `MPARA`, `MPAIR` and `NLIMIN`, and its 16-bit WebGPU file still drifts by 0.1312, against a limit of 0.03. Nothing in the page changed. The runner reads a model whose files list a Dense module through its own `sentence_embedding` output (`tools/trials/fair_embed_trial.py`, and `--output` in `tools/trials/scale_trial.py`). `tests/fair_embed_trial25.test.js` checks the write-up's tables against the results files.
+
 ## 0.54.2 (2026-12-03)
 
 - **Trial 24, a look afterwards: GPT-2 small, distilgpt2 and the Ettin decoders (17m, 32m, 68m) do no better.** Read with trial 24's method unchanged (`tools/trials/surprise_look.py`). None would have met the marks: the best of their 20 configurations reached 8 of 12 where the news comes early on one test set and 7 on the other, against a mark of 9. The test sets were already spent, so these counts are for the record. `tests/surprise_trial24.test.js` checks the table against `docs/trials/results-surprise-look.json`.

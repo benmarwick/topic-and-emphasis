@@ -1047,6 +1047,91 @@ The 16-bit file flagged no real rebuttal and 38 of 40 swapped ones. The six real
 
 None would have met the marks. The best of any of their 20 configurations on the test sets reached 8 of 12 early and 9 last on news2, and 7 early and 8 last on news3, so all are below the early mark on both sets, as the nine Pythia arms were. GPT-2 small, the best fit to reading times in the literature, did no better than the Pythia models. Every tokenizer marks the start of a word, so the correction applies to each. Trial 24's conclusion covers these models too.
 
+## 25. Should a small embedding model replace the meaning model, judged on equal terms?
+
+**The idea.** Trial 10 failed bge-small-en-v1.5 at gate 4, but it judged the candidate's lines, chosen by a rule on tuning cases, against all-MiniLM-L6-v2 at the lines set by hand when the page was built. MiniLM never had its lines chosen by the same rule. Three small models have also appeared since trial 8. The [plan](../embedding-fair-trial-plan.md) puts every model on equal terms: the nine sets of trial 8 by rank (stage 1), then, for any candidate that passes, gate 4 with MiniLM's five lines chosen by the same rule, judged on trial 10's held-out cases and on a fresh set (stage 2). The candidates, the stages, the rule and the marks were committed before the fresh set was written. Both stages were run once, on 3 December 2026, on an Apple M5 Pro, with nothing changed between them.
+
+**The models.** Eight candidates, each read at 8 bits by the page's library (Transformers.js 3.8.1). Three are new: mdbr-leaf-mt (`MongoDB/mdbr-leaf-mt at 1ed41b2`), mxbai-embed-xsmall-v1 (`mixedbread-ai/mxbai-embed-xsmall-v1 at e6ac24e`) and granite-embedding-small-english-r2 (`onnx-community/granite-embedding-small-english-r2-ONNX at 1dc7835`, with its pooling from `ibm-granite/granite-embedding-small-english-r2`). All three are Apache-2.0, and each took its pooling and prefix from its own files: mean, mean and the first token, with no prefix, since none names a default prompt. The other five are the files trial 8 read, at the revisions it recorded. None was left out. mdbr-leaf-mt ships its own 8-bit ONNX file, so nothing had to be exported.
+
+**One change to the runner, made before any candidate was read.** mdbr-leaf-mt ends in a Dense layer, a projection from 384 to 1,024 dimensions listed in its `modules.json`. Its ONNX file holds that layer as a second output, `sentence_embedding`, and its model card says to use that output with the page's library. As committed, `tools/trials/fair_embed_trial.py` would have pooled the token states and skipped the projection, which is not the model as trained. On the author's decision, the runner now reads a model whose `modules.json` lists a Dense module through its own `sentence_embedding` output, and `tools/trials/scale_trial.py` gained the `--output` option that `embed_trial.py` already had. In a check before the run, on the page's three check sentences at 8 bits, the projection moved the cosine of the unrelated pair from 0.494 to 0.415. No other candidate has a Dense module, and the plan's candidates, stages, rule, marks and cases are unchanged. The runner also now records the commit fetched for the three new models.
+
+**One read before the run.** As the plan records, a stand-in run read the fresh set once with MiniLM's own files after the set passed its check, to see that `scale_trial.py` could read it. That run showed MiniLM's counts on the fresh set at its lines chosen by the rule, before any candidate read the set. Nothing was changed after it.
+
+**The marks**, fixed beforehand. Stage 1, trial 8's: no more than one item below MiniLM on each of sets 1 to 8 and no lower on set 9 (no loss), and better by two items or more on three sets and higher by .03 on set 9 (a gain). Stage 2, trial 10's, now against MiniLM at its own lines chosen by the rule, on **both** held-out sets: on each of the five lines, at most one fewer true item and at most one more false alarm at 8 bits; at least as many true items in all; for Clutter, at most one more false alarm on the halves of the drafts with no restatement; and the 16-bit file on WebGPU within 0.03 of full precision on the page's check sentences.
+
+**Stage 1: the nine sets, by rank.** Every model was read one text at a time on WebAssembly, MiniLM in the same run (`results-fair-embed-stage1.json`, with one file per model in `fair-embed/`). A "no" in bold misses its mark.
+
+| Set | of | MiniLM-L6 (shipped) | mdbr-leaf-mt | mxbai-xsmall | granite-small-r2 | bge-small | gte-small | e5-small | arctic-embed-s | MiniLM-L12 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1. A point made twice: planted pairs among the 8 closest | 16 | 5 | 5 | 5 | 1 | 5 | 5 | 5 | 4 | 4 |
+| 2. A statement and its denial among the 8 closest (fewer is better) | 8 | 7 | 6 | 7 | 8 | 7 | 7 | 8 | 8 | 8 |
+| 3. Fresh starts and front links seen as such | 28 | 18 | 20 | 18 | 28 | 21 | 24 | 15 | 26 | 18 |
+| 4. The planted point is the sentence nearest the rest | 12 | 5 | 4 | 5 | 6 | 5 | 3 | 6 | 4 | 4 |
+| 5. A claim's two paragraphs are the two nearest | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| 6. The nearest source sentence is the one reworded | 80 | 70 | 70 | 69 | 69 | 72 | 70 | 74 | 70 | 72 |
+| 7. The faithful rewording is the closer one | 8 | 6 | 7 | 8 | 6 | 6 | 6 | 8 | 7 | 6 |
+| 8. Two names for one thing among the 10 closest pairs | 10 | 6 | 8 | 6 | 9 | 8 | 9 | 7 | 7 | 7 |
+| 9. Rank correlation with five experts, on 100 pairs (BIOSSES) | | .796 | .818 | .827 | .863 | .835 | .873 | .810 | .837 | .827 |
+| No loss | | | yes | yes | **no** | yes | **no** | **no** | yes | yes |
+| A gain | | | **no** | **no** | **no** | yes | **no** | **no** | **no** | **no** |
+| Seconds to read 200 sentences | | 0.98 | 1.00 | 1.01 | 2.54 | 1.91 | 1.99 | 2.22 | 2.04 | 1.97 |
+| The 8-bit file, MB | | 23 | 23 | 24 | 52 | 34 | 34 | 34 | 34 | 34 |
+
+Only bge-small-en-v1.5 went on to stage 2.
+
+**Stage 2: every model's lines chosen the same way.** Each line is the middle of the widest run of best-scoring values on a grid of 0.01, on the tuning cases alone (`results-fair-embed-stage2.json`; every count in `fair-embed/results-scale-bge-small-en-v1.5.json`).
+
+| Lines | `MTWICE` | `MPARA` | `MPAIR` | `NLIMIN` | `BAR` |
+|---|---|---|---|---|---|
+| All-MiniLM-L6-v2, set by hand when the page was built | 0.72 | 0.70 | 0.45 | 0.30 | 0.50 |
+| All-MiniLM-L6-v2, chosen by the rule | 0.73 | 0.55 | 0.75 | 0.22 | 0.42 |
+| bge-small-en-v1.5, chosen by the rule | 0.89 | 0.69 | 0.80 | 0.61 | 0.67 |
+
+In both tables below, each cell gives true items let through and false alarms. The candidate is judged against the second column, MiniLM at its lines chosen by the rule, and a figure in bold misses its mark. The first column, MiniLM at its hand-set lines, is reported beside it and was trial 10's comparison.
+
+**On trial 10's held-out cases.**
+
+| Line and test | MiniLM, hand-set lines | MiniLM, lines by the rule | bge, 8 bits on WebAssembly | bge, 16 bits on WebGPU |
+|---|---|---|---|---|
+| `MTWICE`: Clutter, top 8 a draft (16 restatements; clean halves) | 1, 1 (clean: 0) | 1, 1 (clean: 0) | 0, 0 (clean: 0) | 0, 0 (clean: 0) |
+| `MPARA`: Source overlap (20 faithful, 20 unrelated) | 20, 0 | 20, 4 | 20, 5 | **18**, 4 |
+| `MPAIR`: Term tracker (20 same, 20 near) | 16, 14 | 5, 2 | 11, 3 | **0**, 0 |
+| `NLIMIN`: NLI filter (16 contradictions; false contradictions of 80) | 16, 0 | 16, 1 | 16, 0 | **12**, 0 |
+| `BAR`: Abstract & ending (8 on-subject, 8 off-subject) | 8, 0 | 8, 1 | 8, 0 | **2**, 0 |
+| Total across the five lines | 61, 15 | 50, 9 | 55, 8 | **32**, 4 |
+
+**On the fresh set** (`tools/trials/fair_cases.json`, the same shapes and counts).
+
+| Line and test | MiniLM, hand-set lines | MiniLM, lines by the rule | bge, 8 bits on WebAssembly | bge, 16 bits on WebGPU |
+|---|---|---|---|---|
+| `MTWICE`: Clutter, top 8 a draft (16 restatements; clean halves) | 0, 4 (clean: 2) | 0, 3 (clean: 2) | 0, 0 (clean: 0) | 0, 0 (clean: 0) |
+| `MPARA`: Source overlap (20 faithful, 20 unrelated) | 1, 0 | 12, 0 | 16, **2** | **10**, **3** |
+| `MPAIR`: Term tracker (20 same, 20 near) | 17, 16 | 6, 0 | 11, **4** | **0**, 0 |
+| `NLIMIN`: NLI filter (16 contradictions; false contradictions of 80) | 15, 1 | 16, 2 | **13**, 0 | **13**, 1 |
+| `BAR`: Abstract & ending (8 on-subject, 8 off-subject) | 8, 0 | 8, 1 | 8, 0 | **5**, 1 |
+| Total across the five lines | 41, 21 | 42, 6 | 48, 6 | **28**, 5 |
+
+**The half-precision WebGPU check**, on the three sentences of `MEANCHK` in `src/ui.js`.
+
+| Model and mode | Pair 1 (paraphrase) | Pair 2 (unrelated) | Largest gap from reference |
+|---|---|---|---|
+| bge-small-en-v1.5, full precision on WebAssembly (reference) | 0.8808 | 0.5097 | 0 |
+| bge-small-en-v1.5, 16 bits on WebGPU | **0.7496** | **0.5790** | **0.1312** |
+| All-MiniLM-L6-v2, 16 bits on WebGPU (`MEANREF` 0.7125, 0.1355) | 0.7125 | 0.1360 | 0.0005 |
+
+**What it shows.**
+
+- Stage 1 repeated trial 8 exactly. MiniLM and the five candidates read before gave the same count on all nine sets, from 8-bit files with the same hashes. bge-small-en-v1.5's pass here is trial 8's pass again, not new evidence.
+- None of the three new models passed stage 1. mdbr-leaf-mt met "no loss" (one item below MiniLM on set 4), but was better by two only on sets 3 and 8, and higher by .022 on set 9, short of .03. mxbai-embed-xsmall-v1, which its makers retrained from MiniLM-L6, gave MiniLM's count on six of the eight sets and was better by two only on set 7. granite-embedding-small-english-r2 saw all 28 fresh starts and front links and agreed with the experts at .863, but it found 1 of the 16 planted restatements where MiniLM found 5, which fails "no loss". At 52 MB it is also the largest file and the slowest model in the trial.
+- On trial 10's held-out cases, judged on equal terms, bge-small-en-v1.5 at 8 bits met every mark: 55 true items and 8 false alarms, against 50 and 9 for MiniLM at its lines chosen by the rule. Its own counts and lines are trial 10's to the item. The difference is MiniLM's side. At its lines chosen by the rule MiniLM lets through 11 fewer true items than at its hand-set lines, all of them on `MPAIR`, where the rule chose 0.75 in place of 0.45 and 5 of the 20 pairs of terms for one thing got through, where 16 had at the hand-set line. Trial 10's fail at 8 bits on these cases came from comparing against the hand-set lines.
+- On the fresh set it missed three of the five lines at 8 bits: `MPARA` (2 false alarms where MiniLM had none), `MPAIR` (4 where MiniLM had none) and `NLIMIN` (13 of 16 contradictions let through where MiniLM let all 16 through). It let through more true items in all (48 against 42), so it fails on the lines, not on the total.
+- The 16-bit file on WebGPU fails as it did in trial 10: the check pair moves by 0.1312, more than four times the page's limit of 0.03, and on both held-out sets the 16-bit file misses four of the five lines. MiniLM on WebGPU stays within 0.0005 of `MEANREF`.
+- Reported, with no mark: on the fresh set, MiniLM at the hand-set `MPARA` of 0.70 let through 1 of the 20 faithful rewordings, where trial 10's held-out cases had 20 of 20. At the line chosen by the rule, 0.55, it let through 12. At the hand-set `MPAIR` of 0.45 it let through 16 of the 20 near pairs of terms. These are counts on one writer's cases, and no line of the page changes because of them.
+
+**What it does not show.** The cases are invented, except BIOSSES in set 9, so they can fail a model and cannot prove one good. The fresh set comes from one writer, a language model, and is now spent for this question. With counts this small, a difference of one or two items can be chance. The three new models were judged by rank alone: by the plan, a model that fails stage 1 never has its lines chosen, so how they would do at lines of their own is not known. The trial says nothing about whether writers revise better with one model or another.
+
+**Decision: all-MiniLM-L6-v2 stays.** No candidate passed every mark, which is the plan's rule for keeping it. bge-small-en-v1.5, the only candidate to reach stage 2, failed three lines of the fresh set and the WebGPU check. Nothing in the page was changed.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -1100,3 +1185,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 21. A copy of the meaning model trained on GUM's coreference chains changed almost nothing on GUM's academic writing (trial 20). The shipped model already reads 20 of 24 openings that link back in other words as linked; the trained one read 19, against a mark of 26. Both read only 20 of 72 openings with no link as fresh starts: an opening that names nothing from the sentence before is most often still on the same subject, and the meaning model reads the subject.
 22. Three small entailment models built on the Ettin encoders, with windows of 7,999 tokens, failed trial 2's marks on two sets of claims at both precisions (trial 21). On a whole paragraph they found few supports and lost most contradictions; the two EttinX models read every long section as support, the unrelated ones too. On single sentences they were nearly as good as the shipped model. A long window is not the same as reading a section.
 23. On a third set of 40 diagrams written blind, the far-rebuttal flag met both its marks (0 of 28 real rebuttals, 37 of 40 swapped), and asking about evidence only when no grounds sentence has any met two of three, missing by one: 4 of 34 diagrams with evidence were asked, where the cue it replaces asked 14 (trial 22). The author shipped both. The four misses are evidence the cue cannot read: counts in words, and observations with no number.
+24. Judged on equal terms, with MiniLM's lines chosen by the same rule as the candidate's, bge-small-en-v1.5 met every mark on trial 10's held-out cases and missed three of five lines on a fresh set; its 16-bit WebGPU file still drifts by 0.1312 (trial 25). Trial 10's fail at 8 bits came from comparing against MiniLM's hand-set lines, and the fresh set fails it again. Three newer small models (mdbr-leaf-mt, mxbai-embed-xsmall-v1, granite-embedding-small-english-r2) did not pass the rank marks of trial 8. All-MiniLM-L6-v2 stays.
