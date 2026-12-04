@@ -594,6 +594,29 @@ async function meanGpu(T){MEAN.gpuNote='';if(!state.gpu)return null;if(!navigato
     if(Math.abs(s[0]-MEANREF[0])>0.03||Math.abs(s[1]-MEANREF[1])>0.03){MEAN.gpuNote='Its answers to a fixed check were off ('+s[0].toFixed(2)+' and '+s[1].toFixed(2)+', where '+MEANREF[0].toFixed(2)+' and '+MEANREF[1].toFixed(2)+' were due), so it was set aside.';return null;}return p;}
   catch(e){MEAN.gpuNote='It stopped with an error: '+String(e&&e.message||e).slice(0,120);return null;}}
 function gpuLine(){if(!navigator.gpu&&!state.gpu)return'';return '<p class="hint">The model is running on '+(MEAN.dev==='webgpu'?'the graphics processor':'the processor')+'.'+(state.gpu&&MEAN.dev!=='webgpu'&&MEAN.gpuNote?' The graphics processor was tried. '+esc(MEAN.gpuNote):'')+' <button type="button" class="link" data-gpu="1"'+tipA('Experimental. The graphics processor can be much faster on a long draft. Before it is used, the page asks it for the closeness of two fixed pairs of sentences and compares the answers with the known ones. If they are off, it goes back to the processor. Scores can differ in the second decimal place from those on the processor, so a pair that sits on a threshold can fall on the other side.')+'>'+(state.gpu?'Go back to the processor':'Try the graphics processor')+'</button></p>';}
+function meanSlowHTML(){const w=MEAN.slow,secs=Math.max(1,Math.round(w.est)),t=secs>=90?'about '+Math.round(secs/60)+' minutes':'about '+secs+' seconds';
+  return '<p><b>This device reads slowly.</b> The meaning model has '+w.left+' more sentences and phrases to read in this draft, at about '+(1/w.per).toFixed(1)+' a second here, which would take '+t+'. The rules above are complete and need no model. The page waits for your choice rather than seem to stall.</p>'+
+    '<div class="tilebar"><button type="button" class="btn sm primary" data-meanslow="go"'+tipA('Read the whole draft now. The page stays usable while it reads, but the meaning views fill in only at the end. It asks once per visit.')+'>Read it anyway ('+t+')</button>'+
+    '<button type="button" class="btn sm" data-mean="1" id="meanSlowOff"'+tipA('Switch the meaning model off and go back to the rules alone. Nothing is lost.')+'>Switch the meaning model off</button></div>'+(MEAN.dev!=='webgpu'&&navigator.gpu?gpuLine():'');}
+/* What this page keeps in the browser's storage for its models, and a way to remove it. Only the files under this page's own
+   model/ address are touched: GitHub Pages serves many sites from one address, and their storage is shared. */
+const STORE={list:null,busy:false,msg:'',at:0},STORENAME={'all-MiniLM-L6-v2':'The meaning model','nli-deberta-v3-xsmall':'The entailment model'};
+const storeBase=()=>new URL('model/',location.href).href;
+async function storeScan(){if(STORE.busy)return;STORE.busy=true;let out=[];
+  try{if(typeof caches!=='undefined'){const pre=storeBase();for(const n of await caches.keys()){const c=await caches.open(n);for(const k of await c.keys()){if(!k.url.startsWith(pre))continue;const r=await c.match(k);let z=r?+(r.headers.get('content-length')||0):0;if(!z&&r){try{z=(await r.clone().blob()).size;}catch(e){}}out.push({cache:n,url:k.url,size:z,model:k.url.slice(pre.length).split('/')[0]});}}}else out=null;}
+  catch(e){out=null;}STORE.list=out;STORE.busy=false;STORE.at=Date.now();if(state.lens==='guide')renderDynamic();}
+async function storeRemove(){const L=STORE.list||[];let n=0,z=0;
+  try{for(const f of L){const c=await caches.open(f.cache);if(await c.delete(f.url)){n++;z+=f.size;}}STORE.msg='Removed '+n+' file'+(n===1?'':'s')+', '+(z/1e6).toFixed(1)+' MB. A model already switched on stays in use until this tab is closed. The next time one is switched on, it is downloaded again.';}
+  catch(e){STORE.msg='The files could not be removed here: '+String(e&&e.message||e).slice(0,120);}storeScan();}
+function storeHTML(){if(!STORE.busy&&Date.now()-STORE.at>5000)setTimeout(storeScan,0);
+  const L=STORE.list,mb=b=>(b/1e6).toFixed(1)+' MB';let h='<div class="panel storebox" id="storeBox"><span class="cap"'+tipA('What this page has stored in this browser for its optional models, read from the browser itself each time this section opens.')+'>Stored on this computer</span>';
+  if(!STORE.at)h+='<p class="hint">Looking…</p>';
+  else if(L===null)h+='<p>This browser does not let the page see its stored files here, so the page cannot list or remove them. The browser’s own settings can.</p>';
+  else{const by={};L.forEach(f=>{(by[f.model]=by[f.model]||{n:0,z:0}).n++;by[f.model].z+=f.size;});const rows=Object.keys(STORENAME).map(k=>'<tr><td>'+STORENAME[k]+' (<code>'+k+'</code>)</td><td>'+(by[k]?'kept, '+mb(by[k].z)+' in '+by[k].n+' files':'not stored')+'</td></tr>').join('')+Object.keys(by).filter(k=>!STORENAME[k]).map(k=>'<tr><td><code>'+esc(k)+'</code></td><td>kept, '+mb(by[k].z)+'</td></tr>').join('');
+    const tot=L.reduce((a,f)=>a+f.size,0);
+    h+='<table class="storet"><tbody>'+rows+'</tbody></table>'+(L.length?'<div class="tilebar"><button type="button" class="btn sm" data-storerm="1"'+tipA('Delete the stored copies of this page’s models from this browser ('+mb(tot)+'). Only this page’s own model files are touched, not other sites’ or your draft.')+'>Remove the stored models ('+mb(tot)+')</button></div>':'<p class="hint">Nothing is stored for the models now. They are downloaded only when you switch one on.</p>');}
+  if(STORE.msg)h+='<p class="hint" aria-live="polite">'+esc(STORE.msg)+'</p>';
+  return h+'<p class="hint">The program that runs the models ('+fig('runtimeMb')+' MB) and the Harper grammar checker ('+fig('harperMb')+' MB), when used, sit in the browser’s ordinary cache with the page itself. A page cannot clear that cache; the browser’s own settings can. Your draft and settings are kept separately: see “What is kept, and where” under “About this tool”.</p></div>';}
 const NLI={st:'off',err:'',res:new Map(),busy:false};
 REFS.push(['nlidb','Xenova. (n.d.). <i>nli-deberta-v3-xsmall</i> [Language model; a conversion for the browser of cross-encoder/nli-deberta-v3-xsmall, which was trained to judge whether one sentence entails, contradicts or is neutral towards another]. Hugging Face.','','https://huggingface.co/Xenova/nli-deberta-v3-xsmall']);
 async function nliLoad(){if(NLI.st==='ready'||NLI.st==='loading')return;NLI.st='loading';NLI.err='';renderDynamic();
@@ -645,10 +668,16 @@ async function meanLoad(){if(MEAN.pipe){MEAN.st='ready';meanUI();meanRun();retur
     MEAN.pipe=g||await T.pipeline('feature-extraction','all-MiniLM-L6-v2',{dtype:'q8',device:'wasm'});MEAN.st='ready';}
   catch(e){MEAN.st='unavail';MEAN.err=String(e&&e.message||e);MEAN.on=false;store.set('ts.mean','');}
   meanUI();if(MEAN.st==='ready')meanRun();}
-async function meanEmbed(texts){const need=[...new Set(texts)].filter(t=>t&&!MEAN.vec.has(t));if(MEAN.vec.size>6000)MEAN.vec.clear();
-  for(let i=0;i<need.length;i+=8){const b=need.slice(i,i+8),E2=await MEAN.pipe(b,{pooling:'mean',normalize:true}),d=E2.dims[1],data=E2.data;b.forEach((t,k)=>MEAN.vec.set(t,Float32Array.from(data.subarray(k*d,(k+1)*d))));await new Promise(r=>setTimeout(r,0));}}
-async function meanRun(){if(!MEAN.on||MEAN.st!=='ready')return;const gen=++MEAN.gen,A=state.A;
-  try{await meanEmbed(meanTexts(A));}catch(e){MEAN.st='error';MEAN.err=String(e&&e.message||e);meanUI();return;}
+/* A slow device. After the second batch of eight, the time it took gives a rate, and the rate an estimate for the rest of the
+   draft. If the estimate is over MSLOW seconds, the read stops and the writer is asked. MSLOW is this page's own working value,
+   not a published one: long enough for most drafts on a laptop, short enough that no one waits on a frozen-looking page. */
+const MSLOW=30;
+async function meanEmbed(texts,check){const need=[...new Set(texts)].filter(t=>t&&!MEAN.vec.has(t));if(MEAN.vec.size>6000)MEAN.vec.clear();
+  for(let i=0;i<need.length;i+=8){const t0=performance.now(),b=need.slice(i,i+8),E2=await MEAN.pipe(b,{pooling:'mean',normalize:true}),d=E2.dims[1],data=E2.data;b.forEach((t,k)=>MEAN.vec.set(t,Float32Array.from(data.subarray(k*d,(k+1)*d))));
+    if(check&&i===8&&need.length>16&&!MEAN.slowOK){const per=(performance.now()-t0)/1000/b.length,est=per*(need.length-16);if(est>MSLOW){const e=new Error('slow');e.slow={per,left:need.length-16,est};throw e;}}
+    await new Promise(r=>setTimeout(r,0));}}
+async function meanRun(){if(!MEAN.on||MEAN.st!=='ready'||MEAN.slow)return;const gen=++MEAN.gen,A=state.A;
+  try{await meanEmbed(meanTexts(A),true);}catch(e){if(e&&e.slow){MEAN.slow=e.slow;renderDynamic();return;}MEAN.st='error';MEAN.err=String(e&&e.message||e);meanUI();return;}
   if(gen!==MEAN.gen||A!==state.A)return;MEAN.M=meanMeasure(A);renderDynamic();}
 function meanSync(A){MEAN.M=null;if(!MEAN.on||MEAN.st!=='ready')return;const m=meanMeasure(A);if(m)MEAN.M=m;else setTimeout(meanRun,0);}
 /* Meaning model, 0.23.0. The opening of each sentence (up to its main verb) and its close (from the verb on) as spans of their own. */
@@ -732,7 +761,7 @@ function meanMeasure(A){const S=A.sents,n=S.length;if(n<2)return null;if(meanTex
   const gn={s:gs,q:gq,q2:gq2,n:gN,by:gc,cold:gs.map((x,i)=>x&&x.kind==='cold'?i:-1).filter(i=>i>=0)};
   const tsm=state.trunk&&n<=250?S.map((st,i)=>{const tr=trunkOf(st);if(!tr||!tr.spans.length)return null;const tv=G(tr.trunk);return{keep:tr.spans.map(c=>{const v=G(c.without);return v?cosv(V[i],v):null;}),fid:tv?cosv(V[i],tv):1};}):null;
   return{tsm,gn,sent,para,q75,med,nClose:sent.filter(x=>x.close).length,only:sent.map((x,i)=>x.only?i:-1).filter(i=>i>=0),joins:body.length-1,claim,src,rev,pairs:pairs.slice(0,8),V,pv,cs};}
-function meanToggle(){if(MEAN.on){MEAN.on=false;MEAN.M=null;MEAN.gen++;if(MEAN.st!=='unavail')MEAN.st='off';store.set('ts.mean','');meanUI();return;}
+function meanToggle(){MEAN.slow=null;if(MEAN.on){MEAN.on=false;MEAN.M=null;MEAN.gen++;if(MEAN.st!=='unavail')MEAN.st='off';store.set('ts.mean','');meanUI();return;}
   MEAN.on=true;store.set('ts.mean','1');meanLoad();}
 function meanUI(){const b=$('#btnMean'),f=$('#factAI'),on=MEAN.on&&MEAN.st==='ready';
   if(b){b.setAttribute('aria-pressed',String(MEAN.on));b.textContent=MEAN.st==='loading'?'Meaning model: loading…':on?'Meaning model: on':'Meaning model: off';}
@@ -747,6 +776,7 @@ function meanBox(l){if(!MLENS.includes(l))return'';const A=state.A;if(!A.sents.l
   if(MEAN.st==='unavail')return head+'<p>The meaning model is not available in this copy of the page, because the model files are not beside it. It runs in the copy at <a href="https://benmarwick.github.io/topic-and-emphasis/" target="_blank" rel="noopener">benmarwick.github.io/topic-and-emphasis</a>.</p>'+sw('Try again')+'</div>';
   if(MEAN.st==='error')return head+'<p>The model stopped with an error: '+esc(MEAN.err)+'</p>'+sw('Switch it off')+'</div>';
   if(!MEAN.on)return head+'<p>'+OFF[l]+' The first use downloads '+fig('meanMb')+' MB for the model and '+fig('runtimeMb')+' MB for the program that runs it.</p>'+sw('Switch on the meaning model')+'</div>';
+  if(MEAN.slow)return head.replace('panel res mean','panel res mean askopen')+meanSlowHTML()+'</div>';
   const M=MEAN.M;if(!M)return head+'<p>Reading the draft…</p></div>';
   const open=(i,tip)=>'<button type="button" class="btn sm" data-bar="'+i+'" id="mo-'+l+'-'+i+'"'+(tip?tipA(tip):'')+'>Sentence '+(i+1)+'</button>',cut=(t,n)=>t.length>n?t.slice(0,n-2).trimEnd()+'…':t,f2=v=>v.toFixed(2);let h=head;
   if(l==='grid'){const n=A.sents.length-1;
@@ -1028,7 +1058,8 @@ function guideHTML(){const A=state.A,R=A.research,PICS=guidePics(),PANS=guidePan
     '<p><b>The meaning model.</b> Off until you press “Meaning model: off” in the top bar. Switching it on downloads <code>all-MiniLM-L6-v2</code> ('+fig('meanMb')+' MB on the processor, or '+fig('meanGpuMb')+' MB via “Try the graphics processor” after its self-test), and '+fig('runtimeMb')+' MB for the program that runs it. Locally in your browser, it feeds '+numWord(nMeanL)+' lenses, '+numWord(nMv)+' <button type="button" class="link" data-k="mviews">Meaning views</button>, and two rewrite-box gauges for original and claim closeness. Results are always labelled <code>AI</code> and never add or remove notes.</p>'+
     '<p><b>The entailment model.</b> Loaded separately by its own button ('+fig('nliMb')+' MB, <code>nli-deberta-v3-xsmall</code>). On close sentence pairs, it labels entailment, contradiction or neutral relation across <button type="button" class="link" data-k="clutter">Clutter</button>, <button type="button" class="link" data-k="tracer">Claim tracer</button>, <button type="button" class="link" data-k="compare">Before &amp; after</button>, <button type="button" class="link" data-k="source">Source overlap</button> and <button type="button" class="link" data-k="mviews">Meaning views</button>. Unrelated pairs are filtered out first because NLI models mislabel topic shifts as contradictions.</p>'+
     '<p><b>Rule-based second checkers and limits.</b> Because the core engine uses word lists and surface patterns rather than a full syntactic parser or dictionary, two optional non-AI libraries offer a second check without raising notes. Opening <button type="button" class="link" data-k="sv">Subject → verb</button> fetches <code>compromise</code> ('+rf('compromise','Kelly 2026')+') to list sentences where a second parser disagrees on the main verb. In <button type="button" class="link" data-k="slips">Typing slips</button>, loading Harper checks grammar and spelling in American, British, Canadian or Australian English. Both AI models and optional files require serving the page with its companion folders, as on GitHub Pages.</p>'+
-    '<p class="hint"><b>Also searched as.</b> AI, language model, embeddings, MiniLM, DeBERTa, entailment, NLI, contradiction, WebGPU, graphics processor, compromise, Harper, spellcheck, offline.</p></section>'+
+    '<p><b>Stored on this computer, and slow devices.</b> The two models are kept in this browser’s storage after their first download, so they load quickly and work offline. The panel below lists what is kept and removes it. On a slow device, the meaning model estimates after its first sixteen sentences how long the rest of the draft will take. If it would take more than '+MSLOW+' seconds, a working value of this page, it stops and asks before going on.</p>'+storeHTML()+
+    '<p class="hint"><b>Also searched as.</b> AI, language model, embeddings, MiniLM, DeBERTa, entailment, NLI, contradiction, WebGPU, graphics processor, compromise, Harper, spellcheck, offline, storage, cache, delete, remove, slow, device.</p></section>'+
     '<section class="gsec" id="guide-lists"><h3>Word lists, norms and research measures</h3>'+
     '<p><b>Research measures.</b> Most lenses include a folded “Research measure” box reproducing a descriptive count from writing research by fixed rules, paired with published findings and exact methodological differences. Overview gathers all twenty-three counts inside the Research profile. Every figure describes your draft without setting a target or grade.</p>'+
     '<p><b>Built-in academic lists and part-of-speech lexicon.</b> <button type="button" class="link" data-k="vocab">Vocabulary level</button> builds in the New General Service List ('+figN('ngsl')+' words), New Academic Word List ('+figN('nawl')+' words), and Paquot’s Creative Commons Academic Keyword List '+rf('paquot10','(Paquot 2010)')+'. Loading the optional Brill lexicon ('+figN('brill')+' words, '+rf('brill92','Brill 1992')+') checks main-verb disagreements in <button type="button" class="link" data-k="sv">Subject → verb</button> and lexical density by part of speech in <button type="button" class="link" data-k="dense">Dense phrases</button>.</p>'+
@@ -2224,7 +2255,7 @@ const toulS=()=>state.toul||(state.toul={g:[],w:[],b:[],r:[],wt:'',bt:'',rt:'',q
 /* ---------- boxes of pictures and measures start folded, so that the text is near the top of the lens ---------- */
 function foldPanels(x,l){if(noText(l))return;[...x.children].forEach(p=>{if(p.tagName!=='DIV'||!p.classList.contains('panel')||p.matches('.stagebar,.stagenudge,.start,.good,.pord,.sec,.abs,.stance,.rgin'))return;const cap=p.querySelector(':scope > .cap');if(!cap)return;if(l==='mviews'&&p.matches('.mean'))return;
   const name=[...cap.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!n.matches('.rtools,.hint,.help'))).map(n=>n.textContent).join('').replace(/\s+/g,' ').trim(),key=l+':'+name,d=document.createElement('details'),s=document.createElement('summary'),body=document.createElement('div');
-  d.className=p.className+' fold';if(p.id)d.id=p.id;d.setAttribute('data-fold',key);if(state.foldOpen&&state.foldOpen[key])d.open=true;
+  d.className=p.className+' fold';if(p.id)d.id=p.id;d.setAttribute('data-fold',key);if((state.foldOpen&&state.foldOpen[key])||p.classList.contains('askopen'))d.open=true;
   s.className=cap.className;[...cap.attributes].forEach(a=>{if(a.name!=='class')s.setAttribute(a.name,a.value);});if(!s.hasAttribute('data-tip'))s.setAttribute('data-tip','Open or close this box.');while(cap.firstChild)s.appendChild(cap.firstChild);cap.remove();
   body.className='rp-in';while(p.firstChild)body.appendChild(p.firstChild);d.appendChild(s);d.appendChild(body);p.replaceWith(d);});}
 function resBox(k){const A=state.A;if(!A.research||!A.sents.length)return'';return (RESB[k]?resOne(RESB[k](A,A.research),k+'-0'):'')+(RESB2[k]||[]).map((fn,i)=>{const b=fn(A,A.research);return b?(typeof b==='string'?b:resOne(b,k+'-'+(i+1))):'';}).join('');}
@@ -3657,6 +3688,8 @@ document.addEventListener('click',e=>{
   if((el=c('[data-pos]'))){posLoad();return;}
   if((el=c('[data-stage]'))){state.stage=+el.dataset.stage;store.set('ts.stage',String(state.stage));if(!inStage(state.lens)||el.dataset.go)setLens('overview');else renderDynamic();return;}
   if(c('[data-handin]')){asgHandIn();return;}
+  if(c('[data-storerm]')){storeRemove();return;}
+  if(c('[data-meanslow]')){MEAN.slowOK=true;MEAN.slow=null;renderDynamic();meanRun();return;}
   if(c('[data-asgclear]')){state.assign=null;store.set('ts.assign','');asgRender();return;}
   if(c('#asgCopy')){const L=$('#asgL'),m=$('#asgBMsg'),fb=()=>{L.focus();L.select();if(m)m.textContent='Selected. Now use Copy from your keyboard or menu.';};if(!L||!L.value)return;try{navigator.clipboard.writeText(L.value).then(()=>{if(m)m.textContent='Copied.';},fb);}catch(x){fb();}return;}
   if((el=c('[data-stagedone]'))){const i=+el.dataset.stagedone,D=state.stageDone||(state.stageDone={}),G=state.stageLog||(state.stageLog=[]);if(D[i]){delete D[i];state.stageLog=G.filter(x=>x!==i);}else{D[i]=Date.now();G.push(i);}stageSave();renderDynamic();return;}
