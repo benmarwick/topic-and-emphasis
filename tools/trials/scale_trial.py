@@ -35,6 +35,12 @@ The lines tested, how each is chosen on tuning cases, and what the held-out case
 
 Where a contiguous run of candidate lines (0.01, 0.02, ..., 0.99) ties on the tuning score, the middle of the widest run
 is chosen, as in trial 5.
+
+Two options added for docs/embedding-fair-trial-plan.md (trial 25); without them the script does what it did for trial 10:
+  --against tuned   judge the candidate against MiniLM at MiniLM's own lines chosen by the same rule on the same tuning cases,
+                    in place of MiniLM's hand-set lines. Both are reported.
+  --fresh FILE      also read a fresh held-out set (tools/trials/fair_cases.json), in the shapes and counts of the held-out cases
+                    above, and judge the candidate on it the same way.
 """
 import argparse, hashlib, io, json, math, os, statistics, time
 from playwright.sync_api import sync_playwright
@@ -48,11 +54,16 @@ ap.add_argument('--prefix', default='')
 ap.add_argument('--licence', default='mit')
 ap.add_argument('--source', default='Xenova/bge-small-en-v1.5 at ea104da')
 ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'trials', 'results-scale-bge-small-en-v1.5.json'))
+ap.add_argument('--against', default='shipped', choices=['shipped', 'tuned'], help='MiniLM at its hand-set lines (trial 10), or at lines chosen by the same rule')
+ap.add_argument('--fresh', default='', help='a fresh held-out set in the shapes of fair_cases.json')
 a = ap.parse_args()
 PREFIX = a.prefix.replace('\\n', '\n')
 
 rd = lambda *f: json.load(io.open(os.path.join(ROOT, *f), encoding='utf-8'))
 C, L, EC, SC = rd('tools', 'trials', 'cases.json'), rd('tools', 'trials', 'llm_cases.json'), rd('tools', 'trials', 'embed_cases.json'), rd('tools', 'trials', 'scale_cases.json')
+# a fresh held-out set, read into the shapes of the held-out cases: its subjects as cases.json, its drafts as twice, its terms as scale_cases.json
+FR = json.load(io.open(a.fresh, encoding='utf-8')) if a.fresh else None
+FC = {'nli': FR['subjects'], 'restate': [{'faithful': x['faithful']} for x in FR['subjects']]} if FR else None
 
 MINILM_LINES = {'MTWICE': 0.72, 'MPARA': 0.70, 'MPAIR': 0.45, 'NLIMIN': 0.30, 'BAR': 0.50, 'MVARC': 0.75, 'MVTAU': 0.15}
 MEANCHK = ['Rent caps keep tenants in their homes.', 'Tenants stay longer when rents are capped.', 'Glaciers retreat each spring.']
@@ -237,7 +248,7 @@ def measure_all(pg, gex_sents):
     raw['twice_heldout'] = [score_draft(d) for d in EC['twice']]
 
     # 2. Source overlap (MPARA): subjects 0..3 tuning, 4..7 held-out
-    def score_source(idxs):
+    def score_source(idxs, C=C):
         pos, neg = [], []
         for i in idxs:
             sv = emb(sents(C['nli'][i]['sup']))
@@ -265,7 +276,7 @@ def measure_all(pg, gex_sents):
     raw['terms_heldout'] = score_terms(SC['terms'])
 
     # 4. NLIMIN: subjects 0..3 + twice_tuning denials (tuning), subjects 4..7 + twice denials (held-out)
-    def score_nlimin(idxs, d_list):
+    def score_nlimin(idxs, d_list, C=C):
         claims = [C['nli'][i]['claim'] for i in idxs]
         CV = emb(claims)
         con_sents = [sents(C['nli'][i]['con']) for i in idxs]
@@ -300,7 +311,7 @@ def measure_all(pg, gex_sents):
     raw['nlimin_heldout'] = score_nlimin(range(4, 8), EC['twice'])
 
     # 5. BAR (Abstract & ending echoData): 8 on-topic endings vs 8 off-topic endings
-    def score_bar(idxs):
+    def score_bar(idxs, C=C):
         pos, neg = [], []
         claims = [C['nli'][i]['claim'] for i in idxs]
         CV = emb(claims)
@@ -320,6 +331,12 @@ def measure_all(pg, gex_sents):
     raw['tau_tuning_sims'] = kmeans_4(emb([s for i in range(0, 4) for s in sents(C['nli'][i]['sup'])]))
     raw['tau_heldout_sims'] = kmeans_4(emb([s for i in range(4, 8) for s in sents(C['nli'][i]['sup'])]))
     raw['tau_gex_sims'] = kmeans_4(emb(gex_sents))
+    # the fresh held-out set, under the same keys as the held-out cases, so that eval_heldout reads it unchanged
+    if FR:
+        n = len(FC['nli'])
+        raw['fresh'] = {'twice_heldout': [score_draft(d) for d in FR['drafts']], 'source_heldout': score_source(range(n), FC),
+                        'terms_heldout': score_terms(FR['terms']), 'nlimin_heldout': score_nlimin(range(n), FR['drafts'], FC), 'bar_heldout': score_bar(range(n), FC),
+                        'tau_heldout_sims': kmeans_4(emb([s for i in range(n) for s in sents(FC['nli'][i]['sup'])])), 'tau_gex_sims': raw['tau_gex_sims']}
     return raw
 
 def tune_lines(raw, target_tau_share):
@@ -533,6 +550,7 @@ with sync_playwright() as p:
     base_raw = measure_all(pg, gex_sents)
     nli_pairs = [[x['sent'], x['claim']] for x in base_raw['nlimin_heldout']['nli_cand']]
     nli_verdicts = pg.evaluate(NLI_JS, nli_pairs)
+    nli_verdicts_fresh = pg.evaluate(NLI_JS, [[x['sent'], x['claim']] for x in base_raw['fresh']['nlimin_heldout']['nli_cand']]) if FR else None
 
     # Also check MiniLM fp16 on WebGPU for direct comparison
     minilm_gpu_init = pg.evaluate(INIT_JS, ['all-MiniLM-L6-v2', 'mean', 'fp16', 'webgpu', ''])
@@ -581,6 +599,20 @@ uncalibrated_heldout = eval_heldout(runs['q8_wasm']['raw'], MINILM_LINES, nli_ve
 
 q8_judge = judge_against_minilm(q8_heldout, base_heldout)
 gpu_judge = judge_against_minilm(fp16_gpu_heldout, base_heldout)
+# MiniLM at its own lines chosen by the same rule (docs/embedding-fair-trial-plan.md)
+base_heldout_tuned = eval_heldout(base_raw, minilm_tuned_lines, nli_verdicts)
+q8_judge_tuned = judge_against_minilm(q8_heldout, base_heldout_tuned)
+gpu_judge_tuned = judge_against_minilm(fp16_gpu_heldout, base_heldout_tuned)
+fresh = None
+if FR:
+    def ev(raw, lines): return eval_heldout(raw['fresh'], lines, nli_verdicts_fresh)
+    f_base_shipped, f_base_tuned = ev(base_raw, MINILM_LINES), ev(base_raw, minilm_tuned_lines)
+    f_q8, f_gpu = ev(runs['q8_wasm']['raw'], cand_lines), ev(runs['fp16_webgpu']['raw'], cand_lines)
+    fresh = {'file': os.path.relpath(os.path.abspath(a.fresh), ROOT), 'sha256': hashlib.sha256(io.open(a.fresh, 'rb').read()).hexdigest(),
+             'note': 'Counts are read under the labels of the held-out cases; the fresh set has the same counts by design (20 faithful and 20 unrelated, 16 restatements and 8 denials over two drafts, 16 contradicting pairs, 8 and 8 endings, 20 and 20 terms), except the number of other pairs in a draft.',
+             'minilm_at_shipped_lines': f_base_shipped, 'minilm_at_tuned_lines': f_base_tuned, 'candidate_q8_wasm': f_q8, 'candidate_fp16_webgpu': f_gpu,
+             'against_minilm_at_shipped_lines': {'q8_wasm': judge_against_minilm(f_q8, f_base_shipped), 'fp16_webgpu': judge_against_minilm(f_gpu, f_base_shipped)},
+             'against_minilm_at_tuned_lines': {'q8_wasm': judge_against_minilm(f_q8, f_base_tuned), 'fp16_webgpu': judge_against_minilm(f_gpu, f_base_tuned)}}
 
 fp32_chk = runs['fp32_wasm']['raw']['meanchk']
 q8_chk = runs['q8_wasm']['raw']['meanchk']
@@ -659,10 +691,16 @@ OUT = {
     },
     'webgpu_fp16_check': webgpu_self_check,
 }
+OUT['baseline_minilm']['heldout_at_tuned_lines'] = base_heldout_tuned
+OUT['against_minilm_at_tuned_lines'] = {'q8_wasm': q8_judge_tuned, 'fp16_webgpu': gpu_judge_tuned}
+OUT['judged_against'] = a.against
+if fresh: OUT['fresh'] = fresh
 
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 json.dump(OUT, io.open(a.out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print('recalibrated lines:', cand_lines)
-print('q8_wasm pass:', q8_judge['all_lines_pass'], '| totals TP:', q8_judge['total_true_positives'], 'FA:', q8_judge['total_false_alarms'])
+J = q8_judge_tuned if a.against == 'tuned' else q8_judge
+if fresh: print('fresh set, q8_wasm against MiniLM at its', a.against, 'lines: pass', fresh['against_minilm_at_' + a.against + '_lines']['q8_wasm']['all_lines_pass'])
+print('q8_wasm pass (against MiniLM at its ' + a.against + ' lines):', J['all_lines_pass'], '| totals TP:', J['total_true_positives'], 'FA:', J['total_false_alarms'])
 print('fp16_webgpu pass:', gpu_judge['all_lines_pass'], '| self-check vs fp32:', webgpu_self_check['passes_meanGpu_check_against_fp32'], 'max diff:', webgpu_self_check['max_diff_fp16_webgpu_vs_fp32'])
 print('wrote', a.out)
