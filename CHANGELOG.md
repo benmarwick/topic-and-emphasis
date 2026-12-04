@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.54.2 (2026-12-03)
+
+- **Trial 24, a look afterwards: GPT-2 small, distilgpt2 and the Ettin decoders (17m, 32m, 68m) do no better.** Read with trial 24's method unchanged (`tools/trials/surprise_look.py`). None would have met the marks: the best of their 20 configurations reached 8 of 12 where the news comes early on one test set and 7 on the other, against a mark of 9. The test sets were already spent, so these counts are for the record. `tests/surprise_trial24.test.js` checks the table against `docs/trials/results-surprise-look.json`.
+
 ## 0.54.1 (2026-12-03)
 
 - **Trial 24, failed: word surprise does not find the news of a sentence** (`docs/trials/RESULTS.md`; plan in `docs/surprise-model-plan.md`). Nine small Pythia models (14m, 31m and 70m, each at 2.1, 16.8 and 300 billion training tokens) gave each word its surprise, corrected for how the tokenizer marks the start of a word. The configuration chosen beforehand, on the choosing sets, landed on the planted news in 5 and 8 of 12 targets where the news comes early, on two test sets, against a mark of 9. Where the news comes last it landed in 8 and 10, against a mark of 10. No one of the 36 configurations reached 9 of 12 early on either set. The second test set, `news3`, was written blind to its brief and checked by rule (`tools/trials/news3_check.js`). Nothing reaches the page. The runner and its self-test are in `tools/trials/surprise_trial.py`, and `tests/surprise_trial.test.js` and `tests/surprise_trial24.test.js` cover it.

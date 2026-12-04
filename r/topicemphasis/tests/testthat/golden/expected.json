@@ -1,9 +1,9 @@
 {
- "engine_version": "0.54.1",
+ "engine_version": "0.54.2",
  "documents": [
   {
    "doc_id": "cap",
-   "engine_version": "0.54.1",
+   "engine_version": "0.54.2",
    "text_sha256": "7adfc78326e19500713621fb4ec6bc1c984d7e7ca34d1ad139bfaa835a91edf7",
    "n_chars": 250,
    "n_paragraphs": 2,
@@ -84,7 +84,7 @@
   },
   {
    "doc_id": "methods",
-   "engine_version": "0.54.1",
+   "engine_version": "0.54.2",
    "text_sha256": "c48cf43e38e9aa8b7a2fe0cb0d5a99364a2ae6fcc8773827b000e5e4febb4f56",
    "n_chars": 371,
    "n_paragraphs": 2,
@@ -165,7 +165,7 @@
   },
   {
    "doc_id": "short",
-   "engine_version": "0.54.1",
+   "engine_version": "0.54.2",
    "text_sha256": "8675d6478bf34140b781e2faa46285174aca7830291a0887291099abb11e5a66",
    "n_chars": 15,
    "n_paragraphs": 1,
@@ -246,7 +246,7 @@
   },
   {
    "doc_id": "unicode",
-   "engine_version": "0.54.1",
+   "engine_version": "0.54.2",
    "text_sha256": "5f3ff34d984a8e89f44db5d8d6c1adaa622159089e2e09b895e3cba767c26670",
    "n_chars": 89,
    "n_paragraphs": 1,
