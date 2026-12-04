@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.54.1 (2026-12-03)
+
+- **Trial 24, failed: word surprise does not find the news of a sentence** (`docs/trials/RESULTS.md`; plan in `docs/surprise-model-plan.md`). Nine small Pythia models (14m, 31m and 70m, each at 2.1, 16.8 and 300 billion training tokens) gave each word its surprise, corrected for how the tokenizer marks the start of a word. The configuration chosen beforehand, on the choosing sets, landed on the planted news in 5 and 8 of 12 targets where the news comes early, on two test sets, against a mark of 9. Where the news comes last it landed in 8 and 10, against a mark of 10. No one of the 36 configurations reached 9 of 12 early on either set. The second test set, `news3`, was written blind to its brief and checked by rule (`tools/trials/news3_check.js`). Nothing reaches the page. The runner and its self-test are in `tools/trials/surprise_trial.py`, and `tests/surprise_trial.test.js` and `tests/surprise_trial24.test.js` cover it.
+
 ## 0.54.0 (2026-12-02)
 
 - **Assignment links.** The Guide's page for instructors has a form that makes one link for an assignment: its name, what to do, the stages to review, and where the page opens. A student who opens the link sees the assignment at the top of the page, with each stage asked for marked once it is ticked. The link carries plain text only, cut to 80 and 300 characters, and it is kept in the student's browser and taken out of the address. "Remove the assignment" takes it off, and erasing the draft erases it. It changes no note and sets no score. `tests/assign.test.js` covers it.

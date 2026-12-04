@@ -1,5 +1,5 @@
 {
- "note": "Invented texts for the trial of a language model in docs/local-llm-plan.md, written before any model was run on them. They were written by a language model (Claude), so they may be easier for a language model than prose by people is: the plan lets a constructed set fail a job and not pass one. news: two sentences of context and a target sentence in two orders, with the same planted words as its news; in one order they close the sentence and in the other they come early. link_third: a third set of the design of link and link_heldout in cases.json: a first sentence, a second that opens on a link to it with no word repeated, the same link placed after the verb, and a sentence on another subject. point: a paragraph of five sentences with the sentence that states its point planted first, in the middle or last, and no phrase such as 'overall' to give it away. The sets named _tuning are for changing a prompt. The others are read once, after the prompts are fixed. news2 is a second set for job 1, written after the first was found at fault and before any model was run on it. In every passage the words outside the planted news are old. In half of the passages they repeat words of the passage, and in the other half they say the same thing in other words; points_back records which phrase of the passage each of those points to.",
+ "note": "Invented texts for the trial of a language model in docs/local-llm-plan.md, written before any model was run on them. They were written by a language model (Claude), so they may be easier for a language model than prose by people is: the plan lets a constructed set fail a job and not pass one. news: two sentences of context and a target sentence in two orders, with the same planted words as its news; in one order they close the sentence and in the other they come early. link_third: a third set of the design of link and link_heldout in cases.json: a first sentence, a second that opens on a link to it with no word repeated, the same link placed after the verb, and a sentence on another subject. point: a paragraph of five sentences with the sentence that states its point planted first, in the middle or last, and no phrase such as 'overall' to give it away. The sets named _tuning are for changing a prompt. The others are read once, after the prompts are fixed. news2 is a second set for job 1, written after the first was found at fault and before any model was run on it. In every passage the words outside the planted news are old. In half of the passages they repeat words of the passage, and in the other half they say the same thing in other words; points_back records which phrase of the passage each of those points to. news3 is a fourth set for job 1, written on 3 December 2026 for the trial of word surprise (docs/surprise-model-plan.md), after that plan was committed and before any surprise model was run. Its writer, a language model started for the one job, read only tools/trials/news3_brief.md and used one tool, that read. It keeps the design of news2, with no more than 3 of its 12 news phrases a number. The writer said of its checking: How I checked my work: I checked every passage by hand, and ran no script. For each one I made sure the \"last\" and \"early\" orders use the same words, with only the first letter changing case. I counted the words of sentence 3: they run from 8 to 14. In every \"last\" order the news closes the sentence. In every \"early\" order it starts the sentence, so it falls in the first half. I checked that no content word of the news appears in sentences 1 or 2. In the \"repeated\" passages, each other content word of sentence 3 appears in sentence 1 or 2. In the \"other words\" passages, sentence 3 shares only function words (the, its, is, at) with the scene, and each `points_back` phrase is copied exactly. Two calls are open to judgement. First, \"pounds\" in passages 3 and 7 is the unit of the amount, and I did not count it as restating \"pays\" or \"paid for\". Second, \"cover\" for \"follow\" in passage 11 is a loose paraphrase. The kinds of news are spread like this: amounts in 2 passages (3 and 7), names of people in 2 (2 and 8), and a manner, kind or action in the other 8. None of the subjects comes from the list of topics already taken. Its last line: I opened the brief and no other file, and used no other tool.",
  "news_tuning": [
   {
    "context": [
@@ -637,6 +637,158 @@
    "points_back": {
     "that measurement": "dated charcoal",
     "the shelter": "the cave"
+   }
+  }
+ ],
+ "news3": [
+  {
+   "context": [
+    "The county court hears small claims every Tuesday morning.",
+    "Most claims concern unpaid rent or faulty goods, and each hearing lasts about an hour."
+   ],
+   "last": "The court hears the small claims by video link.",
+   "early": "By video link the court hears the small claims.",
+   "news": "by video link",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The rowing club elects a new captain each spring.",
+    "This spring three members stood for the post of captain."
+   ],
+   "last": "The new captain of the rowing club is Amara Okafor.",
+   "early": "Amara Okafor is the new captain of the rowing club.",
+   "news": "Amara Okafor",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The cooperative pays its members for the honey from their hives.",
+    "The payment is agreed each autumn at a meeting of the members."
+   ],
+   "last": "The payment for the honey this autumn was six pounds a kilogram.",
+   "early": "Six pounds a kilogram was the payment for the honey this autumn.",
+   "news": "six pounds a kilogram",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The theatre company tours a play to village halls every summer.",
+    "This summer's play is a comedy about a wedding."
+   ],
+   "last": "The company tours the comedy to village halls with a cast of puppets.",
+   "early": "With a cast of puppets the company tours the comedy to village halls.",
+   "news": "with a cast of puppets",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "In 1850 the town's mill burned down in a single night.",
+    "Its owner had insured the building only a month before."
+   ],
+   "last": "The owner had insured the mill a month before to pay his gambling debts.",
+   "early": "To pay his gambling debts the owner had insured the mill a month before.",
+   "news": "to pay his gambling debts",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The railway company is replacing the old sleepers on the branch line.",
+    "The company sells each old sleeper once it has been lifted from the track."
+   ],
+   "last": "The company sells the old sleepers to local gardeners.",
+   "early": "To local gardeners the company sells the old sleepers.",
+   "news": "to local gardeners",
+   "old": "repeated"
+  },
+  {
+   "context": [
+    "The town paid for a new footbridge over the river.",
+    "The bill was met from a fund set up by local traders."
+   ],
+   "last": "The cost of the crossing was two million pounds.",
+   "early": "Two million pounds was the cost of the crossing.",
+   "news": "two million pounds",
+   "old": "other words",
+   "points_back": {
+    "The cost": "The bill",
+    "the crossing": "a new footbridge over the river"
+   }
+  },
+  {
+   "context": [
+    "A large meteorite fell on a farm in the north of the country last year.",
+    "Scientists have been studying the rock to learn how old it is."
+   ],
+   "last": "The researcher examining the stone is Dr Ingrid Holm.",
+   "early": "Dr Ingrid Holm is the researcher examining the stone.",
+   "news": "Dr Ingrid Holm",
+   "old": "other words",
+   "points_back": {
+    "The researcher": "Scientists",
+    "examining": "studying",
+    "the stone": "the rock"
+   }
+  },
+  {
+   "context": [
+    "The primary school on Mill Lane added a vegetable garden to its playground.",
+    "Children aged seven to eleven tend the beds during break times."
+   ],
+   "last": "The pupils look after their plot without any chemical sprays.",
+   "early": "Without any chemical sprays the pupils look after their plot.",
+   "news": "without any chemical sprays",
+   "old": "other words",
+   "points_back": {
+    "The pupils": "Children aged seven to eleven",
+    "look after": "tend",
+    "their plot": "a vegetable garden"
+   }
+  },
+  {
+   "context": [
+    "A family firm in the valley has made wool blankets for a century.",
+    "Its looms are housed in a long stone shed beside the river."
+   ],
+   "last": "The business weaves its throws with dyes boiled from lichen.",
+   "early": "With dyes boiled from lichen the business weaves its throws.",
+   "news": "with dyes boiled from lichen",
+   "old": "other words",
+   "points_back": {
+    "The business": "A family firm",
+    "weaves": "Its looms",
+    "its throws": "wool blankets"
+   }
+  },
+  {
+   "context": [
+    "The marathon through the old city takes place each October.",
+    "Runners follow a route that passes the cathedral and the castle."
+   ],
+   "last": "The entrants cover the course in fancy dress.",
+   "early": "In fancy dress the entrants cover the course.",
+   "news": "in fancy dress",
+   "old": "other words",
+   "points_back": {
+    "The entrants": "Runners",
+    "cover": "follow",
+    "the course": "a route"
+   }
+  },
+  {
+   "context": [
+    "A dental practice in the high street sees many children who are afraid of the dentist.",
+    "On Saturday mornings its staff try hard to put these patients at ease."
+   ],
+   "last": "At weekends the surgery calms its nervous youngsters with a therapy dog.",
+   "early": "With a therapy dog the surgery calms its nervous youngsters at weekends.",
+   "news": "a therapy dog",
+   "old": "other words",
+   "points_back": {
+    "At weekends": "On Saturday mornings",
+    "the surgery": "A dental practice",
+    "calms": "put these patients at ease",
+    "its nervous youngsters": "children who are afraid of the dentist"
    }
   }
  ]

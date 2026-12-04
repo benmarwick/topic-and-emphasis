@@ -1010,6 +1010,31 @@ The 16-bit file flagged no real rebuttal and 38 of 40 swapped ones. The six real
 
 **Decision: by the author.** The change missed one mark by one, through cues it did not change, and does as well as or better than the cue of 0.52.0 on every count. The author decided to ship it, and this write-up records the miss. The rule set beforehand said it would not ship, and that is the rule this decision sets aside. The 10 grounds sentences still not read are to be taken up later, tested on a fresh set.
 
+## 24. Does word surprise from a small language model find the news of a sentence? Job 1, by a second route
+
+**The idea.** Job 1 of the [plan for a language model](../local-llm-plan.md) asks for the words that carry the news of a sentence. A language model gives each word a probability, and surprise is minus the log of it. The trial asks whether the content word, or run of content words, that a small model finds most surprising is the planted news. The marks, the method, the arms and the runner (`tools/trials/surprise_trial.py`) were committed before any run, in [the plan](../surprise-model-plan.md). Nothing in the method changed between the two stages, and the runner's hash is in both results files.
+
+**The models.** Nine arms: Pythia 14m, 31m and 70m (EleutherAI, Apache-2.0), each at three checkpoints (`step1000`, `step8000`, `step143000`). Each arm has two scores (`S`, surprise in context; `D`, surprise in context less surprise without the passage) and two picks (the one most surprising content word; that word with the content words beside it that are at least as surprising as the sentence's median). That is 36 configurations. The run was on a CPU, at about 0.1 to 0.3 seconds per target sentence.
+
+**The cases.** Stage 1, choosing, on 24 passages of the three earlier sets (`news_tuning`, `news2_tuning`, `news`), 48 targets. Stage 2, the test, on `news2` (12 passages, written to mend trial 9's fault) and `news3` (12 passages, written blind to its brief by a fresh writer after the plan was committed and checked by rule). Each passage has its target in two orders, with the news last or early.
+
+**The marks**, fixed beforehand: on **each** test set, the chosen configuration's pick lands on the news in at least 9 of 12 targets where the news comes early, and at least 10 of 12 where it comes last. Only the configuration chosen on stage 1 can pass.
+
+**The choice.** `70m|step8000|D|phrase` (the 70m model at 16.8 billion training tokens, the score that takes away what the passage already gave, the phrase pick). On the choosing passages it landed 10 early and 12 last, of 24.
+
+**The result.** A figure in bold misses its mark (`results-surprise-test.json`). The two baselines use no model.
+
+| Set | Mark, news early | Mark, news last | Chosen: early | Chosen: last | Last third of the sentence (early, last) | Words not used before (early, last) |
+|---|---|---|---|---|---|---|
+| news2 | at least 9 of 12 | at least 10 of 12 | **5 of 12** | **8 of 12** | 4, 12 | 8, 8 |
+| news3 | at least 9 of 12 | at least 10 of 12 | **8 of 12** | 10 of 12 | 0, 12 | 8, 8 |
+
+**What it shows.** The chosen configuration missed three of the four marks, so it fails. The one mark it met, news last on `news3`, is met by the baseline of taking the last third of the sentence, which lands 12 of 12 there and on `news2`. That baseline lands 4 and 0 of 12 where the news comes early, so the chosen configuration is ahead of it there (5 and 8), but not by enough for the mark. The other baseline, the content words the passage has not used, reaches 8 and 8 on both sets: above the chosen configuration on `news2` (early 8 against 5, last 8 against 8) and level with it on `news3` early. The most surprising content word of the 70m model falls at a median of 0.44 of the way along the sentence when the news is early and 0.75 when it is last, so it follows the end of the sentence more than the news. The other eight arms, counted on the test sets and not eligible to pass, do no better on the news-early mark: the best of all 36 configurations reaches 8 of 12 early on each set, below the mark of 9.
+
+**What it does not show.** That no language model finds the news. These are nine small Pythia models, one family, with a pick and two scores fixed in advance, and 24 invented passages. A bigger or different model, or a different way of reading its probabilities, is not tested. The result also says nothing about surprise as a picture for the writer, only about its use as a finder of the news.
+
+**Decision: a fail.** Word surprise from these models does not replace or add to the rule-based finder of the news, and nothing reaches the page. The plan's next step, the natural set labelled by two people, is not earned by this route. The 36 configurations' counts on both sets are in the results file.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
