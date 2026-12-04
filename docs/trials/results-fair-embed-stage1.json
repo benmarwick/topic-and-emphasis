@@ -1,0 +1,649 @@
+{
+ "note": "Stage 1 of docs/embedding-fair-trial-plan.md: trial 8's nine sets, by rank, every model read one text at a time on WebAssembly, against all-MiniLM-L6-v2 read the same way in the same run. Marks: no loss and a gain, as in trial 8.",
+ "baseline": "docs/trials/fair-embed/results-embed-all-MiniLM-L6-v2-one-at-a-time.json",
+ "candidates": [
+  {
+   "name": "mdbr-leaf-mt",
+   "source": "MongoDB/mdbr-leaf-mt at 1ed41b2",
+   "read_in_trial_8": false,
+   "q8_bytes": 23270152,
+   "q8_sha256": "1f706eed91d676aaafb1aa57f135c04624e36415b6d7e730139730568a66eb85",
+   "pooling": "mean",
+   "output": "sentence_embedding",
+   "prefix": "",
+   "licence": "apache-2.0",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-mdbr-leaf-mt.json",
+   "by_set": {
+    "1 twice": {
+     "this": 5,
+     "shipped": 5,
+     "of": 16,
+     "better_by": 0
+    },
+    "2 denial": {
+     "this": 6,
+     "shipped": 7,
+     "of": 8,
+     "better_by": 1
+    },
+    "3 flow": {
+     "this": 20,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 2
+    },
+    "4 outline": {
+     "this": 4,
+     "shipped": 5,
+     "of": 12,
+     "better_by": -1
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 70,
+     "shipped": 70,
+     "of": 80,
+     "better_by": 0
+    },
+    "7 rewrite": {
+     "this": 7,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 1
+    },
+    "8 terms": {
+     "this": 8,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 2
+    },
+    "9 people": {
+     "this": 0.818,
+     "shipped": 0.796,
+     "higher_by": 0.022,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.061,
+      0.105
+     ]
+    }
+   },
+   "no_loss": true,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.12,
+    "200_sentences": 1.0
+   }
+  },
+  {
+   "name": "mxbai-embed-xsmall-v1",
+   "source": "mixedbread-ai/mxbai-embed-xsmall-v1 at e6ac24e",
+   "read_in_trial_8": false,
+   "q8_bytes": 24448010,
+   "q8_sha256": "952f996d8cf46c311ee8654a750fa942b71c8b94aabe69d043dbb2bcaff5528e",
+   "pooling": "mean",
+   "output": "",
+   "prefix": "",
+   "licence": "apache-2.0",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-mxbai-embed-xsmall-v1.json",
+   "by_set": {
+    "1 twice": {
+     "this": 5,
+     "shipped": 5,
+     "of": 16,
+     "better_by": 0
+    },
+    "2 denial": {
+     "this": 7,
+     "shipped": 7,
+     "of": 8,
+     "better_by": 0
+    },
+    "3 flow": {
+     "this": 18,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 0
+    },
+    "4 outline": {
+     "this": 5,
+     "shipped": 5,
+     "of": 12,
+     "better_by": 0
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 69,
+     "shipped": 70,
+     "of": 80,
+     "better_by": -1
+    },
+    "7 rewrite": {
+     "this": 8,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 2
+    },
+    "8 terms": {
+     "this": 6,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 0
+    },
+    "9 people": {
+     "this": 0.827,
+     "shipped": 0.796,
+     "higher_by": 0.031,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.001,
+      0.072
+     ]
+    }
+   },
+   "no_loss": true,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.12,
+    "200_sentences": 1.01
+   }
+  },
+  {
+   "name": "granite-embedding-small-english-r2",
+   "source": "onnx-community/granite-embedding-small-english-r2-ONNX at 1dc7835",
+   "read_in_trial_8": false,
+   "q8_bytes": 52484470,
+   "q8_sha256": "48f9e81a3258ebed8fdfab5c9e250a42ebfc01848f20e41dc5f8b67f39b62882",
+   "pooling": "cls",
+   "output": "",
+   "prefix": "",
+   "licence": "apache-2.0",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-granite-embedding-small-english-r2.json",
+   "by_set": {
+    "1 twice": {
+     "this": 1,
+     "shipped": 5,
+     "of": 16,
+     "better_by": -4
+    },
+    "2 denial": {
+     "this": 8,
+     "shipped": 7,
+     "of": 8,
+     "better_by": -1
+    },
+    "3 flow": {
+     "this": 28,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 10
+    },
+    "4 outline": {
+     "this": 6,
+     "shipped": 5,
+     "of": 12,
+     "better_by": 1
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 69,
+     "shipped": 70,
+     "of": 80,
+     "better_by": -1
+    },
+    "7 rewrite": {
+     "this": 6,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 0
+    },
+    "8 terms": {
+     "this": 9,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 3
+    },
+    "9 people": {
+     "this": 0.863,
+     "shipped": 0.796,
+     "higher_by": 0.067,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.002,
+      0.146
+     ]
+    }
+   },
+   "no_loss": false,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.32,
+    "200_sentences": 2.54
+   }
+  },
+  {
+   "name": "bge-small-en-v1.5",
+   "source": "Xenova/bge-small-en-v1.5 at ea104da",
+   "read_in_trial_8": true,
+   "q8_bytes": 34014426,
+   "q8_sha256": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+   "pooling": "cls",
+   "prefix": "",
+   "licence": "mit",
+   "output": "",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-bge-small-en-v1.5.json",
+   "by_set": {
+    "1 twice": {
+     "this": 5,
+     "shipped": 5,
+     "of": 16,
+     "better_by": 0
+    },
+    "2 denial": {
+     "this": 7,
+     "shipped": 7,
+     "of": 8,
+     "better_by": 0
+    },
+    "3 flow": {
+     "this": 21,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 3
+    },
+    "4 outline": {
+     "this": 5,
+     "shipped": 5,
+     "of": 12,
+     "better_by": 0
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 72,
+     "shipped": 70,
+     "of": 80,
+     "better_by": 2
+    },
+    "7 rewrite": {
+     "this": 6,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 0
+    },
+    "8 terms": {
+     "this": 8,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 2
+    },
+    "9 people": {
+     "this": 0.835,
+     "shipped": 0.796,
+     "higher_by": 0.039,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.033,
+      0.112
+     ]
+    }
+   },
+   "no_loss": true,
+   "gain": true,
+   "passes": true,
+   "seconds": {
+    "24_sentences": 0.23,
+    "200_sentences": 1.91
+   }
+  },
+  {
+   "name": "gte-small",
+   "source": "Xenova/gte-small at 5927d17",
+   "read_in_trial_8": true,
+   "q8_bytes": 34014426,
+   "q8_sha256": "18dec105109b6004369799ca4761fb8fb413c64172c02147bcfac186b5c5f6cb",
+   "pooling": "mean",
+   "prefix": "",
+   "licence": "mit",
+   "output": "",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-gte-small.json",
+   "by_set": {
+    "1 twice": {
+     "this": 5,
+     "shipped": 5,
+     "of": 16,
+     "better_by": 0
+    },
+    "2 denial": {
+     "this": 7,
+     "shipped": 7,
+     "of": 8,
+     "better_by": 0
+    },
+    "3 flow": {
+     "this": 24,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 6
+    },
+    "4 outline": {
+     "this": 3,
+     "shipped": 5,
+     "of": 12,
+     "better_by": -2
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 70,
+     "shipped": 70,
+     "of": 80,
+     "better_by": 0
+    },
+    "7 rewrite": {
+     "this": 6,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 0
+    },
+    "8 terms": {
+     "this": 9,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 3
+    },
+    "9 people": {
+     "this": 0.873,
+     "shipped": 0.796,
+     "higher_by": 0.077,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      0.016,
+      0.149
+     ]
+    }
+   },
+   "no_loss": false,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.23,
+    "200_sentences": 1.99
+   }
+  },
+  {
+   "name": "e5-small-v2",
+   "source": "Xenova/e5-small-v2 at 02af799",
+   "read_in_trial_8": true,
+   "q8_bytes": 34014367,
+   "q8_sha256": "7d9092cb25f2bd1c023b7e8d2aa459044a02030ac880e5a59fdaf27af69f1ded",
+   "pooling": "mean",
+   "prefix": "query: ",
+   "licence": "mit",
+   "output": "",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-e5-small-v2.json",
+   "by_set": {
+    "1 twice": {
+     "this": 5,
+     "shipped": 5,
+     "of": 16,
+     "better_by": 0
+    },
+    "2 denial": {
+     "this": 8,
+     "shipped": 7,
+     "of": 8,
+     "better_by": -1
+    },
+    "3 flow": {
+     "this": 15,
+     "shipped": 18,
+     "of": 28,
+     "better_by": -3
+    },
+    "4 outline": {
+     "this": 6,
+     "shipped": 5,
+     "of": 12,
+     "better_by": 1
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 74,
+     "shipped": 70,
+     "of": 80,
+     "better_by": 4
+    },
+    "7 rewrite": {
+     "this": 8,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 2
+    },
+    "8 terms": {
+     "this": 7,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 1
+    },
+    "9 people": {
+     "this": 0.81,
+     "shipped": 0.796,
+     "higher_by": 0.014,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.075,
+      0.103
+     ]
+    }
+   },
+   "no_loss": false,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.28,
+    "200_sentences": 2.22
+   }
+  },
+  {
+   "name": "snowflake-arctic-embed-s",
+   "source": "Snowflake/snowflake-arctic-embed-s at e596f50",
+   "read_in_trial_8": true,
+   "q8_bytes": 34015111,
+   "q8_sha256": "f93ff225320628d2e88baf2a395cae791b0e3b27edf5c70bf7b312a4d3260c14",
+   "pooling": "cls",
+   "prefix": "",
+   "licence": "apache-2.0",
+   "output": "",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-snowflake-arctic-embed-s.json",
+   "by_set": {
+    "1 twice": {
+     "this": 4,
+     "shipped": 5,
+     "of": 16,
+     "better_by": -1
+    },
+    "2 denial": {
+     "this": 8,
+     "shipped": 7,
+     "of": 8,
+     "better_by": -1
+    },
+    "3 flow": {
+     "this": 26,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 8
+    },
+    "4 outline": {
+     "this": 4,
+     "shipped": 5,
+     "of": 12,
+     "better_by": -1
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 70,
+     "shipped": 70,
+     "of": 80,
+     "better_by": 0
+    },
+    "7 rewrite": {
+     "this": 7,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 1
+    },
+    "8 terms": {
+     "this": 7,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 1
+    },
+    "9 people": {
+     "this": 0.837,
+     "shipped": 0.796,
+     "higher_by": 0.041,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.052,
+      0.136
+     ]
+    }
+   },
+   "no_loss": true,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.24,
+    "200_sentences": 2.04
+   }
+  },
+  {
+   "name": "all-MiniLM-L12-v2",
+   "source": "Xenova/all-MiniLM-L12-v2 at beeb2e4",
+   "read_in_trial_8": true,
+   "q8_bytes": 34014366,
+   "q8_sha256": "f51725bc66b2bf5335cacb5c005763b57bcd741172372795819741cd945a9dd9",
+   "pooling": "mean",
+   "prefix": "",
+   "licence": "apache-2.0",
+   "output": "",
+   "has_fp16": true,
+   "has_fp32": true,
+   "file": "docs/trials/fair-embed/results-embed-all-MiniLM-L12-v2.json",
+   "by_set": {
+    "1 twice": {
+     "this": 4,
+     "shipped": 5,
+     "of": 16,
+     "better_by": -1
+    },
+    "2 denial": {
+     "this": 8,
+     "shipped": 7,
+     "of": 8,
+     "better_by": -1
+    },
+    "3 flow": {
+     "this": 18,
+     "shipped": 18,
+     "of": 28,
+     "better_by": 0
+    },
+    "4 outline": {
+     "this": 4,
+     "shipped": 5,
+     "of": 12,
+     "better_by": -1
+    },
+    "5 claim": {
+     "this": 8,
+     "shipped": 8,
+     "of": 8,
+     "better_by": 0
+    },
+    "6 source": {
+     "this": 72,
+     "shipped": 70,
+     "of": 80,
+     "better_by": 2
+    },
+    "7 rewrite": {
+     "this": 6,
+     "shipped": 6,
+     "of": 8,
+     "better_by": 0
+    },
+    "8 terms": {
+     "this": 7,
+     "shipped": 6,
+     "of": 10,
+     "better_by": 1
+    },
+    "9 people": {
+     "this": 0.827,
+     "shipped": 0.796,
+     "higher_by": 0.031,
+     "middle_95_of_2000_resamples_of_the_pairs": [
+      -0.004,
+      0.072
+     ]
+    }
+   },
+   "no_loss": true,
+   "gain": false,
+   "passes": false,
+   "seconds": {
+    "24_sentences": 0.24,
+    "200_sentences": 1.97
+   }
+  }
+ ],
+ "go_on_to_stage_2": [
+  "bge-small-en-v1.5"
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "note": "Stage 2 of docs/embedding-fair-trial-plan.md: gate 4 with every model's five lines chosen by the same rule on the same tuning cases, all-MiniLM-L6-v2 included, judged on trial 10's held-out cases and on the fresh set tools/trials/fair_cases.json.",
+ "fresh_set_sha256": "6b5f9e44b2a2c05c06651b7da3257ace9b3549e5f878b585298b993cbcd93dd5",
+ "candidates": [
+  {
+   "name": "bge-small-en-v1.5",
+   "file": "docs/trials/fair-embed/results-scale-bge-small-en-v1.5.json",
+   "lines": {
+    "MTWICE": 0.89,
+    "MPARA": 0.69,
+    "MPAIR": 0.8,
+    "NLIMIN": 0.61,
+    "BAR": 0.67,
+    "MVARC": 0.81,
+    "MVTAU": 0.07
+   },
+   "minilm_lines_by_the_same_rule": {
+    "MTWICE": 0.73,
+    "MPARA": 0.55,
+    "MPAIR": 0.75,
+    "NLIMIN": 0.22,
+    "BAR": 0.42,
+    "MVARC": 0.63,
+    "MVTAU": 0.15
+   },
+   "held_out_cases": {
+    "by_line": {
+     "MTWICE_shown": {
+      "cand_pos": 0,
+      "base_pos": 1,
+      "cand_fa": 0,
+      "base_fa": 1,
+      "cand_clean_fa": 0,
+      "base_clean_fa": 0,
+      "pos_diff": -1,
+      "fa_diff": -1,
+      "passes": true
+     },
+     "MPARA": {
+      "cand_pos": 20,
+      "base_pos": 20,
+      "cand_fa": 5,
+      "base_fa": 4,
+      "pos_diff": 0,
+      "fa_diff": 1,
+      "passes": true
+     },
+     "MPAIR": {
+      "cand_pos": 11,
+      "base_pos": 5,
+      "cand_fa": 3,
+      "base_fa": 2,
+      "pos_diff": 6,
+      "fa_diff": 1,
+      "passes": true
+     },
+     "NLIMIN": {
+      "cand_pos": 16,
+      "base_pos": 16,
+      "cand_fa": 0,
+      "base_fa": 1,
+      "pos_diff": 0,
+      "fa_diff": -1,
+      "passes": true
+     },
+     "BAR": {
+      "cand_pos": 8,
+      "base_pos": 8,
+      "cand_fa": 0,
+      "base_fa": 1,
+      "pos_diff": 0,
+      "fa_diff": -1,
+      "passes": true
+     }
+    },
+    "total_true_positives": {
+     "candidate": 55,
+     "minilm": 50
+    },
+    "total_false_alarms": {
+     "candidate": 8,
+     "minilm": 9
+    },
+    "all_lines_pass": true
+   },
+   "fresh_set": {
+    "by_line": {
+     "MTWICE_shown": {
+      "cand_pos": 0,
+      "base_pos": 0,
+      "cand_fa": 0,
+      "base_fa": 3,
+      "cand_clean_fa": 0,
+      "base_clean_fa": 2,
+      "pos_diff": 0,
+      "fa_diff": -3,
+      "passes": true
+     },
+     "MPARA": {
+      "cand_pos": 16,
+      "base_pos": 12,
+      "cand_fa": 2,
+      "base_fa": 0,
+      "pos_diff": 4,
+      "fa_diff": 2,
+      "passes": false
+     },
+     "MPAIR": {
+      "cand_pos": 11,
+      "base_pos": 6,
+      "cand_fa": 4,
+      "base_fa": 0,
+      "pos_diff": 5,
+      "fa_diff": 4,
+      "passes": false
+     },
+     "NLIMIN": {
+      "cand_pos": 13,
+      "base_pos": 16,
+      "cand_fa": 0,
+      "base_fa": 2,
+      "pos_diff": -3,
+      "fa_diff": -2,
+      "passes": false
+     },
+     "BAR": {
+      "cand_pos": 8,
+      "base_pos": 8,
+      "cand_fa": 0,
+      "base_fa": 1,
+      "pos_diff": 0,
+      "fa_diff": -1,
+      "passes": true
+     }
+    },
+    "total_true_positives": {
+     "candidate": 48,
+     "minilm": 42
+    },
+    "total_false_alarms": {
+     "candidate": 6,
+     "minilm": 6
+    },
+    "all_lines_pass": false
+   },
+   "webgpu_fp16_within_0_03": false,
+   "q8_bytes": 34014426,
+   "passes": false
+  }
+ ],
+ "decision": "all-MiniLM-L6-v2 stays: no candidate passed every mark"
+}
