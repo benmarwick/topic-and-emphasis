@@ -101,6 +101,8 @@ Only after that would the page offer anything: an optional, labelled picture of 
 
 A fail is written up as trial 24 in [trials/RESULTS.md](trials/RESULTS.md), as a pass would be.
 
+**Outcome (3 December 2026).** The trial was run as planned and failed: the chosen configuration (`70m|step8000|D|phrase`) met one of the four marks. See [trial 24](trials/RESULTS.md). The natural-set step is not earned by this route.
+
 ## Running it
 
 On the trial computer, with PyTorch and Transformers installed. The models are small: the nine checkpoints together are under 2 GB.
