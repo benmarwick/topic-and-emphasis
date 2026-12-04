@@ -1,0 +1,1508 @@
+{
+ "note": "A look after trial 24 (docs/trials/RESULTS.md), from tools/trials/surprise_look.py. The test sets were already read in trial 24, so nothing here can pass: the counts are for the record.",
+ "surprise_trial_sha256": "e615e6f4056185f56ba8eb265fcbd860c78a94ccff85954db40cd6139ff9c911",
+ "device": "cpu",
+ "by_stage": {
+  "choose": {
+   "sets": [
+    "news_tuning",
+    "news2_tuning",
+    "news"
+   ],
+   "arms": {
+    "openai-community/gpt2|main": {
+     "model": "openai-community/gpt2",
+     "licence": "MIT (modified)",
+     "commit": null,
+     "parameters": 124439808,
+     "tokens_that_end_a_word": 33507,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 2.269
+    },
+    "distilbert/distilgpt2|main": {
+     "model": "distilbert/distilgpt2",
+     "licence": "Apache-2.0",
+     "commit": null,
+     "parameters": 81912576,
+     "tokens_that_end_a_word": 33507,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.456
+    },
+    "jhu-clsp/ettin-decoder-17m|main": {
+     "model": "jhu-clsp/ettin-decoder-17m",
+     "licence": "MIT",
+     "commit": null,
+     "parameters": 16913600,
+     "tokens_that_end_a_word": 30007,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.307
+    },
+    "jhu-clsp/ettin-decoder-32m|main": {
+     "model": "jhu-clsp/ettin-decoder-32m",
+     "licence": "MIT",
+     "commit": null,
+     "parameters": 32081344,
+     "tokens_that_end_a_word": 30007,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.242
+    },
+    "jhu-clsp/ettin-decoder-68m|main": {
+     "model": "jhu-clsp/ettin-decoder-68m",
+     "licence": "MIT",
+     "commit": null,
+     "parameters": 68457664,
+     "tokens_that_end_a_word": 30007,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.373
+    }
+   },
+   "baselines": {
+    "news_tuning": {
+     "the last third of the sentence": {
+      "early": 0,
+      "last": 6
+     },
+     "the content words not used before": {
+      "early": 4,
+      "last": 4
+     }
+    },
+    "news2_tuning": {
+     "the last third of the sentence": {
+      "early": 2,
+      "last": 6
+     },
+     "the content words not used before": {
+      "early": 5,
+      "last": 5
+     }
+    },
+    "news": {
+     "the last third of the sentence": {
+      "early": 0,
+      "last": 12
+     },
+     "the content words not used before": {
+      "early": 10,
+      "last": 10
+     }
+    }
+   },
+   "most_surprising_word_at_median": {
+    "openai-community/gpt2|main": {
+     "early": 0.5,
+     "last": 0.564
+    },
+    "distilbert/distilgpt2|main": {
+     "early": 0.591,
+     "last": 0.564
+    },
+    "jhu-clsp/ettin-decoder-17m|main": {
+     "early": 0.522,
+     "last": 0.545
+    },
+    "jhu-clsp/ettin-decoder-32m|main": {
+     "early": 0.55,
+     "last": 0.541
+    },
+    "jhu-clsp/ettin-decoder-68m|main": {
+     "early": 0.584,
+     "last": 0.522
+    }
+   },
+   "counts": {
+    "openai-community/gpt2|main|S|one": {
+     "news_tuning": {
+      "early": 1,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 2,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "openai-community/gpt2|main|S|phrase": {
+     "news_tuning": {
+      "early": 1,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 3,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 3,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "openai-community/gpt2|main|D|one": {
+     "news_tuning": {
+      "early": 1,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 3
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 0,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "openai-community/gpt2|main|D|phrase": {
+     "news_tuning": {
+      "early": 1,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 4,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 3
+       },
+       "other words": {
+        "early": 0,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 1,
+      "last": 7,
+      "of": 12
+     }
+    },
+    "distilbert/distilgpt2|main|S|one": {
+     "news_tuning": {
+      "early": 1,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 3,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "distilbert/distilgpt2|main|S|phrase": {
+     "news_tuning": {
+      "early": 1,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 3,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 4,
+      "last": 4,
+      "of": 12
+     }
+    },
+    "distilbert/distilgpt2|main|D|one": {
+     "news_tuning": {
+      "early": 3,
+      "last": 2,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 3
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 1,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "distilbert/distilgpt2|main|D|phrase": {
+     "news_tuning": {
+      "early": 3,
+      "last": 2,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 3,
+      "last": 4,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 3
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 2,
+      "last": 4,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|S|one": {
+     "news_tuning": {
+      "early": 3,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 3
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 4,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|S|phrase": {
+     "news_tuning": {
+      "early": 3,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 3,
+      "last": 4,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 3
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 6,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|D|one": {
+     "news_tuning": {
+      "early": 1,
+      "last": 2,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 4,
+      "last": 4,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|D|phrase": {
+     "news_tuning": {
+      "early": 1,
+      "last": 2,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 6,
+      "last": 7,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|S|one": {
+     "news_tuning": {
+      "early": 2,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 2,
+      "last": 2,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|S|phrase": {
+     "news_tuning": {
+      "early": 2,
+      "last": 1,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 3,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 3,
+      "last": 2,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|D|one": {
+     "news_tuning": {
+      "early": 2,
+      "last": 4,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 3,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|D|phrase": {
+     "news_tuning": {
+      "early": 2,
+      "last": 4,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 4,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 2,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 6,
+      "last": 8,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|S|one": {
+     "news_tuning": {
+      "early": 1,
+      "last": 0,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 2,
+      "last": 2,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|S|phrase": {
+     "news_tuning": {
+      "early": 1,
+      "last": 0,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 3,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 2,
+      "last": 2,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|D|one": {
+     "news_tuning": {
+      "early": 1,
+      "last": 4,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 2,
+      "last": 2,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     },
+     "news": {
+      "early": 1,
+      "last": 3,
+      "of": 12
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|D|phrase": {
+     "news_tuning": {
+      "early": 1,
+      "last": 4,
+      "of": 6
+     },
+     "news2_tuning": {
+      "early": 4,
+      "last": 3,
+      "of": 6,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 2,
+        "last": 2
+       },
+       "other words": {
+        "early": 2,
+        "last": 1
+       }
+      }
+     },
+     "news": {
+      "early": 3,
+      "last": 6,
+      "of": 12
+     }
+    }
+   }
+  },
+  "test": {
+   "sets": [
+    "news2",
+    "news3"
+   ],
+   "arms": {
+    "openai-community/gpt2|main": {
+     "model": "openai-community/gpt2",
+     "licence": "MIT (modified)",
+     "commit": null,
+     "parameters": 124439808,
+     "tokens_that_end_a_word": 33507,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.38
+    },
+    "distilbert/distilgpt2|main": {
+     "model": "distilbert/distilgpt2",
+     "licence": "Apache-2.0",
+     "commit": null,
+     "parameters": 81912576,
+     "tokens_that_end_a_word": 33507,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.238
+    },
+    "jhu-clsp/ettin-decoder-17m|main": {
+     "model": "jhu-clsp/ettin-decoder-17m",
+     "licence": "MIT",
+     "commit": null,
+     "parameters": 16913600,
+     "tokens_that_end_a_word": 30007,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.104
+    },
+    "jhu-clsp/ettin-decoder-32m|main": {
+     "model": "jhu-clsp/ettin-decoder-32m",
+     "licence": "MIT",
+     "commit": null,
+     "parameters": 32081344,
+     "tokens_that_end_a_word": 30007,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.129
+    },
+    "jhu-clsp/ettin-decoder-68m|main": {
+     "model": "jhu-clsp/ettin-decoder-68m",
+     "licence": "MIT",
+     "commit": null,
+     "parameters": 68457664,
+     "tokens_that_end_a_word": 30007,
+     "start_token": "bos_token_id",
+     "tokenizer_marks_word_starts": true,
+     "seconds_per_target": 0.246
+    }
+   },
+   "baselines": {
+    "news2": {
+     "the last third of the sentence": {
+      "early": 4,
+      "last": 12
+     },
+     "the content words not used before": {
+      "early": 8,
+      "last": 8
+     }
+    },
+    "news3": {
+     "the last third of the sentence": {
+      "early": 0,
+      "last": 12
+     },
+     "the content words not used before": {
+      "early": 8,
+      "last": 8
+     }
+    }
+   },
+   "most_surprising_word_at_median": {
+    "openai-community/gpt2|main": {
+     "early": 0.25,
+     "last": 0.668
+    },
+    "distilbert/distilgpt2|main": {
+     "early": 0.24,
+     "last": 0.668
+    },
+    "jhu-clsp/ettin-decoder-17m|main": {
+     "early": 0.5,
+     "last": 0.738
+    },
+    "jhu-clsp/ettin-decoder-32m|main": {
+     "early": 0.354,
+     "last": 0.75
+    },
+    "jhu-clsp/ettin-decoder-68m|main": {
+     "early": 0.324,
+     "last": 0.738
+    }
+   },
+   "counts": {
+    "openai-community/gpt2|main|S|one": {
+     "news2": {
+      "early": 7,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 6,
+      "last": 3,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 3
+       },
+       "other words": {
+        "early": 2,
+        "last": 0
+       }
+      }
+     }
+    },
+    "openai-community/gpt2|main|S|phrase": {
+     "news2": {
+      "early": 7,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 7,
+      "last": 4,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 3
+       },
+       "other words": {
+        "early": 3,
+        "last": 1
+       }
+      }
+     }
+    },
+    "openai-community/gpt2|main|D|one": {
+     "news2": {
+      "early": 7,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 3,
+        "last": 4
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 3,
+        "last": 5
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     }
+    },
+    "openai-community/gpt2|main|D|phrase": {
+     "news2": {
+      "early": 7,
+      "last": 9,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 3,
+        "last": 4
+       }
+      }
+     },
+     "news3": {
+      "early": 7,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 6
+       },
+       "other words": {
+        "early": 3,
+        "last": 2
+       }
+      }
+     }
+    },
+    "distilbert/distilgpt2|main|S|one": {
+     "news2": {
+      "early": 7,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 6,
+      "last": 3,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 3
+       },
+       "other words": {
+        "early": 2,
+        "last": 0
+       }
+      }
+     }
+    },
+    "distilbert/distilgpt2|main|S|phrase": {
+     "news2": {
+      "early": 7,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 7,
+      "last": 4,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 3
+       },
+       "other words": {
+        "early": 3,
+        "last": 1
+       }
+      }
+     }
+    },
+    "distilbert/distilgpt2|main|D|one": {
+     "news2": {
+      "early": 5,
+      "last": 6,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 6,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     }
+    },
+    "distilbert/distilgpt2|main|D|phrase": {
+     "news2": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 7,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 6
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|S|one": {
+     "news2": {
+      "early": 6,
+      "last": 6,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 4,
+      "last": 4,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|S|phrase": {
+     "news2": {
+      "early": 7,
+      "last": 9,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 6
+       },
+       "other words": {
+        "early": 2,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 5,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|D|one": {
+     "news2": {
+      "early": 5,
+      "last": 5,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 3,
+        "last": 3
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-17m|main|D|phrase": {
+     "news2": {
+      "early": 6,
+      "last": 4,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 3,
+        "last": 2
+       },
+       "other words": {
+        "early": 3,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 6,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 6
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|S|one": {
+     "news2": {
+      "early": 6,
+      "last": 6,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 5,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 5
+       },
+       "other words": {
+        "early": 0,
+        "last": 0
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|S|phrase": {
+     "news2": {
+      "early": 8,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 5
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 6,
+      "last": 6,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|D|one": {
+     "news2": {
+      "early": 4,
+      "last": 6,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 3,
+        "last": 4
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-32m|main|D|phrase": {
+     "news2": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     },
+     "news3": {
+      "early": 7,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 5
+       },
+       "other words": {
+        "early": 2,
+        "last": 2
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|S|one": {
+     "news2": {
+      "early": 7,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 4,
+      "last": 5,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 0,
+        "last": 1
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|S|phrase": {
+     "news2": {
+      "early": 7,
+      "last": 8,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 3,
+        "last": 3
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 5,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 4
+       },
+       "other words": {
+        "early": 1,
+        "last": 1
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|D|one": {
+     "news2": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 3,
+        "last": 3
+       },
+       "other words": {
+        "early": 2,
+        "last": 4
+       }
+      }
+     },
+     "news3": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 4,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     }
+    },
+    "jhu-clsp/ettin-decoder-68m|main|D|phrase": {
+     "news2": {
+      "early": 5,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 3,
+        "last": 3
+       },
+       "other words": {
+        "early": 2,
+        "last": 4
+       }
+      }
+     },
+     "news3": {
+      "early": 6,
+      "last": 7,
+      "of": 12,
+      "by_how_the_old_is_said": {
+       "repeated": {
+        "early": 5,
+        "last": 5
+       },
+       "other words": {
+        "early": 1,
+        "last": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "each_model": {
+  "openai-community/gpt2": {
+   "would_have_chosen": "openai-community/gpt2|main|D|phrase",
+   "on_the_choosing_sets": {
+    "early": 4,
+    "last": 12
+   },
+   "on_the_test_sets": {
+    "news2": {
+     "early": 7,
+     "last": 9
+    },
+    "news3": {
+     "early": 7,
+     "last": 8
+    }
+   },
+   "would_have_met_the_marks": false
+  },
+  "distilbert/distilgpt2": {
+   "would_have_chosen": "distilbert/distilgpt2|main|D|phrase",
+   "on_the_choosing_sets": {
+    "early": 8,
+    "last": 10
+   },
+   "on_the_test_sets": {
+    "news2": {
+     "early": 5,
+     "last": 7
+    },
+    "news3": {
+     "early": 7,
+     "last": 8
+    }
+   },
+   "would_have_met_the_marks": false
+  },
+  "jhu-clsp/ettin-decoder-17m": {
+   "would_have_chosen": "jhu-clsp/ettin-decoder-17m|main|D|phrase",
+   "on_the_choosing_sets": {
+    "early": 9,
+    "last": 12
+   },
+   "on_the_test_sets": {
+    "news2": {
+     "early": 6,
+     "last": 4
+    },
+    "news3": {
+     "early": 6,
+     "last": 8
+    }
+   },
+   "would_have_met_the_marks": false
+  },
+  "jhu-clsp/ettin-decoder-32m": {
+   "would_have_chosen": "jhu-clsp/ettin-decoder-32m|main|D|phrase",
+   "on_the_choosing_sets": {
+    "early": 12,
+    "last": 15
+   },
+   "on_the_test_sets": {
+    "news2": {
+     "early": 5,
+     "last": 7
+    },
+    "news3": {
+     "early": 7,
+     "last": 7
+    }
+   },
+   "would_have_met_the_marks": false
+  },
+  "jhu-clsp/ettin-decoder-68m": {
+   "would_have_chosen": "jhu-clsp/ettin-decoder-68m|main|D|phrase",
+   "on_the_choosing_sets": {
+    "early": 8,
+    "last": 13
+   },
+   "on_the_test_sets": {
+    "news2": {
+     "early": 5,
+     "last": 7
+    },
+    "news3": {
+     "early": 6,
+     "last": 7
+    }
+   },
+   "would_have_met_the_marks": false
+  }
+ },
+ "best_of_any_configuration_on_the_test_sets": {
+  "news2": {
+   "early": 8,
+   "last": 9
+  },
+  "news3": {
+   "early": 7,
+   "last": 8
+  }
+ }
+}

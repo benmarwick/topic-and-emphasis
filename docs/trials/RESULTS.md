@@ -1035,6 +1035,18 @@ The 16-bit file flagged no real rebuttal and 38 of 40 swapped ones. The six real
 
 **Decision: a fail.** Word surprise from these models does not replace or add to the rule-based finder of the news, and nothing reaches the page. The plan's next step, the natural set labelled by two people, is not earned by this route. The 36 configurations' counts on both sets are in the results file.
 
+**A look afterwards at the models trial 24 did not read** (`results-surprise-look.json`, from `tools/trials/surprise_look.py`). The author asked on 3 December 2026 for the three kinds of model left out to be tried: GPT-2 small (the best fit to reading times in Shain et al. 2024), distilgpt2, and the Ettin decoders, whose last phase of training included scientific papers. The script imports the trial's arithmetic, scores and picks unchanged, and records the runner's hash. The test sets had already been read, so none of these could pass; the counts are for the record. For each model the table gives the configuration trial 24's rules would have chosen on the choosing sets, and its counts on the test sets. A figure in bold is below the mark.
+
+| Model | Size | Would have chosen | news2 early (9) | news2 last (10) | news3 early (9) | news3 last (10) |
+|---|---|---|---|---|---|---|
+| GPT-2 small | 124M | D, phrase | **7** | **9** | **7** | **8** |
+| distilgpt2 | 82M | D, phrase | **5** | **7** | **7** | **8** |
+| Ettin decoder 17m | 17M | D, phrase | **6** | **4** | **6** | **8** |
+| Ettin decoder 32m | 32M | D, phrase | **5** | **7** | **7** | **7** |
+| Ettin decoder 68m | 68M | D, phrase | **5** | **7** | **6** | **7** |
+
+None would have met the marks. The best of any of their 20 configurations on the test sets reached 8 of 12 early and 9 last on news2, and 7 early and 8 last on news3, so all are below the early mark on both sets, as the nine Pythia arms were. GPT-2 small, the best fit to reading times in the literature, did no better than the Pythia models. Every tokenizer marks the start of a word, so the correction applies to each. Trial 24's conclusion covers these models too.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.

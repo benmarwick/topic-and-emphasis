@@ -26,4 +26,20 @@ const best = Math.max(...Object.values(t.counts).flatMap(v => [v.news2.early, v.
 assert.ok(best < 9 && sec.includes('reaches ' + best + ' of 12 early on each set'), 'no configuration reached the early mark');
 const m = t.most_surprising_word_at_median[arm];
 assert.ok(sec.includes('median of ' + m.early.toFixed(2) + ' ') && sec.includes(m.last.toFixed(2) + ' when it is last'));
-console.log('surprise_trial24.test.js: the write-up of trial 24 matches the results files');
+// the look afterwards at GPT-2 small, distilgpt2 and the Ettin decoders
+{
+  const r = J('results-surprise-look.json'), crlf = require('crypto').createHash('sha256').update(read('tools/trials/surprise_trial.py').replace(/\r\n/g, '\n')).digest('hex');
+  assert.strictEqual(r.surprise_trial_sha256, crlf, 'the look used the trial runner as committed');
+  const NAMES = { 'openai-community/gpt2': 'GPT-2 small', 'distilbert/distilgpt2': 'distilgpt2', 'jhu-clsp/ettin-decoder-17m': 'Ettin decoder 17m', 'jhu-clsp/ettin-decoder-32m': 'Ettin decoder 32m', 'jhu-clsp/ettin-decoder-68m': 'Ettin decoder 68m' };
+  const b = (n, mk) => n < mk ? '**' + n + '**' : String(n);
+  for (const [m, v] of Object.entries(r.each_model)) {
+    const t2 = v.on_the_test_sets, P = Math.round(r.by_stage.test.arms[m + '|main'].parameters / 1e6);
+    const row = '| ' + NAMES[m] + ' | ' + P + 'M | ' + v.would_have_chosen.split('|').slice(2).join(', ') + ' | ' + b(t2.news2.early, 9) + ' | ' + b(t2.news2.last, 10) + ' | ' + b(t2.news3.early, 9) + ' | ' + b(t2.news3.last, 10) + ' |';
+    assert.ok(sec.includes(row), 'the look\'s row for ' + m + ' matches its results file:\n' + row);
+    assert.strictEqual(v.would_have_met_the_marks, false);
+  }
+  const B = r.best_of_any_configuration_on_the_test_sets;
+  assert.ok(B.news2.early < 9 && B.news3.early < 9);
+  assert.ok(sec.includes('reached ' + B.news2.early + ' of 12 early and ' + B.news2.last + ' last on news2, and ' + B.news3.early + ' early and ' + B.news3.last + ' last on news3'));
+}
+console.log('surprise_trial24.test.js: the write-up of trial 24, and of the look afterwards, matches the results files');
