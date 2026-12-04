@@ -49,6 +49,8 @@ For each candidate that passes stage 1, `tools/trials/scale_trial.py` runs gate 
 - For Clutter, at most one more false alarm than MiniLM on the halves of the drafts with no restatement.
 - The 16-bit file on WebGPU stays within 0.03 of full precision on the page's own check sentences. MiniLM meets this today.
 
+**One read before the run.** On 3 December 2026, after `fair_cases.json` passed its check and before any candidate read it, a stand-in run read it once with MiniLM's own files, to check that `scale_trial.py` could read the new file. That run showed MiniLM's counts on the fresh set at its re-tuned lines. Nothing in this plan, the lines' rule, the marks or the cases was changed after it. The write-up should say so.
+
 ## The decision
 
 A candidate replaces MiniLM only if it passes stage 1 and every mark of stage 2. If more than one does, the one with more true items and fewer false alarms in total on the fresh set is chosen, then the smaller file. If none does, MiniLM stays, and this trial says it won on equal terms. Either way it is written up as trial 25.
