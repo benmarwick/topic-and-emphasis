@@ -56,6 +56,7 @@ ap.add_argument('--source', default='Xenova/bge-small-en-v1.5 at ea104da')
 ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'trials', 'results-scale-bge-small-en-v1.5.json'))
 ap.add_argument('--against', default='shipped', choices=['shipped', 'tuned'], help='MiniLM at its hand-set lines (trial 10), or at lines chosen by the same rule')
 ap.add_argument('--fresh', default='', help='a fresh held-out set in the shapes of fair_cases.json')
+ap.add_argument('--output', default='', help='sentence_embedding: take that output of the model itself in place of pooling, as embed_trial.py does')
 a = ap.parse_args()
 PREFIX = a.prefix.replace('\\n', '\n')
 
@@ -69,7 +70,7 @@ MINILM_LINES = {'MTWICE': 0.72, 'MPARA': 0.70, 'MPAIR': 0.45, 'NLIMIN': 0.30, 'B
 MEANCHK = ['Rent caps keep tenants in their homes.', 'Tenants stay longer when rents are capped.', 'Glaciers retreat each spring.']
 MINILM_REF = [0.7125, 0.1355]
 
-INIT_JS = """async ([name, pool, dtype, device, prefix]) => {
+INIT_JS = """async ([name, pool, dtype, device, prefix, output]) => {
   const T = await meanLib();
   let gpuInfo = null;
   if (device === 'webgpu') {
@@ -81,10 +82,15 @@ INIT_JS = """async ([name, pool, dtype, device, prefix]) => {
     if (dtype === 'fp16' && !f16) return { ok: false, error: 'no shader-f16', gpu: gpuInfo };
   }
   const t0 = performance.now();
-  const p = await T.pipeline('feature-extraction', name, { dtype, device });
-  const load_s = (performance.now() - t0) / 1000;
   const pre = t => Array.isArray(t) ? t.map(x => prefix + x) : prefix + t;
-  MEAN.pipe = (t, o) => p(pre(t), Object.assign({}, o, { pooling: pool, normalize: true }));
+  if (output) {
+    const tok = await T.AutoTokenizer.from_pretrained(name), model = await T.AutoModel.from_pretrained(name, { dtype, device });
+    MEAN.pipe = async (t, o) => (await model(tok(pre(Array.isArray(t) ? t : [t]), { padding: true, truncation: true })))[output].normalize(2, -1);
+  } else {
+    const p = await T.pipeline('feature-extraction', name, { dtype, device });
+    MEAN.pipe = (t, o) => p(pre(t), Object.assign({}, o, { pooling: pool, normalize: true }));
+  }
+  const load_s = (performance.now() - t0) / 1000;
   MEAN.vec.clear();
   return { ok: true, load_seconds: Math.round(load_s * 100) / 100, transformers_js: T.env.version, gpu: gpuInfo };
 }"""
@@ -569,7 +575,7 @@ with sync_playwright() as p:
     # Run candidate in three modes: fp32 wasm, q8 wasm, fp16 webgpu
     runs = {}
     for key, dtype, device in (('fp32_wasm', 'fp32', 'wasm'), ('q8_wasm', 'q8', 'wasm'), ('fp16_webgpu', 'fp16', 'webgpu')):
-        init_res = pg.evaluate(INIT_JS, [a.model, a.pooling, dtype, device, PREFIX])
+        init_res = pg.evaluate(INIT_JS, [a.model, a.pooling, dtype, device, PREFIX, a.output])
         assert init_res['ok'], f"{key} failed: {init_res}"
         runs[key] = {'init': init_res, 'file': sha_and_bytes(a.model, dtype), 'raw': measure_all(pg, gex_sents)}
         print(key, '| meanchk:', runs[key]['raw']['meanchk'], '| seconds:', runs[key]['raw']['seconds'])
@@ -578,7 +584,7 @@ with sync_playwright() as p:
     diag = {}
     for dkey, dtype, device in (('fp16_wasm', 'fp16', 'wasm'), ('fp32_webgpu', 'fp32', 'webgpu'), ('q4f16_webgpu', 'q4f16', 'webgpu')):
         try:
-            ir = pg.evaluate(INIT_JS, [a.model, a.pooling, dtype, device, PREFIX])
+            ir = pg.evaluate(INIT_JS, [a.model, a.pooling, dtype, device, PREFIX, a.output])
             if ir.get('ok'):
                 vc = pg.evaluate(BATCH_JS, MEANCHK)
                 diag[dkey] = {'ok': True, 'meanchk': [round(cos(vc[0], vc[1]), 4), round(cos(vc[0], vc[2]), 4)]}
@@ -657,7 +663,7 @@ OUT = {
             'and tested once on held-out cases (including tools/trials/scale_cases.json) against all-MiniLM-L6-v2 at its shipped lines.',
     'candidate': {
         'name': os.path.basename(a.model),
-        'pooling': a.pooling,
+        'pooling': a.output or a.pooling,
         'prefix': PREFIX,
         'licence': a.licence,
         'source': a.source,

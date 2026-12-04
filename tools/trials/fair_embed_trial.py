@@ -57,6 +57,9 @@ def settings(c):
     """Pooling, prefix, licence and the 8-bit file of a candidate, and why it is left out, if it is."""
     d = folder(c); q8 = [os.path.join(d, 'onnx', f) for f in ('model_quantized.onnx', 'model_quantized.onnx_data') if os.path.exists(os.path.join(d, 'onnx', f))]
     s = {'name': c['name'], 'source': c['repo'] + (' at ' + c['rev'] if c['rev'] else ''), 'read_in_trial_8': not c.get('new')}
+    if not c['rev']:                                                     # the commit fetched, as the download recorded it
+        md = os.path.join(d, '.cache', 'huggingface', 'download', 'onnx', 'model_quantized.onnx.metadata')
+        if os.path.exists(md): s['source'] += ' at ' + open(md).readline().strip()[:7]
     if not q8: s['left_out'] = 'no 8-bit ONNX file (onnx/model_quantized.onnx); export it with tools/trials/export_embed.py first'; return s
     s['q8_bytes'] = sum(os.path.getsize(f) for f in q8)
     h = hashlib.sha256()
@@ -69,13 +72,17 @@ def settings(c):
         P = json.load(open(pool))
         s['pooling'] = 'cls' if P.get('pooling_mode_cls_token') else 'mean' if P.get('pooling_mode_mean_tokens') else 'last_token' if P.get('pooling_mode_lasttoken') else None
         if not s['pooling']: s['left_out'] = 'a pooling the page cannot do: ' + json.dumps(P); return s
+        # A Dense module after the pooling (modules.json) is part of the model as trained. Pooling alone would skip it, so such a
+        # model is read through its own sentence_embedding output, which the ONNX file must have (the run fails if it has not).
+        mj = os.path.join(d, 'modules.json'); M = json.load(open(mj)) if os.path.exists(mj) else []
+        s['output'] = 'sentence_embedding' if any(m.get('type', '').endswith('.Dense') for m in M) else ''
         st = os.path.join(d, 'config_sentence_transformers.json'); S = json.load(open(st)) if os.path.exists(st) else {}
         s['prefix'] = (S.get('prompts') or {}).get(S.get('default_prompt_name') or '', '') if S.get('default_prompt_name') else ''
         rd = os.path.join(d, 'README.md'); m = re.search(r'^license:\s*(\S+)', open(rd, encoding='utf-8').read(), re.M) if os.path.exists(rd) else None
         s['licence'] = m.group(1) if m else ''
         if s['licence'].lower() not in ('apache-2.0', 'mit', 'bsd-3-clause', 'cc-by-4.0'): s['left_out'] = 'licence "%s" is not one the page can ship' % s['licence']; return s
     else:
-        s.update(pooling=c['pooling'], prefix=c['prefix'], licence=c['licence'])
+        s.update(pooling=c['pooling'], prefix=c['prefix'], licence=c['licence'], output='')
     for k in ('model_fp16.onnx', 'model.onnx'): s['has_' + k.replace('.onnx', '').replace('model_', '').replace('model', 'fp32')] = os.path.exists(os.path.join(d, 'onnx', k))
     return s
 
@@ -102,7 +109,7 @@ def main():
                 if 'left_out' not in s:
                     out = os.path.join(OUTDIR, 'results-embed-%s.json' % c['name'])
                     rc = run([py, 'tools/trials/embed_trial.py', '--url', url, '--model', 'trial/' + c['name'], '--pooling', s['pooling'], '--prefix', s['prefix'].replace('\n', '\\n'),
-                              '--biosses', a.biosses, '--baseline', base, '--serve', 'yes', '--licence', s['licence'], '--source', s['source'], '--out', out])
+                              '--output', s['output'], '--biosses', a.biosses, '--baseline', base, '--serve', 'yes', '--licence', s['licence'], '--source', s['source'], '--out', out])
                     if rc or not os.path.exists(out): s['left_out'] = 'the run failed (exit %d)' % rc
                     else:
                         R = json.load(io.open(out, encoding='utf-8')); J = R['against_the_shipped_model']
@@ -123,7 +130,7 @@ def main():
                 c = next(x for x in CANDIDATES if x['name'] == name); s = settings(c)
                 out = os.path.join(OUTDIR, 'results-scale-%s.json' % name)
                 rc = run([py, 'tools/trials/scale_trial.py', '--url', url, '--model', 'trial/' + name, '--pooling', s['pooling'], '--prefix', s['prefix'].replace('\n', '\\n'),
-                          '--licence', s['licence'], '--source', s['source'], '--against', 'tuned', '--fresh', 'tools/trials/fair_cases.json', '--out', out])
+                          '--output', s['output'], '--licence', s['licence'], '--source', s['source'], '--against', 'tuned', '--fresh', 'tools/trials/fair_cases.json', '--out', out])
                 if rc or not os.path.exists(out): rows.append(dict(name=name, failed='the run failed (exit %d)' % rc)); continue
                 R = json.load(io.open(out, encoding='utf-8'))
                 held, fr, gpu = R['against_minilm_at_tuned_lines']['q8_wasm'], R['fresh']['against_minilm_at_tuned_lines']['q8_wasm'], R['webgpu_fp16_check']['passes_meanGpu_check_against_fp32']
