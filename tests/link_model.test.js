@@ -19,9 +19,9 @@ let xml = '<text id="GUM_academic_made" partition="test" type="academic">\n<p>\n
 for (const s of S) { xml += '<s>\n'; for (const [w, pos, rel, e] of s) { xml += [w, pos, w.toLowerCase(), '_', '_', rel, '_'].join('\t') + '\n'; conll += [n++, w, e || '_'].join('\t') + '\n'; } xml += '</s>\n'; }
 xml += '</p>\n</text>\n'; fs.writeFileSync(path.join(tmp, 'xml/GUM_academic_made.xml'), xml); fs.writeFileSync(path.join(tmp, 'coref/gum/conll/GUM_academic_made.conll'), conll + '# end document\n');
 const py = 'import sys, json; sys.path.insert(0, sys.argv[1]); import link_pairs as L\nT, M, S = L.read_doc(sys.argv[2], "GUM_academic_made")\nprint(json.dumps([j["kind"] for j in L.joins(T, S)]))';
-const kinds = JSON.parse(cp.execFileSync('python3', ['-c', py, path.join(ROOT, 'tools/trials'), tmp], { encoding: 'utf8' }));
+const kinds = JSON.parse(cp.execFileSync(require('../tools/python_cmd'), ['-c', py, path.join(ROOT, 'tools/trials'), tmp], { encoding: 'utf8' }));
 assert.deepStrictEqual(kinds, [3, 6, 1, 2, 4, 5], 'the six kinds of join, on the made-up document');
-const h1 = cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/link_pairs.py'), 'h1', '--gum', tmp, '--out', path.join(tmp, 'h1.json')], { encoding: 'utf8' });
+const h1 = cp.execFileSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools/trials/link_pairs.py'), 'h1', '--gum', tmp, '--out', path.join(tmp, 'h1.json')], { encoding: 'utf8' });
 assert.strictEqual(JSON.parse(fs.readFileSync(path.join(tmp, 'h1.json'), 'utf8')).items.length, 6, 'h1 reads every join of the academic documents');
 
 // H1: GUM's academic documents, at the pinned commit, with no words
@@ -39,11 +39,11 @@ assert.ok(plan.includes('there are ' + H.items.length + ' joins') && plan.includ
 for (const k of [3, 6, 1]) assert.ok(plan.includes('of ' + c(k) + ' ('), 'the mark on kind ' + k);
 
 // the copy of the page's rule gives the page's own kinds, on the page's own vectors, for trial 1's pairs
-const par = JSON.parse(cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/link_trial.py'), '--set', 'parity', '--backend', 'vectors', '--vectors', path.join(ROOT, 'tools/trials/link_parity_vectors.json')], { encoding: 'utf8' }));
+const par = JSON.parse(cp.execFileSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools/trials/link_trial.py'), '--set', 'parity', '--backend', 'vectors', '--vectors', path.join(ROOT, 'tools/trials/link_parity_vectors.json')], { encoding: 'utf8' }));
 assert.strictEqual(par.passes, true, 'the Python copy of the page\'s rule differs from the page: ' + JSON.stringify(par.differ));
 assert.ok(plan.includes('gives the page\'s kind for all ' + par.joins + ' joins'), 'the plan states the parity check');
 // the marks the author set are the ones the reader applies
-const m = JSON.parse(cp.execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import link_trial as T; print(json.dumps(T.MARKS))', path.join(ROOT, 'tools/trials')], { encoding: 'utf8' }));
+const m = JSON.parse(cp.execFileSync(require('../tools/python_cmd'), ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import link_trial as T; print(json.dumps(T.MARKS))', path.join(ROOT, 'tools/trials')], { encoding: 'utf8' }));
 assert.deepStrictEqual(m, { kind3_gain_at_least: 6, kind6_loss_at_most: 4, kind1_loss_at_most: 5, set3_below_shipped_at_most: 1 });
 assert.ok(plan.includes('At least 6 more than the start model') && plan.includes('No more than 4 fewer than the start model') && plan.includes('No more than 5 more than the start model') && plan.includes('No more than one below the shipped model\'s 18'));
 assert.ok(!fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').every(l => l.trim() !== 'model/trial/'), 'the pairs, which hold GUM\'s words, are kept out of git');
@@ -57,7 +57,7 @@ assert.ok(!fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').ev
   const a = J('results-link-start-h1.json'), b = J('results-link-L2-h1.json');
   assert.ok(doc.includes('| Start model | ' + row(a.by_kind).join(' | ') + ' |'), 'the H1 row for the start model');
   assert.ok(doc.includes('| L2 | ' + row(b.by_kind).map(v => '**' + v + '**').join(' | ') + ' |'), 'the H1 row for L2');
-  const mk = JSON.parse(cp.execFileSync('python3', [path.join(ROOT, 'tools/trials/link_trial.py'), '--marks', path.join(ROOT, 'docs/trials/results-link-start-h1.json'), path.join(ROOT, 'docs/trials/results-link-L2-h1.json')], { encoding: 'utf8' }));
+  const mk = JSON.parse(cp.execFileSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools/trials/link_trial.py'), '--marks', path.join(ROOT, 'docs/trials/results-link-start-h1.json'), path.join(ROOT, 'docs/trials/results-link-L2-h1.json')], { encoding: 'utf8' }));
   assert.strictEqual(mk.met, false); assert.strictEqual(mk.kind3_met, false);
   assert.ok(doc.includes('| Mark | at least ' + (a.by_kind['3'].right + 6) + ' | at least ' + (a.by_kind['6'].right - 4) + ' | no more than ' + (a.by_kind['1'].read_as_fresh_start + 5) + ' |'));
   let changed = 0, cold = 0; a.rows.forEach((r, i) => { const q = b.rows[i]; assert.strictEqual(r.doc + r.sentence, q.doc + q.sentence); if (r.page !== q.page) changed++; if ((r.page === 'cold') !== (q.page === 'cold')) cold++; });

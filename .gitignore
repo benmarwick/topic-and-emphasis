@@ -21,3 +21,4 @@ model/trial/
 .Rproj.user/
 .Rhistory
 .RData
+*.Rproj

@@ -2,7 +2,7 @@
 // Run:  node tests/surprise_trial.test.js
 const fs = require('fs'), path = require('path'), assert = require('assert'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
-const out = execFileSync('python3', [path.join(ROOT, 'tools/trials/surprise_trial.py'), '--self-test'], { encoding: 'utf8' });
+const out = execFileSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools/trials/surprise_trial.py'), '--self-test'], { encoding: 'utf8' });
 assert.ok(/self-test passed/.test(out), 'the runner\'s self-test did not pass');
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/trials/llm_cases.json'), 'utf8'));
 let said = 'news3 is not written yet';

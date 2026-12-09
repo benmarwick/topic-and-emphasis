@@ -6,7 +6,7 @@ const TE = require(path.join(ROOT, 'api', 'topic-emphasis.bundle.js')), CLI = pa
 const run = (args, input) => spawnSync(process.execPath, [CLI].concat(args), { input, encoding: 'utf8', maxBuffer: 1 << 26 });
 
 // 1 the bundle and its copies are built from the sources as they stand, and every package carries the same version
-{ const py = spawnSync('python3', [path.join(ROOT, 'tools', 'build_api.py'), '--check'], { encoding: 'utf8' });
+{ const py = spawnSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools', 'build_api.py'), '--check'], { encoding: 'utf8' });
   if (py.error) console.log('  (python3 not found: the copies of the bundle were not checked against the sources)'); else assert.strictEqual(py.status, 0, py.stdout + py.stderr);
   const v = read('CITATION.cff').match(/^version:\s*"?([^"\s]+)/m)[1];
   assert.strictEqual(TE.version, v); assert.strictEqual(JSON.parse(read('package.json')).version, v);

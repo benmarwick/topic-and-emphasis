@@ -25,7 +25,7 @@ for (const want of ['B1: the supporting paragraph has a word of denial', 'B2: th
 
 // the runner's marks are the author's, and the plan states them
 const py = 'import ast, sys\nsrc = open(sys.argv[1]).read()\nfor line in src.split("\\n"):\n    if line.startswith("MARKS = "): print(line.split("#")[0][8:].strip())';
-const M = JSON.parse(cp.execFileSync('python3', ['-c', py, path.join(ROOT, 'tools/trials/nli_cases.py')], { encoding: 'utf8' }).replace(/'/g, '"'));
+const M = JSON.parse(cp.execFileSync(require('../tools/python_cmd'), ['-c', py, path.join(ROOT, 'tools/trials/nli_cases.py')], { encoding: 'utf8' }).replace(/'/g, '"'));
 assert.deepStrictEqual(M, { supports_at_least: 6, contradictions_at_least: 6, unrelated_at_least: 7, contradictions_read_as_support_at_most: 1 });
 const plan = read('docs/entailment-ettin-plan.md');
 for (const s of ['| at least 6 on each |', '| at least 7 on each |', '| no more than 1 |', 'Set by the author on 2 December 2026, before any run']) assert.ok(plan.includes(s), 'the plan does not say: ' + s);

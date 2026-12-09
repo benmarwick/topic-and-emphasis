@@ -184,11 +184,11 @@ def main():
     ap.add_argument('--fragment', metavar='FILE', help='also write the page without its outer tags')
     args = ap.parse_args()
     frag = fragment()
-    with io.open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
+    with io.open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(standalone(frag))
     print('built index.html')
     if args.fragment:
-        with io.open(args.fragment, 'w', encoding='utf-8') as f:
+        with io.open(args.fragment, 'w', encoding='utf-8', newline='\n') as f:
             f.write(frag)
         print('built', args.fragment)
 

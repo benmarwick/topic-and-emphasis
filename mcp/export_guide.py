@@ -42,5 +42,5 @@ with sync_playwright() as p:
     b.close()
 
 out = ROOT / 'mcp' / 'guide.json'
-out.write_text(json.dumps({'lenses': lenses}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+out.write_text(json.dumps({'lenses': lenses}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 print('wrote', out, 'with', len(lenses), 'lenses')

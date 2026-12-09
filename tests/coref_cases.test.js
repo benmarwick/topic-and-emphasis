@@ -24,7 +24,7 @@ assert.ok(/written by a language model/.test(C.note) && /9 of 12/.test(C.note));
   assert.strictEqual(R.set, 'heldout'); assert.strictEqual(R.model, 'biu-nlp/f-coref'); assert.strictEqual(P.of, 12); assert.strictEqual(R.mark.met, P.right >= 9);
     has('F-coref 1 of 4 right, 1 linked to both, 2 to neither'); assert.deepStrictEqual([T.planted.right, T.planted.merged, T.planted.unlinked], [1, 1, 2]);
   // the clusters in the repository give these counts again
-  const run = require('child_process').execFileSync('python3', [path.join(ROOT, 'tools/trials/coref_trial.py'), '--predictions', path.join(ROOT, 'docs/trials/coref-clusters-f-coref-heldout.json'), '--set', 'heldout'], { encoding: 'utf8' });
+  const run = require('child_process').execFileSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools/trials/coref_trial.py'), '--predictions', path.join(ROOT, 'docs/trials/coref-clusters-f-coref-heldout.json'), '--set', 'heldout'], { encoding: 'utf8' });
   assert.ok(run.includes('"right": ' + P.right + ',') && run.includes('"wrong": ' + P.wrong + ','), 'coref_trial.py does not give the results file again from the clusters');
   assert.ok(!/fastcoref|f-coref|lingmess/i.test(read('src/ui.js') + read('src/engine.js')), 'F-coref or LingMess is in the page'); }
 // trial 14, LingMess beside F-coref: the table's columns and the rows of the other links
@@ -39,6 +39,6 @@ assert.ok(/written by a language model/.test(C.note) && /9 of 12/.test(C.note));
   for (const [k, w] of [['repeat', 'repeats a word of it'], ['pointer', 'a pointer'], ['synonym', 'a synonym, sharing no stem'], ['pronoun', 'another pronoun']])
     assert.ok(doc.split('\n').some(l => l.startsWith('| ' + w) && l.endsWith('| ' + [c(F, k), c(FT, k), c(L, k), c(LT, k)].join(' | ') + ' |')), 'RESULTS.md: the row for ' + k);
   has('LingMess 2 of 4 right, 1 wrong, 1 linked to both'); assert.deepStrictEqual([LT.planted.right, LT.planted.wrong, LT.planted.merged], [2, 1, 1]);
-  const run = require('child_process').execFileSync('python3', [path.join(ROOT, 'tools/trials/coref_trial.py'), '--predictions', path.join(ROOT, 'docs/trials/coref-clusters-lingmess-heldout.json'), '--set', 'heldout'], { encoding: 'utf8' });
+  const run = require('child_process').execFileSync(require('../tools/python_cmd'), [path.join(ROOT, 'tools/trials/coref_trial.py'), '--predictions', path.join(ROOT, 'docs/trials/coref-clusters-lingmess-heldout.json'), '--set', 'heldout'], { encoding: 'utf8' });
   assert.ok(run.includes('"right": ' + L.planted.right + ',') && run.includes('"wrong": ' + L.planted.wrong + ','), 'coref_trial.py does not give the LingMess results again from its clusters'); }
 console.log('coref_cases.test.js: ' + C.heldout.length + ' held-out and ' + C.tuning.length + ' tuning paragraphs for job 9; every mention is where the key puts it, and the subject of the sentence before owns half of the planted pronouns; trial 14 is written up as its results say.');
