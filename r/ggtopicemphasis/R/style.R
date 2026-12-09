@@ -105,3 +105,6 @@ te_docs <- function(df, doc_id) {
   if (is.null(doc_id)) return(df)
   df[as.character(df$doc_id) %in% as.character(doc_id), , drop = FALSE]
 }
+
+# Break a long subtitle or caption into lines, so that it does not run off a narrow plot.
+te_wrap <- function(x, width = 80) paste(strwrap(x, width = width), collapse = "\n")

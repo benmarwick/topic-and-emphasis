@@ -1,6 +1,10 @@
 # Four portraits of the draft (the page's Overview, portraitHTML() in src/ui.js): one mark for each sentence, in four
 # rows, with a gap at each paragraph break. Length and the wait for the verb are bars; the link back and the open notes
-# are squares. Bars are 26 px high and squares 10 px in a 12 px row, as on the page.
+# are squares. Bars are 26 px high and squares 10 px in a 12 px row, as on the page. Every mark is drawn in the ink
+# colour at one of four strengths (the last .pt-bars rules in src/head.html), so the portraits read in grey: the
+# quietest for what needs nothing, the strongest for what most needs a look.
+
+te_portrait_shade <- c(0.16, 0.36, 0.6, 0.92)
 
 te_portrait_rows <- c("Length", "Wait for verb", "Link back", "Open notes")
 
@@ -23,28 +27,25 @@ te_portrait_data <- function(x, doc_id = NULL, dark = FALSE) {
     pos <- te_slot(d$paragraph_id)
     n <- d$n_words
     w <- ifelse(is.na(d$words_before_main_verb), 0, d$words_before_main_verb)
-    band <- te_band(n)
-    len_fill <- c(pal[["teal"]], pal[["ink3"]], pal[["amber"]], pal[["rose"]])[band]
+    sh <- te_portrait_shade
+    len_alpha <- sh[te_band(n)]
     wb <- te_cutoffs$wait_bands
-    wait_fill <- ifelse(w >= wb[2], pal[["rose"]], ifelse(w >= wb[1], pal[["amber"]], pal[["ink3"]]))
-    wait_alpha <- ifelse(w >= wb[1], 1, 0.55)
+    wait_alpha <- ifelse(w >= wb[2], sh[4], ifelse(w >= wb[1], sh[3], sh[1]))
     lk <- ifelse(is.na(d$link), "start", d$link)
-    link_fill <- unname(c(start = pal[["ink3"]], fluid = pal[["teal"]], inverted = pal[["amber"]], outofsync = pal[["amber"]],
-                          disconnected = pal[["rose"]])[lk])
-    link_alpha <- ifelse(lk == "start", 0.3, 1)
+    link_alpha <- unname(c(start = sh[1], fluid = sh[1], inverted = sh[3], outofsync = sh[3], disconnected = sh[4])[lk])
     nn <- ifelse(is.na(d$notes), 0, d$notes)
-    note_fill <- ifelse(nn >= 5, pal[["rose"]], ifelse(nn >= 3, pal[["amber"]], ifelse(nn >= 1, pal[["ink3"]], pal[["teal"]])))
-    note_alpha <- ifelse(nn >= 3, 1, ifelse(nn >= 1, 0.45, 0.35))
+    note_alpha <- sh[ifelse(nn >= 5, 4, ifelse(nn >= 3, 3, ifelse(nn >= 1, 2, 1)))]
+    ink <- pal[["ink"]]
     bar <- function(pct) pmax(8, pct) / 100 * 26
     one <- function(row, ymin, ymax, fill, alpha, value, link = NA_character_) {
       data.frame(doc_id = as.character(d$doc_id), sentence_id = d$sentence_id, row = row, x = pos, ymin = ymin, ymax = ymax,
                  fill = fill, alpha = alpha, value = as.numeric(value), link = link, stringsAsFactors = FALSE)
     }
     rbind(
-      one("Length", 0, bar(pmin(n, te_cutoffs$length_cap) * 2), len_fill, 1, n),
-      one("Wait for verb", 0, bar(pmin(w, te_cutoffs$wait_cap) * 4), wait_fill, wait_alpha, d$words_before_main_verb),
-      one("Link back", 1, 11, link_fill, link_alpha, NA, lk),
-      one("Open notes", 1, 11, note_fill, note_alpha, nn)
+      one("Length", 0, bar(pmin(n, te_cutoffs$length_cap) * 2), ink, len_alpha, n),
+      one("Wait for verb", 0, bar(pmin(w, te_cutoffs$wait_cap) * 4), ink, wait_alpha, d$words_before_main_verb),
+      one("Link back", 1, 11, ink, link_alpha, NA, lk),
+      one("Open notes", 1, 11, ink, note_alpha, nn)
     )
   })
   out <- do.call(rbind, unname(out))
@@ -53,11 +54,12 @@ te_portrait_data <- function(x, doc_id = NULL, dark = FALSE) {
   out
 }
 
-geom_portrait <- function(data, width = 0.86) {
+geom_portrait <- function(data, width = 0.96, square = 0.62) {
   tops <- data.frame(row = factor(te_portrait_rows, levels = te_portrait_rows), y = c(26, 26, 12, 12))
   tops <- merge(tops, data.frame(doc_id = unique(data$doc_id), x = 1, stringsAsFactors = FALSE), by = NULL)
-  data$xmin <- data$x - width / 2
-  data$xmax <- data$x + width / 2
+  wd <- ifelse(data$row %in% c("Link back", "Open notes"), square, width)
+  data$xmin <- data$x - wd / 2
+  data$xmax <- data$x + wd / 2
   list(
     ggplot2::geom_rect(data = data, ggplot2::aes(xmin = .data$xmin, xmax = .data$xmax, ymin = .data$ymin, ymax = .data$ymax,
                                                  fill = .data$fill, alpha = .data$alpha), colour = NA, inherit.aes = FALSE),
@@ -78,8 +80,8 @@ te_portraits <- function(x, doc_id = NULL, dark = FALSE, base_size = 11) {
     theme_te(base_size = base_size, dark = dark) +
     ggplot2::theme(
       strip.placement = "outside",
-      strip.text.y.left = ggplot2::element_text(angle = 0, hjust = 1, family = "mono", colour = pal[["ink3"]],
-                                                size = base_size * 0.75, margin = ggplot2::margin(r = 8)),
+      strip.text.y.left = ggplot2::element_text(angle = 0, hjust = 0, vjust = 0, colour = pal[["ink3"]],
+                                                size = base_size * 0.82, margin = ggplot2::margin(r = 8)),
       strip.text.x = ggplot2::element_text(colour = pal[["ink"]], face = "bold", hjust = 0, size = base_size * 0.9,
                                            margin = ggplot2::margin(b = 6)),
       panel.spacing.y = grid::unit(5, "pt"),

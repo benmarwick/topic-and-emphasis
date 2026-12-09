@@ -28,6 +28,15 @@ assert.deepStrictEqual(cut('grid_wide'), num(/wide=S\.length>(\d+)/, ui, 'grid w
 assert.deepStrictEqual(cut('grid_terms'), num(/t\.sents\.length>=2\)[^;]*\.slice\(0,(\d+)\)/, engine, 'grid terms'));
 { const [lo, span] = num(/const MOSW=\(c,mx\)=>(\d+)\+Math\.round\((\d+)\*/, ui, 'MOSW'); assert.deepStrictEqual(cut('mosaic_weight'), [lo, lo + span]); }
 assert.ok(/\.ls-l\{stroke:var\(--ink2\);stroke-width:3\.2\}/.test(head) && /linewidth = 1\.125/.test(read('r/ggtopicemphasis/R/verblines.R')), 'the verb lines are not 3.2 px');
+{ // the portraits are ink at four strengths: the last opacity rules for .pt-bars in the page
+  const op = cls => { const all = [...head.matchAll(/([^{}]*)\{opacity:([.0-9]+)\}/g)].filter(m => m[1].split(',').map(x => x.trim()).includes('.pt-bars i.' + cls)); assert.ok(all.length, 'no opacity for ' + cls); return Number(all[all.length - 1][2]); };
+  const sh = num(/te_portrait_shade <- c\(([.0-9]+), ([.0-9]+), ([.0-9]+), ([.0-9]+)\)/, read('r/ggtopicemphasis/R/portraits.R'), 'te_portrait_shade');
+  assert.deepStrictEqual(sh, ['b0', 'b1', 'b2', 'b3'].map(op), 'length strengths');
+  assert.deepStrictEqual([sh[0], sh[2], sh[3]], ['w1', 'w2', 'w3'].map(op), 'wait strengths');
+  assert.deepStrictEqual([sh[0], sh[0], sh[2], sh[2], sh[3]], ['lk-start', 'lk-fluid', 'lk-inverted', 'lk-outofsync', 'lk-disconnected'].map(op), 'link strengths');
+  assert.deepStrictEqual(sh, ['n0', 'n1', 'n2', 'n3'].map(op), 'notes strengths');
+  assert.ok(/\.pt-bars i,[^{]*\{background:var\(--ink\)\}/.test(head), 'the portraits are no longer drawn in ink');
+}
 assert.ok(/\.ld-s\{stroke-width:6\.5;stroke-linecap:round\}/.test(head) && /te_px\(6\.5\)/.test(read('r/ggtopicemphasis/R/ladder.R')), 'the ladder rungs are not 6.5 px');
 assert.ok(/\.sd-s\{stroke-width:2;stroke-linecap:square\}/.test(head) && /te_px\(2\) \* scale, lineend = "square"/.test(read('r/ggtopicemphasis/R/draftline.R')), 'the draft line is not 2 px with square ends');
 

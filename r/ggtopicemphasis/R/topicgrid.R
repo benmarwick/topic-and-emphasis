@@ -65,16 +65,28 @@ te_topic_grid <- function(x, doc_id = NULL, by = c("auto", "sentence", "paragrap
   if (!nrow(d$rows)) stop("te_topic_grid(): no noun appears in more than one sentence yet, so there is nothing to chart.", call. = FALSE)
   pal <- te_palette(dark)
   nc <- nrow(d$cols)
+  nr <- nrow(d$rows)
+  # the label column, as the page sets it: a band in the page colour, each term a pill (sheet fill, a 1px rule in the
+  # line colour) set left in the mono face
+  left <- 0.5 - (max(4, max(nchar(d$rows$label))) * 0.5 + 1.6)
+  chip <- list("label", x = left + 0.15, y = -d$rows$row, label = d$rows$label, hjust = 0, family = "mono",
+               fill = pal[["sheet"]], colour = pal[["ink3"]], label.r = grid::unit(0.8, "lines"),
+               label.padding = grid::unit(0.25, "lines"), size = base_size * 0.78 / ggplot2::.pt)
+  chip <- if (utils::packageVersion("ggplot2") >= "4.0.0") c(chip, border.colour = pal[["line"]], linewidth = te_px(1))
+          else c(chip, label.size = te_px(1))
   ggplot2::ggplot() +
+    ggplot2::annotate("rect", xmin = left, xmax = 0.5, ymin = -(nr + 0.5), ymax = -0.5, fill = pal[["bg"]]) +
+    ggplot2::annotate("segment", x = left, xend = 0.5, y = -(seq_len(nr) - 0.5), yend = -(seq_len(nr) - 0.5), colour = pal[["line"]],
+                      alpha = c(1, rep(0.55, nr - 1)), linewidth = te_px(1)) +
     geom_topic_grid(d, dark) +
-    ggplot2::annotate("label", x = 0.3, y = -d$rows$row, label = d$rows$label, hjust = 1, fill = pal[["chip"]], colour = pal[["ink"]],
-                      label.size = 0, label.r = grid::unit(0.6, "lines"), size = base_size * 0.82 / ggplot2::.pt) +
-    ggplot2::annotate("text", x = d$cols$col, y = 0, label = d$cols$label, family = "mono", colour = pal[["ink3"]],
+    do.call(ggplot2::annotate, chip) +
+    ggplot2::annotate("text", x = d$cols$col, y = -0.2, label = d$cols$label, family = "mono", colour = pal[["ink3"]],
                       size = base_size * 0.75 / ggplot2::.pt, vjust = 0) +
     ggplot2::coord_fixed(ratio = 22 / 19, clip = "off") +
-    ggplot2::scale_x_continuous(limits = c(-max(4, max(nchar(d$rows$label)) * 0.55), nc + 0.6), expand = c(0, 0)) +
+    ggplot2::scale_x_continuous(limits = c(left, nc + 0.6), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = c(0.2, 0.9))) +
     ggplot2::labs(title = "Terms the draft keeps using, sentence by sentence",
-                  caption = paste0("Filled dot: before the main verb, where readers look for the topic. Ring: after it, as news. ",
-                                   "Rows are in order of first use.", if (d$by == "paragraph") " Columns are paragraphs." else "")) +
+                  caption = te_wrap(paste0("Filled dot: before the main verb, where readers look for the topic. Ring: after it, as news. ",
+                                           "Rows are in order of first use.", if (d$by == "paragraph") " Columns are paragraphs." else ""))) +
     theme_te(base_size = base_size, dark = dark)
 }

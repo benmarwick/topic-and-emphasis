@@ -34,10 +34,10 @@ test_that("the portraits follow portraitHTML()", {
     want <- pg$docs[[doc]]$portraits
     len <- d[d$row == "Length", ]
     expect_equal(len$ymax, want$length_pct / 100 * 26)
-    expect_equal(len$fill, unname(te_palette()[c("teal", "ink3", "amber", "rose")][want$length_band + 1]))
+    expect_equal(len$alpha, te_portrait_shade[want$length_band + 1])
     wait <- d[d$row == "Wait for verb", ]
     expect_equal(wait$ymax, want$wait_pct / 100 * 26)
-    expect_equal(wait$alpha == 1, want$wait_class != "w1")
+    expect_equal(wait$alpha, te_portrait_shade[c(w1 = 1, w2 = 3, w3 = 4)[want$wait_class]], ignore_attr = TRUE)
     expect_equal(d$link[d$row == "Link back"], want$link)
     notes <- d[d$row == "Open notes", ]
     expect_equal(as.integer(cut(notes$value, c(-1, 0, 2, 4, Inf))) - 1L, want$notes_class)
