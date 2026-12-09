@@ -142,12 +142,15 @@ test_that("the shared cases draw, and missing columns are named plainly", {
 
 test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matches the page", {
   og <- te_example("origin")
-  expect_true(all(c("documents", "chapters", "sentences", "terms") %in% names(og)))
-  expect_equal(nrow(og$documents), 33L)
+  expect_true(all(c("documents", "chapters", "sentences", "terms", "aesthetics") %in% names(og)))
+  expect_equal(nrow(og$documents), 39L)
   expect_equal(nrow(og$chapters), 31L)
-  expect_equal(sum(og$documents$edition == 1859L), 16L)
-  expect_equal(sum(og$documents$edition == 1872L), 17L)
-  expect_equal(sum(og$documents$new_in_1872), 1L)
+  expect_equal(sum(og$documents$kind != "case_study"), 33L)
+  expect_equal(sum(og$documents$kind == "case_study"), 6L)
+  expect_equal(sum(og$documents$edition == 1859L), 18L)
+  expect_equal(sum(og$documents$edition == 1872L), 21L)
+  expect_equal(sum(og$documents$new_in_1872 & og$documents$kind != "case_study"), 1L)
+  expect_true(nrow(og$aesthetics) > 400L)
   expect_true(all(nzchar(og$documents$text_sha256)))
 
   pg <- page()

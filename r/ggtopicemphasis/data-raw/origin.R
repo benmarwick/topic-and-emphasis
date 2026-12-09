@@ -15,6 +15,12 @@
 #   3. The first prose paragraph of each chapter, in both editions, matched by canonical topic.
 #      The 1872 edition adds Chapter VII ("Miscellaneous Objections to the Theory of Natural
 #      Selection"); it is kept and marked with new_in_1872 = TRUE.
+#   4. Six canonical scholarly case-study passages (kind = "case_study"), anchored by opening
+#      phrase, tied directly to debates in the Origin literature:
+#      - origin-1859-eye / origin-1872-eye: Ch. VI "Organs of extreme perfection" (the eye)
+#      - origin-1859-hive: Ch. VII "Cell-making instinct of the Hive-Bee" (first 2 paragraphs)
+#      - origin-1872-mivart / origin-1872-mivart-ext: Ch. VII Mivart rebuttal (3 paras / 12 paras)
+#      - origin-1872-natsel-defence: Ch. IV inserted rebuttal on personifying Natural Selection
 #
 # Cleaning rules:
 #   - Strip Project Gutenberg header and footer (*** START OF ... *** to *** END OF ... ***).
@@ -174,12 +180,68 @@ extract_edition <- function(body, edition, body_start_line, end_pattern) {
   do.call(rbind, c(list(intro_row), ch_rows, list(closing_row)))
 }
 
+extract_case_studies <- function(body_59, body_72) {
+  get_body_paras <- function(body, body_start_line, end_pattern) {
+    intro_candidates <- grep("^INTRODUCTION\\.$", body)
+    intro_start <- intro_candidates[intro_candidates >= body_start_line][1]
+    ch_candidates <- grep("^CHAPTER [IVX]+\\.$", body)
+    ch_starts <- ch_candidates[ch_candidates > intro_start]
+    end_line <- grep(end_pattern, body)
+    end_line <- end_line[end_line > max(ch_starts)][1]
+    split_paragraphs(body[(intro_start + 1):(end_line - 1)])
+  }
+  p59 <- get_body_paras(body_59, 250L, "^INDEX\\.$")
+  p72 <- get_body_paras(body_72, 650L, "^GLOSSARY OF THE PRINCIPAL")
+
+  slice_by_anchor <- function(paras, pattern, n_paras) {
+    idx <- grep(pattern, paras, ignore.case = TRUE)
+    if (length(idx) < 1L) stop("Could not find anchor pattern: ", pattern, call. = FALSE)
+    i <- idx[1]
+    paste(paras[i:(i + n_paras - 1L)], collapse = "\n\n")
+  }
+
+  data.frame(
+    doc_id = c(
+      "origin-1859-eye",
+      "origin-1872-eye",
+      "origin-1859-hive",
+      "origin-1872-mivart",
+      "origin-1872-mivart-ext",
+      "origin-1872-natsel-defence"
+    ),
+    edition = c(1859L, 1872L, 1859L, 1872L, 1872L, 1872L),
+    passage = c("eye", "eye", "hive", "mivart", "mivart_ext", "natsel_defence"),
+    kind = rep("case_study", 6L),
+    chapter_num = c(6L, 6L, 7L, 7L, 7L, 4L),
+    title = c(
+      "Organs of extreme perfection (the eye)",
+      "Organs of extreme perfection (the eye)",
+      "Cell-making instinct of the Hive-Bee",
+      "Rebutting Mivart (opening)",
+      "Rebutting Mivart (extended section)",
+      "Defence of Natural Selection metaphor"
+    ),
+    matched = c(TRUE, TRUE, FALSE, FALSE, FALSE, FALSE),
+    new_in_1872 = c(FALSE, FALSE, FALSE, TRUE, TRUE, TRUE),
+    text = c(
+      slice_by_anchor(p59, "To suppose that the eye", 4L),
+      slice_by_anchor(p72, "To suppose that the eye", 5L),
+      slice_by_anchor(p59, "He must be a dull man who can examine the exquisite structure of a comb", 2L),
+      slice_by_anchor(p72, "A distinguished zoologist, Mr\\. St\\. George Mivart", 3L),
+      slice_by_anchor(p72, "A distinguished zoologist, Mr\\. St\\. George Mivart", 12L),
+      slice_by_anchor(p72, "Several writers have misapprehended or objected to the term Natural Selection", 2L)
+    ),
+    stringsAsFactors = FALSE
+  )
+}
+
 body_1859 <- fetch_pg("1228")
 body_1872 <- fetch_pg("2009")
 
 passages <- rbind(
   extract_edition(body_1859, 1859L, body_start_line = 250L, end_pattern = "^INDEX\\.$"),
-  extract_edition(body_1872, 1872L, body_start_line = 650L, end_pattern = "^GLOSSARY OF THE PRINCIPAL")
+  extract_edition(body_1872, 1872L, body_start_line = 650L, end_pattern = "^GLOSSARY OF THE PRINCIPAL"),
+  extract_case_studies(body_1859, body_1872)
 )
 rownames(passages) <- NULL
 
@@ -267,10 +329,60 @@ res_full <- topicemphasis::te_analyse(full_passages[, c("doc_id", "text")])
 ch_out <- merge(full_passages[, meta_cols], res_full$documents[, doc_keep], by = "doc_id", sort = FALSE)
 ch_out <- ch_out[match(full_passages$doc_id, ch_out$doc_id), ]
 
-# Add per-chapter sentence-level percentages (wait >= 12, writer subject, passive main verb, link types)
-sent_stats <- do.call(rbind, lapply(ch_out$doc_id, function(id) {
+# Add per-chapter sentence-level percentages (wait >= 12, writer subject, passive main verb, link types),
+# Hidalgo-Downing (2014) negative-modal synergies, and Jimenez-Pazos (2021, 2022) aesthetic-emotional terms.
+neg_pat <- "\\b(not|no|never|neither|nor|nothing|none|hardly|scarcely|cannot|can't|couldn't|wouldn't|shouldn't|won't|mightn't|mustn't)\\b"
+mod_pat <- "\\b(can|cannot|could|may|might|must|shall|should|will|would)\\b"
+direct_nm_pat <- "\\b(cannot|can not|could not|may not|might not|must not|shall not|should not|will not|would not|never can|never could|never would|never will|never may|hardly can|hardly could|scarcely can|scarcely could)\\b"
+jp_words <- c(
+  "admirable", "admirably", "amazing", "astonishing", "astonishingly",
+  "beautiful", "beautifully", "charming", "delicate", "delicately",
+  "enchanting", "exquisite", "exquisitely", "extraordinary", "extraordinarily",
+  "fascinating", "gorgeous", "grand", "magnificent", "magnificently",
+  "marvellous", "marvelous", "marvellously", "marvelously", "noble",
+  "splendid", "striking", "strikingly", "sublime", "superb",
+  "wonderful", "wonderfully"
+)
+jp_pat <- paste0("\\b(", paste(jp_words, collapse = "|"), ")\\b")
+
+aesthetics_rows <- list()
+sent_stats <- do.call(rbind, lapply(seq_len(nrow(ch_out)), function(idx) {
+  id <- ch_out$doc_id[idx]
   s <- res_full$sentences[res_full$sentences$doc_id == id, ]
   sl <- s[s$link != "start", ]
+  has_neg <- grepl(neg_pat, s$text, ignore.case = TRUE, perl = TRUE)
+  has_mod <- grepl(mod_pat, s$text, ignore.case = TRUE, perl = TRUE)
+  n_direct_nm <- sum(vapply(gregexpr(direct_nm_pat, s$text, ignore.case = TRUE, perl = TRUE),
+                            function(m) sum(m > 0), integer(1)))
+  n_jp <- 0L
+  for (i in which(grepl(jp_pat, s$text, ignore.case = TRUE, perl = TRUE))) {
+    toks <- strsplit(gsub("[^A-Za-z0-9'-]+", " ", trimws(s$text[i])), "\\s+")[[1]]
+    hits <- which(tolower(toks) %in% jp_words)
+    vb <- s$words_before_main_verb[i]
+    nw <- length(toks)
+    if (length(hits) > 0L) {
+      n_jp <- n_jp + length(hits)
+      for (h in hits) {
+        aesthetics_rows[[length(aesthetics_rows) + 1L]] <<- data.frame(
+          doc_id = id,
+          edition = ch_out$edition[idx],
+          passage = ch_out$passage[idx],
+          chapter_num = ch_out$chapter_num[idx],
+          title = ch_out$title[idx],
+          sentence_id = s$sentence_id[i],
+          word = tolower(toks[h]),
+          token_index = h,
+          sentence_words = nw,
+          words_before_main_verb = vb,
+          words_from_main_verb = if (is.na(vb)) NA_integer_ else as.integer(h - (vb + 1L)),
+          after_main_verb = if (is.na(vb)) NA else (h > (vb + 1L)),
+          in_stress_third = (h > (nw * 2 / 3)),
+          stringsAsFactors = FALSE
+        )
+      }
+    }
+  }
+  tot_w <- ch_out$n_words[idx]
   data.frame(
     doc_id = id,
     pct_wait_12_plus = round(100 * mean(s$words_before_main_verb >= 12, na.rm = TRUE), 2),
@@ -279,9 +391,16 @@ sent_stats <- do.call(rbind, lapply(ch_out$doc_id, function(id) {
     pct_fluid_link = round(100 * mean(sl$link == "fluid"), 2),
     pct_inverted_link = round(100 * mean(sl$link == "inverted"), 2),
     pct_disconnected_link = round(100 * mean(sl$link == "disconnected"), 2),
+    neg_modal_sent_pct = round(100 * mean(has_neg & has_mod), 2),
+    direct_neg_modal_per_1000 = round(1000 * n_direct_nm / tot_w, 2),
+    aesthetic_count = n_jp,
+    aesthetic_per_10000 = round(10000 * n_jp / tot_w, 2),
     stringsAsFactors = FALSE
   )
 }))
+aesthetics_out <- do.call(rbind, aesthetics_rows)
+rownames(aesthetics_out) <- NULL
+
 ch_out <- merge(ch_out, sent_stats, by = "doc_id", sort = FALSE)
 ch_out <- ch_out[match(full_passages$doc_id, ch_out$doc_id), ]
 rownames(ch_out) <- NULL
@@ -305,14 +424,16 @@ write_lf_csv(docs_out, file.path(ext_dir, "origin_documents.csv"))
 write_lf_csv(ch_out, file.path(ext_dir, "origin_chapters.csv"))
 write_lf_csv(sents_out, file.path(ext_dir, "origin_sentences.csv"))
 write_lf_csv(terms_out, file.path(ext_dir, "origin_terms.csv"))
+write_lf_csv(aesthetics_out, file.path(ext_dir, "origin_aesthetics.csv"))
 write_lf_csv(record_out, file.path(root, "r", "ggtopicemphasis", "data-raw", "origin_passages.csv"))
 
 cat("Wrote origin tables for", nrow(docs_out), "passages (",
     sum(docs_out$n_words), "words,", nrow(sents_out), "sentences,",
-    nrow(terms_out), "terms) and", nrow(ch_out), "full chapters (",
-    sum(ch_out$n_words), "words; engine", res$engine_version, ").\n")
+    nrow(terms_out), "terms),", nrow(ch_out), "full chapters (",
+    sum(ch_out$n_words), "words), and", nrow(aesthetics_out),
+    "aesthetic-emotional hits (engine", res$engine_version, ").\n")
 cat("File sizes (KB):\n")
-for (f in c("origin_documents.csv", "origin_chapters.csv", "origin_sentences.csv", "origin_terms.csv")) {
+for (f in c("origin_documents.csv", "origin_chapters.csv", "origin_sentences.csv", "origin_terms.csv", "origin_aesthetics.csv")) {
   p <- file.path(ext_dir, f)
   cat(sprintf("  %-24s %6.1f KB\n", f, file.info(p)$size / 1024))
 }

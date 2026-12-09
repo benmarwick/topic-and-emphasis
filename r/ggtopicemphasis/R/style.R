@@ -82,7 +82,8 @@ te_example <- function(which = c("pair", "origin")) {
       documents = te_logicals(rd("origin_documents.csv")),
       chapters = te_logicals(rd("origin_chapters.csv")),
       sentences = te_logicals(rd("origin_sentences.csv")),
-      terms = te_logicals(rd("origin_terms.csv"))
+      terms = te_logicals(rd("origin_terms.csv")),
+      aesthetics = te_logicals(rd("origin_aesthetics.csv"))
     ))
   }
   list(sentences = te_logicals(rd("example_sentences.csv")), terms = te_logicals(rd("example_terms.csv")))
