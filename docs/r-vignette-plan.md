@@ -91,7 +91,7 @@ The plots above are the ordinary kind. The page has pictures of its own, and sev
 - **Section 4 (the corpus):** *Beside other writing*. Each of the 160 texts is a dot for reading ease and for words in a sentence, set against the band the 234,978 published abstracts make. The bands are what those writers did, and the vignette says they are not targets, as the page does.
 - **Section 6 (linking):** a strip of link kinds for one pair, the way the Topic grid marks openings.
 
-**A decision for the author: functions or vignette code.** The pictures could be drawn in the vignette's own code, or as three small functions in the package: `te_portraits()`, `te_verb_lines()` and `te_beside()`. Both would use base graphics, with no new dependency. I recommend the functions. Forty lines of plotting code would bury the vignette's point, and readers would want the pictures for their own texts. Each function would take a `te_result` and a `doc_id`, draw with the page's colours and labels, and return its data invisibly so it can be tested. A test would check that the data matches what the page draws for the shared cases.
+**How they are drawn.** As ggplot2 layers, set out in "ggplot2 geoms for the page's pictures" below. That section replaces an earlier proposal of three base-graphics functions.
 
 ### The predictions, fixed now
 
@@ -110,11 +110,11 @@ Each is a direction for the median difference within a paper, summary minus abst
 
 ## Building it
 
-1. **The author decides** on the licence question above, on functions or vignette code for the page's pictures, and on whether there should be a pkgdown site (step 7).
+1. **The author decides** on the licence question above, on the ggplot2 geoms and where they live, and on whether there should be a pkgdown site (step 7).
 2. **Write the sampling script before reading any texts.** `r/topicemphasis/data-raw/lay_summaries.R` fetches the two corpora, draws the sample with a fixed seed, applies the rules for setting articles aside, and writes `data/corpora/lay_summaries.jsonl` and a record of the draw. `data-raw/` goes in `.Rbuildignore`. The script names the exact JATS elements it reads; the digest is believed to be `<abstract abstract-type="executive-summary">`, and that is to be checked on the first file. It runs on a computer with network access, as the model trials do.
 3. **Check the draw by rule** with a small Node or R checker: 40 pairs from each journal, every licence field CC BY 4.0, every DOI resolving to the right journal, no text under 80 words, no structured abstract. This runs before any count is looked at.
 4. **Package the data.** `data/lay_summaries.rda` (compressed with xz), an Rd page that lists every article with its credit, and `LazyData: true`. A test checks that the `.rda` matches the JSONL. `tools/build_api.py` also copies `data/norms/ranges.json` into `inst/extdata/`, as it copies the bundle, and the tests fail if the copy is stale. The JSONL sits in the repository's `data/` so that the Python package and the command-line examples can use the same texts later.
-5. **Draw the pictures** (if the author chooses functions): `te_portraits()`, `te_verb_lines()` and `te_beside()`, each with a help page and a test against the shared cases. Render each next to the page's own drawing of the same text, and compare them by eye before the vignette uses them.
+5. **Draw the pictures** with the ggplot2 geoms below (if the author agrees to them and to the `terms` table). Render each next to the page's own drawing of the same text, and compare them by eye before the vignette uses them.
 6. **Write the vignette.** Add `knitr` and `rmarkdown` to Suggests and `VignetteBuilder: knitr`. Add `r-lib/actions/setup-pandoc` to the R job in CI, so `R CMD check` builds the vignette on every push. Replace the invented essays in `docs/examples/` with a pointer to the vignette, or keep them for the shell and Python examples.
 7. **A website, if wanted.** `_pkgdown.yml` in `r/topicemphasis`, built by the deploy job into `r/` beside the web page. It would be served at `benmarwick.github.io/topic-and-emphasis/r/`, which gives the vignette a link that readers without the package can open. The README's install line gains `build_vignettes = TRUE`.
 8. **Check it.**
@@ -125,6 +125,59 @@ Each is a direction for the median difference within a paper, summary minus abst
    - The vignette is read once in full in its rendered form, as a reader would see it.
    - A second reader, a fresh agent given only the rendered page and this plan's section on what good vignettes do, lists anything unclear before release.
 9. **Release** as usual, with the vignette and data named in the CHANGELOG, and the results of the predictions stated there in one line.
+
+## ggplot2 geoms for the page's pictures
+
+Added on 8 December 2026, at the author's request. It replaces the three base-graphics functions proposed above.
+
+Researchers who use R mostly draw with ggplot2. The page's pictures would serve them best as layers they can facet, recolour and combine with their own. ggplot2's official way to extend it is a new `Stat` or `Geom`: a `ggproto` object that inherits from ggplot2's own and overrides a few methods. ggplot2 4.0 adds `make_constructor()` to write the `geom_*()` and `stat_*()` functions.
+
+### The geoms
+
+| Function | The page's picture | Takes | Needs new data? |
+|---|---|---|---|
+| `geom_rung()` and `geom_word_link()`, with `te_ladder()` to put them together | *Link ladder* (Old → new): one rung for each sentence, the opening in blue and the close in rose, each repeated word a dot joined to the same word in the sentence before | `sentences` and `terms` | **Yes**: a `terms` table and four columns of `sentences` (below) |
+| `geom_verb_line()` | *Where the length sits*: each sentence a line set on its main verb, rose where 12 or more words come first | `sentences` | No |
+| `stat_sentence()` with `geom_col()` and `geom_tile()`, and `te_portraits()` | *Four portraits of the draft*: one mark for each sentence, a gap at each paragraph break | `sentences` | No |
+| `geom_cadence()` | *Cadence without the words* | `sentences` | No |
+| `geom_published_band()` | *Beside other writing*: the 5th to 95th percentiles of published abstracts or of student papers that earned an A, as a band behind the dots | `documents`, and a copy of `ranges.json` | No |
+| `scale_fill_length()`, `scale_fill_wait()`, `scale_fill_link()`, `scale_fill_notes()`, `theme_te()` | the page's colours and cut-offs: 12, 22 and 29 words; 8 and 12 before the verb; the five link kinds | | No |
+
+`stat_sentence()` is the piece the others share. It turns `sentence_id` and `paragraph_id` into a position with a gap at each paragraph break, as the page draws. `te_ladder()` and `te_portraits()` return ordinary ggplot objects, so a reader can add `facet_wrap(~ doc_id)` or `theme()` to them.
+
+Every geom takes the tables, not a `te_result`, so it works on tables from the command-line tool or the Python package read back from CSV. The geoms draw. They make no note and change no count.
+
+### The data the ladder needs
+
+The ladder joins each content word to the same word in the sentence before, and marks each sentence's opening and close. The engine works all of this out for the page, but the three tables do not carry it. The addition, made once in `api/core.js`, would reach the command-line tool and both packages:
+
+- **A fourth table, `terms`:** one row for each content word in each sentence.
+  - It holds `doc_id`, `sentence_id`, `paragraph_id`, `word_index` (its position in the sentence, counting words from 1), `in_opening`, `in_close`, `prev_word_index` (where the same word stands in the sentence before, empty if it is not there) and `seen_before` (used earlier, but not in the sentence before).
+  - It also holds `word` and `term` (the word as written, and the form the rules match on).
+  - With `include_text = FALSE`, `word` and `term` are left out. The positions and flags stay, so the ladder can still be drawn without a word of the text.
+- **Five columns in `sentences`:** `opening_start`, `opening_end`, `close_start` and `close_end` in words, and `progression`. `progression` is the page's thematic progression: same topic, from the close, back to an earlier topic, new, and so on.
+
+This changes the schema and the shared cases. It changes no note, which `tools/diff_engine.js` should confirm, and it gets the usual version bump and CHANGELOG entry. It also makes two more of the page's pictures possible later: the topic grid itself (terms by sentence) and the *Paragraph ladder*.
+
+### Where the geoms live
+
+**A decision for the author.** The choices are a companion package, `r/ggtopicemphasis`, or the geoms inside `topicemphasis` with ggplot2 added to Imports. I recommend the companion package:
+- `topicemphasis` keeps its two dependencies, jsonlite and V8. ggplot2 brings about twenty more.
+- The geoms need only the tables, which any of the three tools can write.
+
+The companion would import ggplot2 and grid, suggest `topicemphasis` and `vdiffr`, and live and release beside the core package in this repository. The vignette planned above would then draw its pictures with these geoms. It would load them only when they are installed (`eval = requireNamespace("ggtopicemphasis")`), so the core package still checks without them.
+
+### Testing them
+
+R is not installed in the cloud workspace, so the R job in CI is the test bed:
+
+- **Data tests.** `layer_data()` on the shared cases gives the positions the page draws for the same text. A small Node script writes the page's own positions for those cases, from the ladder and portrait code in `src/ui.js`, as the expected values.
+- **Picture tests.** `vdiffr` snapshots of each geom on two real texts.
+- **A gallery to look at.** CI saves a PNG of each geom as a build artifact, and each one is checked by eye against the page's own drawing before release.
+
+### Mock-ups
+
+`8-link-ladder.png` (8 December) draws the ladder from the engine's own data for a stand-in pair, as `geom_rung()` and `geom_word_link()` would. Plots 1 to 7 show the others. They were made in Python, since R is not installed here.
 
 ## Later: a second article, before and after peer review
 
