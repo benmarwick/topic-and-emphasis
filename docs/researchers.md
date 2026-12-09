@@ -115,6 +115,8 @@ Each table is tidy: one row for one thing, one column for one variable. They joi
 | `start`, `end` | offsets in the document, from 0 |
 | `n_words`, `words_before_main_verb` | length, and the wait for the verb |
 | `main_verb`, `subject` | as the rules found them |
+| `subject_key`, `subject_kind` | the subject as the page groups it in *Whose story the draft tells*: writer, pointer, pronoun, action (a noun made from a verb) or named |
+| `verb_base`, `verb_kind`, `verb_passive` | the main verb in its base form, its group in *What your sentences do* (be_have, reporting, light or other), and whether it is passive |
 | `passives`, `hedges`, `boosters`, `citations` | counts in the sentence |
 | `link` | how it joins the sentence before by repeated words: start, fluid, inverted, outofsync or disconnected |
 | `progression` | where its opening comes from within the paragraph (Daneš 1974): constant, linear, return, named, pronoun or new; empty for the first sentence of a paragraph |
@@ -144,9 +146,11 @@ Each table is tidy: one row for one thing, one column for one variable. They joi
 | `in_opening`, `in_close` | whether it stands in the opening or the close |
 | `prev_word_index` | where the same term last stands in the sentence before; empty if it is not there. This is the join the page's Link ladder draws |
 | `seen_before` | whether the term was met in an earlier sentence, or is a noun named by "this" or "these" |
+| `before_main_verb` | whether the word comes before the main verb, where readers look for the topic |
+| `grid_rank` | the term's row in the page's topic grid (nouns in two or more sentences, up to fourteen, in order of first use); empty for words the grid does not chart |
 | `word`, `term` | the word as written, and the rough stem the rules match on; left out with `--no-text` or `include_text = FALSE` |
 
-The terms table is what the topic grid, the Link ladder and the Paragraph ladder are drawn from. Without the text it keeps every position and flag, so those pictures can still be drawn.
+The terms table is what the topic grid, the Link ladder and the Paragraph ladder are drawn from. Without the text it keeps every position and flag, so those pictures can still be drawn. The companion R package [ggtopicemphasis](../r/ggtopicemphasis) draws them, and the page's other pictures, as ggplot2 layers.
 
 `topic-emphasis schema`, `te_schema()` and `te.schema()` return the full list, with a type and a description for every column.
 

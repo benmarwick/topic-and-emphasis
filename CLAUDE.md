@@ -42,7 +42,7 @@ If a rule changes what the tables hold, regenerate the shared cases:
 
 ## Releasing
 
-`CITATION.cff` holds the version. Bump it, run `python3 build.py`, `tools/build_api.py` and `node tools/sync_figures.js --write` (which puts the version into the two citation strings of the README), regenerate the shared cases, and add an entry at the top of `CHANGELOG.md`. Commit, push to `main`, and check that every CI job passes.
+`CITATION.cff` holds the version. Bump it, run `python3 build.py`, `tools/build_api.py` and `node tools/sync_figures.js --write` (which puts the version into the two citation strings of the README), regenerate the shared cases and `node tools/page_pictures.js > r/ggtopicemphasis/tests/testthat/golden/page_pictures.json` (it names the version), and add an entry at the top of `CHANGELOG.md`. Commit, push to `main`, and check that every CI job passes.
 
 ## Writing in the page and the docs
 

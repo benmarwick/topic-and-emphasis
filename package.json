@@ -1,6 +1,6 @@
 {
   "name": "topic-and-emphasis",
-  "version": "0.57.0",
+  "version": "0.58.0",
   "description": "Counts and notes on the structure of prose, as tidy tables: the Topic & Emphasis rule engine on the command line.",
   "license": "MIT",
   "author": "Ben Marwick",
