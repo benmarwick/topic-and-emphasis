@@ -22,3 +22,4 @@ model/trial/
 .Rhistory
 .RData
 *.Rproj
+r/topicemphasis/data-raw/cache/
