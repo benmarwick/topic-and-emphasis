@@ -1,18 +1,20 @@
 Package: ggtopicemphasis
 Title: Pictures of Prose for 'ggplot2', After 'Topic & Emphasis'
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("Ben", "Marwick", email = "benmarwick@hotmail.com", role = c("aut", "cre", "cph")),
     person("Miguel", "Nacenta", role = "cph", comment = "FatFonts glyphs, CC BY-SA 3.0"),
     person("Uta", "Hinrichs", role = "cph", comment = "FatFonts glyphs, CC BY-SA 3.0"),
     person("Sheelagh", "Carpendale", role = "cph", comment = "FatFonts glyphs, CC BY-SA 3.0"))
 Description: Layers for 'ggplot2' that draw the pictures of the 'Topic & Emphasis'
-    web page from the tables its rules write. The first is geom_fatfont(), which
-    draws FatFonts: numerals whose ink is in proportion to their value, so that
-    a table of counts reads both as numbers and as a picture (Nacenta, Hinrichs
-    and Carpendale 2012 <doi:10.1145/2254556.2254636>). The digits are the
-    designers' own outlines, drawn as polygons, so no font is needed and every
-    graphics device gives the same picture.
+    web page from the tables its rules write, in the page's own colours and
+    cut-offs: the link ladder, the four portraits of a draft, where the length of
+    each sentence sits against its main verb, the draft as a line, the topic grid,
+    and the mosaics of subjects and main verbs. It also draws FatFonts:
+    numerals whose ink is in proportion to their value, so that a table of
+    counts reads both as numbers and as a picture (Nacenta, Hinrichs and
+    Carpendale 2012 <doi:10.1145/2254556.2254636>), from the designers' own
+    outlines.
 License: MIT + file LICENSE
 Copyright: The FatFonts glyphs in inst/glyphs are by Miguel Nacenta, Uta
     Hinrichs and Sheelagh Carpendale, under CC BY-SA 3.0; see inst/COPYRIGHTS.
@@ -25,7 +27,9 @@ Depends:
 Imports: 
     ggplot2 (>= 3.4.0),
     grid,
+    stats,
     utils
 Suggests: 
+    jsonlite,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3

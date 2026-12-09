@@ -12,7 +12,7 @@ import io, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 read = lambda *p: io.open(os.path.join(ROOT, *p), encoding='utf-8').read()
 COPIES = [('r', 'topicemphasis', 'inst', 'js'), ('python', 'src', 'topic_emphasis', 'js')]
-GOLDEN = [('r', 'topicemphasis', 'tests', 'testthat', 'golden'), ('python', 'tests', 'golden')]
+GOLDEN = [('r', 'topicemphasis', 'tests', 'testthat', 'golden'), ('r', 'ggtopicemphasis', 'tests', 'testthat', 'golden'), ('python', 'tests', 'golden')]
 
 
 def expand_properties(js):
@@ -67,7 +67,7 @@ def bundle():
     head = ('/*! Topic & Emphasis %s: the rule engine and the tables for researchers, in one file. MIT licence, (c) 2026 Ben Marwick.\n'
             '   Built by tools/build_api.py from src/engine.js and api/core.js. Do not edit; edit those and rebuild.\n'
             '   The word lists keep their own licences: see data/README.md in https://github.com/benmarwick/topic-and-emphasis */\n' % version)
-    return (head + 'var TopicEmphasis=(function(){\n' + lists + '\n' + expand_properties(read('src', 'engine.js')) + '\n' + read('api', 'core.js').replace(
+    return (head + 'var TopicEmphasis=(function(){\n' + lists + '\n' + expand_properties(read('src', 'engine.js')) + '\n' + expand_properties(read('api', 'core.js')).replace(
         "if (typeof module !== 'undefined' && module.exports) module.exports = makeCore;", '') +
         '\nreturn makeCore(E,' + json.dumps(meta, ensure_ascii=False, separators=(',', ':')) + ');\n})();\n'
         "if(typeof module!=='undefined'&&module.exports)module.exports=TopicEmphasis;\n")

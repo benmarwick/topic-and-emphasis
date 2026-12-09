@@ -1,0 +1,2483 @@
+{
+ "note": "Made by tools/page_pictures.js from the engine of version 0.57.0.",
+ "docs": {
+  "cap": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 14,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "start",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 10,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 3,
+     "length_pct": 18,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 4,
+     "length_pct": 10,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 5,
+     "length_pct": 32,
+     "length_band": 1,
+     "wait_pct": 12,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 7,
+     "y2": 0,
+     "band": 0,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 7,
+     "y1": 0,
+     "x2": 7,
+     "y2": 5,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 3,
+     "x1": 7,
+     "y1": 5,
+     "x2": -2,
+     "y2": 5,
+     "band": 0,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 4,
+     "x1": -2,
+     "y1": 5,
+     "x2": -2,
+     "y2": 0,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 5,
+     "x1": -2,
+     "y1": 0,
+     "x2": 14,
+     "y2": 0,
+     "band": 1,
+     "paragraph_start": false
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 2,
+     "after": 5,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 2,
+     "before": 1,
+     "after": 4,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 3,
+     "before": 2,
+     "after": 7,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 4,
+     "before": 1,
+     "after": 4,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 5,
+     "before": 3,
+     "after": 13,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 7,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       5,
+       7
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 5,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       3,
+       5
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 3,
+      "row": 0,
+      "xend": 9,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       6,
+       9
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 4,
+      "row": 1,
+      "xend": 5,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       2,
+       5
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 5,
+      "row": 2,
+      "xend": 16,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       3
+      ],
+      "close": [
+       12,
+       16
+      ]
+     }
+    ],
+    "dots": [
+     {
+      "sentence_id": 3,
+      "x": 1.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 0.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 1.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 10.5,
+      "kind": "earlier"
+     }
+    ],
+    "links": []
+   },
+   "topic_grid": [
+    {
+     "row": 1,
+     "word": "cap",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 3,
+       "side": "before"
+      },
+      {
+       "sentence_id": 5,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "word": "rent",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 5,
+       "side": "before"
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "word": "moves",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "before"
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "key": "cap",
+     "count": 2,
+     "weight": 800
+    },
+    {
+     "key": "move",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "rent",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "this",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": [
+    {
+     "key": "double",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "lift",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "limit",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "reduce",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "rise",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  },
+  "methods": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 26,
+     "length_band": 1,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "start",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 46,
+     "length_band": 2,
+     "wait_pct": 76,
+     "wait_class": "w3",
+     "link": "fluid",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 3,
+     "length_pct": 20,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 4,
+     "length_pct": 14,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "disconnected",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 5,
+     "length_pct": 22,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 2
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 13,
+     "y2": 0,
+     "band": 1,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 13,
+     "y1": 0,
+     "x2": 13,
+     "y2": 23,
+     "band": 2,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 3,
+     "x1": 13,
+     "y1": 23,
+     "x2": 3,
+     "y2": 23,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 4,
+     "x1": 3,
+     "y1": 23,
+     "x2": 3,
+     "y2": 16,
+     "band": 0,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 5,
+     "x1": 3,
+     "y1": 16,
+     "x2": 14,
+     "y2": 16,
+     "band": 0,
+     "paragraph_start": false
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 2,
+     "after": 11,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 2,
+     "before": 19,
+     "after": 4,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 3,
+     "before": 1,
+     "after": 9,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 4,
+     "before": 1,
+     "after": 6,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 5,
+     "before": 1,
+     "after": 10,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 13,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       10,
+       13
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 23,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       19
+      ],
+      "close": [
+       18,
+       23
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 3,
+      "row": 2,
+      "xend": 10,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       4,
+       6
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 4,
+      "row": 0,
+      "xend": 7,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       4,
+       7
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 5,
+      "row": 1,
+      "xend": 11,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       8,
+       11
+      ]
+     }
+    ],
+    "dots": [
+     {
+      "sentence_id": 3,
+      "x": 0.5,
+      "kind": "opening"
+     }
+    ],
+    "links": [
+     {
+      "sentence_id": 3,
+      "x": 11.5,
+      "xend": 0.5,
+      "from_row_above": true,
+      "in_opening": true
+     }
+    ]
+   },
+   "topic_grid": [
+    {
+     "row": 1,
+     "word": "growth",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "before"
+      },
+      {
+       "sentence_id": 3,
+       "side": "before"
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "key": "growth",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "it",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "sampl",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "there",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "we",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": [
+    {
+     "key": "be",
+     "count": 2,
+     "weight": 800
+    },
+    {
+     "key": "collect",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "fit",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "relate",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  },
+  "short": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 8,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "start",
+     "notes_class": 0
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 2,
+     "y2": 0,
+     "band": 0,
+     "paragraph_start": true
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 1,
+     "after": 1,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [],
+    "dots": [],
+    "links": []
+   },
+   "topic_grid": [],
+   "subjects": [
+    {
+     "key": "tenant",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": [
+    {
+     "key": "stay",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  },
+  "unicode": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 24,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "start",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 8,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "disconnected",
+     "notes_class": 1
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 12,
+     "y2": 0,
+     "band": 0,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 12,
+     "y1": 0,
+     "x2": 12,
+     "y2": 3,
+     "band": 0,
+     "paragraph_start": false
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": null,
+     "after": null,
+     "hot": false,
+     "no_verb": true
+    },
+    {
+     "sentence_id": 2,
+     "before": null,
+     "after": null,
+     "hot": false,
+     "no_verb": true
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 12,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       4
+      ],
+      "close": [
+       8,
+       12
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 3,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       3
+      ],
+      "close": [
+       1,
+       3
+      ]
+     }
+    ],
+    "dots": [],
+    "links": []
+   },
+   "topic_grid": [],
+   "subjects": [
+    {
+     "key": "model",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "start",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": []
+  },
+  "abstract": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 52,
+     "length_band": 2,
+     "wait_pct": 12,
+     "wait_class": "w1",
+     "link": "start",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 84,
+     "length_band": 3,
+     "wait_pct": 100,
+     "wait_class": "w3",
+     "link": "fluid",
+     "notes_class": 3
+    },
+    {
+     "sentence_id": 3,
+     "length_pct": 78,
+     "length_band": 3,
+     "wait_pct": 100,
+     "wait_class": "w3",
+     "link": "fluid",
+     "notes_class": 3
+    },
+    {
+     "sentence_id": 4,
+     "length_pct": 46,
+     "length_band": 2,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 5,
+     "length_pct": 36,
+     "length_band": 1,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 6,
+     "length_pct": 52,
+     "length_band": 2,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 0
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 26,
+     "y2": 0,
+     "band": 2,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 26,
+     "y1": 0,
+     "x2": 26,
+     "y2": 42,
+     "band": 3,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 3,
+     "x1": 26,
+     "y1": 42,
+     "x2": -13,
+     "y2": 42,
+     "band": 3,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 4,
+     "x1": -13,
+     "y1": 42,
+     "x2": -13,
+     "y2": 19,
+     "band": 2,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 5,
+     "x1": -13,
+     "y1": 19,
+     "x2": 5,
+     "y2": 19,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 6,
+     "x1": 5,
+     "y1": 19,
+     "x2": 5,
+     "y2": 45,
+     "band": 2,
+     "paragraph_start": true
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 3,
+     "after": 23,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 2,
+     "before": 32,
+     "after": 10,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 3,
+     "before": 25,
+     "after": 14,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 4,
+     "before": 2,
+     "after": 21,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 5,
+     "before": 2,
+     "after": 16,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 6,
+     "before": 2,
+     "after": 24,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 26,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       3
+      ],
+      "close": [
+       19,
+       26
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       5
+      ],
+      "close": [
+       31,
+       40
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 3,
+      "row": 2,
+      "xend": 39,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       8
+      ],
+      "close": [
+       26,
+       34
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 4,
+      "row": 3,
+      "xend": 23,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       14,
+       23
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 5,
+      "row": 4,
+      "xend": 18,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       11,
+       18
+      ]
+     }
+    ],
+    "dots": [
+     {
+      "sentence_id": 2,
+      "x": 25.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 3,
+      "x": 18.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 3,
+      "x": 19.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 3,
+      "x": 33.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 4,
+      "x": 1.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 7.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 4,
+      "x": 13.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 4,
+      "x": 18.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 0.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 9.5,
+      "kind": "earlier"
+     }
+    ],
+    "links": [
+     {
+      "sentence_id": 2,
+      "x": 11.5,
+      "xend": 25.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 3,
+      "x": 36.5,
+      "xend": 18.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 3,
+      "x": 26.5,
+      "xend": 19.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 3,
+      "x": 40,
+      "xend": 33.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 4,
+      "x": 31.5,
+      "xend": 7.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 4,
+      "x": 19.5,
+      "xend": 13.5,
+      "from_row_above": true,
+      "in_opening": false
+     }
+    ]
+   },
+   "topic_grid": [
+    {
+     "row": 1,
+     "word": "canopy",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "after"
+      },
+      {
+       "sentence_id": 2,
+       "side": "before"
+      },
+      {
+       "sentence_id": 3,
+       "side": "before"
+      },
+      {
+       "sentence_id": 5,
+       "side": "before"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "word": "heat",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "word": "neighbourhoods",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "word": "cover",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "before"
+      },
+      {
+       "sentence_id": 3,
+       "side": "before"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "word": "pet",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 3,
+       "side": "after"
+      },
+      {
+       "sentence_id": 5,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 6,
+     "word": "water",
+     "cells": [
+      {
+       "sentence_id": 3,
+       "side": "before"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 7,
+     "word": "reduction",
+     "cells": [
+      {
+       "sentence_id": 3,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "key": "association",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "deficit",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "exposur",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "factor",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "find",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "transect",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": [
+    {
+     "key": "associate",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "be",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "concentrate",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "distribute",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "estimate",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "indicate",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  },
+  "summary": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 28,
+     "length_band": 1,
+     "wait_pct": 40,
+     "wait_class": "w2",
+     "link": "start",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 24,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "disconnected",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 3,
+     "length_pct": 26,
+     "length_band": 1,
+     "wait_pct": 12,
+     "wait_class": "w1",
+     "link": "inverted",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 4,
+     "length_pct": 36,
+     "length_band": 1,
+     "wait_pct": 16,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 5,
+     "length_pct": 20,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 6,
+     "length_pct": 30,
+     "length_band": 1,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 7,
+     "length_pct": 30,
+     "length_band": 1,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 8,
+     "length_pct": 14,
+     "length_band": 0,
+     "wait_pct": 16,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 9,
+     "length_pct": 42,
+     "length_band": 1,
+     "wait_pct": 56,
+     "wait_class": "w3",
+     "link": "fluid",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 10,
+     "length_pct": 28,
+     "length_band": 1,
+     "wait_pct": 12,
+     "wait_class": "w1",
+     "link": "inverted",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 11,
+     "length_pct": 10,
+     "length_band": 0,
+     "wait_pct": 12,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 12,
+     "length_pct": 18,
+     "length_band": 0,
+     "wait_pct": 20,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 13,
+     "length_pct": 12,
+     "length_band": 0,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 0
+    },
+    {
+     "sentence_id": 14,
+     "length_pct": 48,
+     "length_band": 2,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 15,
+     "length_pct": 44,
+     "length_band": 1,
+     "wait_pct": 20,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 1
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 14,
+     "y2": 0,
+     "band": 1,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 14,
+     "y1": 0,
+     "x2": 14,
+     "y2": 12,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 3,
+     "x1": 14,
+     "y1": 12,
+     "x2": 1,
+     "y2": 12,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 4,
+     "x1": 1,
+     "y1": 12,
+     "x2": 1,
+     "y2": -6,
+     "band": 1,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 5,
+     "x1": 1,
+     "y1": -6,
+     "x2": 11,
+     "y2": -6,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 6,
+     "x1": 11,
+     "y1": -6,
+     "x2": 11,
+     "y2": 9,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 7,
+     "x1": 11,
+     "y1": 9,
+     "x2": -4,
+     "y2": 9,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 8,
+     "x1": -4,
+     "y1": 9,
+     "x2": -4,
+     "y2": 2,
+     "band": 0,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 9,
+     "x1": -4,
+     "y1": 2,
+     "x2": 17,
+     "y2": 2,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 10,
+     "x1": 17,
+     "y1": 2,
+     "x2": 17,
+     "y2": 16,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 11,
+     "x1": 17,
+     "y1": 16,
+     "x2": 12,
+     "y2": 16,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 12,
+     "x1": 12,
+     "y1": 16,
+     "x2": 12,
+     "y2": 7,
+     "band": 0,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 13,
+     "x1": 12,
+     "y1": 7,
+     "x2": 18,
+     "y2": 7,
+     "band": 0,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 14,
+     "x1": 18,
+     "y1": 7,
+     "x2": 18,
+     "y2": 31,
+     "band": 2,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 15,
+     "x1": 18,
+     "y1": 31,
+     "x2": -4,
+     "y2": 31,
+     "band": 1,
+     "paragraph_start": true
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 10,
+     "after": 4,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 2,
+     "before": 1,
+     "after": 11,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 3,
+     "before": 3,
+     "after": 10,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 4,
+     "before": 4,
+     "after": 14,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 5,
+     "before": 2,
+     "after": 8,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 6,
+     "before": 2,
+     "after": 13,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 7,
+     "before": 2,
+     "after": 13,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 8,
+     "before": 4,
+     "after": 3,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 9,
+     "before": 14,
+     "after": 7,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 10,
+     "before": 3,
+     "after": 11,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 11,
+     "before": 3,
+     "after": 2,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 12,
+     "before": 5,
+     "after": 4,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 13,
+     "before": 2,
+     "after": 4,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 14,
+     "before": 2,
+     "after": 22,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 15,
+     "before": 5,
+     "after": 17,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 14,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       6
+      ],
+      "close": [
+       4,
+       14
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 12,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       9,
+       12
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 3,
+      "row": 2,
+      "xend": 13,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       3
+      ],
+      "close": [
+       10,
+       13
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 4,
+      "row": 0,
+      "xend": 18,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       4
+      ],
+      "close": [
+       12,
+       18
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 5,
+      "row": 1,
+      "xend": 10,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       5,
+       10
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 6,
+      "row": 2,
+      "xend": 15,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       11,
+       15
+      ]
+     },
+     {
+      "paragraph_id": 2,
+      "sentence_id": 7,
+      "row": 3,
+      "xend": 15,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       11,
+       15
+      ]
+     },
+     {
+      "paragraph_id": 3,
+      "sentence_id": 8,
+      "row": 0,
+      "xend": 7,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       4
+      ],
+      "close": [
+       5,
+       7
+      ]
+     },
+     {
+      "paragraph_id": 3,
+      "sentence_id": 9,
+      "row": 1,
+      "xend": 21,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       4
+      ],
+      "close": [
+       16,
+       21
+      ]
+     },
+     {
+      "paragraph_id": 3,
+      "sentence_id": 10,
+      "row": 2,
+      "xend": 14,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       3
+      ],
+      "close": [
+       11,
+       14
+      ]
+     },
+     {
+      "paragraph_id": 3,
+      "sentence_id": 11,
+      "row": 3,
+      "xend": 5,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       3
+      ],
+      "close": [
+       3,
+       5
+      ]
+     },
+     {
+      "paragraph_id": 3,
+      "sentence_id": 12,
+      "row": 4,
+      "xend": 9,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       5
+      ],
+      "close": [
+       4,
+       9
+      ]
+     },
+     {
+      "paragraph_id": 4,
+      "sentence_id": 13,
+      "row": 0,
+      "xend": 6,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       4,
+       6
+      ]
+     },
+     {
+      "paragraph_id": 4,
+      "sentence_id": 14,
+      "row": 1,
+      "xend": 24,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       18,
+       24
+      ]
+     }
+    ],
+    "dots": [
+     {
+      "sentence_id": 3,
+      "x": 4.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 3,
+      "x": 5.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 4,
+      "x": 14.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 17.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 1.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 6,
+      "x": 10.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 7,
+      "x": 7.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 7,
+      "x": 9.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 7,
+      "x": 10.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 7,
+      "x": 14.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 8,
+      "x": 0.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 8,
+      "x": 3.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 9,
+      "x": 6.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 9,
+      "x": 7.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 9,
+      "x": 9.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 9,
+      "x": 14.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 10,
+      "x": 5.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 10,
+      "x": 10.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 11,
+      "x": 1.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 12,
+      "x": 1.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 12,
+      "x": 4.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 12,
+      "x": 5.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 12,
+      "x": 7.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 13,
+      "x": 1.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 14,
+      "x": 12.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 14,
+      "x": 13.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 14,
+      "x": 17.5,
+      "kind": "earlier"
+     }
+    ],
+    "links": [
+     {
+      "sentence_id": 3,
+      "x": 5.5,
+      "xend": 5.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 5,
+      "x": 5.5,
+      "xend": 1.5,
+      "from_row_above": true,
+      "in_opening": true
+     },
+     {
+      "sentence_id": 9,
+      "x": 0.5,
+      "xend": 6.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 9,
+      "x": 4.5,
+      "xend": 7.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 9,
+      "x": 5.5,
+      "xend": 14.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 10,
+      "x": 6.5,
+      "xend": 5.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 11,
+      "x": 10.5,
+      "xend": 1.5,
+      "from_row_above": true,
+      "in_opening": true
+     },
+     {
+      "sentence_id": 12,
+      "x": 1.5,
+      "xend": 4.5,
+      "from_row_above": true,
+      "in_opening": true
+     },
+     {
+      "sentence_id": 13,
+      "x": 1.5,
+      "xend": 1.5,
+      "from_row_above": false,
+      "in_opening": true
+     }
+    ]
+   },
+   "topic_grid": [
+    {
+     "row": 1,
+     "word": "streets",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 3,
+       "side": "after"
+      },
+      {
+       "sentence_id": 8,
+       "side": "before"
+      },
+      {
+       "sentence_id": 9,
+       "side": "before"
+      },
+      {
+       "sentence_id": 10,
+       "side": "after"
+      },
+      {
+       "sentence_id": 12,
+       "side": "after"
+      },
+      {
+       "sentence_id": 14,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "word": "cities",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      },
+      {
+       "sentence_id": 12,
+       "side": "before"
+      },
+      {
+       "sentence_id": 15,
+       "side": "before"
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "word": "afternoon",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "word": "feel",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "after"
+      },
+      {
+       "sentence_id": 7,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "word": "trees",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 3,
+       "side": "after"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      },
+      {
+       "sentence_id": 8,
+       "side": "before"
+      },
+      {
+       "sentence_id": 10,
+       "side": "after"
+      },
+      {
+       "sentence_id": 11,
+       "side": "before"
+      },
+      {
+       "sentence_id": 12,
+       "side": "before"
+      },
+      {
+       "sentence_id": 13,
+       "side": "before"
+      },
+      {
+       "sentence_id": 15,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 6,
+     "word": "how",
+     "cells": [
+      {
+       "sentence_id": 3,
+       "side": "before"
+      },
+      {
+       "sentence_id": 7,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 7,
+     "word": "sensors",
+     "cells": [
+      {
+       "sentence_id": 4,
+       "side": "after"
+      },
+      {
+       "sentence_id": 5,
+       "side": "before"
+      }
+     ]
+    },
+    {
+     "row": 8,
+     "word": "summer",
+     "cells": [
+      {
+       "sentence_id": 4,
+       "side": "after"
+      },
+      {
+       "sentence_id": 15,
+       "side": "before"
+      }
+     ]
+    },
+    {
+     "row": 9,
+     "word": "canopy",
+     "cells": [
+      {
+       "sentence_id": 6,
+       "side": "after"
+      },
+      {
+       "sentence_id": 9,
+       "side": "before"
+      }
+     ]
+    },
+    {
+     "row": 10,
+     "word": "degree",
+     "cells": [
+      {
+       "sentence_id": 9,
+       "side": "after"
+      },
+      {
+       "sentence_id": 14,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 11,
+     "word": "water",
+     "cells": [
+      {
+       "sentence_id": 12,
+       "side": "before"
+      },
+      {
+       "sentence_id": 15,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 12,
+     "word": "hotter",
+     "cells": [
+      {
+       "sentence_id": 14,
+       "side": "after"
+      },
+      {
+       "sentence_id": 15,
+       "side": "before"
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "key": "city",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "gain",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "neighbourhood",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "one",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "sensor",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "street",
+     "count": 2,
+     "weight": 550
+    },
+    {
+     "key": "tenth",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "tree",
+     "count": 3,
+     "weight": 800
+    },
+    {
+     "key": "we",
+     "count": 3,
+     "weight": 800
+    }
+   ],
+   "verbs": [
+    {
+     "key": "combine",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "come",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "cool",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "could",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "cover",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "do",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "drive",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "feel",
+     "count": 2,
+     "weight": 800
+    },
+    {
+     "key": "have",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "help",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "measure",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "shade",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "share",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "use",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  }
+ }
+}

@@ -57,6 +57,11 @@ function makeCore(E, META) {
     ['start', 'integer', 'Offset of the first character in the document, from 0, in UTF-16 code units.'], ['end', 'integer', 'Offset just past the last character.'],
     ['n_words', 'integer', 'Words in the sentence.'], ['words_before_main_verb', 'integer', 'Words before the main verb. Empty when no main verb was found.'],
     ['main_verb', 'string', 'The main verb, as the rules found it.'], ['subject', 'string', 'The head word of the subject, as the rules found it.'],
+    ['subject_key', 'string', 'The subject as the page groups it in "Whose story the draft tells": a pronoun as written, any other word by its rough stem. Empty when the rules found no subject that could be one.'],
+    ['subject_kind', 'string', 'The group of the subject in "Whose story the draft tells": writer ("I", "we"), pointer ("this", "it", "there"), pronoun, action (a noun made from a verb) or named.'],
+    ['verb_base', 'string', 'The main verb in its base form, as the page groups it in "What your sentences do".'],
+    ['verb_kind', 'string', 'The group of the main verb in "What your sentences do": be_have, reporting, light or other.'],
+    ['verb_passive', 'boolean', 'Whether the main verb is part of a passive.'],
     ['passives', 'integer', 'Passive verbs in the sentence.'], ['hedges', 'integer', 'Hedges in the sentence.'], ['boosters', 'integer', 'Boosters in the sentence.'], ['citations', 'integer', 'Citations in the sentence.'],
     ['link', 'string', 'How the sentence joins the one before, by repeated words: start, fluid, inverted, outofsync or disconnected (Kinnunen et al. 2012).'],
     ['progression', 'string', 'Where the opening of the sentence comes from, within its paragraph (Danes 1974): constant (a word from the opening of the sentence before), linear (from its close), return (from an earlier sentence in the paragraph), named ("this" with a noun), pronoun (a pronoun or "this" alone) or new. Empty for the first sentence of a paragraph, and in a paragraph of one sentence.'],
@@ -75,9 +80,21 @@ function makeCore(E, META) {
     ['in_opening', 'boolean', 'Whether the word stands in the opening of the sentence (the topic position).'], ['in_close', 'boolean', 'Whether it stands in the close (the stress position).'],
     ['prev_word_index', 'integer', 'Where the same term last stands in the sentence before, counting words from 1. Empty when the sentence before does not use it. This is the join the Link ladder draws.'],
     ['seen_before', 'boolean', 'Whether the term was met in any earlier sentence of the document, or is a noun named by "this" or "these" (which the rules count as given).'],
+    ['before_main_verb', 'boolean', 'Whether the word comes before the main verb of its sentence, where readers look for the topic. Empty when no main verb was found.'],
+    ['grid_rank', 'integer', 'The row of this term in the page\'s topic grid (nouns used in two or more sentences, up to fourteen, in order of first use). Empty for a word the grid does not chart.'],
     ['word', 'string', 'The word as written. Left out with include_text = false.'], ['term', 'string', 'The form the rules match on, a rough stem: "routes" and "route" are both "rout". Left out with include_text = false.']] };
   META.noteLenses.forEach(k => F.documents.push(['notes_' + k, 'integer', 'Notes in the lens "' + (META.lenses[k] || k) + '".']));
 
+  /* The groups of "Whose story the draft tells" and "What your sentences do", as the page makes them (src/ui.js; tests/geom_data.test.js checks that the lists agree). */
+  const SJ_I = new Set('i we'.split(' ')), SJ_PT = new Set('this that these those it there'.split(' ')), SJ_PR = new Set('he she they you one who which what'.split(' '));
+  const VBX = {}; 'be is am are was were been being'.split(' ').forEach(w => VBX[w] = 'be'); 'have has had having'.split(' ').forEach(w => VBX[w] = 'have'); 'do does did done doing'.split(' ').forEach(w => VBX[w] = 'do');
+  const VB_BE = new Set('be have'.split(' ')), VB_REP = new Set('argue suggest show find claim state note report demonstrate indicate propose observe highlight examine investigate explore conclude explain describe contend maintain assert emphasise emphasize reveal'.split(' ')), VB_LIGHT = new Set('make do give take conduct perform undertake provide occur exist involve carry get put use'.split(' '));
+  const vbase = l => { l = l.replace(/\u2019/g, "'"); if (VBX[l]) return VBX[l]; const f = E.verbBase(l); if (f !== l) return f; for (const c of E.lemmas(l)) if (c !== l && c.length > 2 && E.wordTier(c) <= 3) return c; return l; };
+  function subjectOf(st) { if (!(st.head >= 0)) return null; const tk = st.T[st.head]; if (!tk || !tk.w) return null; const w = tk.l.replace(/\u2019s$|'s$/, ''), pr = SJ_I.has(w) || SJ_PT.has(w) || SJ_PR.has(w);
+    if (!pr && (E.isFunc(w) || !/^\p{L}{2,}/u.test(w))) return null;
+    return { key: pr ? w : E.stem(w), kind: SJ_I.has(w) ? 'writer' : SJ_PT.has(w) ? 'pointer' : SJ_PR.has(w) ? 'pronoun' : E.isNom(w) ? 'action' : 'named' }; }
+  function verbOf(st) { if (!(st.v >= 0 && st.ve >= 0)) return null; const tk = st.T[st.ve]; if (!tk || !tk.w) return null; const b = vbase(tk.l);
+    return { base: b, kind: VB_BE.has(b) ? 'be_have' : VB_REP.has(b) ? 'reporting' : VB_LIGHT.has(b) ? 'light' : 'other', passive: (st.passives || []).some(p => st.ve >= p.a && st.ve <= p.b) }; }
   function analyse(text, o) { o = o || {}; text = String(text == null ? '' : text); const id = String(o.doc_id == null ? '' : o.doc_id), keep = o.include_text !== false;
     const A = E.analyze(text, { claim: o.claim || '', title: o.title || '', kind: o.kind || '' }), S = A.sents, R = A.research || {}, X = R.read || null, V = E.rates(S.map(s => s.text).join(' ')).v;
     const by = {}, perS = {}; A.findings.forEach(f => { by[f.lens] = (by[f.lens] || 0) + 1; if (!f.para) perS[f.s] = (perS[f.s] || 0) + 1; });
@@ -93,17 +110,21 @@ function makeCore(E, META) {
       hedges_per_1000: R.stance ? r(R.stance.hper, 2) : null, boosters_per_1000: R.stance ? r(R.stance.bper, 2) : null, noun_stacks: R.phrase ? R.phrase.stacks : null, preposition_chains: R.phrase ? R.phrase.chains : null, passives_with_no_agent: R.pas ? R.pas.agentless : null,
       sentences_over_20_words: S.filter(s => s.nW > 20).length, sentences_over_25_words: S.filter(s => s.nW > 25).length, longest_noun_run: S.reduce((a, s) => Math.max(a, s.nnMax || 0), 0), longest_paragraph_sentences: body.reduce((a, p) => Math.max(a, p.sents.length), 0) };
     META.noteLenses.forEach(k => { d['notes_' + k] = by[k] || 0; });
+    const SB = S.map(subjectOf), VB = S.map(verbOf);
     const sentences = S.map(st => { const row = { doc_id: id, sentence_id: st.i + 1, paragraph_id: paraOf(st), start: st.s, end: st.e, n_words: st.nW, words_before_main_verb: st.preV == null ? null : st.preV,
       main_verb: st.v != null && st.v >= 0 && st.T[st.v] ? st.text.slice(st.T[st.v].s, st.T[st.ve != null && st.ve >= st.v && st.T[st.ve] ? st.ve : st.v].e) : null, subject: st.head != null && st.head >= 0 && st.T[st.head] ? st.T[st.head].t : null,
+      subject_key: (SB[st.i] || {}).key || null, subject_kind: (SB[st.i] || {}).kind || null, verb_base: (VB[st.i] || {}).base || null, verb_kind: (VB[st.i] || {}).kind || null, verb_passive: VB[st.i] ? VB[st.i].passive : null,
       passives: (st.passives || []).length, hedges: st.hedgeN || 0, boosters: st.boostN || 0, citations: st.citeN || 0, link: st.link ? st.link.type : null,
       opens_with_pointer: st.ptr ? st.ptr.w : null, pointer_named: st.ptr ? !!st.ptr.named : null, longest_noun_run: st.nnMax || 0, tense: st.tense || null, notes: perS[st.i] || 0 }; if (keep) row.text = st.text.trim(); return row; });
     const wd = (st, t) => t > 0 ? st.pre[t - 1] : 0;
     sentences.forEach((row, q) => { const st = S[q], tp = st.topic, sp = st.stress, PG = { constant: 'constant', linear: 'linear', ret: 'return', named: 'named', ref: 'pronoun', fresh: 'new' };
       const add = { progression: st.prog ? PG[st.prog] || st.prog : null, opening_start: tp ? wd(st, tp[0]) + 1 : null, opening_end: tp ? st.pre[tp[1]] : null, close_start: sp ? wd(st, sp[0]) + 1 : null, close_end: sp ? st.pre[sp[1]] : null };
       sentences[q] = Object.assign({}, ...Object.keys(row).flatMap(k => k === 'link' ? [{ [k]: row[k] }, add] : [{ [k]: row[k] }])); });
+    const GR = new Map(((A.grid && A.grid.terms) || []).map((t, n) => [t.k, { rank: n + 1, cells: t.cells }]));
     const terms = []; S.forEach(st => { const pv = st.i > 0 ? S[st.i - 1] : null, tp = st.topic, sp = st.stress;
       (st.cw || []).forEach((c, n) => { const m = pv ? (pv.cw || []).filter(x => x.k === c.k).pop() : null, row = { doc_id: id, sentence_id: st.i + 1, term_id: n + 1, paragraph_id: paraOf(st), word_index: st.pre[c.i],
-        in_opening: !!tp && c.i >= tp[0] && c.i <= tp[1], in_close: !!sp && c.i >= sp[0] && c.i <= sp[1], prev_word_index: m ? pv.pre[m.i] : null, seen_before: !!c.old };
+        in_opening: !!tp && c.i >= tp[0] && c.i <= tp[1], in_close: !!sp && c.i >= sp[0] && c.i <= sp[1], prev_word_index: m ? pv.pre[m.i] : null, seen_before: !!c.old,
+          before_main_verb: c.side ? c.side === 'L' : null, grid_rank: GR.has(c.k) && GR.get(c.k).cells[st.i] !== undefined ? GR.get(c.k).rank : null };
         if (keep) { row.word = st.T[c.i].t; row.term = c.k; } terms.push(row); }); });
     const notes = A.findings.map((f, n) => { const st = S[f.s], has = f.a != null && f.b != null && st, row = { doc_id: id, note_id: n + 1, sentence_id: f.s + 1, paragraph_id: st ? paraOf(st) : null, lens: f.lens, lens_name: META.lenses[f.lens] || f.lens, finding: f.title, severity: f.sev || 2, about_paragraph: !!f.para,
       start: has ? st.s + f.a : null, end: has ? st.s + f.b : null }; if (keep) row.marked_text = has ? st.text.slice(f.a, f.b) : null; row.question = f.q || null; row.explanation = f.detail || null; row.advice = f.tip || null; return row; });
