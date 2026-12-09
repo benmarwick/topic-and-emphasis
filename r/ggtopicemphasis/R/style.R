@@ -80,6 +80,7 @@ te_example <- function(which = c("pair", "origin")) {
   if (which == "origin") {
     return(list(
       documents = te_logicals(rd("origin_documents.csv")),
+      chapters = te_logicals(rd("origin_chapters.csv")),
       sentences = te_logicals(rd("origin_sentences.csv")),
       terms = te_logicals(rd("origin_terms.csv"))
     ))

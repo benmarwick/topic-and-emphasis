@@ -142,8 +142,9 @@ test_that("the shared cases draw, and missing columns are named plainly", {
 
 test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matches the page", {
   og <- te_example("origin")
-  expect_true(all(c("documents", "sentences", "terms") %in% names(og)))
+  expect_true(all(c("documents", "chapters", "sentences", "terms") %in% names(og)))
   expect_equal(nrow(og$documents), 33L)
+  expect_equal(nrow(og$chapters), 31L)
   expect_equal(sum(og$documents$edition == 1859L), 16L)
   expect_equal(sum(og$documents$edition == 1872L), 17L)
   expect_equal(sum(og$documents$new_in_1872), 1L)

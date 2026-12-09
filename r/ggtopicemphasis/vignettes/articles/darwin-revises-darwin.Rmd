@@ -16,7 +16,9 @@ knitr::opts_chunk$set(
 has_patchwork <- requireNamespace("patchwork", quietly = TRUE)
 ```
 
-Between 1859 and 1872 Charles Darwin revised *On the Origin of Species* through six British editions, making roughly 2,250 sentence-level changes and over 15,000 word-level edits (Bordalejo, 2009). This article reads all 33 passages bundled in `te_example("origin")`—the Introduction, the closing paragraph, and the first prose paragraph of every chapter in the first (1859) and sixth (1872) editions—through the pictures of `ggtopicemphasis`.
+Between 1859 and 1872 Charles Darwin revised *On the Origin of Species* through six British editions, rewriting roughly three-quarters of his sentences and expanding the book by nearly a third (Peckham, 1959; Bordalejo, 2009). Historians, literary critics, and rhetoricians broadly agree that the sixth edition grew longer, more defensive, less personal, and harder to follow than the direct first edition (Mayr, 1964; Vorzimmer, 1970; Campbell, 1975, 1986; Liepman, 1981; Beer, 2009; Jiménez-Pazos, 2021, 2022).
+
+This article tests those four claims quantitatively using `te_example("origin")`, which bundles both 33 framing passages (the full Introduction, the closing paragraph, and every chapter opening, with full sentence and term tables) and `origin$chapters` (chapter-level document summaries across all 31 full chapters and introductions of both entire books: 149,117 words in 1859 and 191,357 words in 1872).
 
 ```{r load-origin}
 library(ggplot2)
@@ -24,40 +26,99 @@ library(ggtopicemphasis)
 
 origin <- te_example("origin")
 docs <- origin$documents
+ch <- origin$chapters
 ```
 
-## Where did the sentences grow?
+## Full-book test of the four scholarly claims
 
-Pair the `r sum(docs$matched & docs$edition == 1859)` passages that appear in both editions and compute the change in words, sentences and mean words per sentence (`1872 - 1859`). The 1872 edition also adds Chapter VII (*Miscellaneous Objections to the Theory of Natural Selection*, `r docs$n_words[docs$new_in_1872]` words in `r docs$n_sentences[docs$new_in_1872]` sentences).
+Pair the 15 units that appear in both editions (the Introduction plus the 14 chapters of 1859 matched to their 1872 counterparts) and run paired Wilcoxon signed-rank tests (`1872 - 1859`) on six measures tied directly to the scholarly debate: sentence length, Flesch reading ease, adjacent-sentence word overlap, first-person pronouns, passive voice, and hedge words.
 
-```{r matched-table}
-d59 <- docs[docs$edition == 1859 & docs$matched, ]
-d72 <- docs[docs$edition == 1872 & docs$matched, ]
-paired <- merge(
-  d59[, c("passage", "title", "n_sentences", "n_words", "words_per_sentence", "median_words_before_main_verb")],
-  d72[, c("passage", "n_sentences", "n_words", "words_per_sentence", "median_words_before_main_verb")],
-  by = "passage", suffixes = c("_1859", "_1872"), sort = FALSE
+```{r full-book-tests}
+c59 <- ch[ch$edition == 1859 & ch$matched, ]
+c72 <- ch[ch$edition == 1872 & ch$matched, ]
+c72 <- c72[match(c59$passage, c72$passage), ]
+
+wmean <- function(d, col) weighted.mean(d[[col]], d$n_words, na.rm = TRUE)
+fmt_ci <- function(wt) sprintf("%+.2f [%+.2f, %+.2f]", wt$estimate, wt$conf.int[1], wt$conf.int[2])
+
+measures <- c(
+  words_per_sentence = "Words per sentence",
+  flesch_reading_ease = "Flesch reading ease",
+  neighbours_sharing_a_word_pct = "Adjacent sentences sharing a word (%)",
+  first_person_per_1000 = "First-person pronouns / 1,000",
+  passive_per_1000 = "Passives / 1,000",
+  hedges_per_1000 = "Hedges / 1,000"
 )
-paired$word_diff <- paired$n_words_1872 - paired$n_words_1859
-paired$wps_diff <- round(paired$words_per_sentence_1872 - paired$words_per_sentence_1859, 1)
 
-knitr::kable(
-  paired[, c("title", "n_words_1859", "n_words_1872", "word_diff", "wps_diff")],
-  col.names = c("Passage", "Words (1859)", "Words (1872)", "Word diff", "Words/sent diff"),
-  row.names = FALSE
+rows <- lapply(names(measures), function(col) {
+  wt <- suppressWarnings(wilcox.test(c72[[col]], c59[[col]], paired = TRUE, conf.int = TRUE))
+  data.frame(
+    Measure = measures[[col]],
+    `1859 (book)` = round(wmean(ch[ch$edition == 1859, ], col), 2),
+    `1872 (book)` = round(wmean(ch[ch$edition == 1872, ], col), 2),
+    `Paired shift (HL, 95% CI)` = fmt_ci(wt),
+    `Down in 1872` = paste0(sum(c72[[col]] < c59[[col]]), " / ", nrow(c59)),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+})
+knitr::kable(do.call(rbind, rows), row.names = FALSE)
+```
+
+The paired chapter tests separate the consensus into two findings that **hold cleanly** and two that **break down**:
+
+1. **Supported — first-person retreat and passive shift.** First-person pronouns fall in **all 15 of 15** matched chapters (with a modest rise in passives across `r sum(c72$passive_per_1000 > c59$passive_per_1000)` of 15 chapters), matching the scholarly account of growing detachment (Beer, 2009; Vorzimmer, 1970).
+2. **Supported — loss of local cohesion.** Adjacent-sentence word sharing falls in **14 of 15** matched chapters (rising only in the final *Recapitulation and Conclusion* chapter), providing quantitative evidence for Mayr's (1964) and Peckham's (1959) observation that patchwork insertions interrupted the local thread.
+3. **Challenged — heavier, longer sentences.** Sentences actually grow *shorter* in **12 of 15** matched chapters, and Flesch reading ease rises slightly. The 1872 text feels heavier because of where new blocks were spliced in, not because individual sentences grew longer.
+4. **Challenged — rising lexical hedging.** Hedge words per 1,000 words actually fall in **12 of 15** matched chapters. Darwin was already lexically cautious in 1859 (Campbell, 1986); his 1872 concessions operated through added mechanisms and rebuttals rather than higher hedge-word density (Liepman, 1981).
+
+## Chapter-by-chapter shifts and the new Chapter VII
+
+Inspect every matched chapter side by side, plus the brand-new 1872 Chapter VII (*Miscellaneous Objections to the Theory of Natural Selection*, written largely to answer St. George Mivart).
+
+```{r chapter-table}
+ch7 <- ch[ch$new_in_1872, ]
+tab <- data.frame(
+  Chapter = c(c59$title, paste0(ch7$title, " (new in 1872)")),
+  `Words 1859` = c(c59$n_words, NA),
+  `Words 1872` = c(c72$n_words, ch7$n_words),
+  `WPS diff` = c(round(c72$words_per_sentence - c59$words_per_sentence, 1), NA),
+  `1st pers diff` = c(round(c72$first_person_per_1000 - c59$first_person_per_1000, 1), NA),
+  `Overlap diff` = c(round(c72$neighbours_sharing_a_word_pct - c59$neighbours_sharing_a_word_pct, 1), NA),
+  `Hedge diff` = c(round(c72$hedges_per_1000 - c59$hedges_per_1000, 1), NA),
+  check.names = FALSE
 )
+knitr::kable(tab, row.names = FALSE)
 ```
 
-```{r growth-summary, include = FALSE}
-biggest_grow <- paired[which.max(paired$word_diff), ]
-biggest_cut <- paired[which.min(paired$word_diff), ]
+Compare the new Chapter VII (`r format(ch7$n_words, big.mark = ",")` words, `r ch7$n_sentences` sentences) against the median of the 14 other full chapters of 1872:
+
+```{r ch7-compare}
+m72 <- ch[ch$edition == 1872 & ch$matched & ch$kind == "full_chapter", ]
+ch7_tab <- data.frame(
+  Measure = c("Words per sentence", "Flesch reading ease", "First person / 1,000",
+              "Writer subjects (%)", "Passive main verbs (%)", "Hedges / 1,000",
+              "Adjacent overlap (%)"),
+  `Ch. VII (new in 1872)` = c(ch7$words_per_sentence, ch7$flesch_reading_ease,
+                              ch7$first_person_per_1000, ch7$pct_writer_subject,
+                              ch7$pct_passive_verb, ch7$hedges_per_1000,
+                              ch7$neighbours_sharing_a_word_pct),
+  `Other 1872 chapters (median)` = c(median(m72$words_per_sentence), median(m72$flesch_reading_ease),
+                                     median(m72$first_person_per_1000), median(m72$pct_writer_subject),
+                                     median(m72$pct_passive_verb), median(m72$hedges_per_1000),
+                                     median(m72$neighbours_sharing_a_word_pct)),
+  check.names = FALSE
+)
+knitr::kable(ch7_tab, digits = 1, row.names = FALSE)
 ```
 
-The largest expansion among chapter openings is **`r biggest_grow$title`** (`r biggest_grow$n_words_1859` to `r biggest_grow$n_words_1872` words, `+` `r biggest_grow$word_diff` words), where Darwin added *"or the Survival of the Fittest"* and extended the opening argument. The largest cut is **`r biggest_cut$title`** (`r biggest_cut$n_words_1859` to `r biggest_cut$n_words_1872` words, `r biggest_cut$word_diff` words).
+Chapter VII stands apart on three dimensions: it has the lowest first-person rate (`r round(ch7$first_person_per_1000, 1)` per 1,000; only `r round(ch7$pct_writer_subject, 1)`% writer subjects), the highest share of passive main verbs (`r round(ch7$pct_passive_verb, 1)`% vs `r round(median(m72$pct_passive_verb), 1)`%), and the lowest adjacent-sentence word overlap (`r round(ch7$neighbours_sharing_a_word_pct, 1)`% vs `r round(median(m72$neighbours_sharing_a_word_pct), 1)`%)—the structural fingerprint of a chapter built from point-by-point rebuttals to different critics. Yet its sentences are *shorter* (`r round(ch7$words_per_sentence, 1)` words/sent) and no more lexically hedged (`r round(ch7$hedges_per_1000, 1)`/1,000) than the rest of the book.
 
-Compare the two editions of *Natural Selection* (`ch04`) side by side with `te_portraits()` and `te_draft_line()`.
+## Framing passages versus chapter bodies
 
-```{r ch04-portraits, fig.height = 3.2, fig.alt = "Four portraits of Chapter IV (Natural Selection) opening paragraph in 1859 (11 sentences) beside 1872 (13 sentences), showing the added sentences and longer waits in 1872."}
+Compare the 14 matched chapter openings in `origin$documents` and `origin$sentences` against the full chapters above.
+
+```{r ch04-visuals, fig.height = 3.2, fig.alt = "Four portraits of Chapter IV (Natural Selection) opening paragraph in 1859 (11 sentences) beside 1872 (13 sentences), showing the expanded 1872 opening."}
 te_portraits(origin, doc_id = c("origin-1859-ch04", "origin-1872-ch04"))
 ```
 
@@ -65,30 +126,10 @@ te_portraits(origin, doc_id = c("origin-1859-ch04", "origin-1872-ch04"))
 te_draft_line(origin, doc_id = c("origin-1859-ch04", "origin-1872-ch04"), ncol = 2)
 ```
 
-## Which openings changed what they pick up?
+Pool all 14 matched chapter openings in each edition and compare their grammatical subjects with `te_subjects()`.
 
-Compare sentence-to-sentence linking (`link`) across all matched passages between 1859 and 1872.
-
-```{r link-shift}
-s_all <- merge(origin$sentences, docs[, c("doc_id", "edition", "matched", "passage")], by = "doc_id")
-s_m <- s_all[s_all$matched & s_all$link != "start", ]
-tab <- table(Edition = s_m$edition, Link = factor(s_m$link, levels = c("fluid", "inverted", "outofsync", "disconnected")))
-knitr::kable(cbind(n = rowSums(tab), round(100 * prop.table(tab, 1), 1)))
-```
-
-Chapter VII of 1859 (*Instinct*, renumbered Chapter VIII in 1872) is one of the most heavily rewritten openings in the book. Compare its Link ladder across editions.
-
-```{r instinct-ladder, eval = has_patchwork, fig.height = 3.2, fig.alt = "Side-by-side Link ladders of the Instinct chapter opening in 1859 and 1872, illustrating how Darwin rewrote the opening paragraph."}
+```{r subjects-compare, eval = has_patchwork, fig.height = 4.6, fig.alt = "Subject mosaics for the 14 matched chapter openings in 1859 and 1872, showing first-person pronouns remaining dominant in both editions even though first person drops across the full chapter bodies."}
 library(patchwork)
-(te_ladder(origin, "origin-1859-ch07") + labs(subtitle = "1859 (Ch. VII: Instinct)")) +
-  (te_ladder(origin, "origin-1872-ch07") + labs(subtitle = "1872 (Ch. VIII: Instinct)"))
-```
-
-## Did the subjects shift from "we" to "natural selection"?
-
-Pool the matched chapter openings in each edition and compare their grammatical subjects with `te_subjects()`.
-
-```{r subjects-compare, eval = has_patchwork, fig.height = 4.6, fig.alt = "Side-by-side subject mosaics for the 14 matched chapter openings in 1859 and 1872, showing first-person pronouns remaining dominant in both editions."}
 pool_edition <- function(ed) {
   ids <- docs$doc_id[docs$edition == ed & docs$kind == "chapter_opening" & docs$matched]
   s <- origin$sentences[origin$sentences$doc_id %in% ids, ]
@@ -106,7 +147,14 @@ m72 <- te_mosaic_data(s72, "matched-1872", "subjects")
   (te_subjects(s72, "matched-1872") + labs(subtitle = "1872 matched chapter openings"))
 ```
 
-Across the 14 matched chapter openings, first-person subjects (`"I"` and `"we"`) stay remarkably steady: `r sum(m59$count[m59$group == "I and we"])` of `r sum(m59$count)` subjects (`r round(100 * sum(m59$count[m59$group == "I and we"]) / sum(m59$count))`%) in 1859 and `r sum(m72$count[m72$group == "I and we"])` of `r sum(m72$count)` (`r round(100 * sum(m72$count[m72$group == "I and we"]) / sum(m72$count))`%) in 1872. Darwin's revisions kept the personal argumentative voice intact.
+In the chapter openings, first-person subjects (`"I"` and `"we"`) stay almost flat—`r sum(m59$count[m59$group == "I and we"])` of `r sum(m59$count)` subjects (`r round(100 * sum(m59$count[m59$group == "I and we"]) / sum(m59$count))`%) in 1859 and `r sum(m72$count[m72$group == "I and we"])` of `r sum(m72$count)` (`r round(100 * sum(m72$count[m72$group == "I and we"]) / sum(m72$count))`%) in 1872—even though first person drops in all 15 full chapter bodies. Darwin preserved his personal framing voice where he addresses the reader directly (Campbell, 1975, 1986), while adding third-person and passive exposition inside the body of each chapter.
+
+Chapter VII of 1859 (*Instinct*, renumbered Chapter VIII in 1872) shows how sharply Darwin could tighten an opening when rewriting from scratch: he cut a tentative meta-commentary opening (*"The subject of instinct might have been worked into the previous chapters..."*) and began straight with *"Many instincts are so wonderful..."*.
+
+```{r instinct-ladder, eval = has_patchwork, fig.height = 3.2, fig.alt = "Side-by-side Link ladders of the Instinct chapter opening in 1859 and 1872, showing Darwin's tighter 1872 rewrite."}
+(te_ladder(origin, "origin-1859-ch07") + labs(subtitle = "1859 (Ch. VII: Instinct)")) +
+  (te_ladder(origin, "origin-1872-ch07") + labs(subtitle = "1872 (Ch. VIII: Instinct)"))
+```
 
 ## The reading check in full
 
@@ -129,6 +177,15 @@ The complete sentence-by-sentence table is stored in `r/ggtopicemphasis/data-raw
 
 ## References
 
+- Beer, G. (2009). *Darwin's Plots: Evolutionary Narrative in Darwin, George Eliot and Nineteenth-Century Fiction* (3rd ed.; 1st ed. 1983). Cambridge University Press.
 - Bordalejo, B. (2009). Introduction to the Online Variorum of Darwin's *Origin of Species*. Darwin Online. <https://darwin-online.org.uk/Variorum/Introduction.html>
+- Campbell, J. A. (1975). The polemical Mr. Darwin. *Quarterly Journal of Speech*, 61(4), 375–390. <https://doi.org/10.1080/00335637509383301>
+- Campbell, J. A. (1986). Scientific revolution and the grammar of culture: The case of Darwin's *Origin*. *Quarterly Journal of Speech*, 72(4), 351–376. <https://doi.org/10.1080/00335638609383782>
 - Darwin, C. (1859). *On the Origin of Species by Means of Natural Selection*. Project Gutenberg ebook #1228. <https://www.gutenberg.org/ebooks/1228>
 - Darwin, C. (1872). *The Origin of Species by Means of Natural Selection* (6th ed.). Project Gutenberg ebook #2009. <https://www.gutenberg.org/ebooks/2009>
+- Jiménez-Pazos, B. (2021). Darwin's perception of nature and the question of disenchantment: A semantic analysis across the six editions of *On the Origin of Species*. *History and Philosophy of the Life Sciences*, 43, 57. <https://doi.org/10.1007/s40656-021-00373-y>
+- Jiménez-Pazos, B. (2022). Darwin puzzled? A computer-assisted analysis of language in the *Origin of Species*. *Topoi*, 41(3), 561–571. <https://doi.org/10.1007/s11245-021-09744-3>
+- Liepman, H. P. (1981). The six editions of the *Origin of Species*: A comparative study. *Acta Biotheoretica*, 30(3), 199–214. <https://doi.org/10.1007/BF00047010>
+- Mayr, E. (1964). Introduction. In C. Darwin, *On the Origin of Species: A Facsimile of the First Edition* (pp. vii–xxvii). Harvard University Press.
+- Peckham, M. (Ed.). (1959). *The Origin of Species by Charles Darwin: A Variorum Text*. University of Pennsylvania Press.
+- Vorzimmer, P. J. (1970). *Charles Darwin: The Years of Controversy: The Origin of Species and Its Critics, 1859–1882*. Temple University Press.

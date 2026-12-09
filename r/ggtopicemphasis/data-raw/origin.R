@@ -189,21 +189,102 @@ if (!requireNamespace("topicemphasis", quietly = TRUE)) {
 
 res <- topicemphasis::te_analyse(passages[, c("doc_id", "text")])
 
-# Build origin_documents.csv: metadata + core document metrics + per-lens note counts
+# Build origin_documents.csv: metadata + core document metrics + stance/cohesion + per-lens note counts
 meta_cols <- c("doc_id", "edition", "passage", "kind", "chapter_num", "title", "matched", "new_in_1872")
 doc_keep <- c(
   "doc_id", "engine_version", "text_sha256",
   "n_paragraphs", "n_sentences", "n_words", "words_per_sentence",
-  "flesch_reading_ease", "median_words_before_main_verb", "max_words_before_main_verb",
+  "flesch_reading_ease", "mean_word_length",
+  "median_words_before_main_verb", "max_words_before_main_verb",
   "sentences_12_or_more_before_verb",
-  "passive_per_1000", "nominalization_per_1000", "first_person_per_1000",
-  "mean_word_length", "notes_total",
+  "first_person_per_1000", "passive_per_1000", "be_main_verb_per_1000",
+  "nominalization_per_1000", "preposition_per_1000",
+  "hedges_per_1000", "boosters_per_1000", "possibility_modal_per_1000",
+  "downtoner_per_1000", "seem_appear_per_1000", "connectives_contrastive",
+  "neighbours_sharing_a_word_pct", "given_content_words_pct",
+  "notes_total",
   grep("^notes_", names(res$documents), value = TRUE)
 )
 doc_keep <- unique(doc_keep)
 docs_out <- merge(passages[, meta_cols], res$documents[, doc_keep], by = "doc_id", sort = FALSE)
 docs_out <- docs_out[match(passages$doc_id, docs_out$doc_id), ]
 rownames(docs_out) <- NULL
+
+# Also analyse every full chapter (plus full Introduction) in both editions so readers can compare
+# framing passages against full-book chapter bodies (~149k words in 1859, ~191k words in 1872).
+extract_full_chapters <- function(body, edition, body_start_line, end_pattern) {
+  intro_candidates <- grep("^INTRODUCTION\\.$", body)
+  intro_start <- intro_candidates[intro_candidates >= body_start_line][1]
+  ch_candidates <- grep("^CHAPTER [IVX]+\\.$", body)
+  ch_starts <- ch_candidates[ch_candidates > intro_start]
+  end_line <- grep(end_pattern, body)
+  end_line <- end_line[end_line > max(ch_starts)][1]
+
+  intro_text <- paste(split_paragraphs(body[(intro_start + 1):(ch_starts[1] - 1)]), collapse = "\n\n")
+  intro_row <- data.frame(
+    doc_id = sprintf("full-%d-introduction", edition),
+    edition = edition,
+    passage = "introduction",
+    kind = "full_introduction",
+    chapter_num = 0L,
+    title = "Introduction",
+    matched = TRUE,
+    new_in_1872 = FALSE,
+    text = intro_text,
+    stringsAsFactors = FALSE
+  )
+
+  ch_rows <- lapply(seq_along(ch_starts), function(k) {
+    i <- ch_starts[k]
+    j <- if (k < length(ch_starts)) ch_starts[k + 1] - 1 else end_line - 1
+    paras <- split_paragraphs(body[i:j])
+    # drop chapter heading (para 1) and synopsis (para 2)
+    if (length(paras) > 2L) paras <- paras[-(1:2)]
+    map_col <- if (edition == 1859L) "ch_1859" else "ch_1872"
+    m_idx <- match(k, chapter_map[[map_col]])
+    data.frame(
+      doc_id = sprintf("full-%d-%s", edition, chapter_map$passage[m_idx]),
+      edition = edition,
+      passage = chapter_map$passage[m_idx],
+      kind = "full_chapter",
+      chapter_num = k,
+      title = chapter_map$short_title[m_idx],
+      matched = !is.na(chapter_map$ch_1859[m_idx]) && !is.na(chapter_map$ch_1872[m_idx]),
+      new_in_1872 = is.na(chapter_map$ch_1859[m_idx]),
+      text = paste(paras, collapse = "\n\n"),
+      stringsAsFactors = FALSE
+    )
+  })
+  do.call(rbind, c(list(intro_row), ch_rows))
+}
+
+full_passages <- rbind(
+  extract_full_chapters(body_1859, 1859L, body_start_line = 250L, end_pattern = "^INDEX\\.$"),
+  extract_full_chapters(body_1872, 1872L, body_start_line = 650L, end_pattern = "^GLOSSARY OF THE PRINCIPAL")
+)
+rownames(full_passages) <- NULL
+res_full <- topicemphasis::te_analyse(full_passages[, c("doc_id", "text")])
+ch_out <- merge(full_passages[, meta_cols], res_full$documents[, doc_keep], by = "doc_id", sort = FALSE)
+ch_out <- ch_out[match(full_passages$doc_id, ch_out$doc_id), ]
+
+# Add per-chapter sentence-level percentages (wait >= 12, writer subject, passive main verb, link types)
+sent_stats <- do.call(rbind, lapply(ch_out$doc_id, function(id) {
+  s <- res_full$sentences[res_full$sentences$doc_id == id, ]
+  sl <- s[s$link != "start", ]
+  data.frame(
+    doc_id = id,
+    pct_wait_12_plus = round(100 * mean(s$words_before_main_verb >= 12, na.rm = TRUE), 2),
+    pct_writer_subject = round(100 * mean(s$subject_kind == "writer", na.rm = TRUE), 2),
+    pct_passive_verb = round(100 * mean(s$verb_passive, na.rm = TRUE), 2),
+    pct_fluid_link = round(100 * mean(sl$link == "fluid"), 2),
+    pct_inverted_link = round(100 * mean(sl$link == "inverted"), 2),
+    pct_disconnected_link = round(100 * mean(sl$link == "disconnected"), 2),
+    stringsAsFactors = FALSE
+  )
+}))
+ch_out <- merge(ch_out, sent_stats, by = "doc_id", sort = FALSE)
+ch_out <- ch_out[match(full_passages$doc_id, ch_out$doc_id), ]
+rownames(ch_out) <- NULL
 
 # Keep all columns of sentences and terms needed by ggtopicemphasis (plus text, which is public domain)
 sents_out <- res$sentences
@@ -221,15 +302,17 @@ write_lf_csv <- function(df, path) {
 
 ext_dir <- file.path(root, "r", "ggtopicemphasis", "inst", "extdata")
 write_lf_csv(docs_out, file.path(ext_dir, "origin_documents.csv"))
+write_lf_csv(ch_out, file.path(ext_dir, "origin_chapters.csv"))
 write_lf_csv(sents_out, file.path(ext_dir, "origin_sentences.csv"))
 write_lf_csv(terms_out, file.path(ext_dir, "origin_terms.csv"))
 write_lf_csv(record_out, file.path(root, "r", "ggtopicemphasis", "data-raw", "origin_passages.csv"))
 
 cat("Wrote origin tables for", nrow(docs_out), "passages (",
     sum(docs_out$n_words), "words,", nrow(sents_out), "sentences,",
-    nrow(terms_out), "terms; engine", res$engine_version, ").\n")
+    nrow(terms_out), "terms) and", nrow(ch_out), "full chapters (",
+    sum(ch_out$n_words), "words; engine", res$engine_version, ").\n")
 cat("File sizes (KB):\n")
-for (f in c("origin_documents.csv", "origin_sentences.csv", "origin_terms.csv")) {
+for (f in c("origin_documents.csv", "origin_chapters.csv", "origin_sentences.csv", "origin_terms.csv")) {
   p <- file.path(ext_dir, f)
   cat(sprintf("  %-24s %6.1f KB\n", f, file.info(p)$size / 1024))
 }

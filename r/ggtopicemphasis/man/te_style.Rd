@@ -28,8 +28,9 @@ te_example(which = c("pair", "origin"))
 \code{ink3}, \code{line}, \code{chip}, \code{amber}, \code{blue}, \code{rose}, \code{teal}, \code{violet},
 \code{olive}). \code{theme_te()}: a 'ggplot2' theme on the page's sheet colour. \code{te_example("pair")}: a list with
 the \code{sentences} and \code{terms} tables of a stand-in pair of texts, an abstract and its plain-language
-summary written for this package. \code{te_example("origin")}: a list with \code{documents}, \code{sentences} and
-\code{terms} tables for 33 passages from Darwin (1859, 1872).
+summary written for this package. \code{te_example("origin")}: a list with \code{documents}, \code{chapters}, \code{sentences} and
+\code{terms} tables for 33 framing passages plus chapter-level document summaries for all 31 full chapters and
+introductions from Darwin (1859, 1872).
 }
 \description{
 The pictures in this package use the colours and cut-offs of the Topic & Emphasis page, read from its style sheet
@@ -45,10 +46,12 @@ are installed or registered, set
 }
 \section{Darwin example data}{
 \code{te_example("origin")} holds the Introduction, the closing paragraph, and the first prose paragraph of every
-chapter from the 1st edition (1859, 14 chapters, Project Gutenberg ebook #1228) and the 6th edition (1872, 15
-chapters including the added Chapter VII on miscellaneous objections, Project Gutenberg ebook #2009) of Charles
-Darwin's \emph{On the Origin of Species} (public domain). Background on Darwin's revisions across editions is
-documented in Barbara Bordalejo's Online Variorum of Darwin's \emph{Origin of Species}
+chapter (\code{documents}, \code{sentences}, \code{terms}), together with chapter-level document summaries for every
+full chapter and Introduction (\code{chapters}, 31 rows covering all 149,000 words of 1859 and 191,000 words of 1872)
+from the 1st edition (1859, 14 chapters, Project Gutenberg ebook #1228) and the 6th edition (1872, 15 chapters
+including the added Chapter VII on miscellaneous objections, Project Gutenberg ebook #2009) of Charles Darwin's
+\emph{On the Origin of Species} (public domain). Background on Darwin's revisions across editions is documented in
+Barbara Bordalejo's Online Variorum of Darwin's \emph{Origin of Species}
 (\url{https://darwin-online.org.uk/Variorum/Introduction.html}).
 }
 \examples{

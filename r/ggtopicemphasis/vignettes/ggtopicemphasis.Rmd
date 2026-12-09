@@ -25,7 +25,7 @@ has_patchwork <- requireNamespace("patchwork", quietly = TRUE)
 
 `ggtopicemphasis` turns those tables into [ggplot2](https://ggplot2.tidyverse.org/) pictures matching the web page. The layers draw; they make no note and change no count.
 
-To see what the pictures show in real revision, this guide uses passages from the first (1859) and sixth (1872) editions of Charles Darwin's *On the Origin of Species*, bundled in `te_example("origin")`. Across six editions Darwin made roughly 2,250 sentence-level changes (Bordalejo, 2009). Here is the book's closing paragraph (*"It is interesting to contemplate an entangled bank..."*) drawn as a Link ladder.
+To show what these pictures reveal in real revision, this guide uses them to test a long-standing scholarly debate about Charles Darwin's *On the Origin of Species*. Between the first edition (1859) and the sixth (1872), Darwin rewrote roughly three-quarters of his sentences and expanded the book by nearly a third (Peckham, 1959; Bordalejo, 2009). Here is the 1859 closing paragraph (*"It is interesting to contemplate an entangled bank..."*) drawn as a Link ladder.
 
 ```{r hero-ladder, fig.height = 2.8, fig.alt = "Link ladder for the 1859 closing paragraph of Darwin's Origin of Species: four horizontal sentence rungs with openings in blue, closes in rose, a blue line joining the repeated word laws from sentence 1 to sentence 2, and chevrons marking three sentences longer than 40 words."}
 library(ggplot2)
@@ -37,7 +37,18 @@ te_ladder(origin, "origin-1859-closing")
 
 Each horizontal bar is a sentence rung capped at 40 words, with `›` marking longer sentences. The opening (topic position) is blue, the close (stress position) is rose, and each line joins a repeated word to its match in the sentence before.
 
-## The six pictures
+## What scholarship claims about 1859 versus 1872
+
+Historians, literary critics, and rhetoricians have studied Darwin's six editions for decades—from Peckham's (1959) variorum text and Mayr's (1964) facsimile introduction through Vorzimmer (1970), Campbell (1975, 1986), Liepman (1981), Beer (2009), Bordalejo (2009), and recent computational semantic studies by Jiménez-Pazos (2021, 2022). Four recurring claims shape the current consensus:
+
+1. **Heavier, more convoluted prose.** Mayr (1964) argued that the 1859 edition had a "freshness and uncompromising directness" weakened by later revisions; Vorzimmer (1970) and Peckham (1959) traced how thousands of insertions bloated the sixth edition.
+2. **Disrupted flow.** Splicing counter-arguments and caveats into existing chapters—and adding a new Chapter VII (*Miscellaneous Objections*) to rebut St. George Mivart (Liepman, 1981)—is widely thought to have muddled the narrative thread.
+3. **Retreat from first-person voice toward passive detachment.** Facing attacks on personal speculation and anthropomorphic agency around *"Natural Selection"* (Beer, 2009), Darwin is held to have toned down his personal `"I"` voice and leaned more on detached, passive phrasing.
+4. **Rising defensive hedging.** Answering critics on blending inheritance, the fossil record, and complex organs (Vorzimmer, 1970; Campbell, 1975), the 1872 text is often described as far more cautious and hedged than 1859.
+
+The pictures and tables in `ggtopicemphasis` cannot evaluate Darwin's biology or theoretical concessions, but they *can* test every sentence-level structural claim directly—and, as we will see, the counts support part of the consensus while challenging the rest.
+
+## The six pictures and the bundled Darwin data
 
 The package provides six picture families (seven `te_*()` functions, since subjects and verbs share the word-mosaic family). Each picture comes three ways: a data function (`te_*_data()`), one or more ggplot2 layers (`geom_*()`), and a ready-to-draw whole plot (`te_*()`). Every function reads the tables directly, so `ggtopicemphasis` does not depend on `topicemphasis`.
 
@@ -51,20 +62,24 @@ The package provides six picture families (seven `te_*()` functions, since subje
 | *What your sentences do* | Action in verbs (word mosaic) | `te_verbs()` | `geom_word_mosaic()` | `sentences` |
 | *The draft as a line* | Length & rhythm | `te_draft_line()` | `geom_draft_line()` | `sentences` |
 
-One extra layer, `geom_fatfont()`, draws FatFonts (Nacenta, Hinrichs & Carpendale, 2012)—numerals whose ink is in proportion to their value—for compact tables of counts. The package also exports `theme_te()` (the page's sheet theme), `te_palette()` (its light and dark colours by name, such as `"ink"`, `"ink2"`, `"ink3"` and `"blue"`), and `te_cutoffs` (its working thresholds).
+One extra layer, `geom_fatfont()`, draws FatFonts (Nacenta, Hinrichs & Carpendale, 2012)—numerals whose ink is in proportion to their value. The package also exports `theme_te()` (the page's sheet theme), `te_palette()` (its light and dark colours by name, such as `"ink"`, `"ink2"`, `"ink3"` and `"blue"`), and `te_cutoffs` (its working thresholds).
 
-Inspect the structure of `origin` once before plotting. It is a list of three data frames: `documents`, `sentences` and `terms`.
+Inspect `origin` before plotting. It holds four tables: `documents`, `sentences`, and `terms` for 33 framing passages (the full Introduction, the closing paragraph, and every chapter's opening paragraph in both editions), plus `chapters`, which carries chapter-level document summaries across every full chapter of both entire books.
 
 ```{r inspect-origin}
 names(origin)
-table(origin$documents$edition)
-sum(origin$documents$n_words)
+c(
+  passages = nrow(origin$documents),
+  passage_words = sum(origin$documents$n_words),
+  book_1859_words = sum(origin$chapters$n_words[origin$chapters$edition == 1859]),
+  book_1872_words = sum(origin$chapters$n_words[origin$chapters$edition == 1872])
+)
 head(origin$documents[, c("doc_id", "edition", "kind", "chapter_num", "n_sentences", "n_words")], 4)
 ```
 
-`origin` holds `r nrow(origin$documents)` passages (`r sum(origin$documents$edition == 1859)` from 1859 and `r sum(origin$documents$edition == 1872)` from 1872, `r format(sum(origin$documents$n_words), big.mark = ",")` words in all): the full Introduction, the closing paragraph, and the first prose paragraph of every chapter in both editions.
+Between 1859 and 1872 the full book grew from `r format(sum(origin$chapters$n_words[origin$chapters$edition == 1859]), big.mark = ",")` words to `r format(sum(origin$chapters$n_words[origin$chapters$edition == 1872]), big.mark = ",")` words—an expansion of `r round(100 * (sum(origin$chapters$n_words[origin$chapters$edition == 1872]) / sum(origin$chapters$n_words[origin$chapters$edition == 1859]) - 1))`%, matching Peckham (1959). Having both the framing passages (`documents`, `sentences`, `terms`) and the full-chapter summaries (`chapters`) lets us check whether Darwin revised chapter openings the same way he revised chapter bodies.
 
-## Where does the length of each sentence sit?
+## Where does the length of each sentence sit? (Issue 1: sentence weight)
 
 *Where the length sits* aligns every sentence on its main verb. Words before the verb run left (in rose when twelve or more words come first), and the verb and what follows run right. The web page treats `r te_cutoffs$long_sentence` words or more (`te_cutoffs$long_sentence`) as a long sentence.
 
@@ -72,43 +87,56 @@ head(origin$documents[, c("doc_id", "edition", "kind", "chapter_num", "n_sentenc
 te_verb_lines(origin, "origin-1859-introduction")
 ```
 
-Check the counts behind the subtitle directly from `origin$sentences`.
+Check the Introduction counts alongside the full-book change in sentence length and verb waits across the 15 matched chapters (Introduction plus Chapters I–XIV).
 
 ```{r verb-lines-counts}
 s_i59 <- origin$sentences[origin$sentences$doc_id == "origin-1859-introduction", ]
 long_i59 <- s_i59$n_words >= te_cutoffs$long_sentence & !is.na(s_i59$words_before_main_verb)
+
+c59 <- origin$chapters[origin$chapters$edition == 1859 & origin$chapters$matched, ]
+c72 <- origin$chapters[origin$chapters$edition == 1872 & origin$chapters$matched, ]
+c72 <- c72[match(c59$passage, c72$passage), ]
+
+wmean <- function(d, col) weighted.mean(d[[col]], d$n_words, na.rm = TRUE)
 c(
-  sentences = nrow(s_i59),
-  long = sum(long_i59),
-  after_verb = sum(long_i59 & s_i59$words_before_main_verb <= 6),
-  wait_12_plus = sum(long_i59 & s_i59$words_before_main_verb >= te_cutoffs$wait_bands[2]),
-  no_verb = sum(is.na(s_i59$words_before_main_verb))
+  intro_long = sum(long_i59),
+  intro_after_verb = sum(long_i59 & s_i59$words_before_main_verb <= 6),
+  intro_wait_12_plus = sum(long_i59 & s_i59$words_before_main_verb >= te_cutoffs$wait_bands[2]),
+  full_wps_1859 = round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "words_per_sentence"), 1),
+  full_wps_1872 = round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "words_per_sentence"), 1),
+  chapters_shorter_in_1872 = sum(c72$words_per_sentence < c59$words_per_sentence)
 )
 ```
 
-In the 1859 Introduction (`r nrow(s_i59)` sentences), `r sum(long_i59)` sentences run to `r te_cutoffs$long_sentence` words or more. Most of them (`r sum(long_i59 & s_i59$words_before_main_verb <= 6)`) carry their length after the main verb, and only `r sum(long_i59 & s_i59$words_before_main_verb >= te_cutoffs$wait_bands[2])` make the reader wait twelve words or more. The `r sum(is.na(s_i59$words_before_main_verb))` dashed lines mark sentences where the rule did not place a main verb. A verb-line plot shows where words sit around the verb; it cannot say whether a long opening clause works well in context.
+This directly **challenges** the claim that Darwin's revisions made his sentences heavier and more convoluted (Mayr, 1964). Even in the long nineteenth-century sentences of the 1859 Introduction, `r sum(long_i59 & s_i59$words_before_main_verb <= 6)` of `r sum(long_i59)` long sentences place their weight *after* the main verb and only `r sum(long_i59 & s_i59$words_before_main_verb >= te_cutoffs$wait_bands[2])` wait twelve words or more. Across the full book, sentences actually grew *shorter* in `r sum(c72$words_per_sentence < c59$words_per_sentence)` of `r nrow(c59)` matched chapters (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "words_per_sentence"), 1)` to `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "words_per_sentence"), 1)` words per sentence), and Flesch reading ease edged slightly higher (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "flesch_reading_ease"), 1)` to `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "flesch_reading_ease"), 1)`). A verb-line plot shows where words sit around the verb; it cannot say whether a long opening clause works well in context.
 
-## Four portraits of the draft
+## Four portraits of the draft (Where the book actually grew)
 
-*Four portraits of the draft* puts one mark per sentence across four rows: length, wait for the verb, link back, and open notes (the count of notes the rules raised on that sentence). Gaps mark paragraph breaks, and darker ink highlights sentences that warrant a closer look.
+*Four portraits of the draft* puts one mark per sentence across four rows: length, wait for the verb, link back, and open notes (the count of notes raised on that sentence). Gaps mark paragraph breaks, and darker ink marks sentences that warrant a closer look. Compare Chapter IV (*Natural Selection*), where Darwin added Spencer's *"Survival of the Fittest"* and answered critics of personification (Beer, 2009; Vorzimmer, 1970).
 
-```{r portraits-intro, fig.height = 3.4, fig.alt = "Four portraits comparing Darwin's 1859 Introduction (48 sentences, 10 paragraphs) beside the 1872 Introduction (47 sentences, 9 paragraphs) across length, wait for the verb, link back and open notes."}
-te_portraits(origin, doc_id = c("origin-1859-introduction", "origin-1872-introduction"))
+```{r portraits-ch04, fig.height = 3.4, fig.alt = "Four portraits comparing the opening paragraph of Chapter IV (Natural Selection) in 1859 (11 sentences) beside 1872 (13 sentences), showing the expanded 1872 opening with longer sentences and darker note marks."}
+te_portraits(origin, doc_id = c("origin-1859-ch04", "origin-1872-ch04"))
 ```
 
-Compare the two Introduction rows in `origin$documents`:
+Compare the opening of Chapter IV alongside the full-chapter word gains across the book:
 
 ```{r portraits-counts}
-intro_docs <- origin$documents[origin$documents$passage == "introduction",
-                               c("doc_id", "n_paragraphs", "n_sentences", "n_words")]
-knitr::kable(intro_docs, row.names = FALSE)
+ch_gains <- data.frame(
+  passage = c59$title,
+  words_1859 = c59$n_words,
+  words_1872 = c72$n_words,
+  added = c72$n_words - c59$n_words
+)
+ch_gains <- ch_gains[order(-ch_gains$added), ]
+knitr::kable(head(ch_gains, 4), row.names = FALSE,
+             col.names = c("Chapter", "1859 words", "1872 words", "Words added"))
 ```
 
-Between 1859 and 1872 Darwin trimmed the Introduction from `r intro_docs$n_sentences[1]` sentences across `r intro_docs$n_paragraphs[1]` paragraphs (`r format(intro_docs$n_words[1], big.mark = ",")` words) to `r intro_docs$n_sentences[2]` sentences across `r intro_docs$n_paragraphs[2]` paragraphs (`r format(intro_docs$n_words[2], big.mark = ",")` words), while keeping the same overall shape of waits and links. The portraits summarize structure at a glance without showing which exact words changed.
+The sixth edition's 42,000-word expansion was not uniform bloat across sentences: it came from targeted additions to contested chapters—`r format(ch_gains$added[1], big.mark = ",")` words added to *`r ch_gains$passage[1]`* and `r format(ch_gains$added[2], big.mark = ",")` to *`r ch_gains$passage[2]`*—plus `r format(origin$chapters$n_words[origin$chapters$new_in_1872], big.mark = ",")` words in the new Chapter VII (*Miscellaneous Objections*). Portraits show the structural silhouette of a revision without telling which specific claims were added.
 
-## Does each sentence start from what the reader knows?
+## Does each sentence start from what the reader knows? (Issue 2: flow and cohesion)
 
-*Link ladder* traces repeated content words from one sentence rung to the next. Joins are blue when the repeated word lands in the opening (topic position) and grey when it lands later. Because `te_ladder()` draws one passage at a time, `patchwork` places the 1859 and 1872 closing paragraphs side by side.
+*Link ladder* traces repeated content words from one sentence rung to the next, colouring joins blue when the repeated word lands in the opening (topic position) and grey when it lands later. Because `te_ladder()` draws one passage at a time, `patchwork` places the 1859 and 1872 closing paragraphs side by side.
 
 ```{r ladder-compare, eval = has_patchwork, fig.height = 3.2, fig.alt = "Side-by-side Link ladders of Darwin's closing paragraph in 1859 and 1872, showing identical 40-word rung geometry and the same single blue opening link from sentence 1 to sentence 2."}
 library(patchwork)
@@ -116,16 +144,24 @@ library(patchwork)
   (te_ladder(origin, "origin-1872-closing") + labs(subtitle = "1872 (6th ed.)"))
 ```
 
+Now check adjacent-sentence lexical overlap (`neighbours_sharing_a_word_pct`) across the 15 matched full chapters and the new Chapter VII (*Miscellaneous Objections*):
+
 ```{r ladder-counts}
 ld59 <- te_ladder_data(origin, "origin-1859-closing")
-ld72 <- te_ladder_data(origin, "origin-1872-closing")
-c(links_1859 = nrow(ld59$links), links_1872 = nrow(ld72$links),
-  dots_1859 = nrow(ld59$dots), dots_1872 = nrow(ld72$dots))
+ch7_full <- origin$chapters[origin$chapters$new_in_1872, ]
+c(
+  closing_links = nrow(ld59$links),
+  closing_dots = nrow(ld59$dots),
+  nb_1859_pct = round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "neighbours_sharing_a_word_pct"), 1),
+  nb_1872_pct = round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "neighbours_sharing_a_word_pct"), 1),
+  chapters_lower_overlap = sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct),
+  ch7_new_overlap_pct = round(ch7_full$neighbours_sharing_a_word_pct, 1)
+)
 ```
 
-In 1860 Darwin added *"by the Creator"* to the final sentence (kept in 1872). Both ladders still show `r nrow(ld59$links)` direct link (joining *"laws"* from sentence 1 into the opening of sentence 2) and `r nrow(ld72$dots)` repeated-word dots, because the added phrase sits past word 40. A ladder tracks repeated word stems within the first 40 words of each sentence; it does not see synonyms or words past word 40.
+This **supports and sharpens** the scholarly consensus on disrupted flow (Peckham, 1959; Mayr, 1964). In the famous closing paragraph, Darwin's theological concession—inserting *"by the Creator"* into sentence 4 (Beer, 2009)—sits past word 40 and leaves the opening link (*"laws"*, `r nrow(ld59$links)` join, `r nrow(ld59$dots)` dots) untouched. Across the whole book, however, adjacent-sentence word sharing falls in **`r sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct)` of `r nrow(c59)`** matched chapters (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "neighbours_sharing_a_word_pct"), 1)`% to `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "neighbours_sharing_a_word_pct"), 1)`%) and drops to **`r round(ch7_full$neighbours_sharing_a_word_pct, 1)`%** in the new Chapter VII, which moves from one critic's objection to the next. What readers experience as the sixth edition's "muddled" feel is broken local continuity from spliced-in rebuttals, not longer sentences. A ladder tracks repeated word stems within the first 40 words; it does not see synonyms or words past word 40.
 
-## Which terms does the draft keep using?
+## Which terms does the draft keep using? (Thematic thread)
 
 *Topic grid* charts up to fourteen repeated nouns across the draft, switching from sentences to paragraphs once a draft passes `r te_cutoffs$grid_wide` sentences. It uses redundant coding in both colour and shape (Wilke, 2019): a filled teal dot means the term appears before the main verb (topic position), and an open grey ring means it appears after it. Under simulated deuteranopia and protanopia, the page's teal shifts close to grey, so the filled-versus-open shape carries the distinction.
 
@@ -139,11 +175,11 @@ c(paragraphs = nrow(tg72$cols), terms = nrow(tg72$rows),
   species_paragraphs = sum(tg72$cells$row == match("species", tg72$rows$label)))
 ```
 
-Across the `r nrow(tg72$cols)` paragraphs of the 1872 Introduction, `r nrow(tg72$rows)` recurring nouns (`r paste(tg72$rows$label[1:5], collapse = ", ")`, and others) carry the thread. `"species"` appears in `r sum(tg72$cells$row == match("species", tg72$rows$label))` of the `r nrow(tg72$cols)` paragraphs. Because the grid groups by rough word stem and depends on the rule-based verb finder, it can misplace a term when a sentence's main verb is missed.
+Across the `r nrow(tg72$cols)` paragraphs of the 1872 Introduction, `r nrow(tg72$rows)` recurring nouns (`r paste(tg72$rows$label[1:5], collapse = ", ")`, and others) carry the thread, with `"species"` appearing in `r sum(tg72$cells$row == match("species", tg72$rows$label))` paragraphs. Notice that `"selection"` does not even dominate the grid's rows—consistent with Beer's (2009) and Jiménez-Pazos's (2021) observation that Darwin frames his book around concrete natural-history evidence (*facts*, *beings*, *varieties*, *conditions*) rather than a single personified force. Because the grid groups by rough word stem and depends on the rule-based verb finder, it can misplace a term when a sentence's main verb is missed.
 
-## Whose story does the draft tell?
+## Whose story does the draft tell? (Issue 3: personal voice vs. detachment)
 
-*Whose story the draft tells* sets every grammatical subject the rules found as a word mosaic, grouped by kind (writer pronouns, pointing words, actions named as things, and named people or things). Bold type and superscript counts mark the most frequent subjects. Because `te_subjects()` draws one document at a time, we pool the 14 chapter openings of 1859 under a single `doc_id` to see the book's openings together.
+*Whose story the draft tells* sets every grammatical subject the rules found as a word mosaic, grouped by kind. Bold type and superscript counts mark the most frequent subjects. Because `te_subjects()` draws one document at a time, we pool the 14 chapter openings of 1859 under a single `doc_id` to see the book's openings together.
 
 ```{r subjects-chapters, fig.height = 4.2, fig.alt = "Word mosaic of the 77 grammatical subjects across all 14 chapter openings of Darwin's 1859 Origin of Species, led by I (15), we (7) and it (7)."}
 ch59_ids <- origin$documents$doc_id[
@@ -155,14 +191,30 @@ ch59_sents$doc_id <- "origin-1859-chapters"
 te_subjects(ch59_sents, "origin-1859-chapters")
 ```
 
+Now compare first-person voice in the **framing passages** against the **full chapters** of both editions:
+
 ```{r subjects-counts}
 ms59 <- te_mosaic_data(ch59_sents, "origin-1859-chapters", "subjects")
-c(total_subjects = sum(ms59$count), i_and_we = sum(ms59$count[ms59$group == "I and we"]))
+ch72_ids <- origin$documents$doc_id[
+  origin$documents$edition == 1872 & origin$documents$kind == "chapter_opening" & origin$documents$matched
+]
+ch72_sents <- origin$sentences[origin$sentences$doc_id %in% ch72_ids, ]
+ch72_sents$doc_id <- "origin-1872-chapters"
+ms72 <- te_mosaic_data(ch72_sents, "origin-1872-chapters", "subjects")
+
+c(
+  openings_iw_1859_pct = round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1),
+  openings_iw_1872_pct = round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1),
+  full_fp_1859 = round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "first_person_per_1000"), 1),
+  full_fp_1872 = round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "first_person_per_1000"), 1),
+  chapters_lower_fp = sum(c72$first_person_per_1000 < c59$first_person_per_1000),
+  ch7_new_fp = round(ch7_full$first_person_per_1000, 1)
+)
 ```
 
-Across the `r length(ch59_ids)` chapter openings of 1859 (`r sum(ms59$count)` subjects placed), `"I"` and `"we"` head `r sum(ms59$count[ms59$group == "I and we"])` sentences—matching Darwin's own description of the book as "one long argument" addressed directly to the reader. A subject mosaic reflects the rule engine's subject finder, so occasional rule misses appear beside genuine subjects.
+This reveals a sharp split between **framing prose** and **chapter bodies** that resolves a tension in the literature. Across the full books, first-person pronouns drop in **all `r sum(c72$first_person_per_1000 < c59$first_person_per_1000)` of `r nrow(c59)`** matched chapters (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "first_person_per_1000"), 1)` to `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "first_person_per_1000"), 1)` per 1,000 words) and hit a book-low `r round(ch7_full$first_person_per_1000, 1)` in the new Chapter VII—**supporting** the consensus that the 1872 text grew more impersonal. Yet in the chapter openings, Darwin *kept* his direct first-person guide voice (`r round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1)`% of subjects in 1859, `r round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1)`% in 1872)—supporting Campbell's (1975, 1986) account of Darwin's enduring ethos as a candid naturalist reasoning alongside the reader. A subject mosaic reflects the rule engine's subject finder, so occasional rule misses appear beside genuine subjects.
 
-## What do the sentences do?
+## What do the sentences do? (Passive voice and agency)
 
 *What your sentences do* draws the companion mosaic for main verbs, grouping `"be"` and `"have"`, reporting verbs, light verbs and other action verbs.
 
@@ -172,12 +224,18 @@ te_verbs(ch59_sents, "origin-1859-chapters")
 
 ```{r verbs-counts}
 mv59 <- te_mosaic_data(ch59_sents, "origin-1859-chapters", "verbs")
-c(total_verbs = sum(mv59$count), be_and_have = sum(mv59$count[mv59$group == "be and have"]))
+c(
+  openings_be_have_pct = round(100 * sum(mv59$count[mv59$group == "be and have"]) / sum(mv59$count), 1),
+  full_passive_1859 = round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "passive_per_1000"), 1),
+  full_passive_1872 = round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "passive_per_1000"), 1),
+  ch7_passive_verbs_pct = round(ch7_full$pct_passive_verb, 1),
+  other_1872_passive_verbs_pct = round(median(c72$pct_passive_verb[c72$kind == "full_chapter"]), 1)
+)
 ```
 
-Of the `r sum(mv59$count)` main verbs placed across the 1859 chapter openings, `r sum(mv59$count[mv59$group == "be and have"])` (`r round(100 * sum(mv59$count[mv59$group == "be and have"]) / sum(mv59$count))`%) are `"be"` or `"have"`, common in opening paragraphs that define terms and frame a chapter. R draws two type weights rather than the web page's continuous 300–800 range, so the superscript count beside each word carries the exact figure. A verb mosaic cannot tell whether `"be"` is the right verb for a definition, nor can it catch verbs the rule engine missed.
+In the 1859 chapter openings, `r round(100 * sum(mv59$count[mv59$group == "be and have"]) / sum(mv59$count), 1)`% of placed main verbs are `"be"` or `"have"`, typical of openings that define terms and set out a chapter's scope. Across the full book, passive voice edges upward modestly (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "passive_per_1000"), 1)` to `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "passive_per_1000"), 1)` per 1,000 words), but spikes sharply in the defensive Chapter VII, where **`r round(ch7_full$pct_passive_verb, 1)`%** of main verbs are passive against a median of `r round(median(c72$pct_passive_verb[c72$kind == "full_chapter"]), 1)`% in the other 1872 chapters. R draws two type weights rather than the web page's continuous 300–800 range, so the superscript count carries the exact figure. A verb mosaic cannot tell whether `"be"` or a passive is the right choice for an explanation, nor can it catch verbs the rule engine missed.
 
-## The draft as a line
+## The draft as a line (Rhythm across openings)
 
 *The draft as a line* draws each sentence as a straight segment whose length equals its word count, turning 90 degrees right at every full stop—after Stefanie Posavec's *Writing Without Words* (Posavec, 2006)—and colouring each segment by sentence-length band.
 
@@ -186,12 +244,12 @@ d_ch59 <- origin$documents[origin$documents$doc_id %in% ch59_ids, ]
 range(d_ch59$n_sentences)
 
 te_draft_line(origin, doc_id = ch59_ids, ncol = 5) +
-  theme(panel.spacing.x = grid::unit(10, "pt"))
+  theme(strip.text = element_text(size = 7.5))
 ```
 
-Set as small multiples, the `r nrow(d_ch59)` chapter openings range from `r min(d_ch59$n_sentences)` sentence (`origin-1859-ch10` and `origin-1859-ch14`) to `r max(d_ch59$n_sentences)` sentences (`origin-1859-ch04` and `origin-1859-ch09`). The line shows length and rhythm alone; two passages with identical shapes can differ completely in wording and structure.
+Set as small multiples, the `r nrow(d_ch59)` chapter openings of 1859 range from `r min(d_ch59$n_sentences)` sentence (`origin-1859-ch10` and `origin-1859-ch14`) to `r max(d_ch59$n_sentences)` sentences (`origin-1859-ch04` and `origin-1859-ch09`). The line shows length and rhythm alone; two passages with identical shapes can differ completely in wording and structure.
 
-## Numbers you can see
+## Numbers you can see (Issue 4: hedging and chapter-level shifts)
 
 `geom_fatfont()` draws FatFonts (Nacenta, Hinrichs & Carpendale, 2012): numerals whose ink area grows in direct proportion to their value (Wilke's principle of proportional ink applied to digits). Each digit is drawn as polygons from the designers' outlines, so it renders identically on every graphics device with no font installed.
 
@@ -233,28 +291,54 @@ ggplot(ff1, aes(chapter, lens, label = n)) +
   theme_ff()
 ```
 
-With `levels = 2`, the units digit nests inside the tens digit at one-tenth its area, letting numbers from 0 to 99 read as figures up close and as a heat map from a distance. Here we show sentence count, rounded words per sentence, and total notes across all 14 chapter openings of 1859 (values range from 1 to 52).
+With `levels = 2`, the units digit nests inside the tens digit at one-tenth its area, letting numbers from 0 to 99 read as figures up close and as a heat map from a distance. Use two-level FatFonts to put **all 14 matched full chapters** of 1859 and 1872 side by side on first-person pronouns and hedges per 1,000 words:
 
-```{r fatfont-two-level, fig.height = 2.9, fig.alt = "Two-level Rotunda FatFont matrix across all 14 chapter openings of 1859 showing sentence counts (1 to 11), words per sentence (24 to 52, heaviest in chapter 11), and total notes (2 to 35, heaviest in chapter 5)."}
+```{r fatfont-two-level, fig.height = 3.5, fig.alt = "Two-level Rotunda FatFont matrix across all 14 matched full chapters comparing 1859 and 1872 on first-person pronouns per 1,000 words (falling visibly in every chapter) and hedges per 1,000 words (staying steady or dipping slightly from 1859 to 1872)."}
+m59 <- c59[c59$kind == "full_chapter", ]
+m72 <- c72[c72$kind == "full_chapter", ]
 ff2 <- rbind(
-  data.frame(chapter = factor(d_ch59$chapter_num), metric = "Sentences", n = d_ch59$n_sentences),
-  data.frame(chapter = factor(d_ch59$chapter_num), metric = "Words / sent", n = round(d_ch59$words_per_sentence)),
-  data.frame(chapter = factor(d_ch59$chapter_num), metric = "Total notes", n = d_ch59$notes_total)
+  data.frame(chapter = factor(m59$chapter_num), row = "First person (1859)", n = round(m59$first_person_per_1000)),
+  data.frame(chapter = factor(m59$chapter_num), row = "First person (1872)", n = round(m72$first_person_per_1000)),
+  data.frame(chapter = factor(m59$chapter_num), row = "Hedges / 1k (1859)", n = round(m59$hedges_per_1000)),
+  data.frame(chapter = factor(m59$chapter_num), row = "Hedges / 1k (1872)", n = round(m72$hedges_per_1000))
 )
-ff2$metric <- factor(ff2$metric, levels = c("Total notes", "Words / sent", "Sentences"))
+ff2$row <- factor(ff2$row, levels = c("Hedges / 1k (1872)", "Hedges / 1k (1859)",
+                                      "First person (1872)", "First person (1859)"))
 
-ggplot(ff2, aes(chapter, metric, label = n)) +
+ggplot(ff2, aes(chapter, row, label = n)) +
   geom_fatfont(family = "rotunda", levels = 2) +
   coord_fixed() +
   labs(
-    title = "Chapter-opening counts (1859, two-level FatFonts)",
-    x = "Chapter", y = NULL,
+    title = "First person falls across every chapter; lexical hedging does not",
+    x = "1859 chapter number", y = NULL,
     caption = "FatFonts (Rotunda): fatfonts.org"
   ) +
   theme_ff()
 ```
 
-FatFont ink is proportional to value from 1 to 999, while zero has no ink. Values above the chosen level cap trigger a warning and are left blank rather than rescaled.
+```{r hedge-counts}
+c(
+  full_hedges_1859 = round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "hedges_per_1000"), 1),
+  full_hedges_1872 = round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "hedges_per_1000"), 1),
+  chapters_lower_hedges = sum(c72$hedges_per_1000 < c59$hedges_per_1000),
+  ch7_new_hedges = round(ch7_full$hedges_per_1000, 1)
+)
+```
+
+The bottom two rows **challenge** the idea that the sixth edition grew lexically more hedged (Vorzimmer, 1970). Hedge rates actually dipped in `r sum(c72$hedges_per_1000 < c59$hedges_per_1000)` of `r nrow(c59)` matched units (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "hedges_per_1000"), 1)` to `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "hedges_per_1000"), 1)` per 1,000 words), and even the defensive Chapter VII sits at `r round(ch7_full$hedges_per_1000, 1)`. Darwin was *already* lexically cautious in 1859 (Campbell, 1986); his 1872 retreat worked through substantive concessions (admitting use-and-disuse and environmental effects, documented by Liepman, 1981) rather than sprinkling more hedge words across existing prose. FatFont ink is proportional to value from 1 to 999, while zero has no ink; values above the level cap trigger a warning and are left blank.
+
+## Consensus versus counts: a summary
+
+Putting the four scholarly issues side by side shows why visual, sentence-level counts complement close reading rather than replacing it:
+
+| Scholarly claim (1859 → 1872) | Verdict in our counts | Evidence from `te_example("origin")` |
+|---|---|---|
+| Sentences grew heavier and harder to read (Mayr, 1964) | **Challenged** | Shorter sentences in `r sum(c72$words_per_sentence < c59$words_per_sentence)`/15 matched units (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "words_per_sentence"), 1)` → `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "words_per_sentence"), 1)` words/sent); reading ease `r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "flesch_reading_ease"), 1)` → `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "flesch_reading_ease"), 1)`. |
+| Patchwork insertions disrupted flow (Peckham, 1959; Mayr, 1964) | **Supported** | Adjacent-sentence word overlap drops in `r sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct)`/15 matched units (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "neighbours_sharing_a_word_pct"), 1)`% → `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "neighbours_sharing_a_word_pct"), 1)`%) and falls to `r round(ch7_full$neighbours_sharing_a_word_pct, 1)`% in Ch. VII. |
+| Retreat from first person toward passive detachment (Beer, 2009; Campbell, 1975) | **Split by role** | Supported in full chapters (first person drops in `r sum(c72$first_person_per_1000 < c59$first_person_per_1000)`/15 units; Ch. VII hits `r round(ch7_full$pct_passive_verb, 1)`% passive verbs), but *not* in chapter openings, where `"I"`/`"we"` stays steady. |
+| Rising defensive hedging (Vorzimmer, 1970; Liepman, 1981) | **Challenged lexically** | Hedge rate dips in `r sum(c72$hedges_per_1000 < c59$hedges_per_1000)`/15 units (`r round(wmean(origin$chapters[origin$chapters$edition == 1859, ], "hedges_per_1000"), 1)` → `r round(wmean(origin$chapters[origin$chapters$edition == 1872, ], "hedges_per_1000"), 1)`/1,000); 1872 concessions were theoretical, not lexical. |
+
+For the complete 15-chapter breakdown and paired statistical tests, see the companion article *"Darwin revises Darwin"* on the package website.
 
 ## Make them yours
 
@@ -276,7 +360,7 @@ te_portraits(
 
 Call `te_verb_line_data()`, join metadata from `origin$documents`, and draw with `geom_verb_line()` plus `facet_wrap()`.
 
-```{r remix-facet, fig.height = 2.8, fig.alt = "Side-by-side verb-aligned lines for the 4 sentences of Darwin's closing paragraph in 1859 and 1872: sentence 1 and 4 carry their length after the verb, sentence 2 has no placed verb (dashed), and sentence 3 waits over 12 words in rose."}
+```{r remix-facet, fig.height = 2.8, fig.alt = "Side-by-side verb-aligned lines for the 4 sentences of Darwin's closing paragraph in 1859 and 1872: sentences 1 and 4 carry their length after the verb, sentence 2 has no placed verb (dashed), and sentence 3 waits over 12 words in rose."}
 vl <- te_verb_line_data(origin, doc_id = c("origin-1859-closing", "origin-1872-closing"))
 vl <- merge(vl, origin$documents[, c("doc_id", "edition")], by = "doc_id")
 
@@ -338,6 +422,7 @@ In the Topic & Emphasis repository, `tools/page_pictures.js` runs the web page's
 ## What the pictures cannot tell
 
 - **Reading check on Darwin's prose.** The rules were built for present-day scientific English, while Darwin writes long nineteenth-century sentences joined by semicolons. Before writing this guide, we hand-marked the grammatical subject and main verb of all 95 sentences in both editions of the Introduction (`r/ggtopicemphasis/data-raw/origin_reading_check.csv` in the repository). The rules agreed on **81 of 95 main verbs (85.3%)**—41 of 48 (85.4%) in 1859 and 40 of 47 (85.1%) in 1872—and on **82 of 95 subjects (86.3%)**—41 of 48 (85.4%) in 1859 and 41 of 47 (87.2%) in 1872. Common misses were inverted openings (*"Nor have I..."*, *"Still less do we..."*), long parenthetical clauses, and nouns mistaken for verbs (*"extracts"*).
+- **What counts miss in historical scholarship.** Fixed lexical rules measure surface syntax, word repetition, and hedge-word rates. They do not measure conceptual concessions (such as Darwin giving more weight to use-and-disuse), shifts in aesthetic feeling (Jiménez-Pazos, 2021, 2022), or whether a metaphor carries teleological overtones (Beer, 2009).
 - **The 40-word ladder cap.** Following the web page, `te_ladder()` stops at word 40 of each sentence and marks longer sentences with `›`. Many of Darwin's sentences pass 40 words.
 - **No scores, no judgements.** A picture shows where words and clauses sit, not whether a sentence is good. The layers make no note and change no count.
 
@@ -345,12 +430,21 @@ In the Topic & Emphasis repository, `tools/page_pictures.js` runs the web page's
 
 ### References
 
+- Beer, G. (2009). *Darwin's Plots: Evolutionary Narrative in Darwin, George Eliot and Nineteenth-Century Fiction* (3rd ed.; 1st ed. 1983). Cambridge University Press.
 - Bordalejo, B. (2009). Introduction to the Online Variorum of Darwin's *Origin of Species*. Darwin Online. <https://darwin-online.org.uk/Variorum/Introduction.html>
+- Campbell, J. A. (1975). The polemical Mr. Darwin. *Quarterly Journal of Speech*, 61(4), 375–390. <https://doi.org/10.1080/00335637509383301>
+- Campbell, J. A. (1986). Scientific revolution and the grammar of culture: The case of Darwin's *Origin*. *Quarterly Journal of Speech*, 72(4), 351–376. <https://doi.org/10.1080/00335638609383782>
 - Darwin, C. (1859). *On the Origin of Species by Means of Natural Selection*. London: John Murray. Project Gutenberg ebook #1228. <https://www.gutenberg.org/ebooks/1228>
 - Darwin, C. (1872). *The Origin of Species by Means of Natural Selection* (6th ed.). London: John Murray. Project Gutenberg ebook #2009. <https://www.gutenberg.org/ebooks/2009>
 - Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. *American Scientist*, 78(6), 550–558. <https://www.americanscientist.org/node/924>
-- Nacenta, M., Hinrichs, U., & Carpendale, S. (2012). FatFonts: Combining the symbolic and visual aspects of numbers. *Proceedings of the International Working Conference on Advanced Visual Interfaces (AVI '12)*, 407–414. <https://doi.org/10.1145/2254556.2254636> (glyphs from <http://fatfonts.org/>, CC BY-SA 3.0)
+- Jiménez-Pazos, B. (2021). Darwin's perception of nature and the question of disenchantment: A semantic analysis across the six editions of *On the Origin of Species*. *History and Philosophy of the Life Sciences*, 43, 57. <https://doi.org/10.1007/s40656-021-00373-y>
+- Jiménez-Pazos, B. (2022). Darwin puzzled? A computer-assisted analysis of language in the *Origin of Species*. *Topoi*, 41(3), 561–571. <https://doi.org/10.1007/s11245-021-09744-3>
+- Liepman, H. P. (1981). The six editions of the *Origin of Species*: A comparative study. *Acta Biotheoretica*, 30(3), 199–214. <https://doi.org/10.1007/BF00047010>
+- Mayr, E. (1964). Introduction. In C. Darwin, *On the Origin of Species: A Facsimile of the First Edition* (pp. vii–xxvii). Harvard University Press.
+- Nacenta, M., Hinrichs, U., & Carpendale, S. (2012). FatFonts: Combining the symbolic and visual aspects of numbers. *Proceedings of AVI '12*, 407–414. <https://doi.org/10.1145/2254556.2254636> (glyphs from <http://fatfonts.org/>, CC BY-SA 3.0)
+- Peckham, M. (Ed.). (1959). *The Origin of Species by Charles Darwin: A Variorum Text*. University of Pennsylvania Press.
 - Posavec, S. (2006). *Writing Without Words*. <https://www.stefanieposavec.com/writing-without-words>
+- Vorzimmer, P. J. (1970). *Charles Darwin: The Years of Controversy: The Origin of Species and Its Critics, 1859–1882*. Temple University Press.
 - Wilke, C. O. (2019). *Fundamentals of Data Visualization*. O'Reilly. Chapters 17 and 20. <https://clauswilke.com/dataviz/>
 
 ### Session information
