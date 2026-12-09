@@ -155,6 +155,20 @@ Researchers who use R mostly draw with ggplot2. The page's pictures would serve 
 | `te_openings()` | *How your sentences open* (Topic position): a stem-and-leaf plot made of words, one stem for each word that opens more than one sentence | `sentences`: `text` | Medium. Charming, but it needs the text, so not with `include_text = FALSE`. |
 | `stat_cohesion_ring()` | *Cohesion map* (Topic grid): the main terms round a ring, joined when a sentence uses both | `terms` | Low. ggraph already draws networks well; a stat that gives the pairs is enough. |
 
+**`geom_fatfont()`, from outside the page.** Added on 8 December at the author's request. It draws FatFonts (Nacenta, Hinrichs & Carpendale 2012), numerals whose ink is in proportion to their value, so a table of counts reads both as numbers and as a heat map. It suits a matrix of notes by lens and paragraph, or a few percentages for each document.
+
+The one R package for FatFonts is ggFatFonts (Chen Pan and Miguel Nacenta, on GitHub, not on CRAN). It is not a ggplot2 geom. It builds whole plots, draws each digit with `geom_text()` in a font registered through `windowsFonts()`, and so works only on Windows with the three typefaces installed.
+
+A geom here would draw each digit as polygons, with no font, so it works on every graphics device and gives the same picture every time. A test (`12-fat-numerals.png`) drew single-stroke digits with the stroke weight that makes digit d ink d units of area, the method the paper describes for its Gracilia type. The measured ink came out at 7% to 62% in steps of one unit, as intended. One level (0 to 9) reads well.
+
+Two levels (0 to 99) need a blank square kept in each tens digit for the units digit. Cut into stroke digits, that square breaks the 1 and the 4. The paper's own types solve this by being drawn around the square.
+
+**A decision for the author:** the route for two levels.
+- **Use the authors' typefaces**, traced to polygons. Their licence must be confirmed first. A 2012 news report called them open source and free to download, but names no licence.
+- **Design our own digits** with paths that run around a central square.
+
+Until then, `geom_fatfont()` can ship with one level, and a `levels` argument kept for later.
+
 **Left out.** Each is left out for one of three reasons:
 - **New data or licensed data.** The *Phrase net* would need a table of word pairs joined by one small word. The *Abstraction heatmap* needs norms that may not be redistributed.
 - **Text styling that plain ggplot2 cannot do.** The *Outline with proportions*, the *Trunk view* and *Openings and closes, side by side* would need ggtext or marquee.
