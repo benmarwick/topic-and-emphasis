@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.59.0 (2026-12-09)
+
+- **First vignette for `r/topicemphasis` (`vignettes/topicemphasis.Rmd`, "Get started with topicemphasis") and bundled `lay_summaries` data set.** Analyses 80 published research abstracts paired with their plain-language summaries (40 *eLife* digests written by editors with authors, 40 *PLOS Biology* and *PLOS Computational Biology* author summaries, 2013–2019, all under Creative Commons Attribution licences; credited in `?lay_summaries` and `inst/COPYRIGHTS`), alongside the page's published reference ranges (`inst/extdata/ranges.json`).
+  - **Pre-registered predictions** (fixed in `docs/r-vignette-plan.md` before any text was read): borne out for Flesch reading ease (+34.6 eLife vs +9.3 PLOS), nominalizations in eLife (−26.3, and larger drop than PLOS) and first-person pronouns in eLife (−13.2, median 0); failed or reversed for words per sentence in eLife (+0.5, while PLOS fell −1.9), nominalizations in PLOS (−2.6, 95% CI crosses zero), passives in eLife (+7.0) and median words before the main verb in eLife (+1.5).
+  - **The page's own pictures:** renders *Four portraits*, *Where the length sits*, *Topic grid*, *Whose story the draft tells* and *Link ladder* for `elife-34959` when `ggtopicemphasis` is installed.
+- **pkgdown sites for both R packages.** `_pkgdown.yml` in `r/topicemphasis` and `r/ggtopicemphasis`, cross-linked and styled in the page's colours and type, built during the GitHub Pages `deploy` job into `/r/` and `/ggtopicemphasis/`. The `r` CI job now installs pandoc and `r/ggtopicemphasis` so `R CMD check` builds and verifies the vignette on every push.
+- **Nothing in the web page or the rule engine changed.**
+
 ## 0.58.0 (2026-12-08)
 
 - **Six of the page's pictures as ggplot2 layers, in `r/ggtopicemphasis` 0.2.0.** Each comes as a data function (`te_*_data()`), one or more layers (`geom_*()`), and a whole plot (`te_*()`) in the page's colours and type.

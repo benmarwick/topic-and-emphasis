@@ -1,0 +1,638 @@
+---
+title: "Get started with topicemphasis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with topicemphasis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+has_gg <- requireNamespace("ggtopicemphasis", quietly = TRUE)
+```
+
+## What the package does, and what it does not
+
+`topicemphasis` runs the fixed rules of the [Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) web page over any number of English texts. It returns four tidy data frames: `documents`, `sentences`, `notes` and `terms`. The rules measure how sentences are built—where the subject and main verb sit, how consecutive sentences link, and how often passives, verbs turned into nouns (nominalizations) and hedges or boosters (stance words) appear, counted after Biber (1988). They also raise revision questions inspired by Gopen and Swan (1990). Nothing leaves your computer, no parser, part-of-speech tagger or language model is involved, and the same text always produces the same rows. The rules are for English prose only. A count describes what appears in the text and a note is a question for a writer; neither is a score.
+
+This guide assumes basic R and data frames. You do not need any background in linguistics or familiarity with the web page. By the end you will have analysed one research paper closely, tested six predictions across a corpus of 80 papers, and saved tables that another researcher can check.
+
+Install the package from GitHub. The optional companion package `ggtopicemphasis` draws the web page's own pictures from the same tables.
+
+```{r install, eval = FALSE}
+# install.packages("remotes")
+remotes::install_github(
+  "benmarwick/topic-and-emphasis",
+  subdir = "r/topicemphasis",
+  build_vignettes = TRUE
+)
+
+# Optional: ggplot2 layers for the web page's pictures
+remotes::install_github(
+  "benmarwick/topic-and-emphasis",
+  subdir = "r/ggtopicemphasis"
+)
+```
+
+## The texts
+
+This guide asks one question of real scientific writing:
+
+> *When scientists, or the editors who work with them, rewrite a research abstract for the public, what happens to its sentences?*
+
+The package ships with `lay_summaries`, a data frame of research abstracts paired with their plain-language summaries from 2013 to 2019. Half come from *eLife*, where editors write a digest with the authors for readers outside the field (King, Pewsey & Shailes, 2017). Half come from *PLOS Biology* and *PLOS Computational Biology*, where the authors write their own summary. Every text is shared under its article's Creative Commons Attribution licence; see `?lay_summaries` for the full credit list and sampling rules.
+
+Load the package and inspect the first rows with the text shortened for display.
+
+```{r load-data}
+library(topicemphasis)
+data(lay_summaries)
+
+preview <- lay_summaries[1:6, c("doc_id", "article", "journal", "kind", "writer", "year", "text")]
+preview$text <- paste0(substr(preview$text, 1, 45), "...")
+knitr::kable(preview)
+```
+
+Count the texts by journal and kind, and by who wrote the summary.
+
+```{r count-pairs}
+table(lay_summaries$journal, lay_summaries$kind)
+table(lay_summaries$writer, lay_summaries$kind)
+```
+
+There are `r nrow(lay_summaries)` texts from `r length(unique(lay_summaries$article))` papers: `r sum(lay_summaries$journal == "eLife" & lay_summaries$kind == "abstract")` pairs from *eLife* and `r sum(lay_summaries$journal != "eLife" & lay_summaries$kind == "abstract")` pairs from the two *PLOS* journals (`r sum(lay_summaries$journal == "PLOS Biology" & lay_summaries$kind == "abstract")` from *PLOS Biology* and `r sum(lay_summaries$journal == "PLOS Computational Biology" & lay_summaries$kind == "abstract")` from *PLOS Computational Biology*). Because *eLife* uses editors and *PLOS* uses authors, this design cannot separate who wrote the summary from the journal it appeared in.
+
+## One pair, read closely
+
+Before analysing the whole corpus, look closely at one paper. To avoid cherry-picking, we take the first *eLife* paper drawn in the sample: `elife-34959` (Sepulveda et al., 2018), on how cells build centrosomes before they divide. Pass its two rows straight to `te_analyse()`, which accepts any data frame with `doc_id` and `text` columns.
+
+```{r one-pair}
+pair_meta <- lay_summaries[lay_summaries$article == "elife-34959", ]
+pair <- te_analyse(pair_meta)
+pair
+```
+
+Printing a `te_result` shows how many rows and columns each of the four tables holds, along with the engine version (`r pair$engine_version`). Look at a few columns from each table.
+
+First, `documents` has one row per text. Here we show length, words per sentence, Flesch reading ease (a formula combining sentence length and syllables per word; higher values mean shorter words and sentences, and dense technical prose can fall below zero), the median number of words before the main verb, and the total number of notes raised.
+
+```{r one-pair-docs}
+doc_cols <- c(
+  "doc_id", "n_paragraphs", "n_sentences", "n_words",
+  "words_per_sentence", "flesch_reading_ease",
+  "median_words_before_main_verb", "notes_total"
+)
+knitr::kable(
+  pair$documents[, doc_cols],
+  digits = 1,
+  col.names = c("doc_id", "Paras", "Sents", "Words", "Words/sent", "Reading ease", "Med. wait", "Notes")
+)
+```
+
+The digest is longer than the abstract (`r pair$documents$n_words[pair$documents$doc_id == "elife-34959-summary"]` words across `r pair$documents$n_sentences[pair$documents$doc_id == "elife-34959-summary"]` sentences, against `r pair$documents$n_words[pair$documents$doc_id == "elife-34959-abstract"]` words across `r pair$documents$n_sentences[pair$documents$doc_id == "elife-34959-abstract"]` sentences), and its Flesch reading ease jumps from `r round(pair$documents$flesch_reading_ease[pair$documents$doc_id == "elife-34959-abstract"], 1)` to `r round(pair$documents$flesch_reading_ease[pair$documents$doc_id == "elife-34959-summary"], 1)`.
+
+Next, `sentences` has one row per sentence. Here are the seven sentences of the abstract, showing word count, words before the main verb, the subject and verb the rules found, how each sentence links to the one before (`link`, which we return to below), and the number of notes raised on that sentence.
+
+```{r one-pair-sents}
+s_abs <- pair$sentences[pair$sentences$doc_id == "elife-34959-abstract", ]
+sent_cols <- c(
+  "sentence_id", "n_words", "words_before_main_verb",
+  "subject", "main_verb", "link", "notes"
+)
+knitr::kable(
+  s_abs[, sent_cols],
+  col.names = c("Sentence", "Words", "Wait for verb", "Subject", "Main verb", "Link", "Notes")
+)
+```
+
+Notice two `NA` values in `words_before_main_verb` (sentences 1 and 2): the rule-based verb finder did not identify a main verb in either sentence. Because the rules use word lists and position rather than a syntactic parser, they leave a field blank when they cannot place the verb.
+
+Find the abstract sentence with the longest wait for its main verb, and inspect the note the rules raised on it. Each note belongs to a named group of checks called a *lens* (`lens_name`), such as *Claim strength* or *Dense phrases*.
+
+```{r longest-wait}
+longest <- s_abs[which.max(s_abs$words_before_main_verb), ]
+knitr::kable(
+  longest[, c("sentence_id", "words_before_main_verb", "subject", "main_verb", "text")],
+  row.names = FALSE,
+  col.names = c("Sentence", "Wait", "Subject", "Main verb", "Text")
+)
+
+longest_notes <- pair$notes[
+  pair$notes$doc_id == longest$doc_id & pair$notes$sentence_id == longest$sentence_id,
+  c("lens_name", "finding", "question")
+]
+knitr::kable(longest_notes, row.names = FALSE)
+```
+
+Sentence `r longest$sentence_id` puts `r longest$words_before_main_verb` words before its main verb (`"`r longest$main_verb`"`, with subject `"`r longest$subject`"`). The note it raises comes from the *`r longest_notes$lens_name[1]`* lens and asks: *`r longest_notes$question[1]`* A note is a prompt to check whether the wording matches the evidence or the reader's needs—never an automatic mark of error.
+
+The fourth table, `terms`, holds one row for each content word in each sentence. It records whether the word stands in the opening (`in_opening`) or close (`in_close`), whether it sits before the main verb (`before_main_verb`), whether it appeared in an earlier sentence (`seen_before`), and its row number in the Topic grid below (`grid_rank`, `NA` for words that are not repeated nouns). Look at sentence `r longest$sentence_id`:
+
+```{r one-pair-terms}
+t_s4 <- pair$terms[
+  pair$terms$doc_id == "elife-34959-abstract" & pair$terms$sentence_id == longest$sentence_id,
+]
+term_cols <- c(
+  "sentence_id", "word_index", "word", "in_opening", "in_close",
+  "before_main_verb", "seen_before", "grid_rank"
+)
+knitr::kable(t_s4[, term_cols], row.names = FALSE)
+```
+
+### The web page's own pictures
+
+The companion package `ggtopicemphasis` draws the web page's pictures directly from these tables. If it is installed, the chunks below show four of them for `elife-34959`.
+
+First, *Four portraits of the draft* puts the abstract and the digest side by side: one mark per sentence across four rows (length, wait for the verb, link back and open notes—the notes raised on that sentence), with a gap at each paragraph break. Stronger ink marks sentences that warrant a closer look.
+
+```{r pic-portraits, eval = has_gg, fig.width = 7, fig.height = 3.2, fig.alt = "Four portraits of the abstract and plain-language digest of eLife paper 34959. Each column is a sentence, grouped into paragraphs, with rows for length, wait for the main verb, link back and open notes."}
+ggtopicemphasis::te_portraits(pair)
+```
+
+Second, *Where the length sits* aligns every sentence on its main verb, placing the words before the verb to the left (in rose when twelve or more words come before the verb) and the rest of the sentence to the right.
+
+```{r pic-verb-lines-abs, eval = has_gg, fig.width = 7, fig.height = 2.6, fig.alt = "Horizontal verb-aligned lines for the seven sentences of the elife-34959 abstract, showing words before the main verb to the left of the vertical rule and words after it to the right."}
+ggtopicemphasis::te_verb_lines(pair, "elife-34959-abstract")
+```
+
+```{r pic-verb-lines-sum, eval = has_gg, fig.width = 7, fig.height = 4.6, fig.alt = "Horizontal verb-aligned lines for the twenty-one sentences of the elife-34959 digest, showing most sentences arriving early at the verb while sentences 3 and 17 wait more than twelve words."}
+ggtopicemphasis::te_verb_lines(pair, "elife-34959-summary")
+```
+
+Third, the *Topic grid* charts the nouns that appear in two or more sentences of the digest: a filled teal dot means the term appears before the main verb (topic position), and an open ring means it appears after the verb. When plotting drafts with long technical terms such as `"pericentriolar"`, a wide figure (here 10.5 inches) leaves room in the label column.
+
+```{r pic-topic-grid, eval = has_gg, fig.width = 10.5, fig.height = 4.5, fig.alt = "Topic grid for the elife-34959 digest showing repeated nouns as rows and sentences 1 to 21 as columns, with filled dots where a term appears before the main verb and open rings where it appears after."}
+ggtopicemphasis::te_topic_grid(pair, "elife-34959-summary")
+```
+
+Fourth, *Whose story the draft tells* displays every subject the rules found in the digest, grouped by kind and sized by frequency. It also makes the rules' misses visible at a glance: `"known"` (from *"structures known as centrosomes"*) and `"feed"` (a verb in *"These feed into protein factories..."*) appear as named subjects because the rules look for local word patterns without a full syntactic parse.
+
+```{r pic-subjects, eval = has_gg, fig.width = 7, fig.height = 3.2, fig.alt = "Word mosaic of the grammatical subjects found in the elife-34959 digest, grouped into writer pronouns, pointing words and named subjects."}
+ggtopicemphasis::te_subjects(pair, "elife-34959-summary")
+```
+
+## The whole corpus
+
+Now run `te_analyse()` across all `r nrow(lay_summaries)` texts and join the `documents` table back to the paper metadata by `doc_id`.
+
+```{r analyse-corpus}
+res <- te_analyse(lay_summaries)
+res
+total_words <- sum(res$documents$n_words)
+total_words
+
+meta <- lay_summaries[, setdiff(names(lay_summaries), "text")]
+docs <- merge(meta, res$documents, by = "doc_id")
+docs$group <- ifelse(docs$journal == "eLife", "eLife", "PLOS")
+```
+
+All `r nrow(res$documents)` texts (`r format(total_words, big.mark = ",")` words in `r format(nrow(res$sentences), big.mark = ",")` sentences) are analysed in a few seconds.
+
+### Beside other writing
+
+The package ships a copy of `ranges.json`, the web page's table of reference percentiles. For journal abstracts it holds the 5th, 25th, 50th, 75th and 95th percentiles of Flesch reading ease and words per sentence across 234,978 biomedical abstracts published from 2006 to 2015 (Plavén-Sigray et al., 2017).
+
+Inspect those reference percentiles and plot all `r nrow(docs)` texts against them. The bands show what those 234,978 abstracts did—they are a backdrop, not targets.
+
+```{r beside-other-writing, fig.width = 7, fig.height = 4.2, fig.show = "hold", fig.alt = "Two-panel strip chart comparing Flesch reading ease and words per sentence for eLife and PLOS abstracts and summaries against the 5th to 95th and 25th to 75th percentile bands of 234,978 published abstracts."}
+ranges <- jsonlite::fromJSON(
+  system.file("extdata", "ranges.json", package = "topicemphasis")
+)
+ab <- ranges$abstracts
+rbind(flesch_reading_ease = ab$fre, words_per_sentence = ab$wps)
+
+docs$panel_group <- factor(
+  paste(docs$group, docs$kind),
+  levels = c("eLife abstract", "eLife summary", "PLOS abstract", "PLOS summary")
+)
+cols <- c("#2b5c8f", "#2b5c8f", "#a65628", "#a65628")
+pchs <- c(1, 16, 1, 16)
+
+op <- par(mfrow = c(2, 1), mar = c(3.2, 8.2, 2.2, 1.2), las = 1)
+
+draw_band_panel <- function(values, bands, xlab, title) {
+  y <- as.numeric(docs$panel_group)
+  xlim <- range(c(values, bands), na.rm = TRUE)
+  plot(NA, xlim = xlim, ylim = c(0.5, 4.5), yaxt = "n",
+       xlab = xlab, ylab = "", main = title, cex.main = 0.95, bty = "l")
+  rect(bands[1], 0.5, bands[5], 4.5, col = "#efefef", border = NA)
+  rect(bands[2], 0.5, bands[4], 4.5, col = "#dcdcdc", border = NA)
+  abline(v = bands[3], col = "#777777", lty = 2)
+  set.seed(1)
+  yj <- y + runif(length(y), -0.18, 0.18)
+  points(values, yj, pch = pchs[y], col = cols[y], cex = 0.85)
+  axis(2, at = 1:4, labels = levels(docs$panel_group), tick = FALSE)
+}
+
+draw_band_panel(
+  docs$flesch_reading_ease, ab$fre,
+  xlab = "Flesch reading ease",
+  title = "Flesch reading ease (5th-95th, 25th-75th, median of 234,978 abstracts)"
+)
+draw_band_panel(
+  docs$words_per_sentence, ab$wps,
+  xlab = "Words per sentence",
+  title = "Words per sentence (same 234,978 published abstracts)"
+)
+par(op)
+```
+
+Both sets of abstracts sit squarely inside the published abstract band for reading ease (median `r round(ab$fre[3], 1)`). *eLife* digests move well above the 95th percentile (`r ab$fre[5]`), while *PLOS* author summaries shift only modestly upward. Yet in the lower panel, sentence length barely leaves the abstract band for either group.
+
+### Testing six pre-registered predictions
+
+Earlier studies measured plain-language summaries with readability formulas alone: Goldsack et al. (2022) found *eLife* digests far easier by Flesch–Kincaid grade than their abstracts, whereas *PLOS* author summaries moved very little; Stricker et al. (2020) saw the same pattern in psychology. Before any text in `lay_summaries` was read, six directional predictions for the within-paper difference (`summary - abstract`) were fixed in the [vignette plan](https://github.com/benmarwick/topic-and-emphasis/blob/main/docs/r-vignette-plan.md):
+
+1. `flesch_reading_ease`: higher in *eLife*; higher in *PLOS*, by less than *eLife*.
+2. `words_per_sentence`: lower in *eLife*; lower in *PLOS*, by less than *eLife*.
+3. `nominalization_per_1000`: lower in *eLife*; lower in *PLOS*, by less than *eLife*.
+4. `passive_per_1000`: lower in *eLife* (testing *eLife*'s stated aim that digests should be "more active and engaging than the passive and formal style" of research articles); no prediction for *PLOS*.
+5. `median_words_before_main_verb`: lower in *eLife*; no prediction for *PLOS*.
+6. `first_person_per_1000`: **lower** in *eLife* (abstracts say *"we"*, whereas digests usually speak of the authors in third person); no prediction for *PLOS*.
+
+A prediction counts as borne out if the 95% confidence interval from a paired Wilcoxon signed-rank test (`wilcox.test(paired = TRUE, conf.int = TRUE)`) excludes zero in the predicted direction; "by less than *eLife*" is tested with an unpaired `wilcox.test()` on the within-paper differences.
+
+Pair each paper's summary with its abstract and define the six measures.
+
+```{r pair-differences}
+abs_d <- docs[docs$kind == "abstract", ]
+sum_d <- docs[docs$kind == "summary", ]
+paired <- merge(abs_d, sum_d, by = c("article", "journal", "group", "year"),
+                suffixes = c("_abs", "_sum"))
+
+metrics <- c(
+  flesch_reading_ease = "Flesch reading ease",
+  words_per_sentence = "Words per sentence",
+  nominalization_per_1000 = "Nominalizations / 1,000",
+  passive_per_1000 = "Passives / 1,000",
+  median_words_before_main_verb = "Median wait for verb",
+  first_person_per_1000 = "First person / 1,000"
+)
+```
+
+Plot the paired differences (`summary - abstract`) for all six measures, with *eLife* and *PLOS* side by side and a dashed line at zero (no change).
+
+```{r diff-dotplot, fig.width = 7.2, fig.height = 6.2, fig.show = "hold", fig.alt = "Six-panel dot plot of within-paper differences (summary minus abstract) for eLife and PLOS across Flesch reading ease, words per sentence, nominalizations, passives, median wait for the main verb and first-person pronouns."}
+op <- par(mfrow = c(3, 2), mar = c(3.2, 4.2, 2.2, 1), las = 1)
+for (col in names(metrics)) {
+  d_e <- paired[[paste0(col, "_sum")]][paired$group == "eLife"] -
+         paired[[paste0(col, "_abs")]][paired$group == "eLife"]
+  d_p <- paired[[paste0(col, "_sum")]][paired$group == "PLOS"] -
+         paired[[paste0(col, "_abs")]][paired$group == "PLOS"]
+  ylim <- range(c(d_e, d_p, 0), na.rm = TRUE)
+  plot(NA, xlim = c(0.5, 2.5), ylim = ylim, xaxt = "n",
+       xlab = "", ylab = "Summary - abstract", main = metrics[[col]], bty = "l")
+  abline(h = 0, lty = 2, col = "#777777")
+  set.seed(2)
+  points(1 + runif(length(d_e), -0.15, 0.15), d_e, pch = 16, col = "#2b5c8f99")
+  points(2 + runif(length(d_p), -0.15, 0.15), d_p, pch = 16, col = "#a6562899")
+  segments(0.75, median(d_e), 1.25, median(d_e), lwd = 2.5, col = "#111111")
+  segments(1.75, median(d_p), 2.25, median(d_p), lwd = 2.5, col = "#111111")
+  axis(1, at = c(1, 2), labels = c("eLife", "PLOS"), tick = FALSE)
+}
+par(op)
+```
+
+Compute the paired Wilcoxon tests for each journal and the unpaired test comparing *eLife* against *PLOS*. In the table below, `HL` is the Hodges–Lehmann estimate (`wilcox.test()`'s median-like location shift) followed by its 95% confidence interval. Because the Hodges–Lehmann estimator is non-linear, the unpaired `eLife - PLOS` shift can differ slightly from the difference of the two paired shifts.
+
+```{r wilcox-tests}
+fmt_ci <- function(wt) {
+  sprintf("%+.1f [%+.1f, %+.1f]", wt$estimate, wt$conf.int[1], wt$conf.int[2])
+}
+
+results_list <- lapply(names(metrics), function(col) {
+  s_col <- paste0(col, "_sum")
+  a_col <- paste0(col, "_abs")
+  ie <- paired$group == "eLife"
+  ip <- paired$group == "PLOS"
+  wt_e <- suppressWarnings(wilcox.test(paired[[s_col]][ie], paired[[a_col]][ie],
+                                       paired = TRUE, conf.int = TRUE))
+  wt_p <- suppressWarnings(wilcox.test(paired[[s_col]][ip], paired[[a_col]][ip],
+                                       paired = TRUE, conf.int = TRUE))
+  diff_e <- paired[[s_col]][ie] - paired[[a_col]][ie]
+  diff_p <- paired[[s_col]][ip] - paired[[a_col]][ip]
+  wt_ep <- suppressWarnings(wilcox.test(diff_e, diff_p, conf.int = TRUE))
+  list(
+    col = col,
+    wt_e = wt_e, wt_p = wt_p, wt_ep = wt_ep,
+    med_e = median(diff_e), med_p = median(diff_p),
+    row = data.frame(
+      Measure = metrics[[col]],
+      `eLife (HL, 95% CI)` = fmt_ci(wt_e),
+      `PLOS (HL, 95% CI)` = fmt_ci(wt_p),
+      `eLife - PLOS (95% CI)` = fmt_ci(wt_ep),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+  )
+})
+names(results_list) <- names(metrics)
+
+pred_table <- do.call(rbind, lapply(results_list, `[[`, "row"))
+knitr::kable(pred_table, row.names = FALSE)
+```
+
+To see how *eLife* raises Flesch reading ease without shortening sentences, check median word length (`mean_word_length`) and first-person pronoun rates by journal and kind.
+
+```{r word-length-check}
+medians_check <- aggregate(
+  cbind(mean_word_length, first_person_per_1000) ~ group + kind,
+  data = docs,
+  FUN = median
+)
+knitr::kable(medians_check, digits = 2, row.names = FALSE)
+
+wl_elife_abs <- medians_check$mean_word_length[
+  medians_check$group == "eLife" & medians_check$kind == "abstract"
+]
+wl_elife_sum <- medians_check$mean_word_length[
+  medians_check$group == "eLife" & medians_check$kind == "summary"
+]
+fp_elife_sum <- medians_check$first_person_per_1000[
+  medians_check$group == "eLife" & medians_check$kind == "summary"
+]
+```
+
+Every prediction is reported as it came out—and the surprises are as instructive as the confirmations:
+
+- **Flesch reading ease (borne out).** Both journals rise, and *eLife* rises much further than *PLOS* (`r fmt_ci(results_list$flesch_reading_ease$wt_e)` against `r fmt_ci(results_list$flesch_reading_ease$wt_p)`).
+- **Nominalizations per 1,000 words (borne out for *eLife* and the journal gap; not for *PLOS* alone).** *eLife* cuts nominalizations sharply (`r fmt_ci(results_list$nominalization_per_1000$wt_e)`), whereas the 95% interval for *PLOS* (`r fmt_ci(results_list$nominalization_per_1000$wt_p)`) crosses zero.
+- **First-person pronouns per 1,000 words (borne out).** *eLife* digests drop first person sharply (`r fmt_ci(results_list$first_person_per_1000$wt_e)`), down to a median of `r round(fp_elife_sum, 1)` per 1,000 words. Plain language is not the same as personal voice.
+- **Words per sentence (failed for *eLife*; held for *PLOS* in the reverse order).** *eLife* digests do not shorten sentences (`r fmt_ci(results_list$words_per_sentence$wt_e)`), whereas *PLOS* summaries do (`r fmt_ci(results_list$words_per_sentence$wt_p)`). *eLife* earns its large gain in Flesch reading ease from shorter words, not shorter sentences: median word length in *eLife* falls from `r round(wl_elife_abs, 2)` letters in abstracts to `r round(wl_elife_sum, 2)` in digests.
+- **Passives per 1,000 words (reversed in *eLife*).** Contrary to *eLife*'s stated aim of a more active style, passives *increase* in *eLife* digests (`r fmt_ci(results_list$passive_per_1000$wt_e)`). Explaining how a mechanism works in third person often turns *"we found X"* into *"X is made of..."* or *"cells are activated by..."*.
+- **Median words before the main verb (reversed in *eLife*).** The wait for the main verb gets *longer* in *eLife* digests (`r fmt_ci(results_list$median_words_before_main_verb$wt_e)`), likely because digests frequently open with framing clauses (*"Before a cell divides, ..."*) and named third-person subjects rather than *"We show..."*.
+
+## Where the formulas and the sentences disagree
+
+Readability formulas count word length and sentence length; they know nothing about where the main verb sits. Plot each paper's change in Flesch reading ease against its change in median words before the main verb, and count how many summaries sit in the upper-right quadrant (higher reading ease yet a longer wait for the verb).
+
+```{r formula-vs-wait, fig.width = 6.8, fig.height = 4.9, fig.show = "hold", fig.alt = "Scatter plot of change in Flesch reading ease against change in median words before the main verb for 80 papers, highlighting papers in the upper-right quadrant where reading ease increases yet the wait for the verb also lengthens."}
+paired$fre_diff <- paired$flesch_reading_ease_sum - paired$flesch_reading_ease_abs
+paired$wait_diff <- paired$median_words_before_main_verb_sum -
+                    paired$median_words_before_main_verb_abs
+
+disagree <- paired[paired$fre_diff > 0 & paired$wait_diff > 0, ]
+disagree <- disagree[order(-disagree$wait_diff, -disagree$fre_diff), ]
+nrow(disagree)
+
+pt_col <- ifelse(paired$group == "eLife", "#2b5c8f", "#a65628")
+pt_pch <- ifelse(paired$fre_diff > 0 & paired$wait_diff > 0, 16, 1)
+
+op <- par(mar = c(4.2, 4.2, 0.8, 1), oma = c(0, 0, 2.2, 0), las = 1)
+plot(paired$fre_diff, paired$wait_diff,
+     col = pt_col, pch = pt_pch, cex = 1.0, bty = "l",
+     xlab = "Change in Flesch reading ease (summary - abstract)",
+     ylab = "Change in median words before main verb")
+abline(h = 0, v = 0, lty = 2, col = "#777777")
+par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
+plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
+leg_txt <- c("eLife", "PLOS", "Filled: easier by formula, longer wait")
+legend("top",
+       legend = leg_txt,
+       col = c("#2b5c8f", "#a65628", "#333333"),
+       pch = c(16, 16, 16), horiz = TRUE, bty = "n", cex = 0.82,
+       text.width = strwidth(leg_txt, cex = 0.82) + 0.05)
+par(op)
+```
+
+In `r nrow(disagree)` of the `r nrow(paired)` papers (`r round(100 * nrow(disagree) / nrow(paired))`%), the summary has higher Flesch reading ease yet makes the reader wait *longer* for the main verb. Inspect the paper with the largest increase in wait for the verb among those that also grew easier by Flesch reading ease, and print its first summary sentence that waits twelve or more words.
+
+```{r disagree-example}
+top_dis <- disagree[1, ]
+top_sum_id <- lay_summaries$doc_id[
+  lay_summaries$article == top_dis$article & lay_summaries$kind == "summary"
+]
+top_sents <- res$sentences[res$sentences$doc_id == top_sum_id, ]
+long_waits <- top_sents[!is.na(top_sents$words_before_main_verb) &
+                        top_sents$words_before_main_verb >= 12, ]
+long_waits <- long_waits[order(long_waits$sentence_id), ]
+
+knitr::kable(
+  top_dis[, c("article", "journal", "flesch_reading_ease_abs", "flesch_reading_ease_sum",
+              "median_words_before_main_verb_abs", "median_words_before_main_verb_sum")],
+  digits = 1,
+  row.names = FALSE,
+  col.names = c("Article", "Journal", "Ease (abs)", "Ease (sum)", "Wait (abs)", "Wait (sum)")
+)
+
+knitr::kable(
+  long_waits[1, c("sentence_id", "words_before_main_verb", "subject", "main_verb", "text")],
+  row.names = FALSE,
+  col.names = c("Sentence", "Wait", "Subject", "Main verb", "Text")
+)
+```
+
+In `` `r top_dis$article` `` (*`r top_dis$journal`*), Flesch reading ease rises by `r round(top_dis$fre_diff, 1)` points while the median wait for the main verb increases by `r round(top_dis$wait_diff, 1)` words. Its opening sentence puts `r long_waits$words_before_main_verb[1]` words before the main verb (`"`r long_waits$main_verb[1]`"`): the subject phrase is weighed down by a modifying clause before the sentence reaches its action (note too that the parser-free rule tagged the adjective `"`r long_waits$subject[1]`"` instead of `"parasite"` as the subject). A readability formula cannot see that structure.
+
+## Linking sentences (exploratory)
+
+Gopen and Swan (1990) argue that readers expect a sentence to open with familiar information before introducing what is new. The `link` column in `sentences` classifies every sentence after the first (`start`) by how its content words connect back: `fluid` repeats a word from the previous sentence in the opening; `inverted` repeats a word from the previous sentence only later in the sentence; `outofsync` shares no content word with the previous sentence, but repeats one from up to five sentences earlier; and `disconnected` shares no content word with the previous sentence or the five sentences before it. No prediction was made for linking, so this section is exploratory.
+
+Compute the share of each link kind across non-opening sentences by journal and kind.
+
+```{r link-table}
+sent <- merge(
+  res$sentences,
+  lay_summaries[, c("doc_id", "article", "journal", "kind")],
+  by = "doc_id"
+)
+sent$group <- ifelse(sent$journal == "eLife", "eLife", "PLOS")
+sent_link <- sent[sent$link != "start", ]
+
+link_levels <- c("fluid", "inverted", "outofsync", "disconnected")
+sent_link$link <- factor(sent_link$link, levels = link_levels)
+
+tab_counts <- table(
+  paste(sent_link$group, sent_link$kind),
+  sent_link$link
+)
+tab_pct <- round(100 * prop.table(tab_counts, margin = 1), 1)
+tab_out <- cbind(n = rowSums(tab_counts), tab_pct)
+knitr::kable(tab_out)
+```
+
+In every group, most sentences link fluidly to the one before (`r min(tab_pct[, "fluid"])`% to `r max(tab_pct[, "fluid"])`%), and completely disconnected sentences are rare (`r min(tab_pct[, "disconnected"])`% to `r max(tab_pct[, "disconnected"])`%). *eLife* digests show a noticeably higher share of `inverted` links (`r tab_pct["eLife summary", "inverted"]`% against `r tab_pct["eLife abstract", "inverted"]`% in *eLife* abstracts), consistent with their longer opening clauses that place the familiar term later in the sentence.
+
+Visualise the link kinds across `elife-34959` as a strip, and—when `ggtopicemphasis` is available—draw the web page's *Link ladder* for the abstract, which joins every repeated content word directly from one sentence rung to the next.
+
+```{r link-strip, fig.width = 7, fig.height = 2.4, fig.show = "hold", fig.alt = "Two horizontal strips of coloured tiles showing the sentence-by-sentence link classification for the elife-34959 abstract and digest."}
+pair_s <- pair$sentences
+link_cols <- c(
+  start = "#d9d9d9", fluid = "#2b7a78", inverted = "#d9822b",
+  outofsync = "#8c6bb1", disconnected = "#c0392b"
+)
+
+op <- par(mfrow = c(2, 1), mar = c(2.2, 9.5, 0.8, 1), oma = c(0, 0, 2.2, 0), las = 1)
+for (id in c("elife-34959-abstract", "elife-34959-summary")) {
+  sub <- pair_s[pair_s$doc_id == id, ]
+  n <- nrow(sub)
+  plot(NA, xlim = c(0.5, max(table(pair_s$doc_id)) + 0.5), ylim = c(0, 1),
+       xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "")
+  rect(seq_len(n) - 0.45, 0.15, seq_len(n) + 0.45, 0.85,
+       col = link_cols[sub$link], border = NA)
+  mtext(id, side = 2, line = 0.5, cex = 0.85)
+  if (id == "elife-34959-summary") {
+    axis(1, at = seq(1, n, by = 5), tick = FALSE, cex.axis = 0.8)
+  }
+}
+par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
+plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
+legend("top", legend = names(link_cols), fill = link_cols,
+       border = NA, horiz = TRUE, bty = "n", cex = 0.8)
+par(op)
+```
+
+```{r pic-ladder, eval = has_gg, fig.width = 7, fig.height = 3.6, fig.alt = "Link ladder for the elife-34959 abstract: seven horizontal sentence rungs with openings in blue, closes in rose, and lines joining repeated words between consecutive sentences."}
+ggtopicemphasis::te_ladder(pair, "elife-34959-abstract")
+```
+
+## The notes
+
+The `notes` table holds `r format(nrow(res$notes), big.mark = ",")` notes across the `r nrow(lay_summaries)` texts. Because summaries and abstracts differ in length, compare them as rates per 1,000 words by lens, kind and journal.
+
+```{r notes-by-lens}
+notes_df <- merge(
+  res$notes,
+  lay_summaries[, c("doc_id", "article", "journal", "kind")],
+  by = "doc_id"
+)
+notes_df$group <- ifelse(notes_df$journal == "eLife", "eLife", "PLOS")
+
+words_by <- aggregate(n_words ~ group + kind, data = docs, FUN = sum)
+nc <- as.data.frame(
+  table(lens_name = notes_df$lens_name, group = notes_df$group, kind = notes_df$kind),
+  stringsAsFactors = FALSE
+)
+nc <- merge(nc, words_by, by = c("group", "kind"))
+nc$per_1000 <- 1000 * nc$Freq / nc$n_words
+
+wide_lens <- reshape(
+  nc[, c("lens_name", "group", "kind", "per_1000")],
+  idvar = c("lens_name", "group"),
+  timevar = "kind",
+  direction = "wide"
+)
+wide_lens$diff <- wide_lens$per_1000.summary - wide_lens$per_1000.abstract
+
+# Rank lenses by largest overall shift between abstract and summary
+words_all <- aggregate(n_words ~ kind, data = docs, FUN = sum)
+nc_all <- as.data.frame(
+  table(lens_name = notes_df$lens_name, kind = notes_df$kind),
+  stringsAsFactors = FALSE
+)
+nc_all <- merge(nc_all, words_all, by = "kind")
+nc_all$per_1000 <- 1000 * nc_all$Freq / nc_all$n_words
+wide_all <- reshape(
+  nc_all[, c("lens_name", "kind", "per_1000")],
+  idvar = "lens_name", timevar = "kind", direction = "wide"
+)
+wide_all$diff <- wide_all$per_1000.summary - wide_all$per_1000.abstract
+top5_lenses <- wide_all$lens_name[order(-abs(wide_all$diff))][1:5]
+
+top5_tab <- wide_lens[wide_lens$lens_name %in% top5_lenses, ]
+top5_tab <- top5_tab[order(match(top5_tab$lens_name, top5_lenses), top5_tab$group), ]
+names(top5_tab) <- c("Lens", "Journal", "Abstract / 1,000", "Summary / 1,000", "Diff")
+knitr::kable(top5_tab, digits = 1, row.names = FALSE)
+```
+
+The five lenses that shift most overall are `r paste(c(paste(top5_lenses[-5], collapse = ", "), top5_lenses[5]), collapse = " and ")`. Notes on specialist words (`Vocabulary level`), `Acronyms` and `Dense phrases` drop sharply in *eLife* digests, while `Stress position` (the end of a sentence, where readers place emphasis) rises as editors restructure sentence endings.
+
+Join `notes` to `sentences` on `doc_id` and `sentence_id` to read two of those questions beside the sentences that raised them.
+
+```{r sample-questions}
+notes_sent <- merge(
+  res$notes,
+  res$sentences[, c("doc_id", "sentence_id", "text")],
+  by = c("doc_id", "sentence_id")
+)
+
+q1 <- notes_sent[
+  notes_sent$doc_id == "elife-34959-abstract" & notes_sent$lens_name == "Dense phrases",
+][1, ]
+q2 <- notes_sent[
+  notes_sent$doc_id == "elife-34959-summary" & notes_sent$lens_name == "Stress position",
+][1, ]
+
+sample_q <- rbind(q1, q2)[, c("doc_id", "lens_name", "finding", "question", "text")]
+knitr::kable(sample_q, row.names = FALSE)
+```
+
+Look closely at the second example: *"Cells use messenger RNA molecules as templates to build proteins."* The *Stress position* rule flagged it because the closing phrase is short, yet *"proteins"* is already the exact point the sentence wants remembered. That is why a note is a question: a writer can check it, decide the ending works, and move on.
+
+## Results others can check
+
+Every `documents` row records `engine_version` and `text_sha256` (the SHA-256 hash of the UTF-8 input text), so another researcher can confirm which rules and which exact texts produced a table.
+
+```{r provenance}
+knitr::kable(
+  head(res$documents[, c("doc_id", "engine_version", "text_sha256")], 4),
+  row.names = FALSE
+)
+```
+
+When you cannot share the source texts—for example, student drafts or in-copyright articles—pass `include_text = FALSE`. That drops the text columns (`sentences$text`, `notes$marked_text`, `terms$word` and `terms$term`) while keeping every count, offset, position and hash identical.
+
+```{r no-text}
+res_notext <- te_analyse(pair_meta, include_text = FALSE)
+c(
+  sentences_has_text = "text" %in% names(res_notext$sentences),
+  notes_has_marked_text = "marked_text" %in% names(res_notext$notes),
+  terms_has_word = "word" %in% names(res_notext$terms)
+)
+identical(
+  res_notext$documents$flesch_reading_ease,
+  pair$documents$flesch_reading_ease
+)
+```
+
+`te_write()` writes all four tables as UTF-8 CSV files alongside a Frictionless Data Package descriptor (`datapackage.json`) listing every column's type, description and input hash.
+
+```{r write-out}
+out_dir <- file.path(tempdir(), "te-vignette-out")
+te_write(res_notext, out_dir)
+list.files(out_dir)
+```
+
+For a published analysis, pin the exact release tag when installing so that future rule updates cannot silently shift your tables:
+
+```{r pin-version, eval = FALSE}
+remotes::install_github(
+  "benmarwick/topic-and-emphasis@v0.59.0",
+  subdir = "r/topicemphasis"
+)
+```
+
+## What the counts cannot tell
+
+- **Notes are questions, not errors.** Skilled writers delay verbs, use passives and stack nouns on purpose. Never sum `notes_total` into a quality score.
+- **No parser and no tagger.** Subjects, main verbs and parts of speech come from word lists and local position. As `elife-34959` and `pcbi.1007329` showed, the rules sometimes miss a main verb (`NA`) or pick up a modifier as a subject (`"known"`, `"responsible"`). Check individual sentences before drawing strong conclusions.
+- **Rates need length.** A rate per 1,000 words jumps on a single word in a short text, and the 100-word vocabulary-diversity measure `mattr_100` is `NA` under 100 words.
+- **English only.** The word lists and rules are built for English prose.
+- **Genre matters.** A methods section or a structured biomedical abstract naturally carries more passives and technical nouns than a digest. Compare like with like.
+- **Limits of this corpus.** These 80 papers come from two biomedical publishers and do not represent all of science. Because *eLife* digests are written by editors and *PLOS* summaries by authors, this comparison cannot separate the writer from the journal, nor editing from rewriting from scratch. Above all, sentence counts describe the text; they do not measure whether a reader understood it (Stricker et al., 2020).
+
+## References and session
+
+### References
+
+- Biber, D. (1988). *Variation across speech and writing*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511621024>
+- Goldsack, T., Zhang, Z., Lin, C., & Scarton, C. (2022). Making science simple: Corpora for the lay summarisation of scientific literature. In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing* (pp. 10589–10604). Association for Computational Linguistics. <https://doi.org/10.18653/v1/2022.emnlp-main.724>
+- Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. *American Scientist*, 78(6), 550–558. <https://www.americanscientist.org/node/924>
+- King, S. R. F., Pewsey, E., & Shailes, S. (2017). Plain-language summaries of research: An inside guide to eLife digests. *eLife*, 6, e25410. <https://doi.org/10.7554/eLife.25410>
+- Plavén-Sigray, P., Matheson, G. J., Schiffler, B. C., & Thompson, W. H. (2017). The readability of scientific texts is decreasing over time. *eLife*, 6, e27725. <https://doi.org/10.7554/eLife.27725>
+- Sepulveda, G., Antkowiak, M., Brust-Mascher, I., Mahe, K., Ou, T., Castro, N. M., Christensen, L. N., Cheung, L., Jiang, X., Yoon, D., Huang, B., & Jao, L.-E. (2018). Co-translational protein targeting facilitates centrosomal recruitment of PCNT during centrosome maturation in vertebrates. *eLife*. CC BY 4.0. <https://doi.org/10.7554/eLife.34959>
+- Stricker, J., Chasiotis, A., Kerwer, M., & Günther, A. (2020). Scientific abstracts and plain language summaries in psychology: A comparison based on readability indices. *PLOS ONE*, 15(4), e0231160. <https://doi.org/10.1371/journal.pone.0231160>
+
+### Data licence
+
+The texts in `lay_summaries` are reproduced under their articles' Creative Commons Attribution licences (CC BY 4.0, CC BY 3.0, or CC BY with version unstated). Full attribution for all 80 papers is in `?lay_summaries` and `system.file("COPYRIGHTS", package = "topicemphasis")`. The published abstract percentiles in `ranges.json` come from the MIT-licensed tables of Plavén-Sigray et al. (2017).
+
+### Session information
+
+```{r session-info}
+sessionInfo()
+```

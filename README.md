@@ -20,7 +20,7 @@ Every mark and note comes from a **fixed rule**. The same text always gets the s
 
 If you use Topic & Emphasis in teaching or research, please cite it:
 
-> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.58.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
+> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.59.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
 
 In text: (Marwick 2026).
 
@@ -29,7 +29,7 @@ In text: (Marwick 2026).
   author  = {Marwick, Ben},
   title   = {Topic \& Emphasis: A revision workbench for research writing},
   year    = {2026},
-  version = {0.58.0},
+  version = {0.59.0},
   url     = {https://github.com/benmarwick/topic-and-emphasis}
 }
 ```
@@ -289,7 +289,7 @@ node cli/topic-emphasis.js analyse essays/ --out results/      # documents.csv, 
 ```
 
 ```r
-remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis")
+remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis", build_vignettes = TRUE)
 res <- topicemphasis::te_analyse(c(a = "The data were collected in 2019. This shows a decline."))
 res$documents; res$sentences; res$notes
 ```

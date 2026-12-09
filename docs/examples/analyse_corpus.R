@@ -1,5 +1,7 @@
 # Topic & Emphasis from R. Run from the top of the repository:  Rscript docs/examples/analyse_corpus.R
-# install once:  remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis")
+# install once:  remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis", build_vignettes = TRUE)
+# For a full worked example on 80 published papers, see vignette("topicemphasis")
+# (r/topicemphasis/vignettes/topicemphasis.Rmd or https://benmarwick.github.io/topic-and-emphasis/r/).
 library(topicemphasis)
 
 # 1. Read a folder of texts into a corpus: a data frame with doc_id and text (the Text Interchange Formats).

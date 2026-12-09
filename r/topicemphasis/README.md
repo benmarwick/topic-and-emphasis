@@ -7,7 +7,7 @@ four data frames: one row for each document, one for each sentence, one for each
 Nothing leaves your computer, no model is involved, and the same text always gives the same rows.
 
 ```r
-remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis")
+remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/topicemphasis", build_vignettes = TRUE)
 
 library(topicemphasis)
 res <- te_analyse(c(a = "The data were collected in 2019. This shows a decline.",
@@ -16,6 +16,8 @@ res
 res$documents[, c("doc_id", "n_words", "flesch_reading_ease", "notes_total")]
 te_write(res, "results")
 ```
+
+For a full worked analysis of 80 published abstracts and their plain-language summaries (`lay_summaries`), read `vignette("topicemphasis")` or the [package website](https://benmarwick.github.io/topic-and-emphasis/r/). The companion package [ggtopicemphasis](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/) draws the web page's own pictures from these tables as ggplot2 layers.
 
 `te_analyse()` also takes a data frame with the columns `doc_id` and `text`, the corpus format of the
 rOpenSci Text Interchange Formats.

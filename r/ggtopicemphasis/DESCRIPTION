@@ -18,7 +18,8 @@ Description: Layers for 'ggplot2' that draw the pictures of the 'Topic & Emphasi
 License: MIT + file LICENSE
 Copyright: The FatFonts glyphs in inst/glyphs are by Miguel Nacenta, Uta
     Hinrichs and Sheelagh Carpendale, under CC BY-SA 3.0; see inst/COPYRIGHTS.
-URL: https://github.com/benmarwick/topic-and-emphasis,
+URL: https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/,
+    https://github.com/benmarwick/topic-and-emphasis,
     https://benmarwick.github.io/topic-and-emphasis/
 BugReports: https://github.com/benmarwick/topic-and-emphasis/issues
 Encoding: UTF-8

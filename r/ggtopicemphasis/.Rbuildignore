@@ -1,3 +1,5 @@
 ^\.Rproj\.user$
 ^data-raw$
 ^.*\.Rproj$
+^_pkgdown\.yml$
+^docs$

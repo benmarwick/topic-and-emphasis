@@ -1,0 +1,37 @@
+url: https://benmarwick.github.io/topic-and-emphasis/r/
+
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#FAFBF9"
+    fg: "#15212B"
+    primary: "#1D5FC4"
+    base_font: {google: "IBM Plex Sans"}
+    heading_font: {google: "Newsreader"}
+    code_font: {google: "IBM Plex Mono"}
+
+navbar:
+  structure:
+    left: [intro, reference, ggtopicemphasis, webapp]
+    right: [search, github]
+  components:
+    ggtopicemphasis:
+      text: ggtopicemphasis
+      href: https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/
+    webapp:
+      text: Web app
+      href: https://benmarwick.github.io/topic-and-emphasis/
+
+reference:
+  - title: Analysing texts and saving tables
+    contents:
+      - te_analyse
+      - te_write
+      - te_schema
+      - te_version
+  - title: Example data
+    contents:
+      - lay_summaries
+  - title: Package overview
+    contents:
+      - topicemphasis-package

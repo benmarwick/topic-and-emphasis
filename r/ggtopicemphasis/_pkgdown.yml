@@ -1,0 +1,68 @@
+url: https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/
+
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#FAFBF9"
+    fg: "#15212B"
+    primary: "#1D5FC4"
+    base_font: {google: "IBM Plex Sans"}
+    heading_font: {google: "Newsreader"}
+    code_font: {google: "IBM Plex Mono"}
+
+navbar:
+  structure:
+    left: [intro, reference, articles, topicemphasis, webapp]
+    right: [search, github]
+  components:
+    topicemphasis:
+      text: topicemphasis
+      href: https://benmarwick.github.io/topic-and-emphasis/r/
+    webapp:
+      text: Web app
+      href: https://benmarwick.github.io/topic-and-emphasis/
+
+reference:
+  - title: Link ladder
+    contents:
+      - te_ladder
+      - geom_rung
+      - geom_word_link
+      - te_ladder_data
+  - title: Where the length sits
+    contents:
+      - te_verb_lines
+      - geom_verb_line
+      - te_verb_line_data
+  - title: Four portraits of the draft
+    contents:
+      - te_portraits
+      - geom_portrait
+      - te_portrait_data
+  - title: The draft as a line
+    contents:
+      - te_draft_line
+      - geom_draft_line
+      - te_draft_line_data
+  - title: Topic grid
+    contents:
+      - te_topic_grid
+      - geom_topic_grid
+      - te_topic_grid_data
+  - title: Word mosaics
+    contents:
+      - te_subjects
+      - te_verbs
+      - geom_word_mosaic
+      - te_mosaic_data
+  - title: FatFonts
+    contents:
+      - geom_fatfont
+      - fatfont_numeral
+  - title: Style and example data
+    contents:
+      - te_palette
+      - te_cutoffs
+      - theme_te
+      - te_example
+      - ggtopicemphasis-package

@@ -9,6 +9,8 @@ This notebook reads a folder of texts, runs the fixed rules of
 [Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) over them, and reports what it finds.
 Render it from the top of the repository with `quarto render docs/examples/analyse_corpus.qmd`.
 The same text always gives the same tables, so the notebook is reproducible as it stands.
+For a full worked analysis on 80 published abstracts and plain-language summaries, see
+`vignette("topicemphasis")` or the [topicemphasis website](https://benmarwick.github.io/topic-and-emphasis/r/).
 
 ```{r}
 #| label: setup
