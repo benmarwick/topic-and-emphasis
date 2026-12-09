@@ -16,3 +16,8 @@ model/trial/
 .venv-dm/
 .venv-fe/
 .venv-st/
+
+# RStudio
+.Rproj.user/
+.Rhistory
+.RData
