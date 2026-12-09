@@ -68,9 +68,9 @@ te_topic_grid <- function(x, doc_id = NULL, by = c("auto", "sentence", "paragrap
   nr <- nrow(d$rows)
   # the label column, as the page sets it: a band in the page colour, each term a pill (sheet fill, a 1px rule in the
   # line colour) set left in the mono face
-  left <- 0.5 - (max(4, max(nchar(d$rows$label))) * 0.5 + 1.6)
+  left <- 0.5 - (max(4, max(nchar(d$rows$label))) * 0.3 + 1.1)
   chip <- list("label", x = left + 0.15, y = -d$rows$row, label = d$rows$label, hjust = 0, family = "mono",
-               fill = pal[["sheet"]], colour = pal[["ink3"]], label.r = grid::unit(0.8, "lines"),
+               fill = pal[["sheet"]], colour = pal[["ink3"]], label.r = grid::unit(0.45, "lines"),
                label.padding = grid::unit(0.25, "lines"), size = base_size * 0.78 / ggplot2::.pt)
   chip <- if (utils::packageVersion("ggplot2") >= "4.0.0") c(chip, border.colour = pal[["line"]], linewidth = te_px(1))
           else c(chip, label.size = te_px(1))

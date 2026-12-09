@@ -80,7 +80,7 @@ te_portraits <- function(x, doc_id = NULL, dark = FALSE, base_size = 11) {
     theme_te(base_size = base_size, dark = dark) +
     ggplot2::theme(
       strip.placement = "outside",
-      strip.text.y.left = ggplot2::element_text(angle = 0, hjust = 0, vjust = 0, colour = pal[["ink3"]],
+      strip.text.y.left = ggplot2::element_text(angle = 0, hjust = 0, vjust = 0.5, colour = pal[["ink3"]],
                                                 size = base_size * 0.82, margin = ggplot2::margin(r = 8)),
       strip.text.x = ggplot2::element_text(colour = pal[["ink"]], face = "bold", hjust = 0, size = base_size * 0.9,
                                            margin = ggplot2::margin(b = 6)),

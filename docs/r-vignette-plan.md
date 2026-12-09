@@ -176,6 +176,13 @@ Until then, `geom_fatfont()` can ship with one level, and a `levels` argument ke
 - **FatFont7 is left out.** It is a separate design by Richard Wheeler, not in proportion and with no licence stated.
 - **Where it lives.** `geom_fatfont()` is the first layer of `r/ggtopicemphasis`, with one, two or three levels.
 
+**Built, 8 December 2026 (0.58.0).** Six of the page's pictures are now in `r/ggtopicemphasis` 0.2.0: the Link ladder (`te_ladder()`, `geom_rung()`, `geom_word_link()`), Where the length sits (`te_verb_lines()`, `geom_verb_line()`), Four portraits (`te_portraits()`, `geom_portrait()`), The draft as a line (`te_draft_line()`, `geom_draft_line()`), the topic grid (`te_topic_grid()`, `geom_topic_grid()`), and the two word mosaics (`te_subjects()`, `te_verbs()`, `geom_word_mosaic()`).
+- **One data function for each picture.** Each `te_*_data()` gives the positions and colours as a data frame, so a reader can draw them another way.
+- **The page's own geometry is the test.** `tools/page_pictures.js` runs the page's own code (`bandOf`, `sdPath`, `MOSW` from `src/ui.js`) on the example pair, and the R tests compare each data function with it. `tests/geom_data.test.js` checks the colours, cut-offs, line widths and the portraits' four strengths against `src/head.html` and `src/ui.js`.
+- **Compared by eye.** Each picture was drawn in CI and set beside the page's own drawing of the same text.
+- **Where R cannot match the page.** The mosaics vary the weight of the type from 300 to 800 on the page; R draws two weights, so the upper half is bold and the count beside each word carries the number. A plot's text does not grow with the plot, so the topic grid's label column is sized by a rule of thumb.
+- **Not built:** `stat_sentence()` (the portraits use `te_slot()` instead), `geom_cadence()`, `geom_published_band()`, the `scale_fill_*()` functions, and the medium and low rows of the second table.
+
 **Left out.** Each is left out for one of three reasons:
 - **New data or licensed data.** The *Phrase net* would need a table of word pairs joined by one small word. The *Abstraction heatmap* needs norms that may not be redistributed.
 - **Text styling that plain ggplot2 cannot do.** The *Outline with proportions*, the *Trunk view* and *Openings and closes, side by side* would need ggtext or marquee.

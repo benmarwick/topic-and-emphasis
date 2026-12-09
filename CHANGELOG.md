@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.58.0 (2026-12-08)
+
+- **Six of the page's pictures as ggplot2 layers, in `r/ggtopicemphasis` 0.2.0.** Each comes as a data function (`te_*_data()`), one or more layers (`geom_*()`), and a whole plot (`te_*()`) in the page's colours and type.
+  - **Link ladder:** `te_ladder()`, `geom_rung()`, `geom_word_link()`.
+  - **Where the length sits:** `te_verb_lines()`, `geom_verb_line()`.
+  - **Four portraits of the draft:** `te_portraits()`, `geom_portrait()`, in ink at the page's four strengths.
+  - **The draft as a line:** `te_draft_line()`, `geom_draft_line()`.
+  - **The topic grid:** `te_topic_grid()`, `geom_topic_grid()`.
+  - **Whose story the draft tells** and **What your sentences do:** `te_subjects()`, `te_verbs()`, `geom_word_mosaic()`. The page sets the weight of each word from 300 to 800. R draws two weights, so the upper half of that range is bold, and the count beside each word carries the number.
+  - **The page's style:** `te_palette()`, `te_cutoffs`, `theme_te()`, and `te_example()`, a stand-in abstract and summary already analysed, so the help pages run without the API package.
+- **New columns in the API's tables, for these pictures.** In `sentences`: `subject_key`, `subject_kind` (writer, pointer, pronoun, action or named), `verb_base`, `verb_kind` (be_have, reporting, light or other) and `verb_passive`, which are the groups the page's two mosaics use. In `terms`: `before_main_verb`, and `grid_rank`, the term's row in the page's topic grid. The lists come from `src/ui.js`, and `tests/geom_data.test.js` checks that they stay the same.
+- **Tested against the page.** `tools/page_pictures.js` runs the page's own drawing code on the example pair, and the package's tests compare each data function with what it gives. `tests/geom_data.test.js` checks every colour, cut-off and line width in the package against `src/head.html` and `src/ui.js`. Each picture was also drawn in CI and compared by eye with the page's own drawing of the same text.
+- **Nothing in the page or its rules changed.** On 52 texts, every row of `documents` and `notes` and every earlier column of `sentences` and `terms` is identical to 0.57.0. No note went or came. The shared cases gain the new columns.
+
 ## 0.57.0 (2026-12-08)
 
 - **A companion R package, `r/ggtopicemphasis`, with its first layer: `geom_fatfont()`.** It draws FatFonts (Nacenta, Hinrichs & Carpendale 2012, <https://doi.org/10.1145/2254556.2254636>): numerals whose ink is in proportion to their value. A table of counts drawn this way reads as numbers up close and as a picture from a distance.
