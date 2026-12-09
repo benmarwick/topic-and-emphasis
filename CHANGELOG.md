@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.56.0 (2026-12-08)
+
+- **A fourth table, `terms`: one row for each content word in each sentence.** For each word it gives its position, whether it stands in the opening or the close, where the same term last stands in the sentence before, and whether it was met earlier. These are the joins the page's Link ladder draws, and they are what the topic grid and the Paragraph ladder are made from. With `include_text = FALSE` or `--no-text`, the word and its stem are left out and every position stays. The command-line tool writes `terms.csv`, `te_analyse()` returns `$terms`, `te.analyse()` returns `.terms`, and the data package describes it with the key `doc_id`, `sentence_id`, `term_id`.
+- **Five new columns in `sentences`.** `opening_start`, `opening_end`, `close_start` and `close_end` give the words of the topic and stress positions. `progression` gives where the opening comes from within its paragraph (Daneš 1974): constant, linear, return, named, pronoun or new.
+- **Nothing else changed.** The engine is untouched. On 52 texts (the shared cases, a stand-in pair and 46 passages of the repository's documents), every row of `documents` and `notes` and every earlier column of `sentences` is identical to 0.55.0. No note went or came. `tests/api.test.js` checks that each word sits in its sentence and each join points at the same term in the sentence before. The shared cases gain the new table.
+- **Why.** The plan for the R package's vignette (`docs/r-vignette-plan.md`) draws the page's own pictures as ggplot2 layers, and the Link ladder and the topic grid need this data.
+
 ## 0.55.0 (2026-12-04)
 
 - **What the page has stored, and a button to remove it.** The Guide's section on the models now lists what this browser keeps for the two optional models, read from the browser each time the section opens: each model, kept or not, and its size (23.7 MB and 95.9 MB once both have been used). "Remove the stored models" deletes those files and nothing else. Only files under this page's own `model/` address are touched, since GitHub Pages serves many sites from one address and their storage is shared. A model already switched on stays in use until the tab is closed. The runtime and Harper sit in the browser's ordinary cache, which a page cannot clear, and the panel says so.

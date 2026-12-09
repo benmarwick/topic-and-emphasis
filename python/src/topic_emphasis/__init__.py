@@ -27,7 +27,7 @@ from ._version import __version__
 __all__ = ["analyse", "analyze", "schema", "version", "backends", "Result", "EngineError", "__version__"]
 
 Texts = Union[str, Mapping[str, str], Iterable[Any]]
-TABLES = ("documents", "sentences", "notes")
+TABLES = ("documents", "sentences", "notes", "terms")
 
 
 def _corpus(texts: Texts, ids: Optional[Iterable[Any]]) -> List[Dict[str, str]]:
@@ -66,7 +66,7 @@ def _corpus(texts: Texts, ids: Optional[Iterable[Any]]) -> List[Dict[str, str]]:
 
 @dataclass
 class Result:
-    """Three tables as lists of dictionaries, in a fixed column order."""
+    """Four tables as lists of dictionaries, in a fixed column order."""
 
     documents: List[Dict[str, Any]]
     sentences: List[Dict[str, Any]]
@@ -74,23 +74,24 @@ class Result:
     engine_version: str
     include_text: bool = True
     backend: str = field(default="", repr=False)
+    terms: List[Dict[str, Any]] = field(default_factory=list)
 
     def __repr__(self) -> str:
         return (f"<topic_emphasis.Result: {len(self.documents)} documents, {len(self.sentences)} sentences, "
-                f"{len(self.notes)} notes, engine {self.engine_version}>")
+                f"{len(self.notes)} notes, {len(self.terms)} terms, engine {self.engine_version}>")
 
     def columns(self, table: str) -> List[str]:
         """The column names of a table, in order."""
         return [f["name"] for f in schema(include_text=self.include_text)["resources"][TABLES.index(table)]["schema"]["fields"]]
 
     def to_pandas(self) -> Dict[str, Any]:
-        """The three tables as pandas data frames (needs pandas)."""
+        """The four tables as pandas data frames (needs pandas)."""
         import pandas as pd
 
         return {t: pd.DataFrame(getattr(self, t), columns=self.columns(t)) for t in TABLES}
 
     def to_polars(self) -> Dict[str, Any]:
-        """The three tables as polars data frames (needs polars)."""
+        """The four tables as polars data frames (needs polars)."""
         import polars as pl
 
         return {t: pl.DataFrame(getattr(self, t), schema=self.columns(t), infer_schema_length=None) for t in TABLES}
@@ -110,7 +111,7 @@ class Result:
         return ",".join(cols) + "\n" + "".join(",".join(cell(r.get(c)) for c in cols) + "\n" for r in getattr(self, table))
 
     def write(self, directory: Union[str, Path]) -> Path:
-        """Write documents.csv, sentences.csv, notes.csv and a datapackage.json that describes them."""
+        """Write documents.csv, sentences.csv, notes.csv, terms.csv and a datapackage.json that describes them."""
         d = Path(directory)
         d.mkdir(parents=True, exist_ok=True)
         for t in TABLES:
@@ -146,7 +147,7 @@ def analyse(
     docs = _corpus(texts, ids)
     eng = _engine.get(backend)
     out = eng.call({"op": "batch", "docs": docs, "options": {"claim": claim or "", "kind": kind or "", "include_text": bool(include_text)}})
-    return Result(out["documents"], out["sentences"], out["notes"], out["engine_version"], bool(include_text), eng.name)
+    return Result(out["documents"], out["sentences"], out["notes"], out["engine_version"], bool(include_text), eng.name, out["terms"])
 
 
 analyze = analyse

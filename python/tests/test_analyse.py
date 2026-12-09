@@ -20,14 +20,14 @@ def test_an_engine_is_available():
 def test_same_rows_as_the_other_two_languages(backend):
     res = te.analyse(DOCS, backend=backend)
     assert res.engine_version == WANT["engine_version"] == te.version()
-    for t in ("documents", "sentences", "notes"):
+    for t in ("documents", "sentences", "notes", "terms"):
         assert getattr(res, t) == WANT[t], t
 
 
 @pytest.mark.parametrize("backend", BACKENDS)
 def test_the_same_text_gives_the_same_rows(backend):
     a, b = te.analyse(DOCS, backend=backend), te.analyse(DOCS, backend=backend)
-    assert (a.documents, a.sentences, a.notes) == (b.documents, b.sentences, b.notes)
+    assert (a.documents, a.sentences, a.notes, a.terms) == (b.documents, b.sentences, b.notes, b.terms)
 
 
 def test_ways_to_give_texts():
@@ -45,11 +45,13 @@ def test_ways_to_give_texts():
 
 def test_columns_follow_the_schema_and_text_can_be_left_out():
     res = te.analyse(DOCS)
-    for t in ("documents", "sentences", "notes"):
+    for t in ("documents", "sentences", "notes", "terms"):
         rows = getattr(res, t)
         assert rows and list(rows[0]) == res.columns(t), t
     bare = te.analyse(DOCS, include_text=False)
     assert "text" not in bare.sentences[0] and "marked_text" not in bare.notes[0]
+    assert "word" not in bare.terms[0] and "term" not in bare.terms[0] and "word" not in bare.columns("terms")
+    assert [{k: v for k, v in r.items() if k not in ("word", "term")} for r in res.terms] == bare.terms
     assert "text" not in bare.columns("sentences")
     assert bare.documents == res.documents
 
@@ -64,9 +66,9 @@ def test_hash_ties_a_row_to_its_text():
 
 def test_write(tmp_path):
     out = te.analyse(DOCS).write(tmp_path / "results")
-    assert sorted(p.name for p in out.iterdir()) == ["datapackage.json", "documents.csv", "notes.csv", "sentences.csv"]
+    assert sorted(p.name for p in out.iterdir()) == ["datapackage.json", "documents.csv", "notes.csv", "sentences.csv", "terms.csv"]
     pkg = json.loads((out / "datapackage.json").read_text(encoding="utf-8"))
-    assert [r["name"] for r in pkg["resources"]] == ["documents", "sentences", "notes"]
+    assert [r["name"] for r in pkg["resources"]] == ["documents", "sentences", "notes", "terms"]
     head = (out / "documents.csv").read_text(encoding="utf-8").splitlines()[0].split(",")
     assert head == [f["name"] for f in pkg["resources"][0]["schema"]["fields"]]
     assert len((out / "documents.csv").read_text(encoding="utf-8").splitlines()) == len(DOCS) + 1

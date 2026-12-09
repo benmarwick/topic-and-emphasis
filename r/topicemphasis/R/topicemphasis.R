@@ -56,7 +56,7 @@ te_shape <- function(rows, fields) {
 te_fields <- function(include_text = TRUE) {
   f <- jsonlite::fromJSON(te_context()$eval("JSON.stringify(TopicEmphasis.fields)"), simplifyVector = FALSE)
   if (!include_text) {
-    f <- lapply(f, function(t) Filter(function(x) !x[[1]] %in% c("text", "marked_text"), t))
+    f <- lapply(f, function(t) Filter(function(x) !x[[1]] %in% c("text", "marked_text", "word", "term"), t))
   }
   f
 }
@@ -89,6 +89,7 @@ te_analyse <- function(x, ids = NULL, claim = NULL, kind = NULL, include_text = 
       documents = te_shape(res$documents, fields$documents),
       sentences = te_shape(res$sentences, fields$sentences),
       notes = te_shape(res$notes, fields$notes),
+      terms = te_shape(res$terms, fields$terms),
       engine_version = res$engine_version
     ),
     class = "te_result"
@@ -99,10 +100,11 @@ te_analyze <- te_analyse
 
 print.te_result <- function(x, ...) {
   cat("<te_result> ", nrow(x$documents), " documents, ", nrow(x$sentences), " sentences, ", nrow(x$notes),
-    " notes (Topic & Emphasis ", x$engine_version, ")\n",
+    " notes, ", nrow(x$terms), " terms (Topic & Emphasis ", x$engine_version, ")\n",
     "  $documents  ", ncol(x$documents), " columns\n",
     "  $sentences  ", ncol(x$sentences), " columns\n",
     "  $notes      ", ncol(x$notes), " columns\n",
+    "  $terms      ", ncol(x$terms), " columns\n",
     sep = ""
   )
   invisible(x)
@@ -120,7 +122,7 @@ te_schema <- function(include_text = TRUE) {
 te_write <- function(result, dir) {
   if (!inherits(result, "te_result")) stop("`result` must come from te_analyse().", call. = FALSE)
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  for (t in c("documents", "sentences", "notes")) {
+  for (t in c("documents", "sentences", "notes", "terms")) {
     utils::write.csv(result[[t]], file.path(dir, paste0(t, ".csv")), row.names = FALSE, na = "", fileEncoding = "UTF-8")
   }
   pkg <- te_schema(include_text = "text" %in% names(result$sentences))

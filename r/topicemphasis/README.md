@@ -2,7 +2,7 @@
 
 Counts and notes on the structure of prose, as tidy tables. This package runs the fixed rules of the
 [Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) web page over any number of texts and returns
-three data frames: one row for each document, one for each sentence, one for each note.
+four data frames: one row for each document, one for each sentence, one for each note, and one for each content word.
 
 Nothing leaves your computer, no model is involved, and the same text always gives the same rows.
 

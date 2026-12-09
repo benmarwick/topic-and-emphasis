@@ -32,16 +32,19 @@ tables.}
 \item{...}{Not used.}
 }
 \value{
-A list of class \code{te_result} with three data frames and the version of
+A list of class \code{te_result} with four data frames and the version of
 the engine:
 \describe{
 \item{documents}{One row for each document: lengths, readability formulas,
 rates in every 1,000 words, and the number of notes in each lens.}
 \item{sentences}{One row for each sentence: where it sits, its length, the
 words before its main verb, its main verb and subject, and how it links to the
-sentence before.}
+sentence before, where its opening and close fall, and where its opening comes from.}
 \item{notes}{One row for each note: the lens, what the rule found, the marked
 words, the question put to the writer, the explanation and one way to revise.}
+\item{terms}{One row for each content word in each sentence: its position, whether
+it stands in the opening or the close, and where the same term stands in the
+sentence before. These are the joins the page's Link ladder draws.}
 }
 Use \code{\link{te_schema}} for a description of every column.
 }
