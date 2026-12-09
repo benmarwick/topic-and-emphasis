@@ -62,26 +62,86 @@ measures <- c(
 )
 
 rows <- lapply(names(measures), function(col) {
-  wt <- suppressWarnings(wilcox.test(c72[[col]], c59[[col]], paired = TRUE, conf.int = TRUE))
+  wt <- suppressWarnings(wilcox.test(c72[[col]], c59[[col]], paired = TRUE, conf.int = TRUE, exact = FALSE))
   data.frame(
     Measure = measures[[col]],
     `1859 (book)` = round(wmean(ch[ch$edition == 1859, ], col), 2),
     `1872 (book)` = round(wmean(ch[ch$edition == 1872, ], col), 2),
     `Paired shift (HL, 95% CI)` = fmt_ci(wt),
     `Down in 1872` = paste0(sum(c72[[col]] < c59[[col]]), " / ", nrow(c59)),
+    p_raw = wt$p.value,
     check.names = FALSE,
     stringsAsFactors = FALSE
   )
 })
-knitr::kable(do.call(rbind, rows), row.names = FALSE)
+tab_tests <- do.call(rbind, rows)
+fmt_p <- function(x) ifelse(x < 0.001, formatC(x, format = "e", digits = 1), formatC(x, format = "g", digits = 2))
+tab_tests$`Wilcoxon p` <- fmt_p(tab_tests$p_raw)
+tab_tests$`BH-FDR q` <- fmt_p(p.adjust(tab_tests$p_raw, method = "BH"))
+tab_tests$p_raw <- NULL
+knitr::kable(tab_tests, row.names = FALSE)
 ```
 
-We found that the paired tests divide the scholarly consensus cleanly:
+We found that the paired Wilcoxon tests (with Benjamini–Hochberg FDR $q$ adjustment across all 11 pre-specified measures) divide the scholarly consensus cleanly:
 
-1. **Supported — first-person retreat and loss of local cohesion.** First-person pronouns dropped in **15 of 15** matched units and adjacent-sentence word overlap fell in **14 of 15** (rising only in the final *Recapitulation and Conclusion* chapter).
-2. **Supported — expanding aesthetic-emotional vocabulary.** Normalized aesthetic-emotional terms rose from `12.81` to `14.32` per 10,000 words (`9` of `15` matched units higher), replicating Jiménez-Pazos (2021, 2022) even after controlling for the 28% growth of the sixth edition.
-3. **Qualified — Halliday's nominalized scientific register.** Nominalizations held flat (`24.98` to `25.09` per 1,000 words; up in only `5` of `15` units), showing that grammatical metaphor was already established in 1859, while relational `be` main verbs edged upward (`19.31` to `19.76`).
-4. **Challenged — heavier sentences and rising lexical hedging.** Sentences shortened in **13 of 15** matched units (reading ease rose slightly), lexical hedges fell in **12 of 15**, possibility modals fell in **13 of 15**, and negative-modal sentences dipped in **12 of 15**.
+1. **Supported ($q < 0.02$) — first-person retreat and loss of local cohesion.** First-person pronouns dropped in **15 of 15** matched units ($p = 0.00073$, $q = 0.0073$), passives rose in 13 of 15 ($p = 0.0070$, $q = 0.019$), and adjacent-sentence word overlap fell in **14 of 15** ($p = 0.0013$, $q = 0.0073$, rising only in the final *Recapitulation and Conclusion* chapter).
+2. **Challenged ($q < 0.03$) — heavier sentences and rising lexical hedging.** Sentences shortened in **13 of 15** matched units ($p = 0.0049$, $q = 0.018$; reading ease rose, $p = 0.021$, $q = 0.029$), lexical hedges fell in **12 of 15** ($p = 0.018$, $q = 0.029$), possibility modals fell in **13 of 15** ($p = 0.011$, $q = 0.025$), and negative-modal sentences dipped in **12 of 15** ($p = 0.016$, $q = 0.029$).
+3. **Qualified ($q > 0.15$) — Halliday's nominalized scientific register.** Nominalizations ($24.98 \to 25.09$ per 1,000; $p = 0.48$, $q = 0.48$) and relational `be` main verbs ($19.31 \to 19.76$; $p = 0.11$, $q = 0.13$) showed no statistically significant shift across editions, indicating that grammatical metaphor was already established in 1859.
+4. **Anti-disenchantment supported; raw surge tempered ($q = 0.18$) — aesthetic-emotional vocabulary.** Normalized aesthetic-emotional density edged from `12.81` to `14.32` per 10,000 words (`9` of `15` units higher), which is **not statistically significant** across chapters (Wilcoxon $p = 0.16$, $q = 0.18$) or in a full-book Poisson rate-ratio test (below). Steady density still refutes the "disenchantment" thesis (Darwin did not lose aesthetic language), while showing that raw-count gains (191 → 274) largely track the book's +28.3% expansion.
+
+### 1.1 Null-model checks for Claim 6 (Jiménez-Pazos, 2021, 2022)
+
+We ran explicit rate-ratio and clause-geometry null tests on `origin$aesthetics` to separate genuine patterns from base-rate effects:
+
+```{r claim6-null-tests}
+w59 <- sum(ch$n_words[ch$edition == 1859])
+w72 <- sum(ch$n_words[ch$edition == 1872])
+pt_all <- poisson.test(c(sum(ae$edition == 1872), sum(ae$edition == 1859)), T = c(w72, w59))
+pt_beaut <- poisson.test(
+  c(sum(ae$edition == 1872 & ae$word == "beautiful"), sum(ae$edition == 1859 & ae$word == "beautiful")),
+  T = c(w72, w59)
+)
+
+ae_p <- ae[!is.na(ae$after_main_verb), ]
+ae59 <- ae_p[ae_p$edition == 1859, ]
+ae72 <- ae_p[ae_p$edition == 1872, ]
+exp_after <- function(df) mean((df$sentence_words - (df$words_before_main_verb + 1)) / df$sentence_words)
+bt59 <- binom.test(sum(ae59$after_main_verb), nrow(ae59), p = exp_after(ae59))
+bt72 <- binom.test(sum(ae72$after_main_verb), nrow(ae72), p = exp_after(ae72))
+st_third <- prop.test(
+  c(sum(ae$in_stress_third[ae$edition == 1872]), sum(ae$in_stress_third[ae$edition == 1859])),
+  c(sum(ae$edition == 1872), sum(ae$edition == 1859))
+)
+
+null_tab <- data.frame(
+  Test = c(
+    "All 32 terms: 1872 vs 1859 Poisson rate ratio",
+    "'beautiful' only: 1872 vs 1859 Poisson rate ratio",
+    "1859 after-verb share vs word-share null",
+    "1872 after-verb share vs word-share null",
+    "Final-third stress share: 1872 vs 1859"
+  ),
+  Observed = c(
+    sprintf("14.32 vs 12.81 / 10k (RR = %.2f)", pt_all$estimate),
+    sprintf("1.72 vs 1.01 / 10k (RR = %.2f)", pt_beaut$estimate),
+    sprintf("%.1f%% (%d / %d)", 100 * mean(ae59$after_main_verb), sum(ae59$after_main_verb), nrow(ae59)),
+    sprintf("%.1f%% (%d / %d)", 100 * mean(ae72$after_main_verb), sum(ae72$after_main_verb), nrow(ae72)),
+    sprintf("30.3%% vs 25.7%%")
+  ),
+  `Null / 95% CI` = c(
+    sprintf("95%% CI [%.2f, %.2f]", pt_all$conf.int[1], pt_all$conf.int[2]),
+    sprintf("95%% CI [%.2f, %.2f]", pt_beaut$conf.int[1], pt_beaut$conf.int[2]),
+    sprintf("Word-share null = %.1f%%", 100 * exp_after(ae59)),
+    sprintf("Word-share null = %.1f%%", 100 * exp_after(ae72)),
+    "Two-sample proportion test"
+  ),
+  `p-value` = fmt_p(c(pt_all$p.value, pt_beaut$p.value, bt59$p.value, bt72$p.value, st_third$p.value)),
+  check.names = FALSE
+)
+knitr::kable(null_tab, row.names = FALSE)
+```
+
+These null checks demonstrate why base rates are essential in computational stylistics: because Darwin places his main verb early in long Victorian sentences, ~79% of all words in those sentences already sit after the main verb, so observed post-verbal shares (`82.4%` and `83.5%`) do not exceed clause-geometry expectation ($p = 0.40$ and $p = 0.10$).
 
 ## 2. Chapter-by-chapter shifts and the distinct profile of Chapter VII
 
@@ -156,7 +216,7 @@ m72 <- te_mosaic_data(s72, "matched-1872", "subjects")
   (te_subjects(s72, "matched-1872") + labs(subtitle = "1872 matched chapter openings"))
 ```
 
-We found that first-person subjects (`"I"` and `"we"`) remained prominent in the chapter openings—`r sum(m59$count[m59$group == "I and we"])` of `r sum(m59$count)` subjects (`r round(100 * sum(m59$count[m59$group == "I and we"]) / sum(m59$count), 1)`%) in 1859 and `r sum(m72$count[m72$group == "I and we"])` of `r sum(m72$count)` (`r round(100 * sum(m72$count[m72$group == "I and we"]) / sum(m72$count), 1)`%—nearly a quarter of subjects) in 1872—even though first person fell in all 15 full chapter bodies. Darwin kept his personal guide voice where he welcomed readers into a new chapter (Campbell, 1975, 1986), while shifting toward impersonal, third-person prose inside contested body paragraphs.
+We found that first-person subjects (`"I"` and `"we"`) did not shift significantly across editions in the chapter openings—`r sum(m59$count[m59$group == "I and we"])` of `r sum(m59$count)` subjects (`r round(100 * sum(m59$count[m59$group == "I and we"]) / sum(m59$count), 1)`%) in 1859 and `r sum(m72$count[m72$group == "I and we"])` of `r sum(m72$count)` (`r round(100 * sum(m72$count[m72$group == "I and we"]) / sum(m72$count), 1)`%; Fisher's exact $p = `r formatC(fisher.test(matrix(c(sum(m59$count[m59$group == "I and we"]), sum(m59$count[m59$group != "I and we"]), sum(m72$count[m72$group == "I and we"]), sum(m72$count[m72$group != "I and we"])), nrow = 2, byrow = TRUE))$p.value, format = "g", digits = 2)`$) in 1872—even though first person fell significantly in all 15 full chapter bodies ($p = 0.00073$, $q = 0.0073$). Darwin kept his personal guide voice where he welcomed readers into a new chapter (Campbell, 1975, 1986), while shifting toward impersonal, third-person prose inside contested body paragraphs.
 
 When Darwin rewrote a chapter opening from scratch, however, he could sharpen it dramatically: in Chapter VII of 1859 (*Instinct*, renumbered Chapter VIII in 1872), he deleted a tentative meta-commentary opening (*"The subject of instinct might have been worked into the previous chapters..."*) and launched directly with *"Many instincts are so wonderful..."*. We compared the opening paragraphs of Chapter IV (*Natural Selection*) and *Instinct* below.
 

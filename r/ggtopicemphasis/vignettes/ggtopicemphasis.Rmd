@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 has_patchwork <- requireNamespace("patchwork", quietly = TRUE)
 ```
 
-> **Abstract.** Between 1859 and 1872, Charles Darwin revised *On the Origin of Species* across six editions, altering roughly three-quarters of his sentences and expanding the book by 28%. Historians, literary critics, and linguists have proposed six major claims about how those revisions reshaped Darwin's prose: heavier sentences, disrupted local cohesion, dense scientific nominalization, retreat from personal voice, rising defensive hedging, and an expanding aesthetic-emotional lexicon. We tested all six claims across every full chapter of the first (1859; 149,116 words) and sixth (1872; 191,356 words) editions alongside 39 targeted passages using the rule-based prose diagnostics of [Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) and the [ggplot2](https://ggplot2.tidyverse.org/) visualisations of `ggtopicemphasis`. After validating our rule engine against 95 hand-marked sentences (85.3% main-verb and 86.3% subject agreement), we found that revision *shortened* sentences in 13 of 15 matched units (challenging the bloat consensus) while lowering adjacent-sentence word overlap in 14 of 15 units and sharply reducing cohesion in the new Chapter VII (supporting the patchwork-flow consensus). We also found that Halliday's nominalization register was already mature in 1859, and that Darwin retreated from first-person voice inside chapter bodies (15 of 15 units) while keeping personal subjects prominent in chapter openings. Finally, lexical hedges fell in 12 of 15 matched units even as Chapter VII concentrated negative-modal rebuttals and reduced boosters, while Darwin's growing aesthetic-emotional vocabulary (12.8 to 14.3 per 10,000 words) lands overwhelmingly after the main verb (>82%) in the stress position of long showcase sentences.
+> **Abstract.** Between 1859 and 1872, Charles Darwin revised *On the Origin of Species* across six editions, altering roughly three-quarters of his sentences and expanding the book by 28%. Historians, literary critics, and linguists have proposed six major claims about how those revisions reshaped Darwin's prose: heavier sentences, disrupted local cohesion, dense scientific nominalization, retreat from personal voice, rising defensive hedging, and an expanding aesthetic-emotional lexicon. We tested all six claims across every full chapter of the first (1859; 149,116 words) and sixth (1872; 191,356 words) editions alongside 39 targeted passages using the rule-based prose diagnostics of [Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) and the [ggplot2](https://ggplot2.tidyverse.org/) visualisations of `ggtopicemphasis`, backed by paired Wilcoxon signed-rank tests with Benjamini–Hochberg false discovery rate ($q$) adjustment and explicit null models. After validating our rule engine against 95 hand-marked sentences (85.3% main-verb and 86.3% subject agreement), we found that revision *shortened* sentences in 13 of 15 matched units ($p = 0.0049$, $q = 0.018$; challenging the bloat consensus) while lowering adjacent-sentence word overlap in 14 of 15 units ($p = 0.0013$, $q = 0.0073$; supporting the patchwork-flow consensus). We also found that Halliday's nominalization register was already mature in 1859 ($p = 0.48$), and that Darwin retreated from first-person voice inside all 15 matched chapter bodies ($p = 0.00073$, $q = 0.0073$) while keeping personal subjects prominent in chapter openings ($p = 0.59$ across editions, vs $p = 0.0013$ for the collapse of singular `"I"` in Chapter VII's Mivart rebuttal). Finally, lexical hedges ($p = 0.018$, $q = 0.029$), possibility modals ($p = 0.011$, $q = 0.025$), and negative-modal sentences ($p = 0.016$, $q = 0.029$) all fell across matched units even as Chapter VII concentrated negative-modal rebuttals and reduced boosters, while normalizing Jiménez-Pazos's aesthetic-emotional lexicon shows steady rather than surging density (12.8 to 14.3 per 10,000 words; Poisson rate ratio 1.12, $p = 0.24$) and post-verbal placement matching Darwin's sentence-geometry baseline (82–84% vs 79% expected, $p \ge 0.10$).
 
 ## 1. Introduction
 
@@ -75,6 +75,32 @@ c72 <- c72[match(c59$passage, c72$passage), ]
 ch7 <- origin$chapters[origin$chapters$new_in_1872, ]
 
 wmean <- function(d, col) weighted.mean(d[[col]], d$n_words, na.rm = TRUE)
+
+# Pre-specified family of 11 paired chapter-level Wilcoxon signed-rank tests (1872 - 1859)
+primary_measures <- c(
+  "words_per_sentence", "flesch_reading_ease",
+  "neighbours_sharing_a_word_pct",
+  "nominalization_per_1000", "be_main_verb_per_1000",
+  "first_person_per_1000", "passive_per_1000",
+  "hedges_per_1000", "possibility_modal_per_1000", "neg_modal_sent_pct",
+  "aesthetic_per_10000"
+)
+paired_tests <- do.call(rbind, lapply(primary_measures, function(col) {
+  wt <- suppressWarnings(wilcox.test(c72[[col]], c59[[col]], paired = TRUE, conf.int = TRUE, exact = FALSE))
+  data.frame(
+    measure = col,
+    hl = unname(wt$estimate),
+    ci_lo = wt$conf.int[1],
+    ci_hi = wt$conf.int[2],
+    p = wt$p.value,
+    down = sum(c72[[col]] < c59[[col]]),
+    stringsAsFactors = FALSE
+  )
+}))
+paired_tests$q <- p.adjust(paired_tests$p, method = "BH")
+rownames(paired_tests) <- paired_tests$measure
+
+fmt_p <- function(x) ifelse(x < 0.001, formatC(x, format = "e", digits = 1), formatC(x, format = "g", digits = 2))
 
 c(
   framing_and_case_passages = nrow(origin$documents),
@@ -159,7 +185,7 @@ knitr::kable(head(ch_gains, 4), row.names = FALSE,
              col.names = c("Most expanded matched chapters", "1859 words", "1872 words", "Words added"))
 ```
 
-**What we found (Verdict: Challenged).** Our counts challenge the claim that Darwin's revisions produced heavier, more convoluted sentences. In the Eye passage, Darwin expanded 4 paragraphs into 5 by inserting a new anatomical overview (*"The simplest organ which can be called an eye..."*), yet mean sentence length *fell* from 56.2 to 47.8 words. Across the entire book, sentences grew shorter in **`r sum(c72$words_per_sentence < c59$words_per_sentence)` of 15** matched units (`r round(wmean(c59_all, "words_per_sentence"), 1)` to `r round(wmean(c72_all, "words_per_sentence"), 1)` words/sentence), waits of 12 or more words before the main verb edged down (`r round(wmean(c59_all, "pct_wait_12_plus"), 1)`% to `r round(wmean(c72_all, "pct_wait_12_plus"), 1)`%), and Flesch reading ease rose slightly (`r round(wmean(c59_all, "flesch_reading_ease"), 1)` to `r round(wmean(c72_all, "flesch_reading_ease"), 1)`). Rather than bloating individual sentences, Darwin concentrated his 42,000-word expansion in contested chapters—`r format(ch_gains$Added[1], big.mark = ",")` words in *`r ch_gains$Chapter[1]`*, `r format(ch_gains$Added[2], big.mark = ",")` in *`r ch_gains$Chapter[2]`*, and `r format(ch7$n_words, big.mark = ",")` in the new Chapter VII. *Limit:* verb lines and portraits show clause weight and rhythm, not whether a spliced technical paragraph improves biological clarity.
+**What we found (Verdict: Challenged).** Our counts challenge the claim that Darwin's revisions produced heavier, more convoluted sentences. In the Eye passage, Darwin expanded 4 paragraphs into 5 by inserting a new anatomical overview (*"The simplest organ which can be called an eye..."*), yet mean sentence length *fell* from 56.2 to 47.8 words. Across the entire book, sentences grew significantly shorter in **`r sum(c72$words_per_sentence < c59$words_per_sentence)` of 15** matched units (`r round(wmean(c59_all, "words_per_sentence"), 1)` to `r round(wmean(c72_all, "words_per_sentence"), 1)` words/sentence; paired Wilcoxon Hodges–Lehmann shift `r sprintf("%+.2f", paired_tests["words_per_sentence", "hl"])`, $p = `r fmt_p(paired_tests["words_per_sentence", "p"])`$, BH-FDR $q = `r fmt_p(paired_tests["words_per_sentence", "q"])`$), Flesch reading ease rose (`r round(wmean(c59_all, "flesch_reading_ease"), 1)` to `r round(wmean(c72_all, "flesch_reading_ease"), 1)`; $p = `r fmt_p(paired_tests["flesch_reading_ease", "p"])`$, $q = `r fmt_p(paired_tests["flesch_reading_ease", "q"])`$), and waits of 12 or more words before the main verb edged down (`r round(wmean(c59_all, "pct_wait_12_plus"), 1)`% to `r round(wmean(c72_all, "pct_wait_12_plus"), 1)`%). Rather than bloating individual sentences, Darwin concentrated his 42,000-word expansion in contested chapters—`r format(ch_gains$Added[1], big.mark = ",")` words in *`r ch_gains$Chapter[1]`*, `r format(ch_gains$Added[2], big.mark = ",")` in *`r ch_gains$Chapter[2]`*, and `r format(ch7$n_words, big.mark = ",")` in the new Chapter VII. *Limit:* verb lines and portraits show clause weight and rhythm, not whether a spliced technical paragraph improves biological clarity.
 
 ---
 
@@ -223,7 +249,7 @@ c(
 )
 ```
 
-**What we found (Verdict: Supported and sharpened).** Our visualisations strongly support the disrupted-flow consensus and pinpoint *why* 1872 feels jumpier despite shorter sentences. In the Eye passage, splicing a new paragraph drops adjacent-sentence overlap by 15.1 percentage points (`81.8%` to `66.7%`). In the Hive-bee versus Mivart pair, the contrast is unmistakable: Darwin's 1859 comb explanation generates **`r nrow(ld_hive$links)`** word links—an unbroken blue old-to-new zipper from sentence 9 through sentence 19 anchored by `cells` in 14 of 19 sentences—whereas the 20-sentence Mivart rebuttal drops to **`r nrow(ld_miv$links)`** links and breaks its Topic grid cleanly in half at sentence 10 as Darwin pivots from Mivart's general objections to the giraffe's neck. Across the full book, adjacent-sentence word sharing falls in **`r sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct)` of 15** matched units (`r round(wmean(c59_all, "neighbours_sharing_a_word_pct"), 1)`% to `r round(wmean(c72_all, "neighbours_sharing_a_word_pct"), 1)`%) and drops to **`r round(ch7$neighbours_sharing_a_word_pct, 1)`%** in Chapter VII—well below the 1872 body-chapter median (`r round(median(c72$neighbours_sharing_a_word_pct[c72$kind == "full_chapter"]), 1)`%) and among the lowest in the book. *Limit:* ladders and grids match exact stems within the first 40 words and do not detect synonymy or cohesive pronouns.
+**What we found (Verdict: Supported and sharpened).** Our visualisations strongly support the disrupted-flow consensus and pinpoint *why* 1872 feels jumpier despite shorter sentences. In the Eye passage, splicing a new paragraph drops adjacent-sentence overlap by 15.1 percentage points (`81.8%` to `66.7%`). In the Hive-bee versus Mivart pair, the contrast is unmistakable: Darwin's 1859 comb explanation generates **`r nrow(ld_hive$links)`** word links—an unbroken blue old-to-new zipper from sentence 9 through sentence 19 anchored by `cells` in 14 of 19 sentences—whereas the 20-sentence Mivart rebuttal drops to **`r nrow(ld_miv$links)`** links and breaks its Topic grid cleanly in half at sentence 10 as Darwin pivots from Mivart's general objections to the giraffe's neck. Across the full book, adjacent-sentence word sharing falls significantly in **`r sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct)` of 15** matched units (`r round(wmean(c59_all, "neighbours_sharing_a_word_pct"), 1)`% to `r round(wmean(c72_all, "neighbours_sharing_a_word_pct"), 1)`%; HL shift `r sprintf("%+.2f", paired_tests["neighbours_sharing_a_word_pct", "hl"])` pts, $p = `r fmt_p(paired_tests["neighbours_sharing_a_word_pct", "p"])`$, $q = `r fmt_p(paired_tests["neighbours_sharing_a_word_pct", "q"])`$) and drops to **`r round(ch7$neighbours_sharing_a_word_pct, 1)`%** in Chapter VII—well below the 1872 body-chapter median (`r round(median(c72$neighbours_sharing_a_word_pct[c72$kind == "full_chapter"]), 1)`%) and among the lowest in the book. *Limit:* ladders and grids match exact stems within the first 40 words and do not detect synonymy or cohesive pronouns.
 
 ---
 
@@ -288,7 +314,7 @@ c(
 )
 ```
 
-**What we found (Verdict: Qualified).** The bottom pair of FatFont rows shows at a glance that Halliday's nominalized scientific register did **not** intensify across Darwin's revisions: nominalizations stayed virtually flat (`r round(wmean(c59_all, "nominalization_per_1000"), 2)` vs `r round(wmean(c72_all, "nominalization_per_1000"), 2)` per 1,000 words; rising in only `r sum(c72$nominalization_per_1000 > c59$nominalization_per_1000)` of 15 units, with Chapter VII at `r round(ch7$nominalization_per_1000, 2)`), and prepositional packing held identical to two decimal places (`r round(wmean(c59_all, "preposition_per_1000"), 2)` vs `r round(wmean(c72_all, "preposition_per_1000"), 2)`). By contrast, relational `be` main verbs edged upward (`r round(wmean(c59_all, "be_main_verb_per_1000"), 2)` to `r round(wmean(c72_all, "be_main_verb_per_1000"), 2)`, rising to `r round(ch7$be_main_verb_per_1000, 2)` in Chapter VII, above the 1872 chapter median). Halliday's grammatical metaphor was already fully formed in Darwin's 1859 *Origin*; later revisions shifted slightly toward definitional `"be"` clauses rather than packing more abstract nouns into the grammar. *Limit:* suffix-based nominalization counts capture morphological nouns (`-tion`, `-ment`, `-ity`) but cannot distinguish technical terms (*variation*, *selection*) from freshly nominalized processes.
+**What we found (Verdict: Qualified).** The bottom pair of FatFont rows shows at a glance that Halliday's nominalized scientific register did **not** intensify across Darwin's revisions: nominalizations showed no significant shift (`r round(wmean(c59_all, "nominalization_per_1000"), 2)` vs `r round(wmean(c72_all, "nominalization_per_1000"), 2)` per 1,000 words; rising in only `r sum(c72$nominalization_per_1000 > c59$nominalization_per_1000)` of 15 units, paired Wilcoxon $p = `r fmt_p(paired_tests["nominalization_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["nominalization_per_1000", "q"])`$, with Chapter VII at `r round(ch7$nominalization_per_1000, 2)`), and prepositional packing held identical to two decimal places (`r round(wmean(c59_all, "preposition_per_1000"), 2)` vs `r round(wmean(c72_all, "preposition_per_1000"), 2)`). Relational `be` main verbs showed only a modest, non-significant upward drift (`r round(wmean(c59_all, "be_main_verb_per_1000"), 2)` to `r round(wmean(c72_all, "be_main_verb_per_1000"), 2)`; $p = `r fmt_p(paired_tests["be_main_verb_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["be_main_verb_per_1000", "q"])`$; `r round(ch7$be_main_verb_per_1000, 2)` in Chapter VII). Halliday's grammatical metaphor was already fully formed in Darwin's 1859 *Origin* rather than ramping upward across revisions. *Limit:* suffix-based nominalization counts capture morphological nouns (`-tion`, `-ment`, `-ity`) but cannot distinguish technical terms (*variation*, *selection*) from freshly nominalized processes.
 
 ---
 
@@ -355,11 +381,28 @@ ch72_ids <- origin$documents$doc_id[
 ch72_sents <- origin$sentences[origin$sentences$doc_id %in% ch72_ids, ]
 ch72_sents$doc_id <- "openings-1872"
 ms72 <- te_mosaic_data(ch72_sents, "openings-1872", "subjects")
+mmiv <- te_mosaic_data(origin, "origin-1872-mivart-ext", "subjects")
 m72_full <- c72[c72$kind == "full_chapter", ]
+
+ft_open_ed <- fisher.test(matrix(c(
+  sum(ms59$count[ms59$group == "I and we"]), sum(ms59$count[ms59$group != "I and we"]),
+  sum(ms72$count[ms72$group == "I and we"]), sum(ms72$count[ms72$group != "I and we"])
+), nrow = 2, byrow = TRUE))
+ft_open_miv <- fisher.test(matrix(c(
+  sum(ms59$count[ms59$group == "I and we"]), sum(ms59$count[ms59$group != "I and we"]),
+  sum(mmiv$count[mmiv$group == "I and we"]), sum(mmiv$count[mmiv$group != "I and we"])
+), nrow = 2, byrow = TRUE))
+ft_singular_i <- fisher.test(matrix(c(
+  sum(ms59$count[ms59$key == "i"]), sum(ms59$count[ms59$key != "i"]),
+  sum(mmiv$count[mmiv$key == "i"]), sum(mmiv$count[mmiv$key != "i"])
+), nrow = 2, byrow = TRUE))
 
 c(
   openings_iw_1859_pct = round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1),
   openings_iw_1872_pct = round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1),
+  openings_59_vs_72_p = signif(ft_open_ed$p.value, 3),
+  openings_vs_mivart_iw_p = signif(ft_open_miv$p.value, 3),
+  openings_vs_mivart_singular_i_p = signif(ft_singular_i$p.value, 3),
   full_fp_1859 = round(wmean(c59_all, "first_person_per_1000"), 1),
   full_fp_1872 = round(wmean(c72_all, "first_person_per_1000"), 1),
   units_lower_fp = sum(c72$first_person_per_1000 < c59$first_person_per_1000),
@@ -371,7 +414,7 @@ c(
 )
 ```
 
-**What we found (Verdict: Split by structural role).** Both sides of the scholarly literature capture real—but structurally distinct—halves of Darwin's revision. Across full chapter bodies, first-person pronouns drop in **all `r sum(c72$first_person_per_1000 < c59$first_person_per_1000)` of 15** matched units (`r round(wmean(c59_all, "first_person_per_1000"), 1)` to `r round(wmean(c72_all, "first_person_per_1000"), 1)` per 1,000 words) and fall to **`r round(ch7$first_person_per_1000, 1)`** in Chapter VII (second lowest in the 1872 book, with a book-low **`r round(ch7$pct_writer_subject, 1)`%** writer subjects). In the same chapter, passive main verbs reach a book-high **`r round(ch7$pct_passive_verb, 1)`%** (versus a median of `r round(median(m72_full$pct_passive_verb), 1)`% across the other 1872 chapters), and singular `"I"` nearly disappears in our Mivart mosaic (2 occurrences vs 15 in chapter openings, replaced by collective `"we"`, `mivart`, `objections`, `bats`, `cattle`, and `giraffe`). In the **chapter openings**, by contrast, Darwin kept first-person subjects prominent (`r round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1)`% in 1859 and `r round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1)`%—nearly a quarter of subjects—in 1872), vindicating Campbell (1975, 1986). Even in his defensive Chapter IV digression (`origin-1872-natsel-defence`), Darwin maintains tight internal cohesion (24 links across 16 sentences) by anchoring every rebuttal directly on `"selection"` and `"nature"`. *Limit:* R draws two font weights rather than the web page's continuous 300–800 range (superscripts carry exact counts), and subject/verb mosaics inherit parser misses.
+**What we found (Verdict: Split by structural role).** Both sides of the scholarly literature capture real—but structurally distinct—halves of Darwin's revision. Across full chapter bodies, first-person pronouns drop sharply in **all `r sum(c72$first_person_per_1000 < c59$first_person_per_1000)` of 15** matched units (`r round(wmean(c59_all, "first_person_per_1000"), 1)` to `r round(wmean(c72_all, "first_person_per_1000"), 1)` per 1,000 words; HL shift `r sprintf("%+.2f", paired_tests["first_person_per_1000", "hl"])`, $p = `r fmt_p(paired_tests["first_person_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["first_person_per_1000", "q"])`$), while passives rise in 13 of 15 units ($p = `r fmt_p(paired_tests["passive_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["passive_per_1000", "q"])`$). In Chapter VII, first-person pronouns fall to **`r round(ch7$first_person_per_1000, 1)`** (second lowest in 1872, with a book-low **`r round(ch7$pct_writer_subject, 1)`%** writer subjects) and passive main verbs reach a book-high **`r round(ch7$pct_passive_verb, 1)`%** (versus a median of `r round(median(m72_full$pct_passive_verb), 1)`% across the other 1872 chapters). In our Mivart subject mosaic, `"I"`/`"we"` subjects drop significantly below 1859 chapter openings (Fisher's exact $p = `r fmt_p(ft_open_miv$p.value)`$) and singular `"I"` collapses from 15 to 2 ($p = `r fmt_p(ft_singular_i$p.value)`$), replaced by collective `"we"`, `mivart`, `objections`, `bats`, `cattle`, and `giraffe`. In the **chapter openings**, by contrast, `"I"`/`"we"` subjects do not shift significantly across editions (`r round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1)`% in 1859 vs `r round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1)`% in 1872; Fisher's exact $p = `r fmt_p(ft_open_ed$p.value)`$), vindicating Campbell (1975, 1986). Even in his defensive Chapter IV digression (`origin-1872-natsel-defence`), Darwin maintains tight internal cohesion (24 links across 16 sentences) by anchoring every rebuttal directly on `"selection"` and `"nature"`. *Limit:* R draws two font weights rather than the web page's continuous 300–800 range (superscripts carry exact counts), and subject/verb mosaics inherit parser misses.
 
 ---
 
@@ -488,7 +531,7 @@ stance_tab <- data.frame(
 knitr::kable(stance_tab, row.names = FALSE)
 ```
 
-**What we found (Verdict: Challenged lexically across matched chapters; nuanced in Chapter VII).** Across the 15 matched units, lexical hedges actually *fell* in **`r sum(c72$hedges_per_1000 < c59$hedges_per_1000)` of 15** (`r round(wmean(c59_all, "hedges_per_1000"), 1)` to `r round(wmean(c72_all, "hedges_per_1000"), 1)` per 1,000), possibility modals fell in **`r sum(c72$possibility_modal_per_1000 < c59$possibility_modal_per_1000)` of 15** (`10.34` to `9.67`), and Hidalgo-Downing's negative-modal sentences dipped in **`r sum(c72$neg_modal_sent_pct < c59$neg_modal_sent_pct)` of 15** (`21.28%` to `19.86%`). Darwin was already deeply cautious in 1859 (roughly one sentence in five combined negation with a modal verb; Campbell, 1986; Hidalgo-Downing, 2014). Where 1872's defensiveness genuinely surfaces is inside the new **Chapter VII**, which concentrates negative-modal rebuttals (`22.32%` of sentences; `2.03/1,000` direct bigrams like *cannot* and *could not*), lowers emphatic **boosters** well below the 1872 chapter median (`2.39` vs `r round(median(m72_full$boosters_per_1000), 2)` per 1,000), and raises **downtoners** (`5.46` vs median `r round(median(m72_full$downtoner_per_1000), 2)`) and **`seem/appear`** (`2.08` vs median `r round(median(m72_full$seem_appear_per_1000), 2)`). *Limit:* fixed stance word lists cannot detect substantive theoretical concessions (such as giving larger scope to use-and-disuse; Liepman, 1981).
+**What we found (Verdict: Challenged lexically across matched chapters; nuanced in Chapter VII).** Across the 15 matched units, lexical hedges *fell* significantly in **`r sum(c72$hedges_per_1000 < c59$hedges_per_1000)` of 15** (`r round(wmean(c59_all, "hedges_per_1000"), 1)` to `r round(wmean(c72_all, "hedges_per_1000"), 1)` per 1,000; $p = `r fmt_p(paired_tests["hedges_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["hedges_per_1000", "q"])`$), possibility modals fell in **`r sum(c72$possibility_modal_per_1000 < c59$possibility_modal_per_1000)` of 15** (`10.34` to `9.67`; $p = `r fmt_p(paired_tests["possibility_modal_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["possibility_modal_per_1000", "q"])`$), and Hidalgo-Downing's negative-modal sentences dipped in **`r sum(c72$neg_modal_sent_pct < c59$neg_modal_sent_pct)` of 15** (`21.28%` to `19.86%`; $p = `r fmt_p(paired_tests["neg_modal_sent_pct", "p"])`$, $q = `r fmt_p(paired_tests["neg_modal_sent_pct", "q"])`$). Darwin was already deeply cautious in 1859 (roughly one sentence in five combined negation with a modal verb; Campbell, 1986; Hidalgo-Downing, 2014). Where 1872's defensiveness genuinely surfaces is inside the new **Chapter VII**, which concentrates negative-modal rebuttals (`22.32%` of sentences; `2.03/1,000` direct bigrams like *cannot* and *could not*), lowers emphatic **boosters** well below the 1872 chapter median (`2.39` vs `r round(median(m72_full$boosters_per_1000), 2)` per 1,000), and raises **downtoners** (`5.46` vs median `r round(median(m72_full$downtoner_per_1000), 2)`) and **`seem/appear`** (`2.08` vs median `r round(median(m72_full$seem_appear_per_1000), 2)`). *Limit:* fixed stance word lists cannot detect substantive theoretical concessions (such as giving larger scope to use-and-disuse; Liepman, 1981).
 
 ---
 
@@ -496,9 +539,9 @@ knitr::kable(stance_tab, row.names = FALSE)
 
 **Scholarly claim.** Jiménez-Pazos (2021, 2022) challenged the view that scientific naturalism "disenchanted" Darwin's perception of nature (engaging Levine, 2008, 2011; Richards, 2011; Bradley, 2011). Tracking 32 aesthetic-emotional adjectives and adverbs across all six editions, she found sharp gains in words like *beautiful*, *wonderful*, *wonderfully*, *extraordinary*, and *delicate*, overwhelmingly applied to biological adaptations and instincts—and argued (citing Da, 2019) that word counts must be read in grammatical context rather than as raw bag-of-words totals.
 
-**What we did.** We replicated Jiménez-Pazos's (2022) 32-term lexicon across the body text of both full editions—normalizing per 10,000 words to account for the 28% expansion—and extended her semantic analysis syntactically by aligning every occurrence (`r nrow(origin$aesthetics)` hits) against its sentence's **main verb** (`origin$aesthetics`), just like `te_verb_lines()`.
+**What we did.** We replicated Jiménez-Pazos's (2022) 32-term lexicon across the body text of both full editions—normalizing per 10,000 words with an exact Poisson rate-ratio test to account for the 28.3% expansion—and aligned every occurrence (`r nrow(origin$aesthetics)` hits) against its sentence's **main verb** (`origin$aesthetics`). Crucially, because Darwin's main verbs typically sit near word 8 of a ~50-word sentence, roughly four-fifths of *all* words in those sentences already fall after the verb; we therefore tested observed post-verbal placement against each edition's **exact post-verbal word-share null model** rather than a naive 50/50 split.
 
-```{r claim6-aesthetics, eval = has_patchwork, fig.width = 10.4, fig.height = 5.0, fig.alt = "Two-panel chart of Jiménez-Pazos's 32 aesthetic-emotional terms: left histograms align every occurrence on the sentence's main verb showing 82.4% (1859) and 83.5% (1872) land after the verb; right dumbbell shows frequency gains from 1859 to 1872 led by beautiful, wonderful, extraordinary, and wonderfully."}
+```{r claim6-aesthetics, eval = has_patchwork, fig.width = 10.4, fig.height = 5.0, fig.alt = "Two-panel chart of Jiménez-Pazos's 32 aesthetic-emotional terms: left histograms align every occurrence on the sentence's main verb showing 82.4% (1859) and 83.5% (1872) land after the verb, closely tracking the 79.5% and 79.1% word-share null expectation; right dumbbell shows raw frequency gains from 1859 to 1872."}
 ae <- origin$aesthetics
 ae$edition_lab <- ifelse(ae$edition == 1859, "1859 (1st ed.)", "1872 (6th ed.)")
 ae_placed <- ae[!is.na(ae$words_from_main_verb), ]
@@ -507,16 +550,20 @@ ae_placed$zone <- ifelse(ae_placed$after_main_verb,
                          "After main verb (stress / rheme)",
                          "Before main verb (topic)")
 
+exp_after <- function(df) mean((df$sentence_words - (df$words_before_main_verb + 1)) / df$sentence_words)
+ae59_p <- ae_placed[ae_placed$edition == 1859, ]
+ae72_p <- ae_placed[ae_placed$edition == 1872, ]
+bt59 <- binom.test(sum(ae59_p$after_main_verb), nrow(ae59_p), p = exp_after(ae59_p))
+bt72 <- binom.test(sum(ae72_p$after_main_verb), nrow(ae72_p), p = exp_after(ae72_p))
+
 ann_ae <- data.frame(
   edition_lab = c("1859 (1st ed.)", "1872 (6th ed.)"),
-  x = 34, y = 31,
+  x = 33, y = 30,
   label = c(
-    sprintf("%.1f%% after verb\n(n = %d placed)",
-            100 * mean(ae_placed$after_main_verb[ae_placed$edition == 1859]),
-            sum(ae_placed$edition == 1859)),
-    sprintf("%.1f%% after verb\n(n = %d placed)",
-            100 * mean(ae_placed$after_main_verb[ae_placed$edition == 1872]),
-            sum(ae_placed$edition == 1872))
+    sprintf("%.1f%% after verb\n(null %.1f%%, p = %.2f)",
+            100 * mean(ae59_p$after_main_verb), 100 * exp_after(ae59_p), bt59$p.value),
+    sprintf("%.1f%% after verb\n(null %.1f%%, p = %.2f)",
+            100 * mean(ae72_p$after_main_verb), 100 * exp_after(ae72_p), bt72$p.value)
   )
 )
 
@@ -524,7 +571,7 @@ p_ae_left <- ggplot(ae_placed, aes(x = rel_cap, fill = zone)) +
   geom_histogram(binwidth = 3, colour = bg_col, linewidth = 0.25) +
   geom_vline(xintercept = 0, colour = pal[["ink"]], linewidth = 0.7) +
   geom_text(data = ann_ae, aes(x = x, y = y, label = label),
-            inherit.aes = FALSE, size = 3.0, colour = pal[["ink2"]], lineheight = 1.1) +
+            inherit.aes = FALSE, size = 2.9, colour = pal[["ink2"]], lineheight = 1.15) +
   facet_wrap(~ edition_lab, ncol = 1) +
   scale_fill_manual(values = c(
     "Before main verb (topic)" = pal[["blue"]],
@@ -532,7 +579,7 @@ p_ae_left <- ggplot(ae_placed, aes(x = rel_cap, fill = zone)) +
   )) +
   labs(
     title = "Position relative to main verb",
-    subtitle = "Distance from sentence main verb (0 = verb)",
+    subtitle = "Observed share vs post-verbal word-share null (0 = verb)",
     x = "Words from main verb (capped at \u221225 / +55)",
     y = "Occurrences", fill = NULL
   ) +
@@ -567,7 +614,7 @@ p_ae_right <- ggplot(wc, aes(y = word)) +
   scale_fill_manual(values = c("Higher in 1872" = pal[["rose"]], "Lower in 1872" = pal[["blue"]])) +
   labs(
     title = "Top terms (1859 \u2192 1872)",
-    subtitle = "Open = 1859 · Filled = 1872",
+    subtitle = "Raw counts (1872 is 28% longer overall)",
     x = "Occurrences in body text", y = NULL
   ) +
   theme_te() +
@@ -583,22 +630,39 @@ p_ae_left + p_ae_right + plot_layout(widths = c(1.25, 1))
 ```
 
 ```{r claim6-counts}
+pt_ae <- poisson.test(
+  c(sum(ae$edition == 1872), sum(ae$edition == 1859)),
+  T = c(sum(c72_all$n_words), sum(c59_all$n_words))
+)
+pt_beaut <- poisson.test(
+  c(sum(ae$edition == 1872 & ae$word == "beautiful"), sum(ae$edition == 1859 & ae$word == "beautiful")),
+  T = c(sum(c72_all$n_words), sum(c59_all$n_words))
+)
+st_third <- prop.test(
+  c(sum(ae$in_stress_third[ae$edition == 1872]), sum(ae$in_stress_third[ae$edition == 1859])),
+  c(sum(ae$edition == 1872), sum(ae$edition == 1859))
+)
+
 c(
   hits_1859 = sum(ae$edition == 1859),
   hits_1872 = sum(ae$edition == 1872),
   per_10k_1859 = round(wmean(c59_all, "aesthetic_per_10000"), 2),
   per_10k_1872 = round(wmean(c72_all, "aesthetic_per_10000"), 2),
-  ch7_per_10k = round(ch7$aesthetic_per_10000, 2),
-  after_verb_1859_pct = round(100 * mean(ae_placed$after_main_verb[ae_placed$edition == 1859]), 1),
-  after_verb_1872_pct = round(100 * mean(ae_placed$after_main_verb[ae_placed$edition == 1872]), 1),
-  stress_third_1859_pct = round(100 * mean(ae$in_stress_third[ae$edition == 1859]), 1),
-  stress_third_1872_pct = round(100 * mean(ae$in_stress_third[ae$edition == 1872]), 1),
-  mean_sent_words_1859 = round(mean(ae$sentence_words[ae$edition == 1859]), 1),
-  mean_sent_words_1872 = round(mean(ae$sentence_words[ae$edition == 1872]), 1)
+  poisson_rr = round(unname(pt_ae$estimate), 2),
+  poisson_p = signif(pt_ae$p.value, 3),
+  beautiful_rr = round(unname(pt_beaut$estimate), 2),
+  beautiful_p = signif(pt_beaut$p.value, 3),
+  after_verb_1859_pct = round(100 * mean(ae59_p$after_main_verb), 1),
+  null_after_1859_pct = round(100 * exp_after(ae59_p), 1),
+  after_verb_1859_p = signif(bt59$p.value, 2),
+  after_verb_1872_pct = round(100 * mean(ae72_p$after_main_verb), 1),
+  null_after_1872_pct = round(100 * exp_after(ae72_p), 1),
+  after_verb_1872_p = signif(bt72$p.value, 2),
+  stress_third_shift_p = signif(st_third$p.value, 2)
 )
 ```
 
-**What we found (Verdict: Supported and syntactically extended).** We replicated Jiménez-Pazos's (2021, 2022) core finding even after normalizing for the sixth edition's 28% growth: her 32 aesthetic-emotional terms rise from **`r round(wmean(c59_all, "aesthetic_per_10000"), 2)` to `r round(wmean(c72_all, "aesthetic_per_10000"), 2)` per 10,000 words** (`191` to `274` body-text hits, with *beautiful* more than doubling from 15 to 33, *wonderful* rising 27 to 41, and *wonderfully* rising 7 to 16; even the defensive Chapter VII holds `r round(ch7$aesthetic_per_10000, 2)` per 10,000). Our verb-alignment analysis adds a new syntactic dimension: **`r round(100 * mean(ae_placed$after_main_verb[ae_placed$edition == 1859]), 1)`% (1859)** and **`r round(100 * mean(ae_placed$after_main_verb[ae_placed$edition == 1872]), 1)`% (1872)** of these terms land *after* the main verb—in the rheme/emphasis zone rather than in throwaway sentence openings—and placement in the final third of the sentence climbs from **`r round(100 * mean(ae$in_stress_third[ae$edition == 1859]), 1)`% to `r round(100 * mean(ae$in_stress_third[ae$edition == 1872]), 1)`%**. Moreover, sentences carrying aesthetic-emotional terms average **`r round(mean(ae$sentence_words[ae$edition == 1859]), 1)` words (1859)** and **`r round(mean(ae$sentence_words[ae$edition == 1872]), 1)` words (1872)**—more than ten words longer than the book average—confirming syntactically that Darwin used aesthetic language as the culminating rhetorical payoff of extended explanations of biological complexity. *Limit:* main-verb alignment cannot distinguish sincere wonder from ironic usage (though Jiménez-Pazos's concordance checks show sincere biological usage predominates).
+**What we found (Verdict: Anti-disenchantment supported; raw surge and syntactic enrichment tempered by null models).** Applying explicit null models sharpens Jiménez-Pazos's (2021, 2022) argument while demonstrating Da's (2019) warning about base rates in computational literary studies. In raw counts, her 32 aesthetic-emotional terms grow from `191` to `274` (`+43%`), yet once normalized for the sixth edition's `+28.3%` expansion (`r round(wmean(c59_all, "aesthetic_per_10000"), 2)` to `r round(wmean(c72_all, "aesthetic_per_10000"), 2)` per 10,000 words), the aggregate increase is **not statistically significant** (Poisson rate ratio `r round(unname(pt_ae$estimate), 2)` [95% CI: `r round(pt_ae$conf.int[1], 2)`, `r round(pt_ae$conf.int[2], 2)`], $p = `r fmt_p(pt_ae$p.value)`$; paired chapter Wilcoxon $p = `r fmt_p(paired_tests["aesthetic_per_10000", "p"])`$, $q = `r fmt_p(paired_tests["aesthetic_per_10000", "q"])`$; even *beautiful*, 15 to 33, yields RR = `r round(unname(pt_beaut$estimate), 2)`, $p = `r fmt_p(pt_beaut$p.value)`$). Crucially, steady density—including `r round(ch7$aesthetic_per_10000, 2)` per 10,000 inside the defensive Chapter VII—still **refutes the disenchantment thesis**: Darwin never lost his aesthetic vocabulary under scientific scrutiny. Equally revealing, while **`r round(100 * mean(ae59_p$after_main_verb), 1)`% (1859)** and **`r round(100 * mean(ae72_p$after_main_verb), 1)`% (1872)** of aesthetic terms land *after* the main verb, testing against each edition's exact post-verbal word share (**`r round(100 * exp_after(ae59_p), 1)`%** and **`r round(100 * exp_after(ae72_p), 1)`%**) shows **no significant post-verbal enrichment** ($p = `r fmt_p(bt59$p.value)`$ and $p = `r fmt_p(bt72$p.value)`$), and the final-third shift (`25.7%` to `30.3%`) is likewise non-significant ($p = `r fmt_p(st_third$p.value)`$). Similarly, aesthetic-term sentences average `r round(mean(ae$sentence_words[ae$edition == 1859]), 1)` words (1859) and `r round(mean(ae$sentence_words[ae$edition == 1872]), 1)` words (1872), close to the length-biased expectation for a randomly sampled word token in Darwin's prose (`50.3` and `49.3` words). Darwin's aesthetic words ride naturally inside his long, verb-early Victorian clauses rather than occupying a special rhetorical slot. *Limit:* fixed lexicons cannot distinguish sincere wonder from irony (though Jiménez-Pazos's concordance checks show sincere biological usage predominates).
 
 ---
 
@@ -608,14 +672,14 @@ c(
 
 Putting all six scholarly claims beside our sentence-level counts shows how visual, rule-based diagnostics complement close reading—sharpening consensus claims where syntax agrees and correcting impressions where length or lexicon pulls in the opposite direction:
 
-| Scholarly claim (1859 → 1872) | Verdict | Evidence from `te_example("origin")` |
+| Scholarly claim (1859 → 1872) | Verdict | Evidence & hypothesis tests (`te_example("origin")`) |
 |---|---|---|
-| **1. Heavier, more convoluted sentences** (Peckham, 1959; Mayr, 1964; Hoquet, 2013, 2018) | **Challenged** | Sentences shortened in `r sum(c72$words_per_sentence < c59$words_per_sentence)`/15 matched units (`r round(wmean(c59_all, "words_per_sentence"), 1)` → `r round(wmean(c72_all, "words_per_sentence"), 1)` w/s; Eye 56.2 → 47.8); verb waits ≥12 fell (`r round(wmean(c59_all, "pct_wait_12_plus"), 1)`% → `r round(wmean(c72_all, "pct_wait_12_plus"), 1)`%); reading ease rose (`r round(wmean(c59_all, "flesch_reading_ease"), 1)` → `r round(wmean(c72_all, "flesch_reading_ease"), 1)`). |
-| **2. Patchwork insertions disrupted flow** (Peckham, 1959; Mayr, 1964; Liepman, 1981) | **Supported & sharpened** | Adjacent-sentence overlap fell in `r sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct)`/15 matched units (`r round(wmean(c59_all, "neighbours_sharing_a_word_pct"), 1)`% → `r round(wmean(c72_all, "neighbours_sharing_a_word_pct"), 1)`%), dropped 15.1 pts in the Eye passage, and fell to `r round(ch7$neighbours_sharing_a_word_pct, 1)`% in Ch. VII (Mivart: `r nrow(ld_miv$links)` links vs Hive-bee: `r nrow(ld_hive$links)` links). |
-| **3. Deeper scientific nominalization** (Halliday, 1993; Banks, 2008) | **Qualified** | Nominalizations (`r round(wmean(c59_all, "nominalization_per_1000"), 1)` → `r round(wmean(c72_all, "nominalization_per_1000"), 1)`/1,000) and prepositions (`r round(wmean(c59_all, "preposition_per_1000"), 1)` → `r round(wmean(c72_all, "preposition_per_1000"), 1)`/1,000) were already fixed in 1859; only relational `be` verbs crept up (`r round(wmean(c59_all, "be_main_verb_per_1000"), 1)` → `r round(wmean(c72_all, "be_main_verb_per_1000"), 1)`, `r round(ch7$be_main_verb_per_1000, 1)` in Ch. VII). |
-| **4. Retreat from personal voice** (Beer, 2009; Campbell, 1975, 1986; Kohn, 1989; Depew, 2008) | **Split by role** | First person fell in `r sum(c72$first_person_per_1000 < c59$first_person_per_1000)`/15 full chapters (`r round(wmean(c59_all, "first_person_per_1000"), 1)` → `r round(wmean(c72_all, "first_person_per_1000"), 1)`/1,000) and passive verbs hit a book-high `r round(ch7$pct_passive_verb, 1)`% in Ch. VII (singular `"I"` drops to 2 in Mivart), while chapter openings kept `"I"`/`"we"` prominent (`r round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1)`% → `r round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1)`%). |
-| **5. Rising defensive hedging** (Vorzimmer, 1970; Liepman, 1981; Hidalgo-Downing, 2014) | **Challenged lexically; nuanced in Ch. VII** | Hedges fell in `r sum(c72$hedges_per_1000 < c59$hedges_per_1000)`/15 units (`r round(wmean(c59_all, "hedges_per_1000"), 1)` → `r round(wmean(c72_all, "hedges_per_1000"), 1)`), possibility modals in `r sum(c72$possibility_modal_per_1000 < c59$possibility_modal_per_1000)`/15, and neg-modal sentences in `r sum(c72$neg_modal_sent_pct < c59$neg_modal_sent_pct)`/15; Ch. VII alone elevates neg-modals (`r round(ch7$neg_modal_sent_pct, 1)`%) and downtoners (`r round(ch7$downtoner_per_1000, 1)`) while reducing boosters (`r round(ch7$boosters_per_1000, 1)`). |
-| **6. Expanding aesthetic-emotional language** (Jiménez-Pazos, 2021, 2022; Levine, 2008; Richards, 2011) | **Supported & extended** | Normalized rate rose `r round(wmean(c59_all, "aesthetic_per_10000"), 1)` → `r round(wmean(c72_all, "aesthetic_per_10000"), 1)`/10k words (`r sum(ae$edition == 1859)` → `r sum(ae$edition == 1872)` hits); >82% land after the main verb (stress zone rising `r round(100 * mean(ae$in_stress_third[ae$edition == 1859]), 1)`% → `r round(100 * mean(ae$in_stress_third[ae$edition == 1872]), 1)`%) in sentences 12–15 words longer than average. |
+| **1. Heavier, more convoluted sentences** (Peckham, 1959; Mayr, 1964; Hoquet, 2013, 2018) | **Challenged** | Sentences shortened in `r sum(c72$words_per_sentence < c59$words_per_sentence)`/15 matched units (`r round(wmean(c59_all, "words_per_sentence"), 1)` → `r round(wmean(c72_all, "words_per_sentence"), 1)` w/s; $p = `r fmt_p(paired_tests["words_per_sentence", "p"])`$, $q = `r fmt_p(paired_tests["words_per_sentence", "q"])`$); reading ease rose ($p = `r fmt_p(paired_tests["flesch_reading_ease", "p"])`$, $q = `r fmt_p(paired_tests["flesch_reading_ease", "q"])`$); Eye fell 56.2 → 47.8 w/s. |
+| **2. Patchwork insertions disrupted flow** (Peckham, 1959; Mayr, 1964; Liepman, 1981) | **Supported & sharpened** | Adjacent-sentence overlap fell in `r sum(c72$neighbours_sharing_a_word_pct < c59$neighbours_sharing_a_word_pct)`/15 units (`r round(wmean(c59_all, "neighbours_sharing_a_word_pct"), 1)`% → `r round(wmean(c72_all, "neighbours_sharing_a_word_pct"), 1)`%; $p = `r fmt_p(paired_tests["neighbours_sharing_a_word_pct", "p"])`$, $q = `r fmt_p(paired_tests["neighbours_sharing_a_word_pct", "q"])`$), dropped 15.1 pts in Eye, and fell to `r round(ch7$neighbours_sharing_a_word_pct, 1)`% in Ch. VII (Mivart `r nrow(ld_miv$links)` vs Hive-bee `r nrow(ld_hive$links)` links). |
+| **3. Deeper scientific nominalization** (Halliday, 1993; Banks, 2008) | **Qualified** | Nominalizations (`r round(wmean(c59_all, "nominalization_per_1000"), 1)` → `r round(wmean(c72_all, "nominalization_per_1000"), 1)`/1,000; $p = `r fmt_p(paired_tests["nominalization_per_1000", "p"])`$) and `be` verbs ($p = `r fmt_p(paired_tests["be_main_verb_per_1000", "p"])`$) show no significant shift; Halliday's register was already fixed in 1859. |
+| **4. Retreat from personal voice** (Beer, 2009; Campbell, 1975, 1986; Kohn, 1989; Depew, 2008) | **Split by role** | First person fell in `r sum(c72$first_person_per_1000 < c59$first_person_per_1000)`/15 bodies ($p = `r fmt_p(paired_tests["first_person_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["first_person_per_1000", "q"])`$) and passives rose ($p = `r fmt_p(paired_tests["passive_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["passive_per_1000", "q"])`$); singular `"I"` collapsed in Mivart (Fisher $p = `r fmt_p(ft_singular_i$p.value)`$), while openings stayed steady (`r round(100 * sum(ms59$count[ms59$group == "I and we"]) / sum(ms59$count), 1)`% → `r round(100 * sum(ms72$count[ms72$group == "I and we"]) / sum(ms72$count), 1)`%, $p = `r fmt_p(ft_open_ed$p.value)`$). |
+| **5. Rising defensive hedging** (Vorzimmer, 1970; Liepman, 1981; Hidalgo-Downing, 2014) | **Challenged lexically; nuanced in Ch. VII** | Hedges ($p = `r fmt_p(paired_tests["hedges_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["hedges_per_1000", "q"])`$), possibility modals ($p = `r fmt_p(paired_tests["possibility_modal_per_1000", "p"])`$, $q = `r fmt_p(paired_tests["possibility_modal_per_1000", "q"])`$), and neg-modal sentences ($p = `r fmt_p(paired_tests["neg_modal_sent_pct", "p"])`$, $q = `r fmt_p(paired_tests["neg_modal_sent_pct", "q"])`$) all fell across matched units; Ch. VII alone elevates neg-modals (`r round(ch7$neg_modal_sent_pct, 1)`%) and reduces boosters (`r round(ch7$boosters_per_1000, 1)`). |
+| **6. Expanding aesthetic-emotional language** (Jiménez-Pazos, 2021, 2022; Levine, 2008; Richards, 2011) | **Anti-disenchantment supported; surge & placement tempered** | Normalized rate held steady (`r round(wmean(c59_all, "aesthetic_per_10000"), 1)` → `r round(wmean(c72_all, "aesthetic_per_10000"), 1)`/10k; Poisson RR = `r round(unname(pt_ae$estimate), 2)`, $p = `r fmt_p(pt_ae$p.value)`$; Wilcoxon $p = `r fmt_p(paired_tests["aesthetic_per_10000", "p"])`$), refuting disenchantment without a significant surge; post-verbal share (`r round(100 * mean(ae59_p$after_main_verb), 1)`%, `r round(100 * mean(ae72_p$after_main_verb), 1)`%) matches the ~79% word-share null ($p = `r fmt_p(bt59$p.value)`$, $p = `r fmt_p(bt72$p.value)`$). |
 
 For paired Wilcoxon signed-rank tests across all 15 matched chapters and the complete reading-check error breakdown, see the companion article *"Darwin revises Darwin"* on the package website.
 
