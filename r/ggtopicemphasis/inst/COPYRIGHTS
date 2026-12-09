@@ -1,0 +1,29 @@
+ggtopicemphasis
+===============
+
+The R code of this package is under the MIT licence (see LICENSE), copyright Ben Marwick.
+
+The FatFonts glyphs
+-------------------
+
+inst/glyphs/fatfont_polygons.csv and inst/glyphs/fatfont_slots.csv hold the outlines of the
+digits 1 to 9 of three FatFont typefaces (Cubica, Rotunda and Miguta), and the place in each
+digit where the next digit down is drawn. They are an adaptation of the FatFonts glyphs:
+
+  FatFonts by Miguel Nacenta, Uta Hinrichs and Sheelagh Carpendale (http://fatfonts.org/),
+  licensed under a Creative Commons Attribution-ShareAlike 3.0 Unported License
+  (https://creativecommons.org/licenses/by-sa/3.0/).
+
+The adaptation (the outlines flattened to polygons, set in a unit cell, and simplified, and the
+slot centres read from the designers' files) is shared under the same licence, CC BY-SA 3.0.
+It was made from the SVG files on the FatFonts downloads page; the place of each Rotunda digit
+in its cell was read from the font file Rotunda.otf on the same page, coded by Richard Wheeler.
+tools/fatfont_glyphs.py in the source repository rebuilds the two files.
+
+The designers ask that fatfonts.org be mentioned in work made with the glyphs, for example in
+a note on a chart.
+
+The method is described in: Nacenta, M., Hinrichs, U., & Carpendale, S. (2012). FatFonts:
+Combining the symbolic and visual aspects of numbers. In Proceedings of the International
+Working Conference on Advanced Visual Interfaces (AVI '12), pp. 407-414. ACM.
+https://doi.org/10.1145/2254556.2254636
