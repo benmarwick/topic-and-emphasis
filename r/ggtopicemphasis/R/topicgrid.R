@@ -27,7 +27,7 @@ te_topic_grid_data <- function(x, doc_id = NULL, by = c("auto", "sentence", "par
                first = c(TRUE, s$paragraph_id[-1] != s$paragraph_id[-nrow(s)]), stringsAsFactors = FALSE)
   } else {
     ps <- unique(s$paragraph_id)
-    data.frame(col = seq_along(ps), label = paste0("¶", seq_along(ps)), paragraph_id = ps, first = TRUE, stringsAsFactors = FALSE)
+    data.frame(col = seq_along(ps), label = paste0("\u00b6", seq_along(ps)), paragraph_id = ps, first = TRUE, stringsAsFactors = FALSE)
   }
   unit <- if (by == "sentence") match(t$sentence_id, s$sentence_id) else match(s$paragraph_id[match(t$sentence_id, s$sentence_id)], cols$paragraph_id)
   t <- t[!is.na(unit), , drop = FALSE]
@@ -74,7 +74,7 @@ te_topic_grid <- function(x, doc_id = NULL, by = c("auto", "sentence", "paragrap
     ggplot2::coord_fixed(ratio = 22 / 19, clip = "off") +
     ggplot2::scale_x_continuous(limits = c(-max(4, max(nchar(d$rows$label)) * 0.55), nc + 0.6), expand = c(0, 0)) +
     ggplot2::labs(title = "Terms the draft keeps using, sentence by sentence",
-                  caption = paste0("● before the main verb, where readers look for the topic · ○ after it, as news",
-                                   " · rows are in order of first use", if (d$by == "paragraph") " · columns are paragraphs" else "")) +
+                  caption = paste0("\u25cf before the main verb, where readers look for the topic \u00b7 \u25cb after it, as news",
+                                   " \u00b7 rows are in order of first use", if (d$by == "paragraph") " \u00b7 columns are paragraphs" else "")) +
     theme_te(base_size = base_size, dark = dark)
 }

@@ -70,9 +70,9 @@ te_verb_lines <- function(x, doc_id = NULL, dark = FALSE, base_size = 11) {
     geom_verb_line(d) +
     ggplot2::annotate("text", x = left - nudge, y = lab$y, label = lab$label, hjust = 1, family = "mono", colour = pal[["ink3"]],
                       size = base_size * 0.7 / ggplot2::.pt) +
-    ggplot2::annotate("text", x = -nudge, y = max(ys) + 1.4, label = "← words before the verb", hjust = 1, family = "mono",
+    ggplot2::annotate("text", x = -nudge, y = max(ys) + 1.4, label = "\u2190 words before the verb", hjust = 1, family = "mono",
                       colour = pal[["ink3"]], size = base_size * 0.7 / ggplot2::.pt) +
-    ggplot2::annotate("text", x = nudge, y = max(ys) + 1.4, label = "the main verb, and what follows →", hjust = 0, family = "mono",
+    ggplot2::annotate("text", x = nudge, y = max(ys) + 1.4, label = "the main verb, and what follows \u2192", hjust = 0, family = "mono",
                       colour = pal[["ink3"]], size = base_size * 0.7 / ggplot2::.pt) +
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.06, 0.02))) +
     ggplot2::labs(title = "Where the length sits", subtitle = sub) +

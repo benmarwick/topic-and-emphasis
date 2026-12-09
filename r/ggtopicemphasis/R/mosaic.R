@@ -19,7 +19,7 @@ te_mosaic_data <- function(x, doc_id = NULL, what = c("subjects", "verbs")) {
   if (what == "subjects") {
     te_need(s, c("subject", "subject_key", "subject_kind"), "sentences", "te_mosaic_data")
     s <- s[!is.na(s$subject_key), , drop = FALSE]
-    form <- sub("(’s|'s)$", "", tolower(s$subject))
+    form <- sub("(\u2019s|'s)$", "", tolower(s$subject))
     key <- s$subject_key
     kind <- s$subject_kind
     passive <- rep(FALSE, nrow(s))

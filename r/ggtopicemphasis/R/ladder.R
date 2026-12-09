@@ -60,7 +60,7 @@ geom_rung <- function(data, dark = FALSE, scale = 1) {
                                                   colour = pal[["blue"]], linewidth = w, lineend = "butt", inherit.aes = FALSE),
     if (nrow(data$close)) ggplot2::geom_segment(data = data$close, ggplot2::aes(x = .data$x, xend = .data$xend, y = .data$y, yend = .data$y),
                                                 colour = pal[["rose"]], linewidth = w, lineend = "butt", inherit.aes = FALSE),
-    if (nrow(more)) ggplot2::geom_text(data = more, ggplot2::aes(x = .data$xend + 0.3, y = .data$y), label = "›", hjust = 0,
+    if (nrow(more)) ggplot2::geom_text(data = more, ggplot2::aes(x = .data$xend + 0.3, y = .data$y), label = "\u203a", hjust = 0,
                                        family = "mono", colour = pal[["ink3"]], size = 3, inherit.aes = FALSE)
   )
 }

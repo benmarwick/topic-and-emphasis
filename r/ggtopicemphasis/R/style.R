@@ -57,18 +57,28 @@ theme_te <- function(base_size = 11, base_family = "sans", dark = FALSE) {
 te_example <- function() {
   dir <- system.file("extdata", package = "ggtopicemphasis", mustWork = TRUE)
   rd <- function(f) utils::read.csv(file.path(dir, f), stringsAsFactors = FALSE, na.strings = "", encoding = "UTF-8")
-  list(sentences = rd("example_sentences.csv"), terms = rd("example_terms.csv"))
+  list(sentences = te_logicals(rd("example_sentences.csv")), terms = te_logicals(rd("example_terms.csv")))
 }
 
 # --- shared input helpers -------------------------------------------------------------------------------------------
 
+# Tables read back from CSV hold "true" and "false" as text; make them logical.
+te_logicals <- function(df) {
+  for (k in names(df)) {
+    v <- df[[k]]
+    if (is.character(v) && all(is.na(v) | v %in% c("true", "false", "TRUE", "FALSE"))) df[[k]] <- toupper(v) == "TRUE"
+  }
+  df
+}
+
+
 te_table <- function(x, table, fn) {
   if (is.data.frame(x)) {
-    if (table == "sentences" && all(c("sentence_id", "n_words") %in% names(x))) return(x)
-    if (table == "terms" && all(c("term_id", "word_index") %in% names(x))) return(x)
+    if (table == "sentences" && all(c("sentence_id", "n_words") %in% names(x))) return(te_logicals(x))
+    if (table == "terms" && all(c("term_id", "word_index") %in% names(x))) return(te_logicals(x))
     stop(fn, "() needs the ", table, " table: give the result of topicemphasis::te_analyse().", call. = FALSE)
   }
-  if (is.list(x) && !is.null(x[[table]])) return(as.data.frame(x[[table]], stringsAsFactors = FALSE))
+  if (is.list(x) && !is.null(x[[table]])) return(te_logicals(as.data.frame(x[[table]], stringsAsFactors = FALSE)))
   stop(fn, "() needs the result of topicemphasis::te_analyse(), or a list with a `", table, "` table.", call. = FALSE)
 }
 

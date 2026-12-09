@@ -137,7 +137,7 @@ makeContent.ggtopicemphasis_fatfont <- function(x) {
     cy <- (cl$ymin[i] + cl$ymax[i]) / 2 * vh
     grid::pathGrob(
       x = cx - side / 2 + side * s$x, y = cy - side / 2 + side * s$y,
-      id = paste(s$level, s$ring), rule = "evenodd", default.units = "in",
+      id = as.integer(factor(paste(s$level, s$ring))), rule = "evenodd", default.units = "in",
       gp = grid::gpar(fill = x$fills[i], col = NA)
     )
   })

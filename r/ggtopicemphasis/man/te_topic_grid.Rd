@@ -8,7 +8,8 @@ te_topic_grid_data(x, doc_id = NULL, by = c("auto", "sentence", "paragraph"))
 
 geom_topic_grid(data, dark = FALSE, scale = 1)
 
-te_topic_grid(x, doc_id = NULL, by = c("auto", "sentence", "paragraph"), dark = FALSE, base_size = 11)
+te_topic_grid(x, doc_id = NULL, by = c("auto", "sentence", "paragraph"),
+  dark = FALSE, base_size = 11)
 }
 \arguments{
 \item{x}{The result of \code{topicemphasis::te_analyse()}: the grid needs both the \code{sentences} and the
