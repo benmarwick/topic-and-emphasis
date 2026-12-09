@@ -1,0 +1,5 @@
+export(GeomFatfont)
+export(fatfont_numeral)
+export(geom_fatfont)
+importFrom(grid,makeContent)
+S3method(makeContent,ggtopicemphasis_fatfont)

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.57.0 (2026-12-08)
+
+- **A companion R package, `r/ggtopicemphasis`, with its first layer: `geom_fatfont()`.** It draws FatFonts (Nacenta, Hinrichs & Carpendale 2012, <https://doi.org/10.1145/2254556.2254636>): numerals whose ink is in proportion to their value. A table of counts drawn this way reads as numbers up close and as a picture from a distance.
+  - **The glyphs.** Cubica, Rotunda and Miguta are drawn from the designers' own outlines, downloaded from fatfonts.org under CC BY-SA 3.0. They are drawn as polygons, so no font is needed and every graphics device gives the same picture.
+  - **Ink in proportion.** Each digit's ink is within 2.5% of d units. The next digit down sits in the slot the designers left for it, at a tenth of the area, so every numeral from 1 to 999 is within 5% of its value.
+  - **Two typefaces left out.** Gracilia's downloaded digits are not in proportion. FatFont7 is a separate design with no licence stated.
+  - **Licence and credit.** The adapted glyphs keep CC BY-SA 3.0 (`inst/COPYRIGHTS`, `data/README.md`). The package code is MIT.
+  - **The rebuild script.** `tools/fatfont_glyphs.py` rebuilds the glyph tables from the downloads.
+  - **Tests.** `tests/fatfont_glyphs.test.js` checks the glyphs and the licence in Node, and the package's own testthat tests check the layer in R. A new CI job checks the package and keeps a gallery of the three typefaces as an artifact.
+- **Nothing in the page, the rules or the three tools changed.**
+
 ## 0.56.0 (2026-12-08)
 
 - **A fourth table, `terms`: one row for each content word in each sentence.** For each word it gives its position, whether it stands in the opening or the close, where the same term last stands in the sentence before, and whether it was met earlier. These are the joins the page's Link ladder draws, and they are what the topic grid and the Paragraph ladder are made from. With `include_text = FALSE` or `--no-text`, the word and its stem are left out and every position stays. The command-line tool writes `terms.csv`, `te_analyse()` returns `$terms`, `te.analyse()` returns `.terms`, and the data package describes it with the key `doc_id`, `sentence_id`, `term_id`.

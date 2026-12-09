@@ -166,3 +166,9 @@ The page can read a copy that a reader chooses from their own device. Get it fro
 | File | What it is | Source | Licence |
 |---|---|---|---|
 | `norms/mwe_concreteness_Muraki_et_al_2022.tsv` | Mean concreteness, from 1 to 5, for 61,758 English expressions of two words or more (Muraki, Abdalla, Brysbaert & Pexman 2022). Expression and mean only. | [ejmuraki/multiword-exp](https://github.com/ejmuraki/multiword-exp), `MultiwordExpression_Concreteness_Ratings.csv`. Rows with one word or with characters outside ASCII were left out. | CC BY 4.0, as stated on the project's OSF page (<https://osf.io/ksypa/>). |
+
+## Added in 0.57.0
+
+| File | What it is | Source | Licence and terms |
+|---|---|---|---|
+| `r/ggtopicemphasis/inst/glyphs/fatfont_polygons.csv`, `fatfont_slots.csv` | The outlines of the digits 1 to 9 of three FatFont typefaces (Cubica, Rotunda, Miguta), as polygons in a unit cell, and the place in each digit where the next digit down is drawn. **Adapted**: flattened from curves, simplified, and set in one cell; Rotunda's place in the cell read from Rotunda.otf. `tools/fatfont_glyphs.py` rebuilds them from the downloads. Gracilia is left out, because in the downloaded SVGs its digits do not carry ink in proportion to their value. | The SVG and font files on the downloads page of [fatfonts.org](http://fatfonts.org/?page_id=181). | **CC BY-SA 3.0**, and this adaptation is shared under the same licence (`inst/COPYRIGHTS` in the package). FatFonts by Miguel Nacenta, Uta Hinrichs and Sheelagh Carpendale; the designers ask that work made with them mention fatfonts.org. Cite Nacenta, Hinrichs & Carpendale (2012), *Proceedings of AVI '12*, 407–414, <https://doi.org/10.1145/2254556.2254636> |

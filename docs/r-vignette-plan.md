@@ -169,6 +169,13 @@ Two levels (0 to 99) need a blank square kept in each tens digit for the units d
 
 Until then, `geom_fatfont()` can ship with one level, and a `levels` argument kept for later.
 
+**Built, 8 December 2026 (0.57.0).** The author downloaded the glyphs from fatfonts.org. They are CC BY-SA 3.0, and the designers ask for a mention of fatfonts.org.
+- **Three typefaces.** Cubica, Rotunda and Miguta are drawn from the designers' own outlines. Each digit's ink is within 2.5% of d units, and every numeral up to 999 is within 5% of its value.
+- **Nesting works as designed.** The SVGs mark the slot for the next digit down, and no child digit lands on its parent's ink.
+- **Gracilia is left out.** Its downloaded digits are not in proportion.
+- **FatFont7 is left out.** It is a separate design by Richard Wheeler, not in proportion and with no licence stated.
+- **Where it lives.** `geom_fatfont()` is the first layer of `r/ggtopicemphasis`, with one, two or three levels.
+
 **Left out.** Each is left out for one of three reasons:
 - **New data or licensed data.** The *Phrase net* would need a table of word pairs joined by one small word. The *Abstraction heatmap* needs norms that may not be redistributed.
 - **Text styling that plain ggplot2 cannot do.** The *Outline with proportions*, the *Trunk view* and *Openings and closes, side by side* would need ggtext or marquee.
