@@ -163,16 +163,16 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: r/topicemphasis
-          extra-packages: any::pkgdown, any::ragg, local::../ggtopicemphasis, local::.
+          extra-packages: any::pkgdown, any::ragg, any::patchwork, local::../ggtopicemphasis, local::.
           needs: website
       - name: Build topicemphasis pkgdown site
         continue-on-error: true
         run: |
-          Rscript -e 'pkgdown::build_site("r/topicemphasis", override = list(destination = normalizePath("_site/r", mustWork = FALSE)))'
+          Rscript -e 'pkgdown::build_site("r/topicemphasis", override = list(destination = file.path(getwd(), "_site", "r")))'
       - name: Build ggtopicemphasis pkgdown site
         continue-on-error: true
         run: |
-          Rscript -e 'pkgdown::build_site("r/ggtopicemphasis", override = list(destination = normalizePath("_site/ggtopicemphasis", mustWork = FALSE)))'
+          Rscript -e 'pkgdown::build_site("r/ggtopicemphasis", override = list(destination = file.path(getwd(), "_site", "ggtopicemphasis")))'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
