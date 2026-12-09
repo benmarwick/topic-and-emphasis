@@ -60,6 +60,8 @@ test_that("columns follow the schema, and the text can be left out", {
   bare <- te_analyse(docs, include_text = FALSE)
   expect_false("text" %in% names(bare$sentences))
   expect_false("marked_text" %in% names(bare$notes))
+  expect_false(any(c("word", "term") %in% names(bare$terms)))
+  expect_equal(bare$terms, res$terms[, setdiff(names(res$terms), c("word", "term"))])
   expect_identical(bare$documents, res$documents)
   expect_type(res$documents$n_words, "integer")
   expect_type(res$documents$flesch_reading_ease, "double")
@@ -75,7 +77,7 @@ test_that("a text with no notes gives an empty notes table with every column", {
 test_that("the tables can be written", {
   dir <- file.path(tempdir(), "te-results")
   te_write(te_analyse(docs), dir)
-  expect_setequal(list.files(dir), c("datapackage.json", "documents.csv", "notes.csv", "sentences.csv"))
+  expect_setequal(list.files(dir), c("datapackage.json", "documents.csv", "notes.csv", "sentences.csv", "terms.csv"))
   back <- utils::read.csv(file.path(dir, "documents.csv"), stringsAsFactors = FALSE)
   expect_identical(back$doc_id, docs$doc_id)
 })
