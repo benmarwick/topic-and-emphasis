@@ -1,0 +1,34 @@
+topicemphasis
+=============
+
+The R code of this package, and the engine in inst/js, are under the MIT licence (see LICENSE),
+copyright Ben Marwick. The word lists built into the engine keep the licences their authors gave
+them; data/README.md in the source repository lists each one.
+
+The data set lay_summaries
+--------------------------
+
+data/lay_summaries.rda holds the abstracts and plain-language summaries of 80 research articles
+published in eLife, PLOS Biology and PLOS Computational Biology from 2013 to 2019. Each text is
+the work of the article's authors (and, for eLife digests, the journal's editors), and is
+licensed by its publisher under a Creative Commons Attribution licence: CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/) for 67 articles, CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/) for 8, and, for 5 PLOS articles of 2013, the
+Creative Commons Attribution License with no version stated. The help page ?lay_summaries lists
+every article with its authors, year, title, journal, licence and DOI.
+
+The changes made: each text was taken from the article's JATS XML, inline markup was flattened to
+plain text, and the DOI lines that older eLife XML places in each abstract and digest were
+removed. The texts are shared under the same licences as their articles.
+
+The published ranges in inst/extdata/ranges.json
+------------------------------------------------
+
+Summary figures only: percentiles of Flesch reading ease and of words in a sentence for 234,978
+journal abstracts, from the MIT-licensed tables of Plavén-Sigray, P., Matheson, G. J.,
+Schiffler, B. C., & Thompson, W. H. (2017), The readability of scientific texts is decreasing
+over time, eLife, 6, e27725, https://doi.org/10.7554/eLife.27725; and percentiles of fourteen
+counts for 828 student papers in the Michigan Corpus of Upper-level Student Papers, from the
+MIT-licensed R packages mda.biber and cmu.textstat. The Regents of the University of
+Michigan hold the copyright in that corpus, which is free for study, research and teaching;
+commercial use needs their permission.

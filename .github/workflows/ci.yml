@@ -108,6 +108,8 @@ jobs:
           error-on: '"error"'
       - name: The R example runs as written
         run: Rscript docs/examples/analyse_corpus.R
+      - name: The data set lay_summaries is the corpus in data/corpora
+        run: Rscript r/topicemphasis/data-raw/lay_summaries_package.R --check
 
   r-geoms:
     name: R geoms (ggtopicemphasis)

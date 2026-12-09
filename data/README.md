@@ -147,6 +147,12 @@ Seventeen WebP screenshots of the application's own pictures, made from an inven
 that need a revised draft, optional data or the meaning model, which the Guide cannot draw when it opens.
 They are part of the application and are covered by its MIT licence.
 
+## `corpora/` — published texts for the R package's vignette
+
+| File | What it is | Source | Licence |
+|---|---|---|---|
+| `corpora/lay_summaries.jsonl` | The abstract and the plain-language summary of 80 research articles of 2013 to 2019: 40 from *eLife* (digests written by the journal's editors with the authors) and 40 from *PLOS Biology* and *PLOS Computational Biology* (author summaries). 160 texts, one JSON object a line, with the article's DOI, title, authors, year and licence. **Adapted**: taken from the articles' JATS XML, inline markup flattened, and the DOI lines of older eLife XML removed. The R package ships it as the data set `lay_summaries`, whose help page credits every article. | Drawn at random with a fixed seed by `r/topicemphasis/data-raw/lay_summaries.R`, from the eLife API and [elifesciences/elife-article-xml](https://github.com/elifesciences/elife-article-xml), and from Crossref and journals.plos.org. `corpora/lay_summaries_draw.csv` lists every article the draw looked at and why any was set aside; `tests/lay_summaries.test.js` checks the draw by rule. | **CC BY**, as each article states: 4.0 for 67 articles, 3.0 for 8, and the Creative Commons Attribution License with no version stated for 5 PLOS articles of 2013. Shared under the same licences, with credit to the authors. |
+
 ## Added in 0.44.0
 
 | File | What it is | Source | Licence |

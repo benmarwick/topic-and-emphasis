@@ -15,10 +15,14 @@ Description: Runs the fixed rules of the 'Topic & Emphasis' web page over any
     and the same text always gives the same rows. The same engine runs as a
     command-line tool and as a 'Python' package.
 License: MIT + file LICENSE
+Copyright: The texts in the data set lay_summaries are by the authors of
+    the articles they come from, under Creative Commons Attribution licences;
+    see inst/COPYRIGHTS.
 URL: https://github.com/benmarwick/topic-and-emphasis,
     https://benmarwick.github.io/topic-and-emphasis/
 BugReports: https://github.com/benmarwick/topic-and-emphasis/issues
 Encoding: UTF-8
+LazyData: true
 Depends: 
     R (>= 4.1.0)
 Imports: 

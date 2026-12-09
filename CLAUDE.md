@@ -21,6 +21,7 @@ A single-page web app that marks a pasted draft with rule-based notes so that st
 - Be plain about working values: say when a threshold is this page's own and not a published norm.
 - Citations: prefer books and journal articles to blog posts. Check every citation. Never invent a DOI; list a source without one if it cannot be confirmed.
 - Do not reproduce passages from in-copyright books or articles. Counts and statistics only.
+- Openly licensed texts (CC BY and the like) may ship whole, with the credit their licence asks for: the authors, the source and the licence, as `data/corpora/` and `?lay_summaries` do.
 - The NRC VAD Lexicon must never be in the repository (`tests/vad.test.js` fails if it is).
 - Every control has a tooltip. Every lens set keeps its question header.
 - The CHANGELOG is the only history. The README carries no release notes.

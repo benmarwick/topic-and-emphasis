@@ -12,6 +12,8 @@ import io, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 read = lambda *p: io.open(os.path.join(ROOT, *p), encoding='utf-8').read()
 COPIES = [('r', 'topicemphasis', 'inst', 'js'), ('python', 'src', 'topic_emphasis', 'js')]
+# single files copied as they are: (source, copy)
+FILES = [(('data', 'norms', 'ranges.json'), ('r', 'topicemphasis', 'inst', 'extdata', 'ranges.json'))]
 GOLDEN = [('r', 'topicemphasis', 'tests', 'testthat', 'golden'), ('r', 'ggtopicemphasis', 'tests', 'testthat', 'golden'), ('python', 'tests', 'golden')]
 
 
@@ -107,6 +109,12 @@ def main():
                 if not check:
                     os.makedirs(dst, exist_ok=True)
                     shutil.copyfile(a, b)
+    for a, b in ((os.path.join(ROOT, *x), os.path.join(ROOT, *y)) for x, y in FILES):
+        if not os.path.exists(b) or open(a, 'rb').read() != open(b, 'rb').read():
+            stale.append(os.path.relpath(b, ROOT))
+            if not check:
+                os.makedirs(os.path.dirname(b), exist_ok=True)
+                shutil.copyfile(a, b)
     if check and stale:
         print('out of date: ' + ', '.join(stale) + '\nrun: python3 tools/build_api.py')
         sys.exit(1)
