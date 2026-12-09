@@ -74,7 +74,7 @@ te_topic_grid <- function(x, doc_id = NULL, by = c("auto", "sentence", "paragrap
     ggplot2::coord_fixed(ratio = 22 / 19, clip = "off") +
     ggplot2::scale_x_continuous(limits = c(-max(4, max(nchar(d$rows$label)) * 0.55), nc + 0.6), expand = c(0, 0)) +
     ggplot2::labs(title = "Terms the draft keeps using, sentence by sentence",
-                  caption = paste0("\u25cf before the main verb, where readers look for the topic \u00b7 \u25cb after it, as news",
-                                   " \u00b7 rows are in order of first use", if (d$by == "paragraph") " \u00b7 columns are paragraphs" else "")) +
+                  caption = paste0("Filled dot: before the main verb, where readers look for the topic. Ring: after it, as news. ",
+                                   "Rows are in order of first use.", if (d$by == "paragraph") " Columns are paragraphs." else "")) +
     theme_te(base_size = base_size, dark = dark)
 }
