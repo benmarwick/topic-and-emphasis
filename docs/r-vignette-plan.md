@@ -143,6 +143,25 @@ Researchers who use R mostly draw with ggplot2. The page's pictures would serve 
 | `geom_published_band()` | *Beside other writing*: the 5th to 95th percentiles of published abstracts or of student papers that earned an A, as a band behind the dots | `documents`, and a copy of `ranges.json` | No |
 | `scale_fill_length()`, `scale_fill_wait()`, `scale_fill_link()`, `scale_fill_notes()`, `theme_te()` | the page's colours and cut-offs: 12, 22 and 29 words; 8 and 12 before the verb; the five link kinds | | No |
 
+**More of the page's pictures, by value.** Added the same evening, after a survey of every picture the page draws. Each is judged on three things: whether only this page draws it, whether it shows something a researcher can use, and what it costs.
+
+| Function | The page's picture | Takes | Value |
+|---|---|---|---|
+| `geom_draft_line()` | *The draft as a line* (Length & rhythm): each sentence a run as long as its word count, turning right at every full stop, after Posavec's *Writing Without Words* | `sentences` | **High.** No new data, and a striking small multiple: 160 texts as 160 shapes, faceted by kind and journal. |
+| `geom_topic_grid()` | the topic grid (Topic grid): each term used in two or more sentences, by sentence, marked where it stands in the opening (Kinnunen et al. 2012) | `terms` | **High.** It is the page's own lens, and the `terms` table makes it cheap. |
+| `geom_word_weight()`, with `te_subjects()` and `te_verbs()` | *Whose story the draft tells* and *What your sentences do* (Topic position, Action in verbs): every subject, or every main verb, set as a word, larger the more sentences it heads (Brath & Banissi 2016) | `sentences`: `subject`, `main_verb` | **High** for this corpus: abstracts tell the story of "findings" and "association", summaries of "trees" and "streets". No new data. Shows the rules' misses plainly, which the help page must say. |
+| `te_load_strips()` | *Where the load falls* (Load map): the portraits' strips for any measure, such as passives, hedges, noun runs or citations | `sentences` | Medium. It is `te_portraits()` with a choice of rows, so the cost is small. |
+| `geom_paragraph_ladder()` | *Paragraph ladder* (Topic grid): one rung for each paragraph, joined where it takes up a word from the paragraph before | `terms` | Medium. Needs whole papers to show much, not abstracts. |
+| `te_openings()` | *How your sentences open* (Topic position): a stem-and-leaf plot made of words, one stem for each word that opens more than one sentence | `sentences`: `text` | Medium. Charming, but it needs the text, so not with `include_text = FALSE`. |
+| `stat_cohesion_ring()` | *Cohesion map* (Topic grid): the main terms round a ring, joined when a sentence uses both | `terms` | Low. ggraph already draws networks well; a stat that gives the pairs is enough. |
+
+**Left out.** Each is left out for one of three reasons:
+- **New data or licensed data.** The *Phrase net* would need a table of word pairs joined by one small word. The *Abstraction heatmap* needs norms that may not be redistributed.
+- **Text styling that plain ggplot2 cannot do.** The *Outline with proportions*, the *Trunk view* and *Openings and closes, side by side* would need ggtext or marquee.
+- **Ordinary charts.** *Hedges against boosters*, *Wording against evidence* and *The Writer's Diet* are bars that `geom_col()` already draws. The vignette gives a few lines of code for each instead.
+
+Mock-ups: `9-draft-as-a-line.png`, `10-topic-grid.png` and `11-whose-story.png`.
+
 `stat_sentence()` is the piece the others share. It turns `sentence_id` and `paragraph_id` into a position with a gap at each paragraph break, as the page draws. `te_ladder()` and `te_portraits()` return ordinary ggplot objects, so a reader can add `facet_wrap(~ doc_id)` or `theme()` to them.
 
 Every geom takes the tables, not a `te_result`, so it works on tables from the command-line tool or the Python package read back from CSV. The geoms draw. They make no note and change no count.
