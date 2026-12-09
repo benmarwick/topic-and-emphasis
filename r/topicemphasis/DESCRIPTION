@@ -1,6 +1,6 @@
 Package: topicemphasis
 Title: Counts and Notes on the Structure of Prose, as Tidy Tables
-Version: 0.59.0
+Version: 0.60.0
 Authors@R: 
     person("Ben", "Marwick", email = "benmarwick@hotmail.com", role = c("aut", "cre", "cph"))
 Description: Runs the fixed rules of the 'Topic & Emphasis' web page over any

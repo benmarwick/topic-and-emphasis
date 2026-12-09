@@ -75,11 +75,13 @@ makeContent.ggtopicemphasis_mosaic <- function(x) {
   x0 <- hw + px(12)                                 # where the words start
   WW <- max(W - x0, px(60))
   width_of <- function(txt, gp) grid::convertWidth(grid::grobWidth(grid::textGrob(txt, gp = gp)), "in", valueOnly = TRUE)
-  gp_word <- function(bold, italic) grid::gpar(fontfamily = "serif", fontsize = fs_w, col = pal[["ink"]],
+  f_text <- te_font("text")
+  f_mono <- te_font("mono")
+  gp_word <- function(bold, italic) grid::gpar(fontfamily = f_text, fontsize = fs_w, col = pal[["ink"]],
                                               fontface = if (bold && italic) 4 else if (bold) 2 else if (italic) 3 else 1)
-  gp_sup <- grid::gpar(fontfamily = "mono", fontsize = fs_s, col = pal[["ink3"]])
-  gp_h <- grid::gpar(fontfamily = "mono", fontsize = fs_h, col = pal[["ink2"]])
-  gp_n <- grid::gpar(fontfamily = "mono", fontsize = fs_h, col = pal[["ink"]], fontface = 2)
+  gp_sup <- grid::gpar(fontfamily = f_mono, fontsize = fs_s, col = pal[["ink3"]])
+  gp_h <- grid::gpar(fontfamily = f_mono, fontsize = fs_h, col = pal[["ink2"]])
+  gp_n <- grid::gpar(fontfamily = f_mono, fontsize = fs_h, col = pal[["ink"]], fontface = 2)
   space <- width_of("n", gp_word(FALSE, FALSE)) * 0.55
   kids <- list()
   add <- function(g) kids[[length(kids) + 1]] <<- g

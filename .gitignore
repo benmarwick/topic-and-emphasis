@@ -23,3 +23,4 @@ model/trial/
 .RData
 *.Rproj
 r/topicemphasis/data-raw/cache/
+r/ggtopicemphasis/data-raw/cache/

@@ -1,5 +1,5 @@
 {
- "note": "Made by tools/page_pictures.js from the engine of version 0.59.0.",
+ "note": "Made by tools/page_pictures.js from the engine of version 0.60.0.",
  "docs": {
   "cap": {
    "portraits": [
@@ -2474,6 +2474,849 @@
     },
     {
      "key": "use",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  },
+  "origin-1859-closing": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 100,
+     "length_band": 3,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "start",
+     "notes_class": 3
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 100,
+     "length_band": 3,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 3,
+     "length_pct": 58,
+     "length_band": 2,
+     "wait_pct": 100,
+     "wait_class": "w3",
+     "link": "fluid",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 4,
+     "length_pct": 100,
+     "length_band": 3,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 2
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 66,
+     "y2": 0,
+     "band": 3,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 66,
+     "y1": 0,
+     "x2": 66,
+     "y2": 67,
+     "band": 3,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 3,
+     "x1": 66,
+     "y1": 67,
+     "x2": 37,
+     "y2": 67,
+     "band": 2,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 4,
+     "x1": 37,
+     "y1": 67,
+     "x2": 37,
+     "y2": 10,
+     "band": 3,
+     "paragraph_start": false
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 1,
+     "after": 65,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 2,
+     "before": null,
+     "after": null,
+     "hot": false,
+     "no_verb": true
+    },
+    {
+     "sentence_id": 3,
+     "before": 28,
+     "after": 1,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 4,
+     "before": 1,
+     "after": 56,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": false,
+      "opening": [
+       0,
+       1
+      ],
+      "close": null
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": false,
+      "opening": [
+       0,
+       2
+      ],
+      "close": null
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 3,
+      "row": 2,
+      "xend": 29,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       14
+      ],
+      "close": [
+       21,
+       29
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 4,
+      "row": 3,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": false,
+      "opening": [
+       0,
+       1
+      ],
+      "close": null
+     }
+    ],
+    "dots": [
+     {
+      "sentence_id": 2,
+      "x": 1.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 3,
+      "x": 5.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 3,
+      "x": 22.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 3,
+      "x": 27.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 7.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 19.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 36.5,
+      "kind": "earlier"
+     }
+    ],
+    "links": [
+     {
+      "sentence_id": 2,
+      "x": 40,
+      "xend": 1.5,
+      "from_row_above": true,
+      "in_opening": true
+     }
+    ]
+   },
+   "topic_grid": [
+    {
+     "row": 1,
+     "word": "laws",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "after"
+      },
+      {
+       "sentence_id": 2,
+       "side": "before"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "word": "forms",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "word": "life",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "key": "it",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "law",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "object",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "there",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": [
+    {
+     "key": "be",
+     "count": 2,
+     "weight": 800
+    },
+    {
+     "key": "follow",
+     "count": 1,
+     "weight": 300
+    }
+   ]
+  },
+  "origin-1859-ch01": {
+   "portraits": [
+    {
+     "sentence_id": 1,
+     "length_pct": 100,
+     "length_band": 3,
+     "wait_pct": 100,
+     "wait_class": "w3",
+     "link": "start",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 2,
+     "length_pct": 100,
+     "length_band": 3,
+     "wait_pct": 100,
+     "wait_class": "w3",
+     "link": "fluid",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 3,
+     "length_pct": 50,
+     "length_band": 2,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "inverted",
+     "notes_class": 1
+    },
+    {
+     "sentence_id": 4,
+     "length_pct": 88,
+     "length_band": 3,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 3
+    },
+    {
+     "sentence_id": 5,
+     "length_pct": 30,
+     "length_band": 1,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "outofsync",
+     "notes_class": 2
+    },
+    {
+     "sentence_id": 6,
+     "length_pct": 48,
+     "length_band": 2,
+     "wait_pct": 8,
+     "wait_class": "w1",
+     "link": "fluid",
+     "notes_class": 0
+    }
+   ],
+   "draft_line": [
+    {
+     "sentence_id": 1,
+     "x1": 0,
+     "y1": 0,
+     "x2": 52,
+     "y2": 0,
+     "band": 3,
+     "paragraph_start": true
+    },
+    {
+     "sentence_id": 2,
+     "x1": 52,
+     "y1": 0,
+     "x2": 52,
+     "y2": 73,
+     "band": 3,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 3,
+     "x1": 52,
+     "y1": 73,
+     "x2": 27,
+     "y2": 73,
+     "band": 2,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 4,
+     "x1": 27,
+     "y1": 73,
+     "x2": 27,
+     "y2": 29,
+     "band": 3,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 5,
+     "x1": 27,
+     "y1": 29,
+     "x2": 42,
+     "y2": 29,
+     "band": 1,
+     "paragraph_start": false
+    },
+    {
+     "sentence_id": 6,
+     "x1": 42,
+     "y1": 29,
+     "x2": 42,
+     "y2": 53,
+     "band": 2,
+     "paragraph_start": false
+    }
+   ],
+   "verb_lines": [
+    {
+     "sentence_id": 1,
+     "before": 27,
+     "after": 25,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 2,
+     "before": 31,
+     "after": 42,
+     "hot": true,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 3,
+     "before": 1,
+     "after": 24,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 4,
+     "before": 1,
+     "after": 43,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 5,
+     "before": 2,
+     "after": 13,
+     "hot": false,
+     "no_verb": false
+    },
+    {
+     "sentence_id": 6,
+     "before": 2,
+     "after": 22,
+     "hot": false,
+     "no_verb": false
+    }
+   ],
+   "ladder": {
+    "rungs": [
+     {
+      "paragraph_id": 1,
+      "sentence_id": 1,
+      "row": 0,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": false,
+      "opening": [
+       0,
+       20
+      ],
+      "close": null
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 2,
+      "row": 1,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": false,
+      "opening": [
+       0,
+       31
+      ],
+      "close": null
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 3,
+      "row": 2,
+      "xend": 25,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       19,
+       25
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 4,
+      "row": 3,
+      "xend": 40,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       1
+      ],
+      "close": [
+       36,
+       40
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 5,
+      "row": 4,
+      "xend": 15,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       10,
+       15
+      ]
+     },
+     {
+      "paragraph_id": 1,
+      "sentence_id": 6,
+      "row": 5,
+      "xend": 24,
+      "has_opening": true,
+      "has_close": true,
+      "opening": [
+       0,
+       2
+      ],
+      "close": [
+       18,
+       24
+      ]
+     }
+    ],
+    "dots": [
+     {
+      "sentence_id": 2,
+      "x": 9.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 2,
+      "x": 11.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 2,
+      "x": 15.5,
+      "kind": "opening"
+     },
+     {
+      "sentence_id": 2,
+      "x": 26.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 3,
+      "x": 4.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 3,
+      "x": 16.5,
+      "kind": "late"
+     },
+     {
+      "sentence_id": 4,
+      "x": 9.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 16.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 18.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 4,
+      "x": 35.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 7.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 5,
+      "x": 14.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 6,
+      "x": 2.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 6,
+      "x": 3.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 6,
+      "x": 10.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 6,
+      "x": 11.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 6,
+      "x": 14.5,
+      "kind": "earlier"
+     },
+     {
+      "sentence_id": 6,
+      "x": 15.5,
+      "kind": "earlier"
+     }
+    ],
+    "links": [
+     {
+      "sentence_id": 2,
+      "x": 16.5,
+      "xend": 9.5,
+      "from_row_above": true,
+      "in_opening": true
+     },
+     {
+      "sentence_id": 2,
+      "x": 18.5,
+      "xend": 11.5,
+      "from_row_above": true,
+      "in_opening": true
+     },
+     {
+      "sentence_id": 2,
+      "x": 15.5,
+      "xend": 15.5,
+      "from_row_above": true,
+      "in_opening": true
+     },
+     {
+      "sentence_id": 3,
+      "x": 31.5,
+      "xend": 4.5,
+      "from_row_above": true,
+      "in_opening": false
+     },
+     {
+      "sentence_id": 3,
+      "x": 40,
+      "xend": 16.5,
+      "from_row_above": true,
+      "in_opening": false
+     }
+    ]
+   },
+   "topic_grid": [
+    {
+     "row": 1,
+     "word": "plants",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 2,
+       "side": "before"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "word": "animals",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 2,
+       "side": "before"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "word": "variety",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "before"
+      },
+      {
+       "sentence_id": 6,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "word": "nature",
+     "cells": [
+      {
+       "sentence_id": 1,
+       "side": "after"
+      },
+      {
+       "sentence_id": 2,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "word": "variability",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 3,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 6,
+     "word": "conditions",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    },
+    {
+     "row": 7,
+     "word": "life",
+     "cells": [
+      {
+       "sentence_id": 2,
+       "side": "after"
+      },
+      {
+       "sentence_id": 4,
+       "side": "after"
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "key": "case",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "i",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "it",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "oldest",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "one",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "there",
+     "count": 1,
+     "weight": 300
+    }
+   ],
+   "verbs": [
+    {
+     "key": "be",
+     "count": 2,
+     "weight": 800
+    },
+    {
+     "key": "cultivated",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "do",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "seem",
+     "count": 1,
+     "weight": 300
+    },
+    {
+     "key": "think",
      "count": 1,
      "weight": 300
     }

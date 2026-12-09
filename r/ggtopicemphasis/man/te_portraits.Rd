@@ -6,7 +6,7 @@
 \usage{
 te_portrait_data(x, doc_id = NULL, dark = FALSE)
 
-geom_portrait(data, width = 0.86)
+geom_portrait(data, width = 0.96, square = 0.62)
 
 te_portraits(x, doc_id = NULL, dark = FALSE, base_size = 11)
 }
@@ -16,6 +16,7 @@ te_portraits(x, doc_id = NULL, dark = FALSE, base_size = 11)
 \item{dark}{Use the page's dark colours.}
 \item{data}{The result of \code{te_portrait_data()}.}
 \item{width}{The width of a bar, as a share of the space for one sentence.}
+\item{square}{The width of a square in the link-back and open-notes rows, as a share of the space for one sentence.}
 \item{base_size}{The base size of the type.}
 }
 \value{\code{te_portrait_data()}: a data frame with one row for each sentence and portrait, with its position,

@@ -1,0 +1,360 @@
+---
+title: "Get started with ggtopicemphasis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with ggtopicemphasis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+use_ragg <- requireNamespace("ragg", quietly = TRUE)
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  dev = if (use_ragg) "ragg_png" else "png",
+  dpi = 144,
+  fig.retina = 2,
+  fig.width = 7,
+  out.width = "100%"
+)
+has_patchwork <- requireNamespace("patchwork", quietly = TRUE)
+```
+
+[Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) applies fixed, rule-based checks inspired by Gopen and Swan (1990) to English prose. It outputs tidy tables of sentences, repeated content words (`terms`), document summaries, and **notes**—revision questions grouped into named *lenses* (such as *Topic position* or *Length & rhythm*). A note is a question for a writer to check, never an automatic error.
+
+`ggtopicemphasis` turns those tables into [ggplot2](https://ggplot2.tidyverse.org/) pictures matching the web page. The layers draw; they make no note and change no count.
+
+To see what the pictures show in real revision, this guide uses passages from the first (1859) and sixth (1872) editions of Charles Darwin's *On the Origin of Species*, bundled in `te_example("origin")`. Across six editions Darwin made roughly 2,250 sentence-level changes (Bordalejo, 2009). Here is the book's closing paragraph (*"It is interesting to contemplate an entangled bank..."*) drawn as a Link ladder.
+
+```{r hero-ladder, fig.height = 2.8, fig.alt = "Link ladder for the 1859 closing paragraph of Darwin's Origin of Species: four horizontal sentence rungs with openings in blue, closes in rose, a blue line joining the repeated word laws from sentence 1 to sentence 2, and chevrons marking three sentences longer than 40 words."}
+library(ggplot2)
+library(ggtopicemphasis)
+
+origin <- te_example("origin")
+te_ladder(origin, "origin-1859-closing")
+```
+
+Each horizontal bar is a sentence rung capped at 40 words, with `›` marking longer sentences. The opening (topic position) is blue, the close (stress position) is rose, and each line joins a repeated word to its match in the sentence before.
+
+## The six pictures
+
+The package provides six picture families (seven `te_*()` functions, since subjects and verbs share the word-mosaic family). Each picture comes three ways: a data function (`te_*_data()`), one or more ggplot2 layers (`geom_*()`), and a ready-to-draw whole plot (`te_*()`). Every function reads the tables directly, so `ggtopicemphasis` does not depend on `topicemphasis`.
+
+| Picture on the page | Section on the page | Whole plot | Layers | Tables needed |
+|---|---|---|---|---|
+| *Where the length sits* | Load map (easy to read?) | `te_verb_lines()` | `geom_verb_line()` | `sentences` |
+| *Four portraits of the draft* | Overview | `te_portraits()` | `geom_portrait()` | `sentences` |
+| *Link ladder* | Old → new (does it flow?) | `te_ladder()` | `geom_rung()`, `geom_word_link()` | `sentences`, `terms` |
+| *Topic grid* | Topic grid (does it flow?) | `te_topic_grid()` | `geom_topic_grid()` | `sentences`, `terms` |
+| *Whose story the draft tells* | Topic position (word mosaic) | `te_subjects()` | `geom_word_mosaic()` | `sentences` |
+| *What your sentences do* | Action in verbs (word mosaic) | `te_verbs()` | `geom_word_mosaic()` | `sentences` |
+| *The draft as a line* | Length & rhythm | `te_draft_line()` | `geom_draft_line()` | `sentences` |
+
+One extra layer, `geom_fatfont()`, draws FatFonts (Nacenta, Hinrichs & Carpendale, 2012)—numerals whose ink is in proportion to their value—for compact tables of counts. The package also exports `theme_te()` (the page's sheet theme), `te_palette()` (its light and dark colours by name, such as `"ink"`, `"ink2"`, `"ink3"` and `"blue"`), and `te_cutoffs` (its working thresholds).
+
+Inspect the structure of `origin` once before plotting. It is a list of three data frames: `documents`, `sentences` and `terms`.
+
+```{r inspect-origin}
+names(origin)
+table(origin$documents$edition)
+sum(origin$documents$n_words)
+head(origin$documents[, c("doc_id", "edition", "kind", "chapter_num", "n_sentences", "n_words")], 4)
+```
+
+`origin` holds `r nrow(origin$documents)` passages (`r sum(origin$documents$edition == 1859)` from 1859 and `r sum(origin$documents$edition == 1872)` from 1872, `r format(sum(origin$documents$n_words), big.mark = ",")` words in all): the full Introduction, the closing paragraph, and the first prose paragraph of every chapter in both editions.
+
+## Where does the length of each sentence sit?
+
+*Where the length sits* aligns every sentence on its main verb. Words before the verb run left (in rose when twelve or more words come first), and the verb and what follows run right. The web page treats `r te_cutoffs$long_sentence` words or more (`te_cutoffs$long_sentence`) as a long sentence.
+
+```{r verb-lines-intro, fig.height = 6.2, fig.alt = "Verb-aligned horizontal lines for all 48 sentences of Darwin's 1859 Introduction, showing 24 of 35 long sentences carrying their length after the main verb and 3 waiting twelve or more words."}
+te_verb_lines(origin, "origin-1859-introduction")
+```
+
+Check the counts behind the subtitle directly from `origin$sentences`.
+
+```{r verb-lines-counts}
+s_i59 <- origin$sentences[origin$sentences$doc_id == "origin-1859-introduction", ]
+long_i59 <- s_i59$n_words >= te_cutoffs$long_sentence & !is.na(s_i59$words_before_main_verb)
+c(
+  sentences = nrow(s_i59),
+  long = sum(long_i59),
+  after_verb = sum(long_i59 & s_i59$words_before_main_verb <= 6),
+  wait_12_plus = sum(long_i59 & s_i59$words_before_main_verb >= te_cutoffs$wait_bands[2]),
+  no_verb = sum(is.na(s_i59$words_before_main_verb))
+)
+```
+
+In the 1859 Introduction (`r nrow(s_i59)` sentences), `r sum(long_i59)` sentences run to `r te_cutoffs$long_sentence` words or more. Most of them (`r sum(long_i59 & s_i59$words_before_main_verb <= 6)`) carry their length after the main verb, and only `r sum(long_i59 & s_i59$words_before_main_verb >= te_cutoffs$wait_bands[2])` make the reader wait twelve words or more. The `r sum(is.na(s_i59$words_before_main_verb))` dashed lines mark sentences where the rule did not place a main verb. A verb-line plot shows where words sit around the verb; it cannot say whether a long opening clause works well in context.
+
+## Four portraits of the draft
+
+*Four portraits of the draft* puts one mark per sentence across four rows: length, wait for the verb, link back, and open notes (the count of notes the rules raised on that sentence). Gaps mark paragraph breaks, and darker ink highlights sentences that warrant a closer look.
+
+```{r portraits-intro, fig.height = 3.4, fig.alt = "Four portraits comparing Darwin's 1859 Introduction (48 sentences, 10 paragraphs) beside the 1872 Introduction (47 sentences, 9 paragraphs) across length, wait for the verb, link back and open notes."}
+te_portraits(origin, doc_id = c("origin-1859-introduction", "origin-1872-introduction"))
+```
+
+Compare the two Introduction rows in `origin$documents`:
+
+```{r portraits-counts}
+intro_docs <- origin$documents[origin$documents$passage == "introduction",
+                               c("doc_id", "n_paragraphs", "n_sentences", "n_words")]
+knitr::kable(intro_docs, row.names = FALSE)
+```
+
+Between 1859 and 1872 Darwin trimmed the Introduction from `r intro_docs$n_sentences[1]` sentences across `r intro_docs$n_paragraphs[1]` paragraphs (`r format(intro_docs$n_words[1], big.mark = ",")` words) to `r intro_docs$n_sentences[2]` sentences across `r intro_docs$n_paragraphs[2]` paragraphs (`r format(intro_docs$n_words[2], big.mark = ",")` words), while keeping the same overall shape of waits and links. The portraits summarize structure at a glance without showing which exact words changed.
+
+## Does each sentence start from what the reader knows?
+
+*Link ladder* traces repeated content words from one sentence rung to the next. Joins are blue when the repeated word lands in the opening (topic position) and grey when it lands later. Because `te_ladder()` draws one passage at a time, `patchwork` places the 1859 and 1872 closing paragraphs side by side.
+
+```{r ladder-compare, eval = has_patchwork, fig.height = 3.2, fig.alt = "Side-by-side Link ladders of Darwin's closing paragraph in 1859 and 1872, showing identical 40-word rung geometry and the same single blue opening link from sentence 1 to sentence 2."}
+library(patchwork)
+(te_ladder(origin, "origin-1859-closing") + labs(subtitle = "1859 (1st ed.)")) +
+  (te_ladder(origin, "origin-1872-closing") + labs(subtitle = "1872 (6th ed.)"))
+```
+
+```{r ladder-counts}
+ld59 <- te_ladder_data(origin, "origin-1859-closing")
+ld72 <- te_ladder_data(origin, "origin-1872-closing")
+c(links_1859 = nrow(ld59$links), links_1872 = nrow(ld72$links),
+  dots_1859 = nrow(ld59$dots), dots_1872 = nrow(ld72$dots))
+```
+
+In 1860 Darwin added *"by the Creator"* to the final sentence (kept in 1872). Both ladders still show `r nrow(ld59$links)` direct link (joining *"laws"* from sentence 1 into the opening of sentence 2) and `r nrow(ld72$dots)` repeated-word dots, because the added phrase sits past word 40. A ladder tracks repeated word stems within the first 40 words of each sentence; it does not see synonyms or words past word 40.
+
+## Which terms does the draft keep using?
+
+*Topic grid* charts up to fourteen repeated nouns across the draft, switching from sentences to paragraphs once a draft passes `r te_cutoffs$grid_wide` sentences. It uses redundant coding in both colour and shape (Wilke, 2019): a filled teal dot means the term appears before the main verb (topic position), and an open grey ring means it appears after it. Under simulated deuteranopia and protanopia, the page's teal shifts close to grey, so the filled-versus-open shape carries the distinction.
+
+```{r topic-grid-intro, fig.height = 4.5, fig.alt = "Topic grid for Darwin's 1872 Introduction across its 9 paragraphs, charting 14 repeated nouns with filled teal dots before the main verb and open rings after it."}
+te_topic_grid(origin, "origin-1872-introduction")
+```
+
+```{r topic-grid-counts}
+tg72 <- te_topic_grid_data(origin, "origin-1872-introduction")
+c(paragraphs = nrow(tg72$cols), terms = nrow(tg72$rows),
+  species_paragraphs = sum(tg72$cells$row == match("species", tg72$rows$label)))
+```
+
+Across the `r nrow(tg72$cols)` paragraphs of the 1872 Introduction, `r nrow(tg72$rows)` recurring nouns (`r paste(tg72$rows$label[1:5], collapse = ", ")`, and others) carry the thread. `"species"` appears in `r sum(tg72$cells$row == match("species", tg72$rows$label))` of the `r nrow(tg72$cols)` paragraphs. Because the grid groups by rough word stem and depends on the rule-based verb finder, it can misplace a term when a sentence's main verb is missed.
+
+## Whose story does the draft tell?
+
+*Whose story the draft tells* sets every grammatical subject the rules found as a word mosaic, grouped by kind (writer pronouns, pointing words, actions named as things, and named people or things). Bold type and superscript counts mark the most frequent subjects. Because `te_subjects()` draws one document at a time, we pool the 14 chapter openings of 1859 under a single `doc_id` to see the book's openings together.
+
+```{r subjects-chapters, fig.height = 4.2, fig.alt = "Word mosaic of the 77 grammatical subjects across all 14 chapter openings of Darwin's 1859 Origin of Species, led by I (15), we (7) and it (7)."}
+ch59_ids <- origin$documents$doc_id[
+  origin$documents$edition == 1859 & origin$documents$kind == "chapter_opening"
+]
+ch59_sents <- origin$sentences[origin$sentences$doc_id %in% ch59_ids, ]
+ch59_sents$doc_id <- "origin-1859-chapters"
+
+te_subjects(ch59_sents, "origin-1859-chapters")
+```
+
+```{r subjects-counts}
+ms59 <- te_mosaic_data(ch59_sents, "origin-1859-chapters", "subjects")
+c(total_subjects = sum(ms59$count), i_and_we = sum(ms59$count[ms59$group == "I and we"]))
+```
+
+Across the `r length(ch59_ids)` chapter openings of 1859 (`r sum(ms59$count)` subjects placed), `"I"` and `"we"` head `r sum(ms59$count[ms59$group == "I and we"])` sentences—matching Darwin's own description of the book as "one long argument" addressed directly to the reader. A subject mosaic reflects the rule engine's subject finder, so occasional rule misses appear beside genuine subjects.
+
+## What do the sentences do?
+
+*What your sentences do* draws the companion mosaic for main verbs, grouping `"be"` and `"have"`, reporting verbs, light verbs and other action verbs.
+
+```{r verbs-chapters, fig.height = 4.4, fig.alt = "Word mosaic of the 75 main verbs across all 14 chapter openings of Darwin's 1859 Origin of Species, showing be (20) and have (7) alongside reporting, light and action verbs."}
+te_verbs(ch59_sents, "origin-1859-chapters")
+```
+
+```{r verbs-counts}
+mv59 <- te_mosaic_data(ch59_sents, "origin-1859-chapters", "verbs")
+c(total_verbs = sum(mv59$count), be_and_have = sum(mv59$count[mv59$group == "be and have"]))
+```
+
+Of the `r sum(mv59$count)` main verbs placed across the 1859 chapter openings, `r sum(mv59$count[mv59$group == "be and have"])` (`r round(100 * sum(mv59$count[mv59$group == "be and have"]) / sum(mv59$count))`%) are `"be"` or `"have"`, common in opening paragraphs that define terms and frame a chapter. R draws two type weights rather than the web page's continuous 300–800 range, so the superscript count beside each word carries the exact figure. A verb mosaic cannot tell whether `"be"` is the right verb for a definition, nor can it catch verbs the rule engine missed.
+
+## The draft as a line
+
+*The draft as a line* draws each sentence as a straight segment whose length equals its word count, turning 90 degrees right at every full stop—after Stefanie Posavec's *Writing Without Words* (Posavec, 2006)—and colouring each segment by sentence-length band.
+
+```{r draft-line-chapters, fig.height = 5.4, fig.alt = "Small multiples of The draft as a line for all 14 chapter openings of the 1859 Origin of Species, ranging from single-sentence lines in chapters 10 and 14 to 11-sentence spirals in chapters 4 and 9."}
+d_ch59 <- origin$documents[origin$documents$doc_id %in% ch59_ids, ]
+range(d_ch59$n_sentences)
+
+te_draft_line(origin, doc_id = ch59_ids, ncol = 5) +
+  theme(panel.spacing.x = grid::unit(10, "pt"))
+```
+
+Set as small multiples, the `r nrow(d_ch59)` chapter openings range from `r min(d_ch59$n_sentences)` sentence (`origin-1859-ch10` and `origin-1859-ch14`) to `r max(d_ch59$n_sentences)` sentences (`origin-1859-ch04` and `origin-1859-ch09`). The line shows length and rhythm alone; two passages with identical shapes can differ completely in wording and structure.
+
+## Numbers you can see
+
+`geom_fatfont()` draws FatFonts (Nacenta, Hinrichs & Carpendale, 2012): numerals whose ink area grows in direct proportion to their value (Wilke's principle of proportional ink applied to digits). Each digit is drawn as polygons from the designers' outlines, so it renders identically on every graphics device with no font installed.
+
+`theme_te()` hides axes by default, so we define a small helper theme that restores axis labels for matrix tables. First, draw single-digit counts (`levels = 1`) for the five busiest lenses across all 14 chapter openings of 1859 (the largest count here is 8, so every cell fits in one digit).
+
+```{r fatfont-one-level, fig.height = 3.6, fig.alt = "One-level FatFont matrix showing note counts from 0 to 8 across 14 chapter openings and five lenses in 1859, with chapters 5 and 9 standing out darkly in Topic position (7 and 8) and chapters 1 and 13 in Length and rhythm (6 each)."}
+theme_ff <- function() {
+  theme_te() +
+    theme(
+      axis.text = element_text(colour = te_palette()[["ink2"]], size = 9),
+      axis.text.y = element_text(hjust = 1, margin = margin(r = 6)),
+      axis.title.x = element_text(colour = te_palette()[["ink3"]], size = 9, margin = margin(t = 6))
+    )
+}
+
+lenses <- c(
+  notes_rhythm = "Length & rhythm",
+  notes_topic = "Topic position",
+  notes_worn = "Vague & worn",
+  notes_claims = "Claim strength",
+  notes_flow = "Old \u2192 new"
+)
+ff1 <- do.call(rbind, lapply(names(lenses), function(col) {
+  data.frame(
+    chapter = factor(d_ch59$chapter_num),
+    lens = factor(lenses[[col]], levels = rev(unname(lenses))),
+    n = d_ch59[[col]]
+  )
+}))
+
+ggplot(ff1, aes(chapter, lens, label = n)) +
+  geom_fatfont(family = "cubica", levels = 1) +
+  coord_fixed() +
+  labs(
+    title = "Notes by lens and chapter opening (1859)",
+    x = "Chapter", y = NULL,
+    caption = "FatFonts (Cubica): fatfonts.org"
+  ) +
+  theme_ff()
+```
+
+With `levels = 2`, the units digit nests inside the tens digit at one-tenth its area, letting numbers from 0 to 99 read as figures up close and as a heat map from a distance. Here we show sentence count, rounded words per sentence, and total notes across all 14 chapter openings of 1859 (values range from 1 to 52).
+
+```{r fatfont-two-level, fig.height = 2.9, fig.alt = "Two-level Rotunda FatFont matrix across all 14 chapter openings of 1859 showing sentence counts (1 to 11), words per sentence (24 to 52, heaviest in chapter 11), and total notes (2 to 35, heaviest in chapter 5)."}
+ff2 <- rbind(
+  data.frame(chapter = factor(d_ch59$chapter_num), metric = "Sentences", n = d_ch59$n_sentences),
+  data.frame(chapter = factor(d_ch59$chapter_num), metric = "Words / sent", n = round(d_ch59$words_per_sentence)),
+  data.frame(chapter = factor(d_ch59$chapter_num), metric = "Total notes", n = d_ch59$notes_total)
+)
+ff2$metric <- factor(ff2$metric, levels = c("Total notes", "Words / sent", "Sentences"))
+
+ggplot(ff2, aes(chapter, metric, label = n)) +
+  geom_fatfont(family = "rotunda", levels = 2) +
+  coord_fixed() +
+  labs(
+    title = "Chapter-opening counts (1859, two-level FatFonts)",
+    x = "Chapter", y = NULL,
+    caption = "FatFonts (Rotunda): fatfonts.org"
+  ) +
+  theme_ff()
+```
+
+FatFont ink is proportional to value from 1 to 999, while zero has no ink. Values above the chosen level cap trigger a warning and are left blank rather than rescaled.
+
+## Make them yours
+
+Every `te_*()` function returns an ordinary ggplot2 object, and every `geom_*()` and `te_*_data()` function composes with your own facets, themes and geoms.
+
+### Dark theme
+
+Pass `dark = TRUE` to switch any picture to the web page's dark palette.
+
+```{r remix-dark, fig.height = 2.8, fig.alt = "Dark-mode four portraits of Darwin's 4-sentence closing paragraph in 1859 and 1872, showing nearly identical bars across both editions except for a darker open-notes square on sentence 4 in 1872."}
+te_portraits(
+  origin,
+  doc_id = c("origin-1859-closing", "origin-1872-closing"),
+  dark = TRUE
+)
+```
+
+### A layer in your own faceted plot
+
+Call `te_verb_line_data()`, join metadata from `origin$documents`, and draw with `geom_verb_line()` plus `facet_wrap()`.
+
+```{r remix-facet, fig.height = 2.8, fig.alt = "Side-by-side verb-aligned lines for the 4 sentences of Darwin's closing paragraph in 1859 and 1872: sentence 1 and 4 carry their length after the verb, sentence 2 has no placed verb (dashed), and sentence 3 waits over 12 words in rose."}
+vl <- te_verb_line_data(origin, doc_id = c("origin-1859-closing", "origin-1872-closing"))
+vl <- merge(vl, origin$documents[, c("doc_id", "edition")], by = "doc_id")
+
+ggplot() +
+  geom_vline(xintercept = 0, colour = te_palette()[["ink3"]], linewidth = 0.3) +
+  geom_verb_line(vl) +
+  facet_wrap(~ edition) +
+  labs(title = "Closing paragraph: wait for the verb by edition") +
+  theme_te()
+```
+
+### A remix from a data function
+
+`te_ladder_data()` returns a named list containing five data frames (`rungs`, `opening`, `close`, `dots`, `links`, plus a `doc_id` string). Filtering the data frames to paragraph 1 lets you draw the same repeated-word links as curved arcs with `geom_curve()`.
+
+```{r remix-arcs, fig.height = 3.2, fig.alt = "Paragraph 1 of Darwin's 1859 Introduction (5 sentence rungs) with repeated-word joins drawn as one blue opening arc from sentence 1 to 2 and one grey late arc from sentence 2 to 3."}
+ld_p1 <- te_ladder_data(origin, "origin-1859-introduction")
+ld_p1 <- lapply(ld_p1, function(x) if (is.data.frame(x)) x[x$paragraph_id == 1, , drop = FALSE] else x)
+pal <- te_palette()
+
+ggplot() +
+  geom_rung(ld_p1) +
+  geom_curve(
+    data = ld_p1$links,
+    aes(x = x, y = y, xend = xend, yend = yend,
+        colour = ifelse(in_opening, pal[["blue"]], pal[["ink3"]])),
+    curvature = 0.18, linewidth = 0.55, alpha = 0.85, inherit.aes = FALSE
+  ) +
+  geom_point(data = ld_p1$dots, aes(x = x, y = y), size = 2.3, colour = pal[["ink"]]) +
+  scale_colour_identity() +
+  labs(title = "Paragraph 1 of the 1859 Introduction, links as arcs") +
+  theme_te()
+```
+
+To use the web page's own typefaces when they are installed on your system, set `options(ggtopicemphasis.fonts = c(text = "Newsreader", ui = "IBM Plex Sans", mono = "IBM Plex Mono"))`. Any face not installed falls back cleanly to `"serif"`, `"sans"` or `"mono"`.
+
+## Your own tables
+
+Functions that need both `sentences` and `terms` (`te_ladder()`, `te_topic_grid()`) take either a `te_result` from `topicemphasis::te_analyse()` or a named list of data frames read from CSV. Functions that need only `sentences` (`te_portraits()`, `te_verb_lines()`, `te_draft_line()`, `te_subjects()`, `te_verbs()`) also accept a `sentences` data frame directly, as `te_subjects(ch59_sents, ...)` did above.
+
+```{r own-tables, eval = FALSE}
+# From R (topicemphasis)
+res <- topicemphasis::te_analyse(my_texts)
+te_ladder(res, "draft-1")
+
+# From CSV written by the CLI (`topic-emphasis analyse drafts/ --out results/`)
+# or Python (`res.write("results")`)
+tables <- list(
+  sentences = read.csv("results/sentences.csv"),
+  terms = read.csv("results/terms.csv")
+)
+te_ladder(tables, "draft-1")
+```
+
+## How the pictures are checked against the page
+
+In the Topic & Emphasis repository, `tools/page_pictures.js` runs the web page's own JavaScript drawing routines on the bundled example pair and two Darwin passages (`origin-1859-closing` and `origin-1859-ch01`, exercising the 40-word ladder cap). The package's test suite verifies every `te_*_data()` function against that output. A second test (`tests/geom_data.test.js`) checks that every colour, cut-off and line width matches the web page's source style sheet and UI code (`src/head.html` and `src/ui.js` in the repository).
+
+## What the pictures cannot tell
+
+- **Reading check on Darwin's prose.** The rules were built for present-day scientific English, while Darwin writes long nineteenth-century sentences joined by semicolons. Before writing this guide, we hand-marked the grammatical subject and main verb of all 95 sentences in both editions of the Introduction (`r/ggtopicemphasis/data-raw/origin_reading_check.csv` in the repository). The rules agreed on **81 of 95 main verbs (85.3%)**—41 of 48 (85.4%) in 1859 and 40 of 47 (85.1%) in 1872—and on **82 of 95 subjects (86.3%)**—41 of 48 (85.4%) in 1859 and 41 of 47 (87.2%) in 1872. Common misses were inverted openings (*"Nor have I..."*, *"Still less do we..."*), long parenthetical clauses, and nouns mistaken for verbs (*"extracts"*).
+- **The 40-word ladder cap.** Following the web page, `te_ladder()` stops at word 40 of each sentence and marks longer sentences with `›`. Many of Darwin's sentences pass 40 words.
+- **No scores, no judgements.** A picture shows where words and clauses sit, not whether a sentence is good. The layers make no note and change no count.
+
+## References and session
+
+### References
+
+- Bordalejo, B. (2009). Introduction to the Online Variorum of Darwin's *Origin of Species*. Darwin Online. <https://darwin-online.org.uk/Variorum/Introduction.html>
+- Darwin, C. (1859). *On the Origin of Species by Means of Natural Selection*. London: John Murray. Project Gutenberg ebook #1228. <https://www.gutenberg.org/ebooks/1228>
+- Darwin, C. (1872). *The Origin of Species by Means of Natural Selection* (6th ed.). London: John Murray. Project Gutenberg ebook #2009. <https://www.gutenberg.org/ebooks/2009>
+- Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. *American Scientist*, 78(6), 550–558. <https://www.americanscientist.org/node/924>
+- Nacenta, M., Hinrichs, U., & Carpendale, S. (2012). FatFonts: Combining the symbolic and visual aspects of numbers. *Proceedings of the International Working Conference on Advanced Visual Interfaces (AVI '12)*, 407–414. <https://doi.org/10.1145/2254556.2254636> (glyphs from <http://fatfonts.org/>, CC BY-SA 3.0)
+- Posavec, S. (2006). *Writing Without Words*. <https://www.stefanieposavec.com/writing-without-words>
+- Wilke, C. O. (2019). *Fundamentals of Data Visualization*. O'Reilly. Chapters 17 and 20. <https://clauswilke.com/dataviz/>
+
+### Session information
+
+```{r session-info}
+sessionInfo()
+```

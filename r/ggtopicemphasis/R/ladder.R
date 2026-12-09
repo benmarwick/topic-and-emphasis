@@ -61,7 +61,7 @@ geom_rung <- function(data, dark = FALSE, scale = 1) {
     if (nrow(data$close)) ggplot2::geom_segment(data = data$close, ggplot2::aes(x = .data$x, xend = .data$xend, y = .data$y, yend = .data$y),
                                                 colour = pal[["rose"]], linewidth = w, lineend = "butt", inherit.aes = FALSE),
     if (nrow(more)) ggplot2::geom_text(data = more, ggplot2::aes(x = .data$xend + 0.3, y = .data$y), label = "\u203a", hjust = 0,
-                                       family = "mono", colour = pal[["ink3"]], size = 3, inherit.aes = FALSE)
+                                       family = te_font("mono"), colour = pal[["ink3"]], size = 3, inherit.aes = FALSE)
   )
 }
 
@@ -96,7 +96,7 @@ te_ladder <- function(x, doc_id = NULL, dark = FALSE, base_size = 11) {
   ggplot2::ggplot() +
     geom_rung(d, dark) +
     geom_word_link(d, dark) +
-    ggplot2::geom_text(data = lab, ggplot2::aes(x = -0.45, y = .data$y, label = .data$label), hjust = 1, family = "mono",
+    ggplot2::geom_text(data = lab, ggplot2::aes(x = -0.45, y = .data$y, label = .data$label), hjust = 1, family = te_font("mono"),
                        colour = pal[["ink3"]], size = base_size * 0.75 / ggplot2::.pt, inherit.aes = FALSE) +
     ggplot2::facet_grid(paragraph_id ~ ., scales = "free_y", space = "free_y", switch = "y",
                         labeller = ggplot2::labeller(paragraph_id = function(v) paste("Paragraph", v))) +

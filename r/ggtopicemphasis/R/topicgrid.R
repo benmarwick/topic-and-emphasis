@@ -68,8 +68,9 @@ te_topic_grid <- function(x, doc_id = NULL, by = c("auto", "sentence", "paragrap
   nr <- nrow(d$rows)
   # the label column, as the page sets it: a band in the page colour, each term a pill (sheet fill, a 1px rule in the
   # line colour) set left in the mono face
-  left <- 0.5 - (max(4, max(nchar(d$rows$label))) * 0.3 + 1.1)
-  chip <- list("label", x = left + 0.15, y = -d$rows$row, label = d$rows$label, hjust = 0, family = "mono",
+  left <- 0.5 - max(4.5, max(nchar(d$rows$label)) * 0.42 + 1.4)
+  mono <- te_font("mono")
+  chip <- list("label", x = left + 0.15, y = -d$rows$row, label = d$rows$label, hjust = 0, family = mono,
                fill = pal[["sheet"]], colour = pal[["ink3"]], label.r = grid::unit(0.45, "lines"),
                label.padding = grid::unit(0.25, "lines"), size = base_size * 0.78 / ggplot2::.pt)
   chip <- if (utils::packageVersion("ggplot2") >= "4.0.0") c(chip, border.colour = pal[["line"]], linewidth = te_px(1))
@@ -80,7 +81,7 @@ te_topic_grid <- function(x, doc_id = NULL, by = c("auto", "sentence", "paragrap
                       alpha = c(1, rep(0.55, nr - 1)), linewidth = te_px(1)) +
     geom_topic_grid(d, dark) +
     do.call(ggplot2::annotate, chip) +
-    ggplot2::annotate("text", x = d$cols$col, y = -0.2, label = d$cols$label, family = "mono", colour = pal[["ink3"]],
+    ggplot2::annotate("text", x = d$cols$col, y = -0.2, label = d$cols$label, family = mono, colour = pal[["ink3"]],
                       size = base_size * 0.75 / ggplot2::.pt, vjust = 0) +
     ggplot2::coord_fixed(ratio = 22 / 19, clip = "off") +
     ggplot2::scale_x_continuous(limits = c(left, nc + 0.6), expand = c(0, 0)) +

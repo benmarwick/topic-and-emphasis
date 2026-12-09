@@ -3,3 +3,4 @@
 ^.*\.Rproj$
 ^_pkgdown\.yml$
 ^docs$
+^vignettes/articles$

@@ -34,7 +34,25 @@ te_band <- function(n) {
   ifelse(n <= b[1], 1L, ifelse(n <= b[2], 2L, ifelse(n <= b[3], 3L, 4L)))
 }
 
-theme_te <- function(base_size = 11, base_family = "sans", dark = FALSE) {
+# Font family lookup: reads options(ggtopicemphasis.fonts = c(text = ..., ui = ..., mono = ...))
+# and falls back to generic families when a face is unset or not installed.
+te_font <- function(role = c("ui", "text", "mono")) {
+  role <- match.arg(role)
+  fallback <- c(text = "serif", ui = "sans", mono = "mono")[[role]]
+  opt <- getOption("ggtopicemphasis.fonts")
+  if (is.null(opt) || !is.character(opt) || !role %in% names(opt)) return(fallback)
+  fam <- opt[[role]]
+  if (is.na(fam) || !nzchar(fam)) return(fallback)
+  if (fam %in% c("serif", "sans", "mono")) return(fam)
+  if (requireNamespace("systemfonts", quietly = TRUE)) {
+    avail <- unique(tolower(c(systemfonts::system_fonts()$family, systemfonts::registry_fonts()$family)))
+    if (!tolower(fam) %in% avail) return(fallback)
+  }
+  fam
+}
+
+theme_te <- function(base_size = 11, base_family = NULL, dark = FALSE) {
+  if (is.null(base_family)) base_family <- te_font("ui")
   p <- te_palette(dark)
   ggplot2::theme_void(base_size = base_size, base_family = base_family) +
     ggplot2::theme(
@@ -46,17 +64,26 @@ theme_te <- function(base_size = 11, base_family = "sans", dark = FALSE) {
       plot.subtitle = ggplot2::element_text(colour = p[["ink2"]], size = base_size * 0.9, hjust = 0,
                                             margin = ggplot2::margin(b = 8)),
       plot.caption = ggplot2::element_text(colour = p[["ink3"]], size = base_size * 0.8, hjust = 0),
-      strip.text = ggplot2::element_text(colour = p[["ink3"]], family = "mono", size = base_size * 0.75),
+      strip.text = ggplot2::element_text(colour = p[["ink3"]], family = te_font("mono"), size = base_size * 0.75),
       plot.margin = ggplot2::margin(10, 12, 10, 12),
       legend.position = "none"
     )
 }
 
-# Tables for a stand-in pair of texts (an abstract and its plain-language summary, written for this package), made with
-# topicemphasis 0.58.0, so that the examples run without that package. tests/geom_data.test.js keeps them current.
-te_example <- function() {
+# Example tables shipped with the package so examples and vignettes run without topicemphasis:
+#   "pair"   stand-in abstract and plain-language summary (kept current by tests/geom_data.test.js)
+#   "origin" Darwin's On the Origin of Species, 1st (1859) and 6th (1872) editions, public domain
+te_example <- function(which = c("pair", "origin")) {
+  which <- match.arg(which)
   dir <- system.file("extdata", package = "ggtopicemphasis", mustWork = TRUE)
   rd <- function(f) utils::read.csv(file.path(dir, f), stringsAsFactors = FALSE, na.strings = "", encoding = "UTF-8")
+  if (which == "origin") {
+    return(list(
+      documents = te_logicals(rd("origin_documents.csv")),
+      sentences = te_logicals(rd("origin_sentences.csv")),
+      terms = te_logicals(rd("origin_terms.csv"))
+    ))
+  }
   list(sentences = te_logicals(rd("example_sentences.csv")), terms = te_logicals(rd("example_terms.csv")))
 }
 

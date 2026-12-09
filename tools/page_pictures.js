@@ -16,6 +16,26 @@ const bandOf = vm.runInNewContext('(' + grab(/const bandOf=n=>[^;]+;/).replace(/
 const sdPath = vm.runInNewContext('(' + grab(/function sdPath\(S\)\{[\s\S]*?return seg;\}/) + ')');
 const MOSW = vm.runInNewContext('(' + grab(/const MOSW=\(c,mx\)=>[^;]+;/).replace(/^const MOSW=/, '').replace(/;$/, '') + ')');
 const docs = read('tests/golden/input.jsonl').trim().split('\n').concat(read('r/ggtopicemphasis/inst/extdata/example_texts.jsonl').trim().split('\n')).map(JSON.parse);
+// Also include two Darwin passages (sentences over 40 words test the ladder's 40-word cap).
+const parseCsv = txt => {
+  const rows = []; let row = [], field = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"' && txt[i + 1] === '"') { field += '"'; i++; } else if (c === '"') q = false; else field += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(field); if (row.length > 1 || row[0] !== '') rows.push(row); row = []; field = ''; }
+    else field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  const hdr = rows[0];
+  return rows.slice(1).map(r => Object.fromEntries(hdr.map((k, j) => [k, r[j] || ''])));
+};
+const originSents = parseCsv(read('r/ggtopicemphasis/inst/extdata/origin_sentences.csv'));
+for (const id of ['origin-1859-closing', 'origin-1859-ch01']) {
+  const s = originSents.filter(r => r.doc_id === id).sort((a, b) => Number(a.sentence_id) - Number(b.sentence_id));
+  if (s.length) docs.push({ doc_id: id, text: s.map(r => r.text).join(' ') });
+}
 const out = { note: 'Made by tools/page_pictures.js from the engine of version ' + JSON.parse(read('package.json')).version + '.', docs: {} };
 for (const d of docs) {
   const A = E.analyze(d.text, {}), S = A.sents, ord = st => A.paras[st.p] && A.paras[st.p].ord != null ? A.paras[st.p].ord + 1 : null;

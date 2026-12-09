@@ -1,6 +1,6 @@
 Package: ggtopicemphasis
 Title: Pictures of Prose for 'ggplot2', After 'Topic & Emphasis'
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: c(
     person("Ben", "Marwick", email = "benmarwick@hotmail.com", role = c("aut", "cre", "cph")),
     person("Miguel", "Nacenta", role = "cph", comment = "FatFonts glyphs, CC BY-SA 3.0"),
@@ -32,5 +32,11 @@ Imports:
     utils
 Suggests: 
     jsonlite,
+    knitr,
+    patchwork,
+    ragg,
+    rmarkdown,
+    systemfonts,
     testthat (>= 3.0.0)
+VignetteBuilder: knitr
 Config/testthat/edition: 3

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.60.0 (2026-12-09)
+
+- **`r/ggtopicemphasis` 0.3.0: first vignette, Darwin example data, website articles and fonts option.**
+  - **Darwin example data (`te_example("origin")`).** Bundles 33 public-domain passages (9,211 words, 271 sentences, 4,056 terms) from the first (1859, Project Gutenberg #1228) and sixth (1872, Project Gutenberg #2009) editions of Charles Darwin's *On the Origin of Species*: the full Introduction, the closing paragraph, and the first prose paragraph of every chapter (including the added 1872 Chapter VII on miscellaneous objections), built reproducibly by `r/ggtopicemphasis/data-raw/origin.R`.
+  - **Reading check on Darwin's prose (`data-raw/origin_reading_check.csv`).** Hand-marked all 95 sentences of both Introductions before writing prose: the rule engine agreed on 81 of 95 main verbs (85.3%) and 82 of 95 subjects (86.3%).
+  - **Vignette and pkgdown articles.** Added `vignettes/ggtopicemphasis.Rmd` ("Get started with ggtopicemphasis") plus two website-only articles (`vignettes/articles/darwin-revises-darwin.Rmd` and `vignettes/articles/gallery.Rmd`), with alt text on every figure and a colour-vision deficiency check on the palette.
+  - **Fonts option and topic-grid fix.** `options(ggtopicemphasis.fonts = c(text = ..., ui = ..., mono = ...))` sets the three font roles across every picture with automatic fallback to generic families via `systemfonts`. Widened `te_topic_grid()`'s label-column margin so long terms fit cleanly at standard figure widths, and updated `man/te_portraits.Rd` to match `geom_portrait()`'s arguments.
+  - **Faithfulness tests on Darwin passages.** Added `origin-1859-closing` and `origin-1859-ch01` (both containing sentences over 40 words) to `tools/page_pictures.js` and `tests/testthat/test-pictures.R`, testing the Link ladder's 40-word cap against the page's own geometry.
+- **Nothing in the web page or the rule engine changed.**
+
 ## 0.59.0 (2026-12-09)
 
 - **First vignette for `r/topicemphasis` (`vignettes/topicemphasis.Rmd`, "Get started with topicemphasis") and bundled `lay_summaries` data set.** Analyses 80 published research abstracts paired with their plain-language summaries (40 *eLife* digests written by editors with authors, 40 *PLOS Biology* and *PLOS Computational Biology* author summaries, 2013–2019, all under Creative Commons Attribution licences; credited in `?lay_summaries` and `inst/COPYRIGHTS`), alongside the page's published reference ranges (`inst/extdata/ranges.json`).

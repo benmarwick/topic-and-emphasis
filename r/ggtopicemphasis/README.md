@@ -5,8 +5,10 @@ Layers for [ggplot2](https://ggplot2.tidyverse.org/) that draw the pictures of t
 write. The layers draw. They make no note and change no count.
 
 ```r
-remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/ggtopicemphasis")
+remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/ggtopicemphasis", build_vignettes = TRUE)
 ```
+
+Read `vignette("ggtopicemphasis")` or visit the [package website](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/) for a tour of every picture on Charles Darwin's *On the Origin of Species* (1859 and 1872), a full edition comparison, and a gallery. See [topicemphasis](https://benmarwick.github.io/topic-and-emphasis/r/) for the companion package that computes the tables in R.
 
 ## The page's pictures
 

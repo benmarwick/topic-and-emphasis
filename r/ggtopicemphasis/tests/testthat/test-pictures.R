@@ -139,3 +139,57 @@ test_that("the shared cases draw, and missing columns are named plainly", {
   expect_error(te_portrait_data(list(x = 1)), "te_analyse")
   expect_message(te_verb_lines(ex), "first document")
 })
+
+test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matches the page", {
+  og <- te_example("origin")
+  expect_true(all(c("documents", "sentences", "terms") %in% names(og)))
+  expect_equal(nrow(og$documents), 33L)
+  expect_equal(sum(og$documents$edition == 1859L), 16L)
+  expect_equal(sum(og$documents$edition == 1872L), 17L)
+  expect_equal(sum(og$documents$new_in_1872), 1L)
+  expect_true(all(nzchar(og$documents$text_sha256)))
+
+  pg <- page()
+  for (doc in c("origin-1859-closing", "origin-1859-ch01")) {
+    want <- pg$docs[[doc]]
+    # Ladder cap (sentences > 40 words)
+    ld <- te_ladder_data(og, doc_id = doc)
+    expect_equal(ld$rungs$xend, want$ladder$rungs$xend)
+    expect_true(any(ld$rungs$more))
+    expect_equal(nrow(ld$dots), nrow(want$ladder$dots))
+    expect_equal(ld$dots$x, want$ladder$dots$x)
+    expect_equal(nrow(ld$links), nrow(want$ladder$links))
+    # Portraits, verb lines, draft line, topic grid, mosaics
+    pd <- te_portrait_data(og, doc_id = doc)
+    expect_equal(pd$ymax[pd$row == "Length"], want$portraits$length_pct / 100 * 26)
+    vd <- te_verb_line_data(og, doc_id = doc)
+    expect_equal(-vd$x[vd$part == "before"], want$verb_lines$before[!is.na(want$verb_lines$before) & want$verb_lines$before > 0])
+    dl <- te_draft_line_data(og, doc_id = doc)
+    expect_equal(dl$xend, want$draft_line$x2)
+    tg <- te_topic_grid_data(og, doc_id = doc, by = "sentence")
+    expect_equal(tg$rows$label, want$topic_grid$word)
+    if (sum(want$subjects$count) >= 6L) {
+      ms <- te_mosaic_data(og, doc_id = doc, what = "subjects")
+      expect_equal(ms$key[order(ms$key)], want$subjects$key)
+    } else {
+      expect_error(te_mosaic_data(og, doc_id = doc, what = "subjects"), "six subjects")
+    }
+  }
+  expect_true(draw(te_ladder(og, doc_id = "origin-1859-closing")))
+  expect_true(draw(te_topic_grid(og, doc_id = "origin-1859-ch01")))
+  expect_true(draw(te_portraits(og, doc_id = c("origin-1859-introduction", "origin-1872-introduction"))))
+})
+
+test_that("options(ggtopicemphasis.fonts) sets faces and falls back cleanly", {
+  old <- getOption("ggtopicemphasis.fonts")
+  on.exit(options(ggtopicemphasis.fonts = old), add = TRUE)
+  options(ggtopicemphasis.fonts = NULL)
+  expect_equal(ggtopicemphasis:::te_font("ui"), "sans")
+  expect_equal(ggtopicemphasis:::te_font("text"), "serif")
+  expect_equal(ggtopicemphasis:::te_font("mono"), "mono")
+  options(ggtopicemphasis.fonts = c(text = "NoSuchFontFamilyXYZ123", ui = "sans", mono = "mono"))
+  if (requireNamespace("systemfonts", quietly = TRUE)) {
+    expect_equal(ggtopicemphasis:::te_font("text"), "serif")
+  }
+  expect_equal(theme_te()$text$family, "sans")
+})
