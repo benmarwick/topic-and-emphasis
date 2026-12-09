@@ -10,10 +10,10 @@ words of the texts.}
 }
 \value{
 A list: a Frictionless Data Package descriptor, with one resource for each of
-the three tables, and for each column its name, type and a description.
+the four tables, and for each column its name, type and a description.
 }
 \description{
-Returns the name, type and meaning of every column of the three tables, in the
+Returns the name, type and meaning of every column of the four tables, in the
 form of a Frictionless Data Package descriptor.
 }
 \examples{

@@ -20,7 +20,7 @@ Every mark and note comes from a **fixed rule**. The same text always gets the s
 
 If you use Topic & Emphasis in teaching or research, please cite it:
 
-> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.55.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
+> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.56.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
 
 In text: (Marwick 2026).
 
@@ -29,7 +29,7 @@ In text: (Marwick 2026).
   author  = {Marwick, Ben},
   title   = {Topic \& Emphasis: A revision workbench for research writing},
   year    = {2026},
-  version = {0.55.0},
+  version = {0.56.0},
   url     = {https://github.com/benmarwick/topic-and-emphasis}
 }
 ```
@@ -280,7 +280,7 @@ Each citation above links to its DOI or to the full text where one could be conf
 
 ## 🔬 For researchers: command line, R and Python
 
-The same fixed rules run over any number of texts, with no browser and no network, and give back three tidy tables: one row for each document, one for each sentence, one for each note. The same text always gives the same rows in all three languages, and each document row carries the engine version and a SHA-256 of its text.
+The same fixed rules run over any number of texts, with no browser and no network, and give back four tidy tables: one row for each document, one for each sentence, one for each note, and one for each content word. The same text always gives the same rows in all three languages, and each document row carries the engine version and a SHA-256 of its text.
 
 ```sh
 node cli/topic-emphasis.js analyse essays/ --out results/      # documents.csv, sentences.csv, notes.csv, datapackage.json

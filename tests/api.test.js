@@ -21,7 +21,7 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(GOT)), WANT, 'tests/golden/expe
 assert.deepStrictEqual(TE.batch(DOCS), GOT, 'two runs differ');
 
 // 3 the tables: every row has exactly the columns of the schema, in order; offsets point at the words
-for (const t of ['documents', 'sentences', 'notes']) { const cols = TE.columns(t); assert.ok(GOT[t].length); for (const r of GOT[t]) assert.deepStrictEqual(Object.keys(r), cols, t); assert.strictEqual(new Set(cols).size, cols.length);
+for (const t of TE.tables) { const cols = TE.columns(t); assert.ok(GOT[t].length); for (const r of GOT[t]) assert.deepStrictEqual(Object.keys(r), cols, t); assert.strictEqual(new Set(cols).size, cols.length);
   for (const f of TE.fields[t]) assert.ok(/^[a-z][a-z0-9_]*$/.test(f[0]) && ['string', 'integer', 'number', 'boolean'].includes(f[1]) && f[2].length > 8, t + '.' + f[0]);
   for (const r of GOT[t]) for (const f of TE.fields[t]) { const v = r[f[0]]; if (v == null) continue; assert.ok(f[1] === 'string' ? typeof v === 'string' : f[1] === 'boolean' ? typeof v === 'boolean' : f[1] === 'integer' ? Number.isInteger(v) : typeof v === 'number' && isFinite(v), t + '.' + f[0] + ' = ' + JSON.stringify(v)); } }
 { const text = Object.fromEntries(DOCS.map(d => [d.doc_id, d.text]));
@@ -32,7 +32,20 @@ for (const t of ['documents', 'sentences', 'notes']) { const cols = TE.columns(t
     assert.strictEqual(Object.keys(d).filter(k => /^notes_(?!total)/.test(k)).reduce((a, k) => a + d[k], 0), d.notes_total, 'the notes in each lens do not add up'); } }
 // without the text: the same numbers, and no words of the text in any table
 { const bare = TE.batch(DOCS, { include_text: false }); assert.deepStrictEqual(bare.documents, GOT.documents); assert.ok(!('text' in bare.sentences[0]) && !('marked_text' in bare.notes[0]));
-  assert.ok(!TE.columns('sentences', false).includes('text')); }
+  assert.ok(!TE.columns('sentences', false).includes('text'));
+  assert.ok(!('word' in bare.terms[0]) && !('term' in bare.terms[0]) && !TE.columns('terms', false).includes('word'));
+  assert.deepStrictEqual(bare.terms, GOT.terms.map(({ word, term, ...x }) => x), 'leaving the text out changed a position in the terms table'); }
+// the terms table: each word sits in its sentence, and each join points at the same term in the sentence before
+{ const S = new Map(GOT.sentences.map(s => [s.doc_id + '|' + s.sentence_id, s])), at = new Map(GOT.terms.map(x => [x.doc_id + '|' + x.sentence_id + '|' + x.word_index, x]));
+  assert.deepStrictEqual(TE.tables, ['documents', 'sentences', 'notes', 'terms']);
+  for (const x of GOT.terms) { const s = S.get(x.doc_id + '|' + x.sentence_id); assert.ok(s && x.word_index >= 1 && x.word_index <= s.n_words, 'a term outside its sentence');
+    assert.ok(s.text.includes(x.word), 'a term not in its sentence: ' + x.word); assert.strictEqual(x.paragraph_id, s.paragraph_id);
+    if (x.in_opening) assert.ok(s.opening_start != null && x.word_index >= s.opening_start && x.word_index <= s.opening_end, 'in_opening disagrees with the opening');
+    if (x.prev_word_index != null) { const m = at.get(x.doc_id + '|' + (x.sentence_id - 1) + '|' + x.prev_word_index); assert.ok(m && m.term === x.term, 'a join that points at another term'); assert.ok(x.seen_before, 'a joined term not seen before'); } }
+  for (const s of GOT.sentences) { if (s.opening_start != null) assert.ok(s.opening_start >= 1 && s.opening_start <= s.opening_end && s.opening_end <= s.n_words);
+    if (s.close_start != null) assert.ok(s.close_start >= 1 && s.close_start <= s.close_end && s.close_end <= s.n_words);
+    assert.ok(s.progression == null || ['constant', 'linear', 'return', 'named', 'pronoun', 'new'].includes(s.progression), s.progression); }
+  assert.ok(GOT.terms.some(x => x.prev_word_index != null) && GOT.sentences.some(s => s.progression)); }
 
 // 4 the bundle needs nothing from Node or a browser, so the engines that R and Python embed can run it
 { const ctx = vm.createContext({}); vm.runInContext(read('api/topic-emphasis.bundle.js'), ctx);
@@ -55,11 +68,11 @@ try {
   fs.writeFileSync(path.join(dir, 'b.txt'), DOCS[1].text); fs.writeFileSync(path.join(dir, 'a.md'), DOCS[0].text); fs.writeFileSync(path.join(dir, 'sub', 'c.txt'), DOCS[3].text); fs.writeFileSync(path.join(dir, 'skip.docx'), 'x');
   const out1 = path.join(tmp, 'o1'), out2 = path.join(tmp, 'o2');
   let r = run(['analyse', dir, '--out', out1, '--quiet']); assert.strictEqual(r.status, 0, r.stderr); r = run(['analyse', dir, '--out', out2, '--quiet']); assert.strictEqual(r.status, 0, r.stderr);
-  assert.deepStrictEqual(fs.readdirSync(out1).sort(), ['datapackage.json', 'documents.csv', 'notes.csv', 'sentences.csv']);
+  assert.deepStrictEqual(fs.readdirSync(out1).sort(), ['datapackage.json', 'documents.csv', 'notes.csv', 'sentences.csv', 'terms.csv']);
   for (const f of fs.readdirSync(out1)) assert.strictEqual(fs.readFileSync(path.join(out1, f), 'utf8').split(out1).join(''), fs.readFileSync(path.join(out2, f), 'utf8').split(out2).join(''), f + ' differs between two runs');
   const docsCsv = fs.readFileSync(path.join(out1, 'documents.csv'), 'utf8').split('\n'); assert.strictEqual(docsCsv[0], TE.columns('documents').join(',')); assert.strictEqual(docsCsv.length, 5);
   assert.deepStrictEqual(docsCsv.slice(1, 4).map(l => path.basename(l.split(',')[0])), ['a.md', 'b.txt', 'c.txt'], 'a folder is not read in sorted order');
-  const pkg = JSON.parse(fs.readFileSync(path.join(out1, 'datapackage.json'), 'utf8')); assert.strictEqual(pkg.profile, 'tabular-data-package'); assert.deepStrictEqual(pkg.resources.map(x => x.name), ['documents', 'sentences', 'notes']);
+  const pkg = JSON.parse(fs.readFileSync(path.join(out1, 'datapackage.json'), 'utf8')); assert.strictEqual(pkg.profile, 'tabular-data-package'); assert.deepStrictEqual(pkg.resources.map(x => x.name), TE.tables);
   assert.ok(!/"(?:created|date|time)"/.test(JSON.stringify(pkg)), 'the data package carries a date, so two runs differ'); assert.strictEqual(pkg.inputs.length, 3); assert.strictEqual(pkg.resources[0].schema.fields.length, TE.columns('documents').length);
   // standard input, one table, JSON Lines
   r = run(['analyse', '-', '--table', 'notes', '--format', 'jsonl', '--quiet'], DOCS[0].text); assert.strictEqual(r.status, 0, r.stderr);
@@ -81,12 +94,12 @@ try {
   r = run(['analyse', dir, '--table', 'sentences', '--no-text', '--quiet']); assert.ok(!/,text$/.test(r.stdout.split('\n')[0]) && !/Rent caps/.test(r.stdout));
   // what a user gets wrong
   assert.strictEqual(run(['analyse']).status, 2); assert.strictEqual(run(['analyse', dir, '--frmat', 'csv']).status, 2); assert.strictEqual(run(['frobnicate']).status, 2); assert.strictEqual(run(['analyse', path.join(tmp, 'nope.txt'), '--quiet']).status, 1);
-  assert.strictEqual(run(['--version']).stdout.trim(), TE.version); assert.ok(/Usage/.test(run(['--help']).stdout)); assert.strictEqual(JSON.parse(run(['schema']).stdout).resources.length, 3);
+  assert.strictEqual(run(['--version']).stdout.trim(), TE.version); assert.ok(/Usage/.test(run(['--help']).stdout)); assert.strictEqual(JSON.parse(run(['schema']).stdout).resources.length, 4);
   fs.writeFileSync(path.join(tmp, 'dup.jsonl'), '{"doc_id":"a","text":"One."}\n{"doc_id":"a","text":"Two."}\n'); r = run(['analyse', path.join(tmp, 'dup.jsonl'), '--quiet']); assert.strictEqual(r.status, 1); assert.ok(/share the identifier/.test(r.stderr));
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
 // 6 the documentation shows commands that exist
 { const doc = read('docs/researchers.md'); for (const w of ['topic-emphasis analyse', 'te_analyse(', 'te.analyse(', 'datapackage.json', 'SARIF', 'text_sha256', 'remotes::install_github', 'pip install']) assert.ok(doc.includes(w), 'docs/researchers.md does not mention ' + w);
   for (const f of ['docs/examples/analyse_corpus.R', 'docs/examples/analyse_corpus.py', 'docs/examples/analyse_corpus.qmd', 'docs/examples/analyse.sh']) assert.ok(fs.existsSync(path.join(ROOT, f)), f + ' is missing');
-  for (const m of doc.matchAll(/`([a-z_]+)`(?= \|)/g)) { const c = m[1]; assert.ok(['documents', 'sentences', 'notes'].some(t => TE.columns(t).includes(c)) || /^notes_/.test(c), 'docs/researchers.md names a column that does not exist: ' + c); } }
-console.log('api.test.js: one bundle in three places, ' + DOCS.length + ' shared cases (' + GOT.sentences.length + ' sentences, ' + GOT.notes.length + ' notes), ' + TE.columns('documents').length + ' + ' + TE.columns('sentences').length + ' + ' + TE.columns('notes').length + ' columns, the command-line tool, SARIF, and a bare JavaScript engine.');
+  for (const m of doc.matchAll(/`([a-z_]+)`(?= \|)/g)) { const c = m[1]; assert.ok(TE.tables.some(t => TE.columns(t).includes(c)) || /^notes_/.test(c), 'docs/researchers.md names a column that does not exist: ' + c); } }
+console.log('api.test.js: one bundle in three places, ' + DOCS.length + ' shared cases (' + GOT.sentences.length + ' sentences, ' + GOT.notes.length + ' notes, ' + GOT.terms.length + ' terms), ' + TE.columns('documents').length + ' + ' + TE.columns('sentences').length + ' + ' + TE.columns('notes').length + ' + ' + TE.columns('terms').length + ' columns, the command-line tool, SARIF, and a bare JavaScript engine.');

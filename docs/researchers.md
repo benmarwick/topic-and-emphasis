@@ -1,6 +1,6 @@
 # Topic & Emphasis for researchers
 
-The web page reads one draft at a time. This guide is for reading many: a class set of essays, a corpus of abstracts, every chapter of a thesis. The same fixed rules run from a command line, from R and from Python, and give back three tidy tables that you can join, model and plot in the tools you already use.
+The web page reads one draft at a time. This guide is for reading many: a class set of essays, a corpus of abstracts, every chapter of a thesis. The same fixed rules run from a command line, from R and from Python, and give back four tidy tables that you can join, model and plot in the tools you already use.
 
 - **Nothing leaves your computer.** There is no server and no network call.
 - **No model is involved.** The rules are the page's deterministic rule engine. The optional meaning model and entailment model are not part of these tools.
@@ -80,7 +80,7 @@ res.write("results")
 
 Runnable examples for all three, on a small invented corpus, are in [docs/examples](examples): [analyse.sh](examples/analyse.sh), [analyse_corpus.R](examples/analyse_corpus.R), [analyse_corpus.py](examples/analyse_corpus.py) and a Quarto notebook, [analyse_corpus.qmd](examples/analyse_corpus.qmd).
 
-## The three tables
+## The four tables
 
 Each table is tidy: one row for one thing, one column for one variable. They join on `doc_id`, and on `doc_id` with `sentence_id`.
 
@@ -117,6 +117,8 @@ Each table is tidy: one row for one thing, one column for one variable. They joi
 | `main_verb`, `subject` | as the rules found them |
 | `passives`, `hedges`, `boosters`, `citations` | counts in the sentence |
 | `link` | how it joins the sentence before by repeated words: start, fluid, inverted, outofsync or disconnected |
+| `progression` | where its opening comes from within the paragraph (Daneš 1974): constant, linear, return, named, pronoun or new; empty for the first sentence of a paragraph |
+| `opening_start`, `opening_end`, `close_start`, `close_end` | the words of the opening (topic position) and the close (stress position), counting words from 1 |
 | `opens_with_pointer`, `pointer_named` | a sentence that opens with This, It or They, and whether a noun follows |
 | `longest_noun_run`, `tense`, `notes` | more counts |
 | `text` | the sentence; left out with `--no-text` or `include_text = FALSE` |
@@ -132,6 +134,19 @@ Each table is tidy: one row for one thing, one column for one variable. They joi
 | `about_paragraph` | true when the note is about the whole paragraph |
 | `start`, `end`, `marked_text` | the marked words, if the note marks any |
 | `question`, `explanation`, `advice` | the question put to the writer, why the rule fired, and one way to revise |
+
+### terms: one row for each content word in each sentence
+
+| Column | What it holds |
+|---|---|
+| `doc_id`, `sentence_id`, `term_id`, `paragraph_id` | where the word sits; `term_id` counts the content words of the sentence from 1 |
+| `word_index` | its position in the sentence, counting words from 1 |
+| `in_opening`, `in_close` | whether it stands in the opening or the close |
+| `prev_word_index` | where the same term last stands in the sentence before; empty if it is not there. This is the join the page's Link ladder draws |
+| `seen_before` | whether the term was met in an earlier sentence, or is a noun named by "this" or "these" |
+| `word`, `term` | the word as written, and the rough stem the rules match on; left out with `--no-text` or `include_text = FALSE` |
+
+The terms table is what the topic grid, the Link ladder and the Paragraph ladder are drawn from. Without the text it keeps every position and flag, so those pictures can still be drawn.
 
 `topic-emphasis schema`, `te_schema()` and `te.schema()` return the full list, with a type and a description for every column.
 

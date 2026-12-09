@@ -4,7 +4,7 @@
    No dependencies, no network, nothing written outside the folder you name with --out.
    The same text always gives the same output, byte for byte.
 
-   topic-emphasis analyse essays/ --out results/        three CSV files and a datapackage.json
+   topic-emphasis analyse essays/ --out results/        four CSV files and a datapackage.json
    topic-emphasis analyse draft.txt                     the documents table, as CSV, on standard output
    cat draft.txt | topic-emphasis analyse - --table notes --format jsonl
    topic-emphasis analyse corpus.csv --id-col doc_id --text-col text --out results/
@@ -30,9 +30,9 @@ Input (any mix)
   -                      standard input, as one document (identifier "stdin")
 
 Options
-  --out DIR              write documents, sentences and notes there, with a datapackage.json
+  --out DIR              write documents, sentences, notes and terms there, with a datapackage.json
   --format F             csv (default), jsonl, json, or sarif (the notes only, SARIF 2.1.0)
-  --table T              without --out: which table to print. documents (default), sentences or notes
+  --table T              without --out: which table to print. documents (default), sentences, notes or terms
   --no-text              leave the words of the texts out of the tables
   --id-col NAME          identifier column of a CSV or JSONL input (default doc_id)
   --text-col NAME        text column of a CSV or JSONL input (default text)
@@ -68,7 +68,7 @@ function main(argv) {
   if (cmd === 'schema') { process.stdout.write(JSON.stringify(TE.datapackage({ include_text: o.text }), null, 2) + '\n'); return; }
   if (cmd !== 'analyse' && cmd !== 'analyze') fail(2, 'unknown command "' + cmd + '". Try --help.');
   if (!['csv', 'jsonl', 'json', 'sarif'].includes(o.format)) fail(2, '--format must be csv, jsonl, json or sarif.');
-  if (!['documents', 'sentences', 'notes'].includes(o.table)) fail(2, '--table must be documents, sentences or notes.');
+  if (!TE.tables.includes(o.table)) fail(2, '--table must be documents, sentences, notes or terms.');
   if (o.kind && !['abstract', 'intro', 'paper'].includes(o.kind)) fail(2, '--kind must be abstract, intro or paper.');
   if (!inputs.length) fail(2, 'no input. Give a file, a folder, or - for standard input. Try --help.');
 
@@ -88,9 +88,9 @@ function main(argv) {
   if (!docs.length) fail(1, 'no documents found in the input.');
   { const seen = new Set(); docs.forEach(d => { if (seen.has(d.doc_id)) fail(1, 'two documents share the identifier "' + d.doc_id + '". Identifiers must differ.'); seen.add(d.doc_id); }); }
 
-  const R = { documents: [], sentences: [], notes: [] }, forSarif = [];
+  const R = { documents: [], sentences: [], notes: [], terms: [] }, forSarif = [];
   docs.forEach((d, n) => { const a = TE.analyse(d.text.replace(/^﻿/, ''), { doc_id: d.doc_id, claim: o.claim, kind: o.kind, include_text: o.text });
-    R.documents.push(a.document); a.sentences.forEach(s => R.sentences.push(s)); a.notes.forEach(x => R.notes.push(x));
+    R.documents.push(a.document); a.sentences.forEach(s => R.sentences.push(s)); a.notes.forEach(x => R.notes.push(x)); a.terms.forEach(x => R.terms.push(x));
     if (o.format === 'sarif' || o.out) forSarif.push({ uri: d.source === '-' ? 'stdin' : d.source + (d.source !== d.doc_id ? '#' + encodeURIComponent(d.doc_id) : ''), text: d.text, document: a.document, sentences: a.sentences, notes: a.notes });
     if (!o.quiet && (docs.length > 20 ? (n + 1) % 20 === 0 || n + 1 === docs.length : true)) process.stderr.write('  ' + (n + 1) + ' of ' + docs.length + '  ' + d.doc_id + '\n'); });
 
@@ -98,9 +98,9 @@ function main(argv) {
   if (o.out) { fs.mkdirSync(o.out, { recursive: true });
     if (o.format === 'json') fs.writeFileSync(path.join(o.out, 'results.json'), JSON.stringify(Object.assign({ engine_version: TE.version }, R), null, 1) + '\n');
     else if (o.format === 'sarif') fs.writeFileSync(path.join(o.out, 'notes.sarif'), JSON.stringify(TE.sarif(forSarif), null, 1) + '\n');
-    else { const ext = o.format === 'jsonl' ? '.jsonl' : '.csv'; ['documents', 'sentences', 'notes'].forEach(t => fs.writeFileSync(path.join(o.out, t + ext), render(t)));
+    else { const ext = o.format === 'jsonl' ? '.jsonl' : '.csv'; TE.tables.forEach(t => fs.writeFileSync(path.join(o.out, t + ext), render(t)));
       if (o.format === 'csv') fs.writeFileSync(path.join(o.out, 'datapackage.json'), JSON.stringify(TE.datapackage({ include_text: o.text, inputs: docs.map((d, i) => ({ doc_id: d.doc_id, source: d.source, sha256: R.documents[i].text_sha256 })) }), null, 2) + '\n'); }
-    if (!o.quiet) process.stderr.write('wrote ' + R.documents.length + ' documents, ' + R.sentences.length + ' sentences and ' + R.notes.length + ' notes to ' + o.out + '\n'); return; }
+    if (!o.quiet) process.stderr.write('wrote ' + R.documents.length + ' documents, ' + R.sentences.length + ' sentences, ' + R.notes.length + ' notes and ' + R.terms.length + ' terms to ' + o.out + '\n'); return; }
   process.stdout.write(o.format === 'json' ? JSON.stringify(Object.assign({ engine_version: TE.version }, R), null, 1) + '\n' : o.format === 'sarif' ? JSON.stringify(TE.sarif(forSarif), null, 1) + '\n' : render(o.table));
 }
 main(process.argv.slice(2));

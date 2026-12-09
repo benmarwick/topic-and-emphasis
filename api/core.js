@@ -1,5 +1,5 @@
 /* Topic & Emphasis: the tables a researcher works with.
-   One function turns a text into three tidy tables (one row for the document, one for each sentence, one for each note).
+   One function turns a text into four tidy tables (one row for the document, one for each sentence, one for each note, one for each content word).
    The command-line tool and the R and Python packages all call this file, so the three give the same numbers.
    It uses no file, no network, no clock and no random number: the same text always gives the same rows. */
 function makeCore(E, META) {
@@ -59,13 +59,23 @@ function makeCore(E, META) {
     ['main_verb', 'string', 'The main verb, as the rules found it.'], ['subject', 'string', 'The head word of the subject, as the rules found it.'],
     ['passives', 'integer', 'Passive verbs in the sentence.'], ['hedges', 'integer', 'Hedges in the sentence.'], ['boosters', 'integer', 'Boosters in the sentence.'], ['citations', 'integer', 'Citations in the sentence.'],
     ['link', 'string', 'How the sentence joins the one before, by repeated words: start, fluid, inverted, outofsync or disconnected (Kinnunen et al. 2012).'],
+    ['progression', 'string', 'Where the opening of the sentence comes from, within its paragraph (Danes 1974): constant (a word from the opening of the sentence before), linear (from its close), return (from an earlier sentence in the paragraph), named ("this" with a noun), pronoun (a pronoun or "this" alone) or new. Empty for the first sentence of a paragraph, and in a paragraph of one sentence.'],
+    ['opening_start', 'integer', 'First word of the opening (the topic position), counting words in the sentence from 1. Empty when no opening was found.'], ['opening_end', 'integer', 'Last word of the opening.'],
+    ['close_start', 'integer', 'First word of the close (the stress position), counting from 1. Empty when no close was found.'], ['close_end', 'integer', 'Last word of the close.'],
     ['opens_with_pointer', 'string', 'The pointing word that opens the sentence (This, It, They, ...), if any.'], ['pointer_named', 'boolean', 'Whether a noun follows that word ("this decline").'],
     ['longest_noun_run', 'integer', 'Longest run of nouns.'], ['tense', 'string', 'Tense of the main verb: past or present.'], ['notes', 'integer', 'Notes on this sentence.'], ['text', 'string', 'The sentence. Left out with include_text = false.']],
    notes: [
     ['doc_id', 'string', 'The document.'], ['note_id', 'integer', 'Number of the note within the document.'], ['sentence_id', 'integer', 'The sentence it is about.'], ['paragraph_id', 'integer', 'The paragraph.'],
     ['lens', 'string', 'Key of the lens that raised it.'], ['lens_name', 'string', 'Name of the lens.'], ['finding', 'string', 'What the rule found.'], ['severity', 'integer', '2 for a note, 3 for one the page ranks first.'],
     ['about_paragraph', 'boolean', 'True when the note is about the whole paragraph.'], ['start', 'integer', 'Offset of the marked words in the document, from 0, in UTF-16 code units. Empty when the note marks no words.'], ['end', 'integer', 'Offset just past them.'],
-    ['marked_text', 'string', 'The marked words. Left out with include_text = false.'], ['question', 'string', 'The question the note puts to the writer.'], ['explanation', 'string', 'Why the rule fired.'], ['advice', 'string', 'One way to revise.']] };
+    ['marked_text', 'string', 'The marked words. Left out with include_text = false.'], ['question', 'string', 'The question the note puts to the writer.'], ['explanation', 'string', 'Why the rule fired.'], ['advice', 'string', 'One way to revise.']],
+   terms: [
+    ['doc_id', 'string', 'The document.'], ['sentence_id', 'integer', 'The sentence.'], ['term_id', 'integer', 'Number of the content word within its sentence, from 1. A word used twice in one sentence has two rows.'],
+    ['paragraph_id', 'integer', 'The paragraph. Empty for a heading or other block that is set aside.'], ['word_index', 'integer', 'Position of the word in the sentence, counting words from 1.'],
+    ['in_opening', 'boolean', 'Whether the word stands in the opening of the sentence (the topic position).'], ['in_close', 'boolean', 'Whether it stands in the close (the stress position).'],
+    ['prev_word_index', 'integer', 'Where the same term last stands in the sentence before, counting words from 1. Empty when the sentence before does not use it. This is the join the Link ladder draws.'],
+    ['seen_before', 'boolean', 'Whether the term was met in any earlier sentence of the document, or is a noun named by "this" or "these" (which the rules count as given).'],
+    ['word', 'string', 'The word as written. Left out with include_text = false.'], ['term', 'string', 'The form the rules match on, a rough stem: "routes" and "route" are both "rout". Left out with include_text = false.']] };
   META.noteLenses.forEach(k => F.documents.push(['notes_' + k, 'integer', 'Notes in the lens "' + (META.lenses[k] || k) + '".']));
 
   function analyse(text, o) { o = o || {}; text = String(text == null ? '' : text); const id = String(o.doc_id == null ? '' : o.doc_id), keep = o.include_text !== false;
@@ -87,15 +97,24 @@ function makeCore(E, META) {
       main_verb: st.v != null && st.v >= 0 && st.T[st.v] ? st.text.slice(st.T[st.v].s, st.T[st.ve != null && st.ve >= st.v && st.T[st.ve] ? st.ve : st.v].e) : null, subject: st.head != null && st.head >= 0 && st.T[st.head] ? st.T[st.head].t : null,
       passives: (st.passives || []).length, hedges: st.hedgeN || 0, boosters: st.boostN || 0, citations: st.citeN || 0, link: st.link ? st.link.type : null,
       opens_with_pointer: st.ptr ? st.ptr.w : null, pointer_named: st.ptr ? !!st.ptr.named : null, longest_noun_run: st.nnMax || 0, tense: st.tense || null, notes: perS[st.i] || 0 }; if (keep) row.text = st.text.trim(); return row; });
+    const wd = (st, t) => t > 0 ? st.pre[t - 1] : 0;
+    sentences.forEach((row, q) => { const st = S[q], tp = st.topic, sp = st.stress, PG = { constant: 'constant', linear: 'linear', ret: 'return', named: 'named', ref: 'pronoun', fresh: 'new' };
+      const add = { progression: st.prog ? PG[st.prog] || st.prog : null, opening_start: tp ? wd(st, tp[0]) + 1 : null, opening_end: tp ? st.pre[tp[1]] : null, close_start: sp ? wd(st, sp[0]) + 1 : null, close_end: sp ? st.pre[sp[1]] : null };
+      sentences[q] = Object.assign({}, ...Object.keys(row).flatMap(k => k === 'link' ? [{ [k]: row[k] }, add] : [{ [k]: row[k] }])); });
+    const terms = []; S.forEach(st => { const pv = st.i > 0 ? S[st.i - 1] : null, tp = st.topic, sp = st.stress;
+      (st.cw || []).forEach((c, n) => { const m = pv ? (pv.cw || []).filter(x => x.k === c.k).pop() : null, row = { doc_id: id, sentence_id: st.i + 1, term_id: n + 1, paragraph_id: paraOf(st), word_index: st.pre[c.i],
+        in_opening: !!tp && c.i >= tp[0] && c.i <= tp[1], in_close: !!sp && c.i >= sp[0] && c.i <= sp[1], prev_word_index: m ? pv.pre[m.i] : null, seen_before: !!c.old };
+        if (keep) { row.word = st.T[c.i].t; row.term = c.k; } terms.push(row); }); });
     const notes = A.findings.map((f, n) => { const st = S[f.s], has = f.a != null && f.b != null && st, row = { doc_id: id, note_id: n + 1, sentence_id: f.s + 1, paragraph_id: st ? paraOf(st) : null, lens: f.lens, lens_name: META.lenses[f.lens] || f.lens, finding: f.title, severity: f.sev || 2, about_paragraph: !!f.para,
       start: has ? st.s + f.a : null, end: has ? st.s + f.b : null }; if (keep) row.marked_text = has ? st.text.slice(f.a, f.b) : null; row.question = f.q || null; row.explanation = f.detail || null; row.advice = f.tip || null; return row; });
-    return { document: d, sentences, notes }; }
+    return { document: d, sentences, notes, terms }; }
 
-  const fields = (t, keep) => F[t].filter(f => keep !== false || (f[0] !== 'text' && f[0] !== 'marked_text'));
-  /* A Frictionless Data Package descriptor for the three CSV files. It holds no date, so two runs on the same input write the same bytes. */
-  function datapackage(o) { o = o || {}; const res = t => ({ name: t, path: t + '.csv', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', schema: { fields: fields(t, o.include_text).map(f => ({ name: f[0], type: f[1], description: f[2] })), primaryKey: t === 'documents' ? ['doc_id'] : t === 'sentences' ? ['doc_id', 'sentence_id'] : ['doc_id', 'note_id'], missingValues: [''] } });
+  const TEXTF = ['text', 'marked_text', 'word', 'term'], TABLES = ['documents', 'sentences', 'notes', 'terms'];
+  const fields = (t, keep) => F[t].filter(f => keep !== false || !TEXTF.includes(f[0]));
+  /* A Frictionless Data Package descriptor for the four CSV files. It holds no date, so two runs on the same input write the same bytes. */
+  function datapackage(o) { o = o || {}; const res = t => ({ name: t, path: t + '.csv', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', schema: { fields: fields(t, o.include_text).map(f => ({ name: f[0], type: f[1], description: f[2] })), primaryKey: t === 'documents' ? ['doc_id'] : t === 'sentences' ? ['doc_id', 'sentence_id'] : t === 'terms' ? ['doc_id', 'sentence_id', 'term_id'] : ['doc_id', 'note_id'], missingValues: [''] } });
     const p = { name: 'topic-and-emphasis-results', title: 'Topic & Emphasis: counts and notes for a set of texts', profile: 'tabular-data-package', licenses: [{ name: 'MIT', title: 'MIT License (the software; your texts and these tables are yours)' }],
-      sources: [{ title: 'Topic & Emphasis ' + META.version, path: 'https://github.com/benmarwick/topic-and-emphasis' }], engine_version: META.version, resources: ['documents', 'sentences', 'notes'].map(res) };
+      sources: [{ title: 'Topic & Emphasis ' + META.version, path: 'https://github.com/benmarwick/topic-and-emphasis' }], engine_version: META.version, resources: TABLES.map(res) };
     if (o.inputs) p.inputs = o.inputs; return p; }
   /* SARIF 2.1.0: the notes as the results of a static analysis, one artifact for each document. */
   const slug = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -110,9 +129,9 @@ function makeCore(E, META) {
   /* One value as a CSV cell (RFC 4180). */
   const cell = v => v == null ? '' : typeof v === 'boolean' ? (v ? 'true' : 'false') : /[",\n\r]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
   function csv(table, rows, keep) { const fs = fields(table, keep).map(f => f[0]); return fs.join(',') + '\n' + rows.map(x => fs.map(k => cell(x[k])).join(',') + '\n').join(''); }
-  /* Many documents at once: [{doc_id, text, claim?, kind?, title?}] in, the three tables out. */
-  function batch(docs, o) { o = o || {}; const out = { engine_version: META.version, documents: [], sentences: [], notes: [] }; (docs || []).forEach((x, i) => { const a = analyse(x.text, { doc_id: x.doc_id == null ? 'doc' + (i + 1) : x.doc_id, claim: x.claim || o.claim, kind: x.kind || o.kind, title: x.title, include_text: o.include_text });
-      out.documents.push(a.document); a.sentences.forEach(s => out.sentences.push(s)); a.notes.forEach(n => out.notes.push(n)); }); return out; }
-  return { version: META.version, analyse, batch, fields: F, columns: (t, keep) => fields(t, keep).map(f => f[0]), datapackage, sarif, csv, sha256, lenses: META.lenses };
+  /* Many documents at once: [{doc_id, text, claim?, kind?, title?}] in, the four tables out. */
+  function batch(docs, o) { o = o || {}; const out = { engine_version: META.version, documents: [], sentences: [], notes: [], terms: [] }; (docs || []).forEach((x, i) => { const a = analyse(x.text, { doc_id: x.doc_id == null ? 'doc' + (i + 1) : x.doc_id, claim: x.claim || o.claim, kind: x.kind || o.kind, title: x.title, include_text: o.include_text });
+      out.documents.push(a.document); a.sentences.forEach(s => out.sentences.push(s)); a.notes.forEach(n => out.notes.push(n)); a.terms.forEach(x => out.terms.push(x)); }); return out; }
+  return { version: META.version, tables: TABLES, analyse, batch, fields: F, columns: (t, keep) => fields(t, keep).map(f => f[0]), datapackage, sarif, csv, sha256, lenses: META.lenses };
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = makeCore;

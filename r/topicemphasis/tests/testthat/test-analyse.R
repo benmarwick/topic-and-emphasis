@@ -32,6 +32,7 @@ test_that("the rows are the same as in the other two languages", {
   same_table(res$documents, want$documents, "documents")
   same_table(res$sentences, want$sentences, "sentences")
   same_table(res$notes, want$notes, "notes")
+  same_table(res$terms, want$terms, "terms")
 })
 
 test_that("the same text gives the same rows", {
@@ -52,8 +53,8 @@ test_that("texts can be given in several ways", {
 test_that("columns follow the schema, and the text can be left out", {
   res <- te_analyse(docs)
   s <- te_schema()
-  for (i in 1:3) {
-    t <- c("documents", "sentences", "notes")[i]
+  for (i in 1:4) {
+    t <- c("documents", "sentences", "notes", "terms")[i]
     expect_identical(names(res[[t]]), vapply(s$resources[[i]]$schema$fields, function(f) f$name, ""))
   }
   bare <- te_analyse(docs, include_text = FALSE)

@@ -1,6 +1,6 @@
 \name{te_write}
 \alias{te_write}
-\title{Write the three tables to a folder}
+\title{Write the four tables to a folder}
 \usage{
 te_write(result, dir)
 }
@@ -13,7 +13,8 @@ te_write(result, dir)
 The folder, invisibly.
 }
 \description{
-Writes \code{documents.csv}, \code{sentences.csv} and \code{notes.csv}, and a
+Writes \code{documents.csv}, \code{sentences.csv}, \code{notes.csv} and
+\code{terms.csv}, and a
 \code{datapackage.json} that describes every column and lists the SHA-256 of
 each input text.
 }
