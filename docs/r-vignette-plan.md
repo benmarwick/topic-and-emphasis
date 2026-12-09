@@ -70,6 +70,29 @@ The vignette is `vignettes/topicemphasis.Rmd`, titled "Get started with topicemp
 9. **What the counts cannot tell.** The limits from `docs/researchers.md`, short: notes are questions, the rules use word lists and position, rates need length, genre matters. Add what this design cannot separate: writer from journal, and editing from rewriting.
 10. **References and the session.** The papers, the data's licence and `sessionInfo()`.
 
+### The page's own pictures, drawn from the tables
+
+The plots above are the ordinary kind. The page has pictures of its own, and several of them can be drawn from the three tables exactly as the page draws them. They are what make this package different from a readability counter, so the vignette should show them.
+
+| Picture in the page | Drawn from | Can the package draw it? |
+|---|---|---|
+| *Four portraits of the draft* (Overview): one mark per sentence for length, link back, wait for the verb and open notes, with gaps between paragraphs | `sentences`: `n_words`, `link`, `words_before_main_verb`, `notes`, `paragraph_id` | Yes, exactly |
+| *Where the length sits* (Load map): each sentence a line set on its main verb, with the words before the verb to the left | `sentences`: `n_words`, `words_before_main_verb` | Yes, exactly |
+| *Cadence without the words* (Length & rhythm): a square for each sentence, sized by length | `sentences`: `n_words`, `paragraph_id` | Yes |
+| *Beside other writing* (Overview): each count a dot on a line drawn from published texts | `documents`, with `data/norms/ranges.json`: percentiles for 234,978 journal abstracts (Plavén-Sigray et al., 2017) and 828 student papers that earned an A (MICUSP) | Yes, if the package ships a copy of `ranges.json`. It holds percentiles only, from MIT sources, and is not in the bundle now. |
+| *Research profile* (Overview) | `documents` | Yes, as a table |
+| Thematic progression above each paragraph (Topic grid) | `sentences`: `link` | In part: the kind of link, not the terms |
+| The topic grid itself, the *Cohesion map*, the *Paragraph ladder* | the terms of each sentence | No. The tables do not hold the terms. A `terms` table would be a change to the API, with new shared cases. |
+| *Argument board*, *Toulmin layout*, *Paragraph map* | the writer's own choices in the page | No |
+| The meaning views, and the Load map's optional norms | the optional model and data | No. These stay in the page, by design. |
+
+**Where they go in the vignette.**
+- **Section 3 (one pair):** the four portraits of the abstract and of the digest, side by side, then *Where the length sits* for the same two texts. A reader sees at once what the rewrite did to each sentence.
+- **Section 4 (the corpus):** *Beside other writing*. Each of the 160 texts is a dot for reading ease and for words in a sentence, set against the band the 234,978 published abstracts make. The bands are what those writers did, and the vignette says they are not targets, as the page does.
+- **Section 6 (linking):** a strip of link kinds for one pair, the way the Topic grid marks openings.
+
+**A decision for the author: functions or vignette code.** The pictures could be drawn in the vignette's own code, or as three small functions in the package: `te_portraits()`, `te_verb_lines()` and `te_beside()`. Both would use base graphics, with no new dependency. I recommend the functions. Forty lines of plotting code would bury the vignette's point, and readers would want the pictures for their own texts. Each function would take a `te_result` and a `doc_id`, draw with the page's colours and labels, and return its data invisibly so it can be tested. A test would check that the data matches what the page draws for the shared cases.
+
 ### The predictions, fixed now
 
 Each is a direction for the median difference within a paper, summary minus abstract. One counts as borne out if the 95% interval excludes zero in that direction.
@@ -87,20 +110,21 @@ Each is a direction for the median difference within a paper, summary minus abst
 
 ## Building it
 
-1. **The author decides** on the licence question above, and on whether there should be a pkgdown site (step 6).
+1. **The author decides** on the licence question above, on functions or vignette code for the page's pictures, and on whether there should be a pkgdown site (step 7).
 2. **Write the sampling script before reading any texts.** `r/topicemphasis/data-raw/lay_summaries.R` fetches the two corpora, draws the sample with a fixed seed, applies the rules for setting articles aside, and writes `data/corpora/lay_summaries.jsonl` and a record of the draw. `data-raw/` goes in `.Rbuildignore`. The script names the exact JATS elements it reads; the digest is believed to be `<abstract abstract-type="executive-summary">`, and that is to be checked on the first file. It runs on a computer with network access, as the model trials do.
 3. **Check the draw by rule** with a small Node or R checker: 40 pairs from each journal, every licence field CC BY 4.0, every DOI resolving to the right journal, no text under 80 words, no structured abstract. This runs before any count is looked at.
-4. **Package the data.** `data/lay_summaries.rda` (compressed with xz), an Rd page that lists every article with its credit, and `LazyData: true`. A test checks that the `.rda` matches the JSONL. The JSONL sits in the repository's `data/` so that the Python package and the command-line examples can use the same texts later.
-5. **Write the vignette.** Add `knitr` and `rmarkdown` to Suggests and `VignetteBuilder: knitr`. Add `r-lib/actions/setup-pandoc` to the R job in CI, so `R CMD check` builds the vignette on every push. Replace the invented essays in `docs/examples/` with a pointer to the vignette, or keep them for the shell and Python examples.
-6. **A website, if wanted.** `_pkgdown.yml` in `r/topicemphasis`, built by the deploy job into `r/` beside the web page. It would be served at `benmarwick.github.io/topic-and-emphasis/r/`, which gives the vignette a link that readers without the package can open. The README's install line gains `build_vignettes = TRUE`.
-7. **Check it.**
+4. **Package the data.** `data/lay_summaries.rda` (compressed with xz), an Rd page that lists every article with its credit, and `LazyData: true`. A test checks that the `.rda` matches the JSONL. `tools/build_api.py` also copies `data/norms/ranges.json` into `inst/extdata/`, as it copies the bundle, and the tests fail if the copy is stale. The JSONL sits in the repository's `data/` so that the Python package and the command-line examples can use the same texts later.
+5. **Draw the pictures** (if the author chooses functions): `te_portraits()`, `te_verb_lines()` and `te_beside()`, each with a help page and a test against the shared cases. Render each next to the page's own drawing of the same text, and compare them by eye before the vignette uses them.
+6. **Write the vignette.** Add `knitr` and `rmarkdown` to Suggests and `VignetteBuilder: knitr`. Add `r-lib/actions/setup-pandoc` to the R job in CI, so `R CMD check` builds the vignette on every push. Replace the invented essays in `docs/examples/` with a pointer to the vignette, or keep them for the shell and Python examples.
+7. **A website, if wanted.** `_pkgdown.yml` in `r/topicemphasis`, built by the deploy job into `r/` beside the web page. It would be served at `benmarwick.github.io/topic-and-emphasis/r/`, which gives the vignette a link that readers without the package can open. The README's install line gains `build_vignettes = TRUE`.
+8. **Check it.**
    - `R CMD check` passes in CI.
    - The vignette builds in under 15 seconds.
    - The built package stays under 1 MB.
    - Nothing reaches the network during the build.
    - The vignette is read once in full in its rendered form, as a reader would see it.
    - A second reader, a fresh agent given only the rendered page and this plan's section on what good vignettes do, lists anything unclear before release.
-8. **Release** as usual, with the vignette and data named in the CHANGELOG, and the results of the predictions stated there in one line.
+9. **Release** as usual, with the vignette and data named in the CHANGELOG, and the results of the predictions stated there in one line.
 
 ## Later: a second article, before and after peer review
 
@@ -129,5 +153,6 @@ Texts and earlier studies:
 - Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. *American Scientist*, 78(6), 550–558. <https://www.americanscientist.org/node/924>
 - King, S. R. F., Pewsey, E., & Shailes, S. (2017). Plain-language summaries of research: An inside guide to eLife digests. *eLife*, 6, e25410. <https://doi.org/10.7554/eLife.25410>
 - Goldsack, T., Zhang, Z., Lin, C., & Scarton, C. (2022). Making science simple: Corpora for the lay summarisation of scientific literature. In *Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing* (pp. 10589–10604). Association for Computational Linguistics. <https://doi.org/10.18653/v1/2022.emnlp-main.724>
+- Plavén-Sigray, P., Matheson, G. J., Schiffler, B. C., & Thompson, W. H. (2017). The readability of scientific texts is decreasing over time. *eLife*, 6, e27725. <https://doi.org/10.7554/eLife.27725> (the source of the abstract bands in `ranges.json`)
 - Stricker, J., Chasiotis, A., Kerwer, M., & Günther, A. (2020). Scientific abstracts and plain language summaries in psychology: A comparison based on readability indices. *PLOS ONE*, 15(4), e0231160. <https://doi.org/10.1371/journal.pone.0231160>
 - eLife: all articles CC BY 4.0, corpus as XML on GitHub: <https://developers.elifesciences.org>
