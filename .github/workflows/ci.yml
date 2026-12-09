@@ -135,6 +135,8 @@ jobs:
         with:
           name: geom-gallery
           path: gallery/
+      - name: TEMPORARY print the gallery into the log
+        run: for f in gallery/*.png; do echo "BEGINPNG $(basename $f)"; base64 -w 0 "$f"; echo; echo "ENDPNG"; done
 
   deploy:
     needs: test
