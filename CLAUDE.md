@@ -48,3 +48,5 @@ If a rule changes what the tables hold, regenerate the shared cases:
 ## Writing in the page and the docs
 
 Plain words, short sentences. A note is a question for the writer. A count says what it counts and what it cannot tell. Nothing is called a score.
+
+One exception, by the author's choice: the ggtopicemphasis case study, `vignettes/articles/darwin.Rmd`, is written as a journal article and keeps its academic register and its statistics. Every number in it is still computed, not typed. Every other document keeps the rules above.

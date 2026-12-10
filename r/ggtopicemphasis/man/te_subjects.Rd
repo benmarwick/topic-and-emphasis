@@ -40,7 +40,19 @@ are the ones the rules found, with no parser, so a misread sentence puts a word 
 Brath, R., & Banissi, E. (2016). Using typography to expand the design space of data visualization.
 \emph{She Ji: The Journal of Design, Economics, and Innovation}, 2(1), 59--87. \doi{10.1016/j.sheji.2016.05.003}
 }
+\section{Input}{
+For subjects, \code{sentences}: subject, subject_key, subject_kind. For verbs: verb_base, verb_kind, verb_passive. See \code{\link{te_tables}} for where the tables come from.
+}
+\section{Limits}{
+R draws two weights of type, so the upper half of the page's range is bold; the count beside each word carries the number. A document needs six or more subjects, or verbs, to draw. The mosaics inherit the rules' misses: a subject or verb the rules did not find is not shown.
+}
+\seealso{\code{\link{te_topic_grid}}, which shows where the draft's recurring nouns stand. \code{\link{te_palette}} for the colours and cut-offs. The article "The pictures in depth" (\url{https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html}) shows how to read each picture.}
 \examples{
-te_subjects(te_example(), doc_id = "summary")
-te_verbs(te_example(), doc_id = "summary")
+origin <- te_example("origin")
+te_subjects(origin, "origin-1859-introduction")
+te_verbs(origin, "origin-1859-introduction")
+
+d <- te_mosaic_data(origin, "origin-1859-introduction", "subjects")
+head(d)
+ggplot2::ggplot() + geom_word_mosaic(d) + theme_te()
 }

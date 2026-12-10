@@ -1,77 +1,47 @@
 # ggtopicemphasis
 
 Layers for [ggplot2](https://ggplot2.tidyverse.org/) that draw the pictures of the
-[Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) web page from the tables its rules
-write. The layers draw. They make no note and change no count.
+[Topic & Emphasis](https://benmarwick.github.io/topic-and-emphasis/) web page from the tables its rules write.
+The layers draw. They make no note and change no count.
+
+<img src="man/figures/README-hero.png" alt="A link ladder of Darwin's 1859 passage on the hive-bee's comb: one grey rung per sentence in two paragraphs, each with a blue opening and a rose close, and blue lines joining repeated words to the sentence above, running down the second paragraph." width="100%">
 
 ```r
-remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/ggtopicemphasis", build_vignettes = TRUE)
-```
+remotes::install_github("benmarwick/topic-and-emphasis", subdir = "r/ggtopicemphasis")
 
-Read `vignette("ggtopicemphasis")` or visit the [package website](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/) for a tour of every picture on Charles Darwin's *On the Origin of Species* (1859 and 1872), a full edition comparison, and a gallery. See [topicemphasis](https://benmarwick.github.io/topic-and-emphasis/r/) for the companion package that computes the tables in R.
-
-## The page's pictures
-
-Each picture comes three ways:
-- a data function, `te_*_data()`, that turns the tables into the page's geometry;
-- one or more `geom_*()` functions that draw it in the page's colours, line widths and cut-offs;
-- a `te_*()` function that gives the whole plot.
-
-Give each function the result of `topicemphasis::te_analyse()`. `te_example()` gives the tables of a stand-in pair of texts, an abstract and its plain-language summary.
-
-```r
 library(ggtopicemphasis)
-res <- te_example()            # or topicemphasis::te_analyse(texts)
-te_portraits(res)              # Four portraits of the draft
-te_verb_lines(res, "summary")  # Where the length sits
-te_ladder(res, "summary")      # Link ladder
-te_draft_line(res)             # The draft as a line
-te_topic_grid(res, "summary")  # Topic grid
-te_subjects(res, "summary")    # Whose story the draft tells
-te_verbs(res, "summary")       # What your sentences do
+origin <- te_example("origin")          # Darwin's On the Origin of Species, 1859 and 1872, already analysed
+te_ladder(origin, "origin-1859-hive")   # the picture above
 ```
 
-| Picture on the page | Functions |
-|---|---|
-| *Four portraits of the draft* (Overview) | `te_portrait_data()`, `geom_portrait()`, `te_portraits()` |
-| *Where the length sits* (Load map) | `te_verb_line_data()`, `geom_verb_line()`, `te_verb_lines()` |
-| *Link ladder* (Old → new) | `te_ladder_data()`, `geom_rung()`, `geom_word_link()`, `te_ladder()` |
-| *The draft as a line* (Length & rhythm) | `te_draft_line_data()`, `geom_draft_line()`, `te_draft_line()` |
-| Topic grid (Topic grid) | `te_topic_grid_data()`, `geom_topic_grid()`, `te_topic_grid()` |
-| *Whose story the draft tells*, *What your sentences do* | `te_mosaic_data()`, `geom_word_mosaic()`, `te_subjects()`, `te_verbs()` |
+## Seven pictures
 
-`te_palette()`, `te_cutoffs` and `theme_te()` hold the page's colours, its working cut-offs and its sheet; `dark = TRUE` gives the dark colours. A test in the repository checks every colour, cut-off and line width against `src/head.html` and `src/ui.js`.
+Each picture asks the question the page asks, and each comes three ways: a whole plot (`te_*()`), the layers it is
+built from (`geom_*()`), and the data behind it (`te_*_data()`).
 
-Another test compares each data function, on the example pair, with geometry worked out from the engine's own analysis by `tools/page_pictures.js`. That script runs the page's own code where it can, `sdPath()` for the draft as a line. So a picture here sits where the page puts it.
+<table>
+<tr>
+<td width="25%"><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#where-the-length-sits"><img src="man/figures/thumb-verb-lines.png" alt="Where the length sits"></a><br><b>Where the length sits</b><br><code>te_verb_lines()</code></td>
+<td width="25%"><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#four-portraits-of-the-draft"><img src="man/figures/thumb-portraits.png" alt="Four portraits of the draft"></a><br><b>Four portraits of the draft</b><br><code>te_portraits()</code></td>
+<td width="25%"><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#link-ladder"><img src="man/figures/thumb-ladder.png" alt="Link ladder"></a><br><b>Link ladder</b><br><code>te_ladder()</code></td>
+<td width="25%"><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#topic-grid"><img src="man/figures/thumb-topic-grid.png" alt="Topic grid"></a><br><b>Topic grid</b><br><code>te_topic_grid()</code></td>
+</tr>
+<tr>
+<td><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#whose-story-the-draft-tells"><img src="man/figures/thumb-subjects.png" alt="Whose story the draft tells"></a><br><b>Whose story the draft tells</b><br><code>te_subjects()</code></td>
+<td><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#what-your-sentences-do"><img src="man/figures/thumb-verbs.png" alt="What your sentences do"></a><br><b>What your sentences do</b><br><code>te_verbs()</code></td>
+<td><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#the-draft-as-a-line"><img src="man/figures/thumb-draft-line.png" alt="The draft as a line"></a><br><b>The draft as a line</b><br><code>te_draft_line()</code></td>
+<td><a href="https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html#fatfonts"><img src="man/figures/thumb-fatfont.png" alt="FatFonts"></a><br><b>FatFonts</b><br><code>geom_fatfont()</code></td>
+</tr>
+</table>
 
-One thing differs from the page. The mosaics show how often a word heads a sentence by the weight of its type, which the page varies from 300 to 800. R draws text in two weights, so the lower half of that range is plain and the upper half bold. The count beside each word, as on the page, carries the number.
+## Where to go next
 
-The ladder, the grid and the mosaics need the columns that came in topicemphasis 0.58.0.
+- **[Get started](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/ggtopicemphasis.html)**, or `vignette("ggtopicemphasis")`: every picture once, on one text, and how to draw your own.
+- **[The pictures in depth](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html)**: how to read each picture, the data behind it, every option, and its limits.
+- **[Case study: Darwin revises Darwin](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/darwin.html)**: six claims about Darwin's revisions, tested with these pictures.
+- `?te_tables`: the columns each picture reads, and how to get them from R, the command-line tool or Python.
+- [topicemphasis](https://benmarwick.github.io/topic-and-emphasis/r/), the companion package that writes the tables in R.
 
-## geom_fatfont()
-
-FatFonts (Nacenta, Hinrichs & Carpendale 2012) are numerals whose ink is in proportion to their value:
-a 2 has twice the ink of a 1, and in 47 the 7 sits in a space the designers left in the 4, at a tenth of
-its area. A table of counts drawn this way reads as numbers up close and as a picture from a distance.
-
-```r
-library(ggplot2)
-library(ggtopicemphasis)
-counts <- expand.grid(lens = c("Topic", "Stress", "Flow"), paragraph = 1:6)
-counts$n <- c(3, 12, 7, 0, 25, 9, 41, 2, 18, 66, 5, 30, 8, 14, 99, 1, 47, 22)
-ggplot(counts, aes(paragraph, lens, label = n)) +
-  geom_fatfont(family = "cubica") +   # or "rotunda", "miguta"
-  coord_fixed() +
-  labs(caption = "FatFonts: fatfonts.org")
-```
-
-The digits are the designers' own outlines, drawn as polygons, so no font is needed and every graphics
-device gives the same picture. In the downloaded files, each digit's ink is within 2.5% of d units, and
-every numeral from 1 to 999 is within 5% of its value; the tests check this.
-
-The glyphs are by Miguel Nacenta, Uta Hinrichs and Sheelagh Carpendale (<http://fatfonts.org/>), under
-CC BY-SA 3.0, and the designers ask that work made with them mention fatfonts.org. The package code is MIT.
-See `inst/COPYRIGHTS`.
-
-Nacenta, M., Hinrichs, U., & Carpendale, S. (2012). FatFonts: Combining the symbolic and visual aspects of
-numbers. *Proceedings of AVI '12*, 407–414. <https://doi.org/10.1145/2254556.2254636>
+The pictures are checked against the page's own drawing code by tests in the
+[repository](https://github.com/benmarwick/topic-and-emphasis). The FatFonts glyphs are by Miguel Nacenta, Uta Hinrichs and
+Sheelagh Carpendale (<http://fatfonts.org/>), under CC BY-SA 3.0; the package code is MIT. See `inst/COPYRIGHTS`.

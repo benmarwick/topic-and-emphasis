@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.61.0 (2026-12-09)
+
+- **`r/ggtopicemphasis` 0.4.0: documentation with one entry point and one deep dive.**
+  - **Get started** (`vignette("ggtopicemphasis")`) is now a short tutorial. It covers every picture once on Darwin's Introduction, the three ways to draw each picture (the whole plot, its layers, its data), drawing your own text with the CSV route run for real, and making a picture your own. It needs no statistics and no patchwork.
+  - **The pictures in depth**, a new website article. For each picture it gives:
+    - the question it asks;
+    - a "how to read it" figure with labels on the marks;
+    - the picture in light and dark;
+    - the data behind it;
+    - the picture rebuilt from its layers;
+    - its options and its limits.
+
+    It also covers the input tables, the page's style, putting pictures together, saving, drawing your own pictures from the data, FatFonts, and how the pictures are checked against the page. It replaces the gallery, whose address now redirects here.
+  - **Case study: Darwin revises Darwin.** The former vignette and its statistical supplement are merged into one website article. It keeps its academic register and its tests, by the author's choice; `CLAUDE.md` records the exception. Every number in its abstract, prose and figure titles is now computed from the data, not typed.
+  - **Help pages.**
+    - `?te_tables` is new: the columns each picture reads, and how to get the tables from R, the command-line tool or Python.
+    - `?te_example` now has its own page, with a description of every column of the five Darwin tables.
+    - Every picture's page gains *Input*, *Limits* and *See also* sections, and examples of all three forms on the Darwin data.
+    - The package page maps the pictures.
+  - **README and website.** The README opens with a link ladder of Darwin's passage on the hive-bee's comb and a row of thumbnails, one per picture. `data-raw/figures.R` makes them, along with the 350 × 300 thumbnail for the ggplot2 extensions gallery. The website's reference index shows each picture's thumbnail and question.
+  - **A fix in `te_ladder()`.** The mark for a sentence past 40 words is now drawn as two strokes, not the character "›", which the pdf device cannot draw. Each mark now stays in its own paragraph's panel; before, a ladder of several paragraphs showed every paragraph's marks in every panel.
+  - **CI** now builds the package's website on every push, so an article that fails to run fails before it reaches `main`.
+- **A correction to 0.60.0.** That entry and the documents of 0.60.0 described the reading check of Darwin's Introduction as hand-marked. A language model filled in the reference readings, and no person has checked them. The case study now says so. The author is marking the 95 sentences with the marking page in `tools/reading_check/`, and the counts will be replaced with those marks.
+- **Plans** for the documentation (`docs/ggtopicemphasis-docs-plan.md`) and for a FatFonts vignette (`docs/fatfonts-vignette-plan.md`).
+- **Nothing in the web page or the rule engine changed.** No note went or came.
+
 ## 0.60.0 (2026-12-09)
 
 - **`r/ggtopicemphasis` 0.3.0: first vignette, Darwin example data, website articles and fonts option.**

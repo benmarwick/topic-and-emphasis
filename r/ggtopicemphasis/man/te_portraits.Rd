@@ -29,6 +29,19 @@ rose 30 or more. \emph{Wait for verb}: a bar as tall as the words before the mai
 rose 12 or more. \emph{Link back}: a square for how the sentence joins the one before; teal is fluid, amber a late or
 far link, rose no link. \emph{Open notes}: pale teal is none, grey one or two, amber three or four, rose five or more.
 }
+\section{Input}{
+\code{sentences}: doc_id, sentence_id, paragraph_id, n_words, words_before_main_verb, link, notes. See \code{\link{te_tables}} for where the tables come from.
+}
+\section{Limits}{
+The portraits show where marks are strong, not why. The notes row counts the page's open notes; each note is a question for the writer, not a fault. The bands are the page's working values.
+}
+\seealso{\code{\link{te_verb_lines}} and \code{\link{te_draft_line}}, which show length and the wait for the verb in more detail. \code{\link{te_palette}} for the colours and cut-offs. The article "The pictures in depth" (\url{https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html}) shows how to read each picture.}
 \examples{
-te_portraits(te_example())
+origin <- te_example("origin")
+te_portraits(origin, c("origin-1859-introduction", "origin-1872-introduction"))
+
+d <- te_portrait_data(origin, "origin-1859-closing")
+head(d)
+ggplot2::ggplot() + geom_portrait(d) +
+  ggplot2::facet_grid(row ~ ., scales = "free_y", space = "free_y") + theme_te()
 }

@@ -26,6 +26,19 @@ the verb run to the left, in ink, and in rose when there are 12 or more; the ver
 in grey. A sentence in which no main verb was found is drawn whole, dashed. A gap is a paragraph break. The subtitle
 counts the long sentences (23 words or more) by where their length sits, as the page does.
 }
+\section{Input}{
+\code{sentences}: doc_id, sentence_id, paragraph_id, n_words, words_before_main_verb. See \code{\link{te_tables}} for where the tables come from.
+}
+\section{Limits}{
+The verb is where the rules found it; an inverted sentence, or a long clause set in before the verb, may be read wrongly. The rose cut-off of 12 words is the page's working value, not a published norm.
+}
+\seealso{\code{\link{te_portraits}}, whose second row shows the same wait as a bar. \code{\link{te_palette}} for the colours and cut-offs. The article "The pictures in depth" (\url{https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html}) shows how to read each picture.}
 \examples{
-te_verb_lines(te_example(), doc_id = "abstract")
+origin <- te_example("origin")
+te_verb_lines(origin, "origin-1859-closing")
+
+# the same, from its data and layer
+d <- te_verb_line_data(origin, "origin-1859-closing")
+head(d)
+ggplot2::ggplot() + geom_verb_line(d) + theme_te()
 }

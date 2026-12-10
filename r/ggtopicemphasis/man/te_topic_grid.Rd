@@ -30,6 +30,19 @@ grid terms: nouns used in two or more sentences, up to fourteen, in order of fir
 filled teal dot marks a sentence where the term comes before the main verb, where readers look for the topic; an open
 grey ring, one where it comes only after, as news. A rule marks the first sentence of each paragraph.
 }
+\section{Input}{
+\code{sentences}: doc_id, sentence_id, paragraph_id. \code{terms}: sentence_id, grid_rank, before_main_verb. See \code{\link{te_tables}} for where the tables come from.
+}
+\section{Limits}{
+The grid follows a noun in its different forms, but not synonyms or pronouns. It shows where a term stands, not whether the reader needs it there. Up to 14 terms are shown, and past 40 sentences the columns are paragraphs, as on the page.
+}
+\seealso{\code{\link{te_ladder}}, which shows the same links one sentence pair at a time. \code{\link{te_palette}} for the colours and cut-offs. The article "The pictures in depth" (\url{https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html}) shows how to read each picture.}
 \examples{
-te_topic_grid(te_example(), doc_id = "summary")
+origin <- te_example("origin")
+te_topic_grid(origin, "origin-1859-ch01")
+
+d <- te_topic_grid_data(origin, "origin-1859-ch01")
+head(d$cells)
+ggplot2::ggplot() + geom_topic_grid(d) +
+  ggplot2::coord_fixed(ratio = 22 / 19) + theme_te()
 }

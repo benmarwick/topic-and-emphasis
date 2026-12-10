@@ -35,6 +35,19 @@ sentence before. There is one picture for each paragraph of two or more sentence
 
 The ladder counts repeated words only. A link made by a synonym, a pronoun or "this" with no noun is not drawn.
 }
+\section{Input}{
+\code{sentences}: sentence_id, paragraph_id, n_words, opening_start, opening_end, close_start, close_end. \code{terms}: sentence_id, word_index, in_opening, prev_word_index, seen_before. See \code{\link{te_tables}} for where the tables come from.
+}
+\section{Limits}{
+Only repeated words are linked: a synonym, a pronoun, or "this" with no noun after it makes no line. Words past the 40th are not drawn, as on the page. A paragraph of one sentence has no ladder.
+}
+\seealso{\code{\link{te_topic_grid}}, which follows the same repeated words across a whole passage. \code{\link{te_palette}} for the colours and cut-offs. The article "The pictures in depth" (\url{https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html}) shows how to read each picture.}
 \examples{
-te_ladder(te_example(), doc_id = "summary")
+origin <- te_example("origin")
+te_ladder(origin, "origin-1859-hive")
+
+# the same, from its data and layers
+d <- te_ladder_data(origin, "origin-1859-closing")
+names(d)
+ggplot2::ggplot() + geom_rung(d) + geom_word_link(d) + theme_te()
 }
