@@ -448,7 +448,7 @@ dl <- te_draft_line_data(origin, closing)
 te_draft_line(origin, closing) +
   callout(dl$x[1] + 6, dl$y[1] - 12, dl$x[1] + 0.5, dl$y[1] - 0.5, "start") +
   callout(dl$xend[1] / 2, dl$y[1] + 8, dl$xend[1] / 2, dl$y[1] + 0.5, sprintf("sentence 1: %d words", dl$n_words[1]), hjust = 0.5) +
-  callout(dl$xend[nrow(dl)] - 6, dl$yend[nrow(dl)] + 12, dl$xend[nrow(dl)] - 0.5, dl$yend[nrow(dl)] + 0.5, "end", hjust = 1) +
+  callout(dl$xend[nrow(dl)] - 8, dl$yend[nrow(dl)] - 14, dl$xend[nrow(dl)] - 0.5, dl$yend[nrow(dl)] - 0.5, "end", hjust = 1) +
   scale_y_continuous(expand = expansion(add = 10))
 ```
 

@@ -1,4 +1,4 @@
-/*! Topic & Emphasis 0.60.0: the rule engine and the tables for researchers, in one file. MIT licence, (c) 2026 Ben Marwick.
+/*! Topic & Emphasis 0.61.0: the rule engine and the tables for researchers, in one file. MIT licence, (c) 2026 Ben Marwick.
    Built by tools/build_api.py from src/engine.js and api/core.js. Do not edit; edit those and rebuild.
    The word lists keep their own licences: see data/README.md in https://github.com/benmarwick/topic-and-emphasis */
 var TopicEmphasis=(function(){
@@ -1707,6 +1707,6 @@ function makeCore(E, META) {
 }
 
 
-return makeCore(E,{"version":"0.60.0","lenses":{"overview":"Overview","load":"Load map","sv":"Subject → verb","topic":"Topic position","stress":"Stress position","flow":"Old → new","action":"Action in verbs","outline":"Reverse outline","jobs":"Paragraph jobs","imrad":"Section context","tracer":"Claim tracer","claims":"Claim strength","hedge":"Hedging","grid":"Topic grid","signals":"Signal phrases","skeleton":"Skeleton read","mviews":"Meaning views","rhythm":"Length & rhythm","dense":"Dense phrases","voice":"Voice","clutter":"Clutter","worn":"Vague & worn words","vocab":"Vocabulary level","terms":"Term tracker","acr":"Acronyms","people":"Describing people","stats":"Statistics reporting","checks":"Mechanical checks","slips":"Typing slips","source":"Source overlap","compare":"Before & after","practice":"Practice"},"noteLenses":["sv","topic","stress","flow","action","outline","jobs","imrad","tracer","claims","hedge","grid","signals","rhythm","dense","voice","clutter","worn","vocab","terms","acr","people","stats","checks","slips","source"]});
+return makeCore(E,{"version":"0.61.0","lenses":{"overview":"Overview","load":"Load map","sv":"Subject → verb","topic":"Topic position","stress":"Stress position","flow":"Old → new","action":"Action in verbs","outline":"Reverse outline","jobs":"Paragraph jobs","imrad":"Section context","tracer":"Claim tracer","claims":"Claim strength","hedge":"Hedging","grid":"Topic grid","signals":"Signal phrases","skeleton":"Skeleton read","mviews":"Meaning views","rhythm":"Length & rhythm","dense":"Dense phrases","voice":"Voice","clutter":"Clutter","worn":"Vague & worn words","vocab":"Vocabulary level","terms":"Term tracker","acr":"Acronyms","people":"Describing people","stats":"Statistics reporting","checks":"Mechanical checks","slips":"Typing slips","source":"Source overlap","compare":"Before & after","practice":"Practice"},"noteLenses":["sv","topic","stress","flow","action","outline","jobs","imrad","tracer","claims","hedge","grid","signals","rhythm","dense","voice","clutter","worn","vocab","terms","acr","people","stats","checks","slips","source"]});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=TopicEmphasis;

@@ -993,7 +993,7 @@ We found that Chapter VII carries a distinct structural signature of point-by-po
 
 We pooled all 14 matched chapter openings in each edition and compared their grammatical subjects with `te_subjects()`.
 
-```{r subjects-compare, eval = has_patchwork, fig.height = 7.4, fig.alt = "Stacked subject mosaics for the 14 matched chapter openings in 1859 and 1872, showing first-person pronouns remaining dominant in both editions despite their universal drop inside chapter bodies."}
+```{r subjects-compare, eval = has_patchwork, fig.height = 8.8, fig.alt = "Stacked subject mosaics for the 14 matched chapter openings in 1859 and 1872, showing first-person pronouns remaining dominant in both editions despite their universal drop inside chapter bodies."}
 library(patchwork)
 pool_edition <- function(ed) {
   ids <- docs$doc_id[docs$edition == ed & docs$kind == "chapter_opening" & docs$matched]
