@@ -32,8 +32,8 @@ articles:
   - title: Articles
     navbar: ~
     contents:
-      - pictures-in-depth
-      - darwin
+      - articles/pictures-in-depth
+      - articles/darwin
 
 redirects:
   - ["articles/gallery.html", "articles/pictures-in-depth.html"]
