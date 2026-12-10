@@ -12,9 +12,15 @@ template:
 
 navbar:
   structure:
-    left: [intro, reference, articles, topicemphasis, webapp]
+    left: [intro, reference, depth, casestudy, topicemphasis, webapp]
     right: [search, github]
   components:
+    depth:
+      text: The pictures in depth
+      href: articles/pictures-in-depth.html
+    casestudy:
+      text: "Case study: Darwin"
+      href: articles/darwin.html
     topicemphasis:
       text: topicemphasis
       href: https://benmarwick.github.io/topic-and-emphasis/r/
@@ -22,47 +28,70 @@ navbar:
       text: Web app
       href: https://benmarwick.github.io/topic-and-emphasis/
 
-reference:
-  - title: Link ladder
+articles:
+  - title: Articles
+    navbar: ~
     contents:
-      - te_ladder
-      - geom_rung
-      - geom_word_link
-      - te_ladder_data
+      - pictures-in-depth
+      - darwin
+
+redirects:
+  - ["articles/gallery.html", "articles/pictures-in-depth.html"]
+  - ["articles/darwin-revises-darwin.html", "articles/darwin.html"]
+
+reference:
   - title: Where the length sits
+    desc: '<img src="figures/thumb-verb-lines.png" width="220" alt=""><br>Where does the length of each sentence sit, against its main verb?'
     contents:
       - te_verb_lines
       - geom_verb_line
       - te_verb_line_data
   - title: Four portraits of the draft
+    desc: '<img src="figures/thumb-portraits.png" width="220" alt=""><br>What does the whole draft look like at a glance?'
     contents:
       - te_portraits
       - geom_portrait
       - te_portrait_data
-  - title: The draft as a line
+  - title: Link ladder
+    desc: '<img src="figures/thumb-ladder.png" width="220" alt=""><br>Does each sentence start from what the reader knows?'
     contents:
-      - te_draft_line
-      - geom_draft_line
-      - te_draft_line_data
+      - te_ladder
+      - geom_rung
+      - geom_word_link
+      - te_ladder_data
   - title: Topic grid
+    desc: '<img src="figures/thumb-topic-grid.png" width="220" alt=""><br>Which terms does the draft keep using, and where does each stand?'
     contents:
       - te_topic_grid
       - geom_topic_grid
       - te_topic_grid_data
   - title: Word mosaics
+    desc: '<img src="figures/thumb-subjects.png" width="220" alt=""><br>Whose story does the draft tell, and what do its sentences do?'
     contents:
       - te_subjects
       - te_verbs
       - geom_word_mosaic
       - te_mosaic_data
+  - title: The draft as a line
+    desc: '<img src="figures/thumb-draft-line.png" width="220" alt=""><br>What is the rhythm of the draft?'
+    contents:
+      - te_draft_line
+      - geom_draft_line
+      - te_draft_line_data
   - title: FatFonts
+    desc: '<img src="figures/thumb-fatfont.png" width="220" alt=""><br>Numerals whose ink is in proportion to their value.'
     contents:
       - geom_fatfont
       - fatfont_numeral
-  - title: Style and example data
+  - title: The tables
+    desc: What the pictures read, and tables to try them on.
+    contents:
+      - te_tables
+      - te_example
+  - title: Style
+    desc: The page's colours, cut-offs and theme.
     contents:
       - te_palette
       - te_cutoffs
       - theme_te
-      - te_example
       - ggtopicemphasis-package

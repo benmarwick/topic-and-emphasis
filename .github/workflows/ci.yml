@@ -126,7 +126,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: r/ggtopicemphasis
-          extra-packages: any::rcmdcheck, any::ragg, local::.
+          extra-packages: any::rcmdcheck, any::ragg, any::patchwork, any::pkgdown, local::.
           needs: check
       - uses: r-lib/actions/check-r-package@v2
         with:
@@ -134,6 +134,16 @@ jobs:
           error-on: '"error"'
       - name: Draw the gallery, to compare with the page by eye
         run: Rscript tools/geom_gallery.R gallery
+      - name: Draw the README and website figures
+        working-directory: r/ggtopicemphasis
+        run: Rscript data-raw/figures.R
+      - name: Build the website, so an article that fails to run fails here
+        run: Rscript -e 'pkgdown::build_site("r/ggtopicemphasis", override = list(destination = file.path(getwd(), "site-check")))'
+      - name: TEMPORARY print the figures into the log
+        run: |
+          for f in r/ggtopicemphasis/man/figures/*.png site-check/articles/*_files/figure-html/*.png; do
+            echo "BEGINPNG $(echo $f | sed 's#.*/articles/##; s#.*/man/figures/#fig-#; s#/#__#g')"; base64 -w 4000 "$f"; echo "ENDPNG"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: geom-gallery
