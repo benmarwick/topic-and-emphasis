@@ -202,7 +202,7 @@ big72 <- all_notes[all_notes$edition == 1872 & all_notes$n > 9, ]
 ggplot(notes, aes(factor(chapter), lens, label = n)) +
   geom_fatfont(levels = lv_notes, family = "rotunda") +
   coord_fixed() +
-  labs(title = "Open notes by lens, first paragraph of each chapter, 1859", x = "Chapter", y = NULL,
+  labs(title = "Open notes by lens, 1859 chapter openings", x = "Chapter", y = NULL,
        caption = paste("Counts of the Topic & Emphasis page's open notes. A blank is none.", credit)) +
   theme_ff()
 ```
@@ -352,7 +352,7 @@ n_over <- sum(aq$over)
 oz <- function(mark) {
   p <- ggplot(aq, aes(Day, Mon)) +
     geom_fatfont(aes(label = shown), levels = 2, na.rm = TRUE) +
-    geom_point(data = aq[aq$over, ], shape = 17, size = 0.7, colour = pal[["amber"]], position = position_nudge(y = 0.45)) +
+    geom_point(data = aq[aq$over, ], shape = 17, size = 1.1, colour = pal[["amber"]], position = position_nudge(y = 0.45)) +
     scale_y_discrete(limits = rev) +
     coord_fixed() +
     labs(x = NULL, y = NULL) +
@@ -392,7 +392,7 @@ ggplot(he, aes(factor(Eye, levels = c("Brown", "Blue", "Hazel", "Green")), facto
   geom_fatfont(levels = 2) +
   coord_fixed() +
   labs(title = paste("Eye colour by hair colour,", sum(he$n), "students"), x = "Eyes", y = "Hair",
-       caption = paste("Percent of each hair colour; rows add to about 100. Data: R's HairEyeColor, summed over sex.", credit)) +
+       caption = paste0("Percent of each hair colour; rows add to about 100.\nData: R's HairEyeColor, summed over sex. ", credit)) +
   theme_ff()
 ```
 
