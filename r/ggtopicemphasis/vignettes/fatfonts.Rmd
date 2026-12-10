@@ -53,16 +53,18 @@ theme_ff <- function() {
     theme(axis.text = element_text(colour = pal[["ink3"]], size = 8),
           axis.title = element_text(colour = pal[["ink2"]], size = 9),
           plot.caption = element_text(colour = pal[["ink3"]], size = 7.5, hjust = 0),
-          plot.title.position = "plot")
+          plot.title.position = "plot", plot.caption.position = "plot")
 }
 credit <- "FatFonts: fatfonts.org"
+# for patchwork, so the space around and between the panels is the same paper
+sheet <- theme(plot.background = element_rect(fill = pal[["sheet"]], colour = NA))
 ```
 
 ```{r hero, fig.height = 5.4, fig.alt = sprintf("A map of the volcano Maunga Whau drawn as %d by %d two-level FatFont numerals: from a distance a dark ring of high ground around a lighter crater; up close, each number is the height of its square in metres above %d m, from %d to %d.", nr, nc, base, min(vol$n), max(vol$n))}
 ggplot(vol, aes(x, y, label = n)) +
   geom_fatfont() +
   coord_fixed() +
-  labs(title = "Maunga Whau, Auckland: height in metres above the lowest point drawn",
+  labs(title = "Maunga Whau, Auckland", x = NULL, y = NULL,
        caption = sprintf("Each number is a 30 m square: its height in metres above %d m. Data: R's volcano. %s", base, credit)) +
   theme_ff() +
   theme(axis.text = element_blank())
@@ -119,21 +121,25 @@ to `r sprintf("%.2f", max(r2))` of the 1's: close to proportional, but not exact
 The map at the top, drawn small and drawn large. Small, it reads as a picture of the volcano. Large, it reads as a
 table of heights. Tufte (1990) calls this a micro/macro reading: one display that serves the overview and the detail.
 
-```{r small, fig.width = 2.2, fig.height = 1.7, out.width = "32%", fig.alt = "The same FatFont map of Maunga Whau, drawn at a small size, where it reads as a grey picture of a crater ringed by high ground."}
-ggplot(vol, aes(x, y, label = n)) +
-  geom_fatfont() +
-  coord_fixed() +
-  theme_te()
-```
-
-```{r large-window, fig.height = 4.4, fig.alt = "A close view of the north-east rim of the FatFont map, where each two-level numeral can be read as a height."}
+```{r two-readings, eval = has_patchwork, fig.height = 3.6, fig.alt = "The FatFont map of Maunga Whau drawn small, where it reads as a grey picture of a crater ringed by high ground, beside a close view of its north-east rim, where each two-level numeral can be read as a height."}
+library(patchwork)
 rim <- vol[vol$x >= 12 & vol$x <= 26 & vol$y >= 9 & vol$y <= 18, ]
-ggplot(rim, aes(x, y, label = n)) +
+p_small <- ggplot(vol, aes(x, y, label = n)) +
+  geom_fatfont() +
+  annotate("rect", xmin = 11.5, xmax = 26.5, ymin = 8.5, ymax = 18.5, fill = NA, colour = pal[["rose"]], linewidth = 0.5) +
+  coord_fixed() +
+  labs(title = "Small: a picture", x = NULL, y = NULL) +
+  theme_ff() +
+  theme(axis.text = element_blank(), plot.title = element_text(size = 10))
+p_large <- ggplot(rim, aes(x, y, label = n)) +
   geom_fatfont() +
   coord_fixed() +
-  labs(caption = sprintf("Part of the map above, drawn larger. Metres above %d m. %s", base, credit)) +
+  labs(title = "Large: a table", x = NULL, y = NULL) +
   theme_ff() +
-  theme(axis.text = element_blank())
+  theme(axis.text = element_blank(), plot.title = element_text(size = 10))
+(p_small + p_large + plot_layout(widths = c(1, 1.1))) +
+  plot_annotation(caption = sprintf("Right: the part inside the rose box, drawn larger. Metres above %d m. %s", base, credit),
+                  theme = theme_ff() + sheet)
 ```
 
 ## Four ways to show one table
@@ -142,9 +148,8 @@ Is this better than a heat map? Here is a corner of the same map shown four ways
 digits over a heat map, and as FatFonts.
 
 ```{r four-ways, eval = has_patchwork, fig.height = 5.2, fig.alt = "The same twelve by eight corner of the volcano map shown four ways: plain digits, a grey heat map, digits over the heat map, and FatFonts."}
-library(patchwork)
 win <- vol[vol$x >= 8 & vol$x <= 19 & vol$y >= 5 & vol$y <= 12, ]
-frame <- list(coord_fixed(), theme_ff(), theme(axis.text = element_blank(), plot.title = element_text(size = 10)))
+frame <- list(coord_fixed(), labs(x = NULL, y = NULL), theme_ff(), theme(axis.text = element_blank(), plot.title = element_text(size = 10)))
 p_digits <- ggplot(win, aes(x, y, label = n)) + geom_text(size = 2.6, colour = pal[["ink"]]) + labs(title = "Digits") + frame
 p_heat <- ggplot(win, aes(x, y, fill = n)) + geom_tile() +
   scale_fill_gradient(low = pal[["sheet"]], high = pal[["ink"]], guide = "none") + labs(title = "Heat map") + frame
@@ -153,7 +158,7 @@ p_both <- ggplot(win, aes(x, y, fill = n, label = n)) + geom_tile() +
   scale_fill_gradient(low = pal[["sheet"]], high = pal[["ink"]], guide = "none") + scale_colour_identity() +
   labs(title = "Digits over a heat map") + frame
 p_fat <- ggplot(win, aes(x, y, label = n)) + geom_fatfont() + labs(title = "FatFonts") + frame
-(p_digits + p_heat) / (p_both + p_fat)
+(p_digits + p_heat) / (p_both + p_fat) + plot_annotation(caption = credit, theme = theme_ff() + sheet)
 ```
 
 Two studies have tested this. Manteau, Nacenta and Mauderer (2017) compared colour scales, a tooltip that shows a value
@@ -168,44 +173,47 @@ shape matters, a heat map is quicker. If only the values matter, a plain table i
 ## Where a draft needs work
 
 The same idea works for the package's own data. Here are the open notes in each of the page's lenses, for the first
-paragraph of each chapter of Darwin's *On the Origin of Species*. A dark numeral is a lens with many notes; a blank is
-none.
+paragraph of each chapter of the first edition of Darwin's *On the Origin of Species* (1859). A dark numeral is a lens
+with many notes; a blank is none.
 
 ```{r notes-data, include = FALSE}
 origin <- te_example("origin")
-lens_names <- c(sv = "Subject → verb", topic = "Topic position", stress = "Stress position", flow = "Old → new",
+lens_names <- c(sv = "Subject \u2192 verb", topic = "Topic position", stress = "Stress position", flow = "Old \u2192 new",
                 action = "Action in verbs", outline = "Reverse outline", claims = "Claim strength", hedge = "Hedging",
                 grid = "Topic grid", signals = "Signal phrases", rhythm = "Length & rhythm", dense = "Dense phrases",
                 voice = "Voice", clutter = "Clutter", worn = "Vague & worn words", vocab = "Vocabulary level",
                 checks = "Mechanical checks")
 ops <- origin$documents[origin$documents$kind == "chapter_opening" & origin$documents$matched, ]
 ops$ch <- as.integer(sub("^ch", "", ops$passage))
-notes <- do.call(rbind, lapply(names(lens_names), function(k) {
+all_notes <- do.call(rbind, lapply(names(lens_names), function(k) {
   data.frame(edition = ops$edition, chapter = ops$ch, lens = lens_names[[k]], n = ops[[paste0("notes_", k)]])
 }))
+notes <- all_notes[all_notes$edition == 1859, ]
 keep <- tapply(notes$n, notes$lens, sum) > 0
 notes <- notes[notes$lens %in% names(keep)[keep], ]
 notes$lens <- factor(notes$lens, levels = rev(unname(lens_names[lens_names %in% notes$lens])))
-notes$edition <- factor(notes$edition, levels = c(1859, 1872), labels = c("1859", "1872"))
 lv_notes <- if (max(notes$n) > 9) 2 else 1
-by_lens <- sort(tapply(notes$n[notes$edition == "1859"], as.character(notes$lens[notes$edition == "1859"]), sum), decreasing = TRUE)
-by_ch <- tapply(notes$n[notes$edition == "1859"], notes$chapter[notes$edition == "1859"], sum)
+by_lens <- sort(tapply(notes$n, as.character(notes$lens), sum), decreasing = TRUE)
+by_ch <- tapply(notes$n, notes$chapter, sum)
+big72 <- all_notes[all_notes$edition == 1872 & all_notes$n > 9, ]
 ```
 
-```{r notes, fig.height = 6.4, fig.alt = sprintf("Open notes by lens and chapter opening in Darwin's Origin, 1859 above 1872, as FatFonts: the most notes are in %s (%d in 1859), and the chapter opening with the most is Chapter %s.", names(by_lens)[1], by_lens[[1]], names(by_ch)[which.max(by_ch)])}
+```{r notes, fig.height = 4.4, fig.alt = sprintf("Open notes by lens and chapter opening in the 1859 edition of Darwin's Origin, as one-level FatFonts: the most notes are in %s (%d), and the chapter opening with the most is Chapter %s.", names(by_lens)[1], by_lens[[1]], names(by_ch)[which.max(by_ch)])}
 ggplot(notes, aes(factor(chapter), lens, label = n)) +
   geom_fatfont(levels = lv_notes, family = "rotunda") +
-  facet_wrap(~edition, ncol = 1) +
   coord_fixed() +
-  labs(title = "Open notes by lens, in the first paragraph of each chapter", x = "Chapter (as numbered in 1859)", y = NULL,
+  labs(title = "Open notes by lens, first paragraph of each chapter, 1859", x = "Chapter", y = NULL,
        caption = paste("Counts of the Topic & Emphasis page's open notes. A blank is none.", credit)) +
-  theme_ff() +
-  theme(strip.text = element_text(colour = pal[["ink"]], face = "bold", hjust = 0))
+  theme_ff()
 ```
 
-In 1859, the lens with the most notes across these openings is *`r names(by_lens)[1]`*, with `r by_lens[[1]]`, and the
-opening with the most notes is Chapter `r names(by_ch)[which.max(by_ch)]`. A note is a question for the writer, not a
-fault, so the table shows where to look, not what is wrong.
+The lens with the most notes across these openings is *`r names(by_lens)[1]`*, with `r by_lens[[1]]`, and the opening
+with the most notes is Chapter `r names(by_ch)[which.max(by_ch)]`. A note is a question for the writer, not a fault, so
+the table shows where to look, not what is wrong.
+
+Why not 1872 beside it? Because `r if (nrow(big72)) sprintf("one cell there reaches %d (%s, in the chapter that was Chapter %d in 1859)", big72$n[1], big72$lens[1], big72$chapter[1]) else "the counts would not fit"`.
+That needs two levels, and at two levels every count under 10 is drawn as a small digit with a tenth of the ink. The
+whole table would go pale to make room for one cell. Choosing levels is choosing a range: see *Levels and range* below.
 
 ## Three levels: a year of air passengers
 
@@ -285,7 +293,7 @@ hist_tab$band <- as.integer(hist_tab$band)
 mode_band <- tapply(seq_len(nrow(hist_tab)), hist_tab$edition, function(i) hist_tab$band[i][which.max(hist_tab$Freq[i])])
 ```
 
-```{r hist, fig.height = 2.4, fig.alt = sprintf("Sentence lengths in the Darwin passages, in bands of five words, 1859 above 1872, as two-level FatFonts that read as two histograms; the commonest band is %d to %d words in 1859 and %d to %d in 1872.", mode_band[["1859"]], mode_band[["1859"]] + 4, mode_band[["1872"]], mode_band[["1872"]] + 4)}
+```{r hist, fig.height = 2.0, fig.alt = sprintf("Sentence lengths in the Darwin passages, in bands of five words, 1859 above 1872, as two-level FatFonts that read as two histograms; the commonest band is %d to %d words in 1859 and %d to %d in 1872.", mode_band[["1859"]], mode_band[["1859"]] + 4, mode_band[["1872"]], mode_band[["1872"]] + 4)}
 ggplot(hist_tab, aes(band, edition, label = Freq)) +
   geom_fatfont(levels = 2) +
   scale_x_continuous(breaks = seq(0, 100, 20), labels = c(seq(0, 80, 20), "100+")) +
@@ -309,11 +317,11 @@ face <- function(f) {
   ggplot(win, aes(x, y, label = n)) +
     geom_fatfont(family = f) +
     coord_fixed() +
-    labs(title = f) +
+    labs(title = tools::toTitleCase(f), x = NULL, y = NULL) +
     theme_ff() +
     theme(axis.text = element_blank(), plot.title = element_text(size = 10))
 }
-face("cubica") + face("rotunda") + face("miguta") + plot_annotation(caption = credit, theme = theme_ff())
+face("cubica") + face("rotunda") + face("miguta") + plot_annotation(caption = credit, theme = theme_ff() + sheet)
 ```
 
 All three keep the same ink for the same value, so they read the same from a distance. Up close they differ in shape;
@@ -334,26 +342,34 @@ choose the one that reads best at the size you will print.
 aq <- datasets::airquality
 aq$missing <- is.na(aq$Ozone)
 aq$Mon <- factor(month.abb[aq$Month], levels = month.abb[5:9])
+aq$over <- !aq$missing & aq$Ozone > 99
+aq$shown <- pmin(aq$Ozone, 99)
 n_missing <- sum(aq$missing)
+n_over <- sum(aq$over)
 ```
 
-```{r ozone, eval = has_patchwork, fig.height = 6.0, fig.alt = sprintf("Daily ozone in New York, May to September 1973, as three-level FatFonts, drawn twice: first with the %d missing days as blank cells, which look like zero, and then with each missing day marked by a small cross.", n_missing)}
+```{r ozone, eval = has_patchwork, fig.height = 3.6, fig.alt = sprintf("Daily ozone in New York, May to September 1973, as two-level FatFonts, drawn twice: first with the %d missing days as blank cells, which look like zero, and then with each missing day marked by a small cross.", n_missing)}
 oz <- function(mark) {
   p <- ggplot(aq, aes(Day, Mon)) +
-    geom_fatfont(aes(label = Ozone), levels = 3, na.rm = TRUE) +
+    geom_fatfont(aes(label = shown), levels = 2, na.rm = TRUE) +
+    geom_point(data = aq[aq$over, ], shape = 17, size = 0.7, colour = pal[["amber"]], position = position_nudge(y = 0.45)) +
     scale_y_discrete(limits = rev) +
     coord_fixed() +
-    labs(x = "Day", y = NULL) +
-    theme_ff()
+    labs(x = NULL, y = NULL) +
+    theme_ff() +
+    theme(plot.title = element_text(size = 10))
   if (mark) p <- p + geom_point(data = aq[aq$missing, ], shape = 4, size = 1.2, colour = pal[["rose"]])
   p
 }
 (oz(FALSE) + labs(title = "Missing days left blank: they look like zero")) /
-  (oz(TRUE) + labs(title = "Missing days marked with a cross",
-                   caption = paste("Ozone in parts per billion, Roosevelt Island. Data: R's airquality.", credit)))
+  (oz(TRUE) + labs(title = "Missing days marked with a cross", x = "Day of the month")) +
+  plot_annotation(caption = paste("Ozone in parts per billion, Roosevelt Island. An amber mark: over 99, drawn as 99.",
+                                  "Data: R's airquality.", credit), theme = theme_ff() + sheet)
 ```
 
-`r n_missing` of the `r nrow(aq)` days have no reading. In the first table they read as days without ozone.
+`r n_missing` of the `r nrow(aq)` days have no reading. In the first table they read as days without ozone. The table
+also shows a second limit: `r n_over` days are over 99 parts per billion. Three levels would hold them, but would draw
+every other day at a tenth of the ink, so here they are drawn as 99 and marked, and the caption says so.
 
 - **Cells must be square and large enough to read.** Use `coord_fixed()`, and give each cell at least a few millimetres when printed.
 - **A FatFont table needs a caption,** as any graph does: what the numbers count, the baseline if there is one, and the credit.
@@ -361,20 +377,22 @@ oz <- function(mark) {
 
 ## More ideas
 
-A contingency table. R's `HairEyeColor`, summed over sex, as FatFonts: the counts and the pattern at once, as a mosaic
-plot shows the pattern by area (Friendly 1994).
+A contingency table. R's `HairEyeColor`, summed over sex, as the percentage of each hair colour with each eye colour:
+the numbers and the pattern at once, as a mosaic plot shows the pattern by area (Friendly 1994).
 
 ```{r hair-data, include = FALSE}
 he <- as.data.frame(as.table(apply(datasets::HairEyeColor, c(1, 2), sum)), stringsAsFactors = FALSE)
 names(he) <- c("Hair", "Eye", "n")
+he$pct <- round(100 * he$n / ave(he$n, he$Hair, FUN = sum))
+top_he <- he[which.max(he$pct), ]
 ```
 
-```{r hair, fig.height = 2.6, fig.alt = sprintf("Hair colour by eye colour for %d students as three-level FatFonts: the darkest cell is %s hair with %s eyes.", sum(he$n), tolower(he$Hair[which.max(he$n)]), tolower(he$Eye[which.max(he$n)]))}
-ggplot(he, aes(factor(Eye, levels = c("Brown", "Blue", "Hazel", "Green")), factor(Hair, levels = rev(c("Black", "Brown", "Red", "Blond"))), label = n)) +
-  geom_fatfont(levels = 3) +
+```{r hair, fig.height = 2.8, fig.alt = sprintf("The eye colours of %d students by hair colour, as percentages of each hair colour drawn as two-level FatFonts: the darkest cell is %s hair with %s eyes, %d%%.", sum(he$n), tolower(top_he$Hair), tolower(top_he$Eye), top_he$pct)}
+ggplot(he, aes(factor(Eye, levels = c("Brown", "Blue", "Hazel", "Green")), factor(Hair, levels = rev(c("Black", "Brown", "Red", "Blond"))), label = pct)) +
+  geom_fatfont(levels = 2) +
   coord_fixed() +
-  labs(title = paste("Hair and eye colour of", sum(he$n), "students"), x = "Eyes", y = "Hair",
-       caption = paste("Data: R's HairEyeColor, summed over sex.", credit)) +
+  labs(title = paste("Eye colour by hair colour,", sum(he$n), "students"), x = "Eyes", y = "Hair",
+       caption = paste("Percent of each hair colour; rows add to about 100. Data: R's HairEyeColor, summed over sex.", credit)) +
   theme_ff()
 ```
 
@@ -391,9 +409,9 @@ ggplot() +
   geom_verb_line(vl) +
   geom_fatfont(data = sl, aes(x = right, y = y, label = n_words), levels = 2, width = 6, height = 0.9) +
   annotate("text", x = right, y = max(sl$y) + 1.2, label = "words", size = 2.6, colour = pal[["ink3"]]) +
-  labs(caption = credit) +
+  labs(title = "Where the length sits, with each sentence's length beside it", x = NULL, y = NULL, caption = credit) +
   theme_ff() +
-  theme(axis.text = element_blank())
+  theme(axis.text = element_blank(), plot.title = element_text(size = 10))
 ```
 
 Other uses to try: a tile map with one number per region; a matrix of the terms two sentences share, reordered to show its blocks (Bertin 1967); a calendar of daily
