@@ -12,12 +12,15 @@ template:
 
 navbar:
   structure:
-    left: [intro, reference, depth, casestudy, topicemphasis, webapp]
+    left: [intro, reference, depth, fatfonts, casestudy, topicemphasis, webapp]
     right: [search, github]
   components:
     depth:
       text: The pictures in depth
       href: articles/pictures-in-depth.html
+    fatfonts:
+      text: FatFonts
+      href: articles/fatfonts.html
     casestudy:
       text: "Case study: Darwin"
       href: articles/darwin.html
@@ -33,6 +36,7 @@ articles:
     navbar: ~
     contents:
       - articles/pictures-in-depth
+      - fatfonts
       - articles/darwin
 
 redirects:

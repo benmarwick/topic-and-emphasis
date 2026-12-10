@@ -38,6 +38,7 @@ built from (`geom_*()`), and the data behind it (`te_*_data()`).
 
 - **[Get started](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/ggtopicemphasis.html)**, or `vignette("ggtopicemphasis")`: every picture once, on one text, and how to draw your own.
 - **[The pictures in depth](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/pictures-in-depth.html)**: how to read each picture, the data behind it, every option, and its limits.
+- **[FatFonts: numbers you can see](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/fatfonts.html)**, or `vignette("fatfonts")`: numerals whose ink is in proportion to their value, what they are good for, and where not to use them.
 - **[Case study: Darwin revises Darwin](https://benmarwick.github.io/topic-and-emphasis/ggtopicemphasis/articles/darwin.html)**: six claims about Darwin's revisions, tested with these pictures.
 - `?te_tables`: the columns each picture reads, and how to get them from R, the command-line tool or Python.
 - [topicemphasis](https://benmarwick.github.io/topic-and-emphasis/r/), the companion package that writes the tables in R.
