@@ -60,8 +60,13 @@ geom_rung <- function(data, dark = FALSE, scale = 1) {
                                                   colour = pal[["blue"]], linewidth = w, lineend = "butt", inherit.aes = FALSE),
     if (nrow(data$close)) ggplot2::geom_segment(data = data$close, ggplot2::aes(x = .data$x, xend = .data$xend, y = .data$y, yend = .data$y),
                                                 colour = pal[["rose"]], linewidth = w, lineend = "butt", inherit.aes = FALSE),
-    if (nrow(more)) ggplot2::geom_text(data = more, ggplot2::aes(x = .data$xend + 0.3, y = .data$y), label = "\u203a", hjust = 0,
-                                       family = te_font("mono"), colour = pal[["ink3"]], size = 3, inherit.aes = FALSE)
+    # the page's "\u203a" after a rung that runs past the cap, drawn as two strokes so that every graphics device can
+    # show it (the pdf device cannot draw the character)
+    if (nrow(more)) ggplot2::geom_segment(data = rbind(
+      data.frame(x = more$xend + 0.45, y = more$y + 0.17, xend = more$xend + 0.85, yend = more$y),
+      data.frame(x = more$xend + 0.85, y = more$y, xend = more$xend + 0.45, yend = more$y - 0.17)
+    ), ggplot2::aes(x = .data$x, y = .data$y, xend = .data$xend, yend = .data$yend), colour = pal[["ink3"]],
+    linewidth = te_px(1.2) * scale, lineend = "round", inherit.aes = FALSE)
   )
 }
 
