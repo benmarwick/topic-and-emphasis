@@ -63,8 +63,8 @@ geom_rung <- function(data, dark = FALSE, scale = 1) {
     # the page's "\u203a" after a rung that runs past the cap, drawn as two strokes so that every graphics device can
     # show it (the pdf device cannot draw the character)
     if (nrow(more)) ggplot2::geom_segment(data = rbind(
-      data.frame(x = more$xend + 0.45, y = more$y + 0.17, xend = more$xend + 0.85, yend = more$y),
-      data.frame(x = more$xend + 0.85, y = more$y, xend = more$xend + 0.45, yend = more$y - 0.17)
+      data.frame(paragraph_id = more$paragraph_id, x = more$xend + 0.45, y = more$y + 0.17, xend = more$xend + 0.85, yend = more$y),
+      data.frame(paragraph_id = more$paragraph_id, x = more$xend + 0.85, y = more$y, xend = more$xend + 0.45, yend = more$y - 0.17)
     ), ggplot2::aes(x = .data$x, y = .data$y, xend = .data$xend, yend = .data$yend), colour = pal[["ink3"]],
     linewidth = te_px(1.2) * scale, lineend = "round", inherit.aes = FALSE)
   )

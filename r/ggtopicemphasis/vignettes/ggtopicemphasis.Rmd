@@ -15,7 +15,8 @@ knitr::opts_chunk$set(
   dpi = 144,
   fig.retina = 2,
   fig.width = 7,
-  out.width = "100%"
+  out.width = "100%",
+  dev.args = list(bg = "#FAFBF9")
 )
 ```
 
@@ -193,7 +194,7 @@ te_ladder(res, "draft")
 
 Every `te_*()` function returns a ggplot, so you can add to it as to any other.
 
-```{r yours-dark, fig.height = 3.0, fig.alt = "The draft as a line for Darwin's 1859 closing paragraph in the page's dark colours."}
+```{r yours-dark, dev.args = list(bg = "#161E24"), fig.height = 3.0, fig.alt = "The draft as a line for Darwin's 1859 closing paragraph in the page's dark colours."}
 te_draft_line(origin, "origin-1859-closing", dark = TRUE)
 ```
 

@@ -10,7 +10,8 @@ knitr::opts_chunk$set(
   dpi = 144,
   fig.retina = 2,
   fig.width = 7,
-  out.width = "100%"
+  out.width = "100%",
+  dev.args = list(bg = "#FAFBF9")
 )
 has_patchwork <- requireNamespace("patchwork", quietly = TRUE)
 ```
@@ -73,14 +74,22 @@ This is the page's *Load map*.
 ```{r vl-read-data, include = FALSE}
 vl <- te_verb_line_data(origin, closing)
 vs <- origin$sentences[origin$sentences$doc_id == closing, ]
-first_y <- max(vl$y)
-pre1 <- vs$words_before_main_verb[vs$sentence_id == 1]
+vs <- vs[order(vs$sentence_id), ]
+vs$y <- -seq_len(nrow(vs))
+k <- which.max(vs$words_before_main_verb)
+pre1 <- vs$words_before_main_verb[k]
+y1 <- vs$y[k]
+nv <- vs[is.na(vs$words_before_main_verb), ]
+words <- function(n) paste(n, if (n == 1) "word" else "words")
 ```
 
-```{r vl-read, fig.height = 3.6, fig.alt = sprintf("Where the length sits for Darwin's 1859 closing paragraph, with labels: the vertical line is each sentence's main verb; the first sentence holds %d words before it.", pre1)}
-te_verb_lines(origin, closing) +
-  callout(-pre1 - 2, first_y + 0.6, -pre1 / 2, first_y, sprintf("sentence 1: %d words\nbefore its verb", pre1), hjust = 1) +
-  callout(14, first_y - 1.6, 0, first_y - 1, "the main verb\nof every sentence")
+```{r vl-read, fig.height = 3.6, fig.alt = sprintf("Where the length sits for Darwin's 1859 closing paragraph, with labels: the vertical line is each sentence's main verb; the longest wait is %s.", words(pre1))}
+p <- te_verb_lines(origin, closing) +
+  callout(-pre1 / 2, y1 - 0.7, -pre1 / 2, y1, sprintf("sentence %d: %s\nbefore its verb", vs$sentence_id[k], words(pre1)), hjust = 0.5) +
+  callout(14, y1 + 0.55, 0, y1 + 0.1, "the main verb\nof every sentence")
+if (nrow(nv)) p <- p + callout(vs$n_words[vs$sentence_id == nv$sentence_id[1]] * 0.6, nv$y[1] + 0.5,
+                               vs$n_words[vs$sentence_id == nv$sentence_id[1]] * 0.5, nv$y[1], "no main verb found:\ndrawn dashed, whole")
+p
 ```
 
 - Each horizontal line is one sentence, in order from the top.
@@ -93,7 +102,7 @@ te_verb_lines(origin, closing) +
 
 ### Light and dark
 
-```{r vl-gallery, fig.height = 6.6, fig.alt = "Where the length sits for Darwin's 1872 Introduction, in the page's dark colours."}
+```{r vl-gallery, dev.args = list(bg = "#161E24"), fig.height = 6.6, fig.alt = "Where the length sits for Darwin's 1872 Introduction, in the page's dark colours."}
 te_verb_lines(origin, "origin-1872-introduction", dark = TRUE)
 ```
 
@@ -160,7 +169,7 @@ a look.
 
 ### Light and dark
 
-```{r pt-gallery, fig.height = 3.2, fig.alt = "Four portraits of Darwin's Introduction in 1859 and 1872, side by side, in the page's dark colours."}
+```{r pt-gallery, dev.args = list(bg = "#161E24"), fig.height = 3.2, fig.alt = "Four portraits of Darwin's Introduction in 1859 and 1872, side by side, in the page's dark colours."}
 te_portraits(origin, c("origin-1859-introduction", "origin-1872-introduction"), dark = TRUE)
 ```
 
@@ -226,7 +235,7 @@ te_ladder(origin, closing) +
 
 ### Light and dark
 
-```{r ld-gallery, fig.height = 5.6, fig.alt = "Link ladder of Darwin's 1859 hive-bee passage in the page's dark colours."}
+```{r ld-gallery, dev.args = list(bg = "#161E24"), fig.height = 5.6, fig.alt = "Link ladder of Darwin's 1859 hive-bee passage in the page's dark colours."}
 te_ladder(origin, "origin-1859-hive", dark = TRUE)
 ```
 
@@ -295,7 +304,7 @@ p
 
 ### Light and dark
 
-```{r tg-gallery, fig.height = 4.6, fig.alt = "Topic grid of Darwin's 1872 Introduction, by paragraph, in the page's dark colours."}
+```{r tg-gallery, dev.args = list(bg = "#161E24"), fig.height = 4.6, fig.alt = "Topic grid of Darwin's 1872 Introduction, by paragraph, in the page's dark colours."}
 te_topic_grid(origin, "origin-1872-introduction", dark = TRUE)
 ```
 
@@ -359,7 +368,7 @@ knitr::kable(grp, col.names = c("Group", "Sentences"))
 
 ### Light and dark
 
-```{r ms-gallery, fig.height = 3.2, fig.alt = "Subject mosaic for Darwin's 1872 Introduction in the page's dark colours."}
+```{r ms-gallery, dev.args = list(bg = "#161E24"), fig.height = 3.2, fig.alt = "Subject mosaic for Darwin's 1872 Introduction in the page's dark colours."}
 te_subjects(origin, "origin-1872-introduction", dark = TRUE)
 ```
 
@@ -414,7 +423,7 @@ and *other actions*. A verb is in italics when most of its uses are passive.
 
 ### Light and dark
 
-```{r mv-gallery, fig.height = 3.2, fig.alt = "Verb mosaic for Darwin's 1872 Introduction in the page's dark colours."}
+```{r mv-gallery, dev.args = list(bg = "#161E24"), fig.height = 3.2, fig.alt = "Verb mosaic for Darwin's 1872 Introduction in the page's dark colours."}
 te_verbs(origin, "origin-1872-introduction", dark = TRUE)
 ```
 
@@ -437,9 +446,10 @@ dl <- te_draft_line_data(origin, closing)
 
 ```{r dl-read, fig.height = 4.2, fig.alt = sprintf("The draft as a line for Darwin's 1859 closing paragraph, with labels on the start, the first sentence and the end: %d sentences.", nrow(dl))}
 te_draft_line(origin, closing) +
-  callout(dl$x[1] - 4, dl$y[1] + 10, dl$x[1], dl$y[1], "start", hjust = 1) +
-  callout(dl$xend[1] / 2, dl$y[1] + 10, dl$xend[1] / 2, dl$y[1], sprintf("sentence 1: %d words", dl$n_words[1])) +
-  callout(dl$xend[nrow(dl)] + 4, dl$yend[nrow(dl)] + 10, dl$xend[nrow(dl)], dl$yend[nrow(dl)], "end")
+  callout(dl$x[1] + 6, dl$y[1] - 12, dl$x[1] + 0.5, dl$y[1] - 0.5, "start") +
+  callout(dl$xend[1] / 2, dl$y[1] + 8, dl$xend[1] / 2, dl$y[1] + 0.5, sprintf("sentence 1: %d words", dl$n_words[1]), hjust = 0.5) +
+  callout(dl$xend[nrow(dl)] - 6, dl$yend[nrow(dl)] + 12, dl$xend[nrow(dl)] - 0.5, dl$yend[nrow(dl)] + 0.5, "end", hjust = 1) +
+  scale_y_continuous(expand = expansion(add = 10))
 ```
 
 - An open circle marks the start, and a square the end.
@@ -450,7 +460,7 @@ te_draft_line(origin, closing) +
 
 Given several documents, `te_draft_line()` draws one panel for each: small multiples of rhythm.
 
-```{r dl-gallery, fig.height = 4.4, fig.alt = "The draft as a line for the first eight chapter openings of Darwin's 1859 edition, in the page's dark colours, four to a row."}
+```{r dl-gallery, dev.args = list(bg = "#161E24"), fig.height = 4.4, fig.alt = "The draft as a line for the first eight chapter openings of Darwin's 1859 edition, in the page's dark colours, four to a row."}
 ch8 <- origin$documents$doc_id[origin$documents$edition == 1859 & origin$documents$kind == "chapter_opening"][1:8]
 te_draft_line(origin, ch8, ncol = 4, dark = TRUE)
 ```
@@ -516,7 +526,8 @@ sw <- rbind(
 sw$name <- factor(sw$name, levels = names(te_palette()))
 ggplot(sw, aes(name, theme, fill = colour)) +
   geom_tile(colour = pal[["line"]], linewidth = 0.3) +
-  geom_text(aes(label = name), size = 2.4, colour = ifelse(sw$theme == "dark" | sw$name %in% c("ink", "ink2", "blue", "rose", "teal", "violet", "amber", "olive"), "white", "black")) +
+  geom_text(aes(label = name), size = 2.4,
+            colour = ifelse(colSums(grDevices::col2rgb(sw$colour) * c(0.299, 0.587, 0.114)) > 150, "black", "white")) +
   scale_fill_identity() +
   theme_te() +
   theme(axis.text.y = element_text(colour = pal[["ink3"]]))
@@ -603,6 +614,7 @@ ggplot() +
                                   colour = ifelse(in_opening, pal[["blue"]], pal[["ink3"]])),
              curvature = 0.25, linewidth = 0.5) +
   scale_colour_identity() +
+  scale_y_continuous(expand = expansion(add = 0.8)) +
   theme_te()
 ```
 

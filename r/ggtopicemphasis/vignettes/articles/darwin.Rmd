@@ -12,7 +12,8 @@ knitr::opts_chunk$set(
   dpi = 144,
   fig.retina = 2,
   fig.width = 8.2,
-  out.width = "100%"
+  out.width = "100%",
+  dev.args = list(bg = "#FAFBF9")
 )
 has_patchwork <- requireNamespace("patchwork", quietly = TRUE)
 ```
@@ -406,7 +407,7 @@ c(
 
 **What we did.** We resolved this tension by separating **framing passages** (chapter openings) from **chapter bodies** and **defensive rebuttals**. First, we pooled all `r sum(docs$edition == 1859 & docs$kind == "chapter_opening")` chapter openings of 1859 (`r sum(mo59$count)` placed subjects) and compared them against our balanced `r D("origin-1872-mivart-ext", "n_sentences")`-sentence Mivart rebuttal sample from 1872 Chapter VII (`origin-1872-mivart-ext`, `r sum(momv$count)` placed subjects) using *Whose story the draft tells* (`te_subjects()`) and *What your sentences do* (`te_verbs()`).
 
-```{r claim4-subjects, eval = has_patchwork, fig.width = 10.6, fig.height = 5.4, fig.alt = "Side-by-side subject mosaics comparing 1859 chapter openings (77 subjects led by I=15 and we=7, 28.6% first person) against 1872 Chapter VII Mivart rebuttal (75 subjects where singular I collapses to 2 while collective we=8 and third-person organisms and critics dominate)."}
+```{r claim4-subjects, eval = has_patchwork, fig.width = 10.6, fig.height = 6.6, fig.alt = "Side-by-side subject mosaics comparing 1859 chapter openings (77 subjects led by I=15 and we=7, 28.6% first person) against 1872 Chapter VII Mivart rebuttal (75 subjects where singular I collapses to 2 while collective we=8 and third-person organisms and critics dominate)."}
 ch59_ids <- origin$documents$doc_id[
   origin$documents$edition == 1859 & origin$documents$kind == "chapter_opening"
 ]
@@ -776,7 +777,7 @@ For paired Wilcoxon signed-rank tests across all 15 matched chapters and the com
 
 Every `te_*()` call returns an ordinary `ggplot2` object, and every `te_*_data()` + `geom_*()` pair composes freely with dark themes, custom curves, and external tables. Passing `dark = TRUE` switches any picture to the web page's dark sheet palette, as we illustrate on the Eye portraits:
 
-```{r remix-dark, fig.height = 3.2, fig.alt = "Dark-mode four portraits of Darwin's Eye passage in 1859 and 1872 on the dark slate palette."}
+```{r remix-dark, dev.args = list(bg = "#161E24"), fig.height = 3.2, fig.alt = "Dark-mode four portraits of Darwin's Eye passage in 1859 and 1872 on the dark slate palette."}
 te_portraits(origin, doc_id = c("origin-1859-eye", "origin-1872-eye"), dark = TRUE)
 ```
 
@@ -992,7 +993,7 @@ We found that Chapter VII carries a distinct structural signature of point-by-po
 
 We pooled all 14 matched chapter openings in each edition and compared their grammatical subjects with `te_subjects()`.
 
-```{r subjects-compare, eval = has_patchwork, fig.height = 4.8, fig.alt = "Stacked subject mosaics for the 14 matched chapter openings in 1859 and 1872, showing first-person pronouns remaining dominant in both editions despite their universal drop inside chapter bodies."}
+```{r subjects-compare, eval = has_patchwork, fig.height = 7.4, fig.alt = "Stacked subject mosaics for the 14 matched chapter openings in 1859 and 1872, showing first-person pronouns remaining dominant in both editions despite their universal drop inside chapter bodies."}
 library(patchwork)
 pool_edition <- function(ed) {
   ids <- docs$doc_id[docs$edition == ed & docs$kind == "chapter_opening" & docs$matched]

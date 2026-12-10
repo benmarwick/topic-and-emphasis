@@ -17,7 +17,7 @@ hive <- "origin-1859-hive"
 # The hero: Darwin's 1859 passage on the hive-bee's comb, as a link ladder.
 png(te_ladder(origin, hive) +
       labs(title = "Link ladder: Darwin on the hive-bee's comb, 1859",
-           subtitle = "Each rung is a sentence. Blue: its opening. A dot joined upward: a word the sentence before used."),
+           subtitle = "Each rung is a sentence; blue is its opening. A line joins a word to the sentence above."),
     "README-hero", 7, 6.2)
 
 # One thumbnail for each picture, and one for FatFonts: no titles, so they read at a small size.
