@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marking Darwin</title>
+<meta name="claude:search" content="A marking bench for the Introduction to Darwin's On the Origin of Species, 1859 and 1872 editions. Tap the subject and the main verb of each sentence; a branching tree grows one tip per sentence marked. Marks are saved, and a comparison with rule-based readings opens only when every sentence is done. Like an annotation tool or a grammar workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: a quiet naturalist's workbench; calm, exact, a little playful.
+   IDEA: Darwin's 1837 "I think" notebook sketch: the tree grows a tip per sentence marked.
+   PICTURE: the sentence itself, set large, each word a tappable type; the tree beside it.
+   COLOUR and TYPE: Topic & Emphasis's own palette and faces (Newsreader, IBM Plex Sans, Plex Mono).
+   LAYOUT: bench on the left, tree and progress on the right; one column under 860px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#E8ECEB,#0F1519);--sheet:light-dark(#FAFBF9,#161E24);--ink:light-dark(#15212B,#E3E9EA);--ink2:light-dark(#4A5A66,#A9B6BD);--ink3:light-dark(#7C8A94,#77858E);--line:light-dark(#CDD6D7,#2B363E);--chip:light-dark(#DCE3E2,#222C34);
+--subj:light-dark(#1D5FC4,#82B1FF);--subjbg:light-dark(#E3ECFB,#1B2A44);--verb:light-dark(#A65800,#F2A64A);--verbbg:light-dark(#F8EADB,#3A2A16);--teal:light-dark(#0A7A72,#5DD3C6);--rose:light-dark(#BF2460,#FF8CB0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--subj);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px max(4vw,16px) 6px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;max-width:1280px;margin:0 auto}
+.top h1{font:600 clamp(26px,3.4vw,38px)/1.05 Newsreader,Georgia,serif;margin:0;text-wrap:balance}
+.top p{margin:0;color:var(--ink2);max-width:62ch}
+.save{font:500 13px "IBM Plex Mono",monospace;color:var(--ink3);white-space:nowrap}
+.save.ok{color:var(--teal)}.save.warn{color:var(--verb)}
+</style>
+<header class="top">
+  <div>
+    <h1>Marking Darwin's Introduction</h1>
+    <p id="lede">Seventy-two sentences from 1859 and 1872. Twenty-three are the same in both editions, so you mark them once. For each one, tap the subject, then the main verb.</p>
+  </div>
+  <span class="save" id="save" title="Where your marks are kept">Loading…</span>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:12px max(4vw,16px) 40px;max-width:1280px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.bench{align-self:start;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px "IBM Plex Mono",monospace;color:var(--ink3)}
+.meta b{color:var(--ink);font-weight:500}
+.chip{background:var(--chip);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.chip.both{background:var(--teal);color:var(--sheet)}
+.prev{font:italic 16px/1.5 Newsreader,Georgia,serif;color:var(--ink3);border-left:2px solid var(--line);padding-left:12px;margin:0}
+.prev:empty{display:none}
+.sent{font:400 clamp(20px,2.2vw,25px)/1.75 Newsreader,Georgia,serif;margin:0}
+.w{display:inline;border:0;background:none;padding:1px 2px;margin:0 -1px;border-radius:5px;cursor:pointer;font:inherit;line-height:inherit;border-bottom:2px solid transparent;transition:background .12s}
+.w:hover{background:var(--chip)}
+.w.s{background:var(--subjbg);color:var(--subj);border-bottom-color:var(--subj);font-weight:600}
+.w.v{background:var(--verbbg);color:var(--verb);border-bottom-color:var(--verb);font-weight:600}
+.p{color:var(--ink2)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mode{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--sheet);cursor:pointer;font-weight:500}
+.mode[aria-pressed=true].ms{border-color:var(--subj);background:var(--subjbg);color:var(--subj)}
+.mode[aria-pressed=true].mv{border-color:var(--verb);background:var(--verbbg);color:var(--verb)}
+.kbd{font:500 12px "IBM Plex Mono",monospace;color:var(--ink3);margin-left:6px}
+.ask{margin:0;color:var(--ink2);font-size:15px}
+.ask strong{color:var(--ink)}
+.flags{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.flags label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.flags input[type=checkbox]{width:18px;height:18px;accent-color:var(--verb)}
+.note{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px "IBM Plex Sans",sans-serif;background:var(--bg);color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;font-weight:500}
+.btn.go{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.state{font:500 13px "IBM Plex Mono",monospace;color:var(--ink3)}
+.state.done{color:var(--teal)}
+</style>
+<main class="wrap">
+  <section class="bench" aria-labelledby="sentlabel">
+    <div class="meta" id="meta"></div>
+    <p class="prev" id="prev" title="The sentence before, for context"></p>
+    <h2 id="sentlabel" class="sent" aria-live="polite"></h2>
+    <div class="modes" role="group" aria-label="What you are marking">
+      <button class="mode ms" id="mS" aria-pressed="true" title="Tap one word: the head of the subject (key S)">Subject<span class="kbd">S</span></button>
+      <button class="mode mv" id="mV" aria-pressed="false" title="Tap every word of the main verb, helpers included (key V)">Main verb<span class="kbd">V</span></button>
+      <button class="btn" id="clr" title="Clear this sentence's marks (key X)">Clear<span class="kbd">X</span></button>
+    </div>
+    <p class="ask" id="ask"></p>
+    <div class="flags">
+      <label title="This sentence has no main verb of its own (key N)"><input type="checkbox" id="none"> No main verb</label>
+      <label title="You are not sure of your marks here: they are kept, and flagged (key U)"><input type="checkbox" id="unsure"> Not sure</label>
+      <input class="note" id="note" type="text" placeholder="A note, if you want one" title="A note on this sentence, kept with your marks">
+    </div>
+    <div class="nav">
+      <button class="btn" id="back" title="The sentence before (key ← or K)">← Back</button>
+      <span class="state" id="state"></span>
+      <button class="btn go" id="next" title="The next sentence (key → , J or Enter)">Next →</button>
+    </div>
+  </section>
+
+<style>
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 4px;font:600 18px/1.2 Newsreader,Georgia,serif}
+.card p{margin:0;color:var(--ink2);font-size:14px}
+.fig{position:relative;height:300px;margin-top:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.count{font:600 30px/1 Newsreader,Georgia,serif}
+.count small{font:500 13px "IBM Plex Mono",monospace;color:var(--ink3);margin-left:6px}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:12px}
+.dot{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink3);background:none;cursor:pointer;padding:0;min-height:18px}
+.dot.d{background:var(--teal);border-color:var(--teal)}
+.dot.u{background:var(--verb);border-color:var(--verb)}
+.dot.c{outline:2px solid var(--ink);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools .btn{flex:1 1 auto;font-size:14px}
+.keys{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.7}
+.keys code{font:500 12px "IBM Plex Mono",monospace;background:var(--chip);padding:1px 6px;border-radius:5px;color:var(--ink2)}
+</style>
+  <aside class="side">
+    <div class="card">
+      <h3>The tree grows as you mark</h3>
+      <p>After Darwin's 1837 notebook sketch, headed "I think". One tip for each sentence; a tip fills when it is marked.</p>
+      <div class="fig" id="tree" role="img" aria-label="A branching tree with one tip per sentence"></div>
+      <div class="count" id="count">0<small>of 72 marked</small></div>
+      <div class="dots" id="dots" aria-label="Every sentence; pick one to go to it"></div>
+      <div class="tools">
+        <button class="btn" id="todo" title="Go to the first sentence not yet marked">First unmarked</button>
+        <button class="btn" id="copy" title="Copy every mark as JSON, a spare copy you can paste anywhere">Copy marks</button>
+      </div>
+      <div class="keys"><code>S</code> subject · <code>V</code> verb · <code>N</code> no verb · <code>U</code> not sure · <code>X</code> clear · <code>←</code><code>→</code> move</div>
+    </div>
+    <div class="card" id="revealcard">
+      <h3>How did the rules read them?</h3>
+      <p id="revealtxt">This opens when every sentence is marked, so the rules' readings cannot sway yours.</p>
+      <div class="tools"><button class="btn" id="reveal" disabled title="Compare your marks with the rules' readings; opens when all 72 are marked">Compare</button></div>
+    </div>
+  </aside>
+</main>
+
+<style>
+.res{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px) 56px}
+.res h2{font:600 clamp(24px,3vw,32px)/1.1 Newsreader,Georgia,serif;margin:0 0 6px}
+.big{display:flex;flex-wrap:wrap;gap:12px 40px;margin:14px 0 18px}
+.big div{font:600 40px/1 Newsreader,Georgia,serif}
+.big span{display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--ink3);margin-top:6px}
+.scroll{overflow-x:auto;background:var(--sheet);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "IBM Plex Mono",monospace;color:var(--ink3)}
+td.t{font:16px/1.5 Newsreader,Georgia,serif;min-width:320px}
+.ag{color:var(--teal)}.dis{color:var(--rose);font-weight:600}
+</style>
+<section class="res" id="res" hidden>
+  <h2>Your marks beside the rules'</h2>
+  <p class="ask">The rules' subject is one word; their main verb is where the verb begins, which is what the pictures use for the wait before the verb. "Agree" means the same word, in the same place.</p>
+  <div class="big" id="big"></div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Sentence</th><th>Subject: you / rules</th><th>Verb starts: you / rules</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<script>
+{
+const ITEMS = __DATA__;
+const N = ITEMS.length;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = 'darwin-marks-v1';
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { marks = {}; }
+let cur = 0, mode = 's', db = null, dbOK = false;
+
+const blank = () => ({subj: null, verb: [], none: false, unsure: false, note: ''});
+const get = id => marks[id] || blank();
+const done = m => !!m && (m.none ? m.subj !== null || true : (m.subj !== null && m.verb.length > 0));
+const isDone = id => { const m = marks[id]; return !!m && (m.none || (m.subj !== null && m.verb.length > 0)); };
+
+// ---- the tree: a Yule process, seeded, so it is the same tree every time ----
+let seed = 1859;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function yule(n) {
+  let tips = [{id: 0, parent: null, born: 0}], nodes = [tips[0]], t = 0;
+  while (tips.length < n) {
+    t += -Math.log(1 - rnd()) / tips.length;
+    const k = Math.floor(rnd() * tips.length), p = tips[k];
+    p.split = t;
+    const a = {parent: p, born: t}, b = {parent: p, born: t};
+    p.kids = [a, b]; nodes.push(a, b);
+    tips.splice(k, 1, a, b);
+  }
+  return {tips, nodes, T: t * 1.12};
+}
+const TREE = yule(N);
+TREE.tips.forEach((tp, i) => tp.tip = i);
+function drawTree() {
+  const box = $('tree'), W = box.clientWidth, H = box.clientHeight;
+  if (!W) return;
+  const x = t => 14 + (W - 28) * t / TREE.T, y = i => 10 + (H - 20) * i / (N - 1);
+  const pos = nd => nd.kids ? (pos(nd.kids[0]) + pos(nd.kids[1])) / 2 : y(nd.tip);
+  const ys = new Map(); TREE.nodes.forEach(nd => ys.set(nd, pos(nd)));
+  let s = '';
+  TREE.nodes.forEach(nd => {
+    const x0 = x(nd.born), x1 = x(nd.kids ? nd.split : TREE.T), yy = ys.get(nd);
+    const on = !nd.kids && isDone(ITEMS[nd.tip].id);
+    s += `<path d="M${x0.toFixed(1)} ${yy.toFixed(1)}H${x1.toFixed(1)}" stroke="${on ? 'var(--teal)' : 'var(--ink3)'}" stroke-width="${on ? 1.8 : 1.1}" fill="none" opacity="${on ? 1 : .55}"/>`;
+    if (nd.kids) s += `<path d="M${x1.toFixed(1)} ${ys.get(nd.kids[0]).toFixed(1)}V${ys.get(nd.kids[1]).toFixed(1)}" stroke="var(--ink3)" stroke-width="1.1" opacity=".55"/>`;
+  });
+  TREE.tips.forEach(tp => {
+    const it = ITEMS[tp.tip], m = marks[it.id], on = isDone(it.id), c = tp.tip === cur;
+    const col = on ? (m.unsure ? 'var(--verb)' : 'var(--teal)') : 'var(--sheet)';
+    s += `<circle cx="${x(TREE.T).toFixed(1)}" cy="${y(tp.tip).toFixed(1)}" r="${c ? 4.6 : 2.8}" fill="${col}" stroke="${on ? col : 'var(--ink3)'}" stroke-width="1.2"/>`;
+  });
+  const r0 = TREE.nodes[0];
+  s += `<text x="${x(0)}" y="${(ys.get(r0) - 8).toFixed(1)}" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="14" fill="var(--ink2)">I think</text>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+const treeObs = new ResizeObserver(drawTree); treeObs.observe($('tree'));
+
+// ---- the bench ----
+function render() {
+  const it = ITEMS[cur], m = get(it.id);
+  $('meta').innerHTML = `<b>${cur + 1}</b> of ${N}` + it.eds.map(e => `<span class="chip">${e.ed} · paragraph ${e.p} · sentence ${e.n}</span>`).join('') + (it.eds.length > 1 ? '<span class="chip both" title="This sentence is word for word the same in both editions">same in both</span>' : '');
+  $('prev').textContent = it.prev;
+  $('sentlabel').innerHTML = it.tok.map((t, i) => `${t[0] ? `<span class="p">${esc(t[0])}</span>` : ''}<button class="w${m.subj === i ? ' s' : ''}${m.verb.includes(i) ? ' v' : ''}" data-i="${i}">${esc(t[1])}</button>${t[2] ? `<span class="p">${esc(t[2])}</span>` : ''}`).join(' ');
+  $('none').checked = !!m.none; $('unsure').checked = !!m.unsure; $('note').value = m.note || '';
+  $('mS').setAttribute('aria-pressed', mode === 's'); $('mV').setAttribute('aria-pressed', mode === 'v');
+  $('ask').innerHTML = mode === 's'
+    ? '<strong>Tap the subject:</strong> the one word the main verb is about. For "My work is now nearly finished", that is <em>work</em>.'
+    : '<strong>Tap the main verb:</strong> every word of it, helpers included. For "I was much struck", tap <em>was</em> and <em>struck</em>.';
+  const st = isDone(it.id);
+  $('state').textContent = st ? (m.unsure ? 'marked, not sure' : 'marked') : (m.subj !== null ? 'now the verb' : 'not yet marked');
+  $('state').className = 'state' + (st ? ' done' : '');
+  $('back').disabled = cur === 0; $('next').textContent = cur === N - 1 ? 'Done' : 'Next →';
+  progress();
+}
+function progress() {
+  const k = ITEMS.filter(it => isDone(it.id)).length;
+  $('count').innerHTML = `${k}<small>of ${N} marked</small>`;
+  $('dots').innerHTML = ITEMS.map((it, i) => { const m = marks[it.id]; return `<button class="dot${isDone(it.id) ? (m.unsure ? ' u' : ' d') : ''}${i === cur ? ' c' : ''}" data-i="${i}" title="Sentence ${i + 1}${isDone(it.id) ? ', marked' : ''}" aria-label="Sentence ${i + 1}"></button>`; }).join('');
+  $('reveal').disabled = k < N;
+  if (k === N) $('revealtxt').textContent = 'Every sentence is marked. The comparison is ready.';
+  drawTree();
+}
+
+// ---- saving: to the artifact's database when it is there, and always to this browser ----
+const pending = new Map(); let timer = null;
+function store(id) {
+  const m = marks[id]; m.at = new Date().toISOString();
+  try { localStorage.setItem(LS, JSON.stringify(marks)); } catch (e) {}
+  pending.set(id, m); clearTimeout(timer); timer = setTimeout(flush, 500);
+}
+let flushing = false;
+async function flush() {
+  if (!db || flushing) { setSave(); return; }
+  flushing = true;
+  try {
+    for (const [id, m] of [...pending]) { pending.delete(id); await db.doc('marks/' + id).set({...m, verb: [...m.verb]}); }
+    dbOK = true;
+  } catch (e) { dbOK = false; }
+  flushing = false; setSave();
+  if (pending.size) flush();
+}
+function setSave() {
+  const s = $('save');
+  if (db && dbOK) { s.textContent = 'Saved'; s.className = 'save ok'; s.title = 'Saved to this page, where Claude can read them'; }
+  else if (db) { s.textContent = 'Saving…'; s.className = 'save'; }
+  else { s.textContent = 'Saved in this browser only'; s.className = 'save warn'; s.title = 'Use Copy marks to keep a spare copy'; }
+}
+function upd(f) { const it = ITEMS[cur]; const m = {...get(it.id), verb: [...get(it.id).verb]}; f(m); marks[it.id] = m; store(it.id); render(); }
+
+// ---- events ----
+$('sentlabel').addEventListener('click', e => {
+  const b = e.target.closest('.w'); if (!b) return;
+  const i = +b.dataset.i;
+  upd(m => {
+    if (mode === 's') { m.subj = m.subj === i ? null : i; m.verb = m.verb.filter(v => v !== i); }
+    else { m.verb = m.verb.includes(i) ? m.verb.filter(v => v !== i) : [...m.verb, i].sort((a, b) => a - b); if (m.subj === i) m.subj = null; }
+  });
+  if (mode === 's' && get(ITEMS[cur].id).subj !== null && !get(ITEMS[cur].id).verb.length) { mode = 'v'; render(); }
+});
+const setMode = k => { mode = k; render(); };
+$('mS').onclick = () => setMode('s'); $('mV').onclick = () => setMode('v');
+$('clr').onclick = () => { upd(m => { m.subj = null; m.verb = []; m.none = false; m.unsure = false; }); mode = 's'; render(); };
+$('none').onchange = e => upd(m => { m.none = e.target.checked; if (m.none) m.verb = []; });
+$('unsure').onchange = e => upd(m => { m.unsure = e.target.checked; });
+$('note').oninput = e => { const it = ITEMS[cur]; const m = {...get(it.id), verb: [...get(it.id).verb]}; m.note = e.target.value; marks[it.id] = m; store(it.id); };
+const go = i => { cur = Math.max(0, Math.min(N - 1, i)); const m = get(ITEMS[cur].id); mode = m.subj === null ? 's' : 'v'; render(); };
+$('back').onclick = () => go(cur - 1);
+$('next').onclick = () => cur === N - 1 ? first() : go(cur + 1);
+$('dots').addEventListener('click', e => { const b = e.target.closest('.dot'); if (b) go(+b.dataset.i); });
+const first = () => { const i = ITEMS.findIndex(it => !isDone(it.id)); go(i < 0 ? cur : i); };
+$('todo').onclick = first;
+$('copy').onclick = async () => {
+  const txt = JSON.stringify(ITEMS.map(it => ({id: it.id, editions: it.eds, text: it.text, ...get(it.id), subj_word: get(it.id).subj !== null ? it.tok[get(it.id).subj][1] : null, verb_words: get(it.id).verb.map(i => it.tok[i][1])})), null, 1);
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copy refused'; }
+  setTimeout(() => $('copy').textContent = 'Copy marks', 1600);
+};
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input[type=text]') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 's') setMode('s'); else if (k === 'v') setMode('v');
+  else if (k === 'n') $('none').click(); else if (k === 'u') $('unsure').click();
+  else if (k === 'x') $('clr').click();
+  else if (k === 'arrowright' || k === 'j' || k === 'enter') { if (!e.target.matches('button')) { e.preventDefault(); $('next').click(); } else if (k !== 'enter') $('next').click(); }
+  else if (k === 'arrowleft' || k === 'k') $('back').click();
+  else return;
+});
+
+// ---- the comparison, after every sentence is marked ----
+$('reveal').onclick = () => {
+  let sa = 0, va = 0, vin = 0, nv = 0;
+  const rows = ITEMS.map((it, i) => {
+    const m = get(it.id), r = it.r;
+    const sOK = m.subj === r[1];
+    const youV = m.none ? null : Math.min(...m.verb), rV = r[0].length ? r[0][0] : null;
+    const vOK = youV === rV;
+    if (sOK) sa++; if (vOK) va++; if (!m.none && r[0].length && m.verb.includes(rV)) vin++; if (m.none) nv++;
+    const w = j => j === null || j === undefined ? '—' : esc(it.tok[j][1]);
+    return `<tr><td>${i + 1}</td><td class="t">${esc(it.text)}</td><td class="${sOK ? 'ag' : 'dis'}">${w(m.subj)} / ${w(r[1])}</td><td class="${vOK ? 'ag' : 'dis'}">${w(youV)} / ${w(rV)}</td></tr>`;
+  });
+  $('big').innerHTML = `<div>${sa} of ${N}<span>subjects agree</span></div><div>${va} of ${N}<span>verbs start on the same word</span></div><div>${vin} of ${N - nv}<span>the rules' verb word is inside yours</span></div>`;
+  $('rows').innerHTML = rows.join('');
+  $('res').hidden = false; $('res').scrollIntoView({behavior: 'smooth'});
+};
+
+// ---- start ----
+render(); setSave();
+(async () => {
+  try {
+    db = await claude.use('db');
+    if (!db) { setSave(); return; }
+    const t = setTimeout(() => setSave(), 10000);
+    const snap = await db.collection('marks').get();
+    clearTimeout(t);
+    if (!snap.metadata || snap.metadata.fromCache === false || snap.docs.length) {
+      snap.docs.forEach(d => { const v = d.data(), id = d.id; const loc = marks[id]; if (!loc || (v.at || '') >= (loc.at || '')) marks[id] = {...blank(), ...v, verb: [...(v.verb || [])]}; });
+    }
+    Object.keys(marks).forEach(id => { if (!snap.docs.some(d => d.id === id)) pending.set(id, marks[id]); });
+    dbOK = true; render(); setSave(); if (pending.size) flush();
+  } catch (e) { db = null; setSave(); }
+})();
+}
+</script>
+</body>
+</html>
