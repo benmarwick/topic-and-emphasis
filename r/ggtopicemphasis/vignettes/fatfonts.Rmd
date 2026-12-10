@@ -71,8 +71,8 @@ ggplot(vol, aes(x, y, label = n)) +
 ```
 
 Look at the map from across the room and it is a picture: a ring of dark high ground around a paler crater. Look at it
-up close and every square is a number you can read: the summit square stands `r top$n` metres above `r base` m, at
-`r round(top$height)` m. The same ink does both jobs.
+up close and every square is a number you can read: the summit square reads `r top$n`, that is `r top$n` metres above
+`r base` m, or `r round(top$height)` m. The same ink does both jobs.
 
 These are FatFonts, designed by Miguel Nacenta, Uta Hinrichs and Sheelagh Carpendale (2012): numerals whose ink is in
 proportion to their value. `geom_fatfont()` draws them in ggplot2 from the designers' own outlines. This vignette shows
@@ -113,8 +113,8 @@ r2 <- sapply(1:99, function(v) ink(v, levels = 2)) / (1:99 * ink(1, levels = 2))
 ```
 
 Measured from the outlines, 47 has `r sprintf("%.1f", ink(47, levels = 2) / ink(1, levels = 2))` times the ink of a
-small 1. Across all the numerals from 1 to 99 in this face, ink divided by value runs from `r sprintf("%.2f", min(r2))`
-to `r sprintf("%.2f", max(r2))` of the 1's: close to proportional, but not exact.
+small 1. Across all the numerals from 1 to 99 in this face, the ink runs from `r sprintf("%.2f", min(r2))` to
+`r sprintf("%.2f", max(r2))` times the value: close to proportional, but not exact.
 
 ## Two readings of one picture
 
@@ -163,8 +163,8 @@ p_fat <- ggplot(win, aes(x, y, label = n)) + geom_fatfont() + labs(title = "FatF
 
 Two studies have tested this. Manteau, Nacenta and Mauderer (2017) compared colour scales, a tooltip that shows a value
 on demand, and FatFonts on three tasks. FatFonts were faster and more accurate for reading a value and for comparing
-two. For finding the highest or lowest value they were accurate, but the slowest. Han and Nacenta (2020) added digits
-alone and digits over colour, and concluded that hybrid displays of colour and digits could serve well where spatial
+two. For finding the highest or lowest value they were accurate, but the slowest. Han and Nacenta (2020) compared a wider
+set of displays, hybrids of colour and digits among them, and concluded that the hybrids could serve well where spatial
 resolution and speed are not the main concern.
 
 So FatFonts suit a table where both readings matter: the exact value of a cell, and the shape of the whole. If only the
@@ -237,7 +237,7 @@ ggplot(ap, aes(month, factor(year), label = n)) +
 ```
 
 From a distance the trend shows as the table darkens downward, and each summer as a darker band. Up close, the busiest
-month is readable as a number: `r peak$n` thousand, in `r peak$month` `r peak$year`.
+month is readable as a number: `r peak$n` thousand, in `r month.name[as.integer(peak$month)]` `r peak$year`.
 
 ## Size in ink, direction in colour
 
@@ -330,7 +330,7 @@ choose the one that reads best at the size you will print.
 ## Levels and range
 
 - **Choose the fewest levels that hold your largest value:** one for 0 to 9, two for up to 99, three for up to 999. A value under 10 drawn with two levels is a small digit in the middle of its cell, because its ink is a tenth of the same digit in the tens place.
-- **Draw a narrow range above a baseline.** The volcano's heights run from about `r floor(min(vol$height))` to `r ceiling(max(vol$height))` m. Drawn as they are, they would need three levels, and every square would be dark. Drawn as metres above `r base` m, they fit two levels and use the whole range of ink. Say so on the chart, as the map's caption does.
+- **Draw a narrow range above a baseline.** The volcano's heights run from about `r floor(min(vol$height))` to `r ceiling(max(vol$height))` m. Drawn as they are, they would need three levels, and every square would be pale and much like its neighbours. Drawn as metres above `r base` m, they fit two levels and use the whole range of ink. Say so on the chart, as the map's caption does.
 - **Never a log scale.** The point of a FatFont is that ink is in proportion to value. A log scale breaks that.
 
 ## Limits

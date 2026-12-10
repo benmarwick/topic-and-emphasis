@@ -139,12 +139,6 @@ jobs:
         run: Rscript data-raw/figures.R
       - name: Build the website, so an article that fails to run fails here
         run: Rscript -e 'pkgdown::build_site("r/ggtopicemphasis", override = list(destination = file.path(getwd(), "site-check")))'
-      - name: TEMPORARY print the figures into the log
-        run: |
-          for f in site-check/articles/fatfonts_files/figure-html/*.png; do
-            echo "BEGINPNG $(basename $f)"; base64 -w 4000 "$f"; echo "ENDPNG"
-          done
-          python3 -c "import re,html,sys; t=open('site-check/articles/fatfonts.html').read(); t=re.sub(r'(?s)<(script|style|pre).*?</\\1>','',t); t=re.sub(r'<[^>]+>','',t); print(re.sub(r'\n\s*\n+','\n',html.unescape(t)))"
       - uses: actions/upload-artifact@v4
         with:
           name: geom-gallery

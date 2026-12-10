@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.62.0 (2026-12-09)
+
+- **`r/ggtopicemphasis` 0.5.0: a FatFonts vignette.** `vignette("fatfonts")`, *FatFonts: numbers you can see*, is a new vignette, built by `R CMD check` and linked from the website's navigation bar and the README. It shows:
+  - what a FatFont is, with the ink of each digit measured from its outlines;
+  - the two readings of one picture, on a map of Maunga Whau from R's `volcano` data drawn as heights above a stated baseline;
+  - the same table as digits, a heat map, digits over a heat map and FatFonts, with what Manteau, Nacenta and Mauderer (2017) and Han and Nacenta (2020) found;
+  - open notes by lens in the 1859 chapter openings of Darwin's *Origin*, and why 1872 is not beside them;
+  - R's `AirPassengers` at three levels;
+  - change from 1859 to 1872 drawn as ink for size and colour for direction, flagged as untested;
+  - a numeral histogram of sentence lengths, and why FatFont stem-and-leaf plots mislead;
+  - the three faces; how to choose levels and a baseline;
+  - the limits: no negatives, zero and missing both blank (shown on R's `airquality` ozone, with missing days marked), square cells, captions and alt text;
+  - more ideas, and the credit the glyphs' licence asks for.
+
+  Every number in its prose and alt text is computed. The plan it follows is `docs/fatfonts-vignette-plan.md`.
+- **Nothing in the web page or the rule engine changed.** No note went or came.
+
 ## 0.61.0 (2026-12-09)
 
 - **`r/ggtopicemphasis` 0.4.0: documentation with one entry point and one deep dive.**
