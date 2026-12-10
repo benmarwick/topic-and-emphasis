@@ -203,9 +203,16 @@ The same table goes into a new help page (below), so it is in R as well as on th
    - a fresh reader (an agent given only the rendered Get started) can draw a picture of their own CSV without asking anything.
 9. **Release:** `ggtopicemphasis` 0.4.0, with a CHANGELOG entry that names what moved and why.
 
-## Decisions for the author
+## Decisions (settled with the author, 9 December 2026)
 
-1. **The Darwin article becomes a case study,** and Get started becomes a short tutorial. This plan rests on that.
-2. **The gallery folds into the deep dive,** with a redirect.
-3. **The reading-check wording:** say now that a model filled the table, or hold the case study back until you have marked the sentences yourself.
-4. **The register of the case study:** plain words as `CLAUDE.md` asks, or an academic register kept on purpose for that one article. If the second, add a line to `CLAUDE.md` saying so.
+1. **Get started becomes a short tutorial.** The Darwin study moves to an optional case study article.
+2. **Darwin throughout.** Get started and the deep dive draw on `te_example("origin")`, with the closing paragraph and the Introduction. They do not use the stand-in pair.
+3. **The gallery folds into the deep dive,** with a redirect from its old address.
+4. **The reading check:** say now that a model filled in the "true" readings and no person checked them. Replace them with the author's marks from *Marking Darwin* when those come back.
+5. **The case study keeps its academic register and its statistics as they are.**
+   - Its p-values and BH-adjusted tests stay unchanged.
+   - Of the five changes in section 4, items 3 (plain words) and 5 (the further check of references) are dropped.
+   - Items 1 (the reading-check wording), 2 (figures computed inline) and 4 (one figure setup) stay.
+   - Add a line to `CLAUDE.md` saying that the Darwin case study is written as a journal article, an exception to the rules for prose, and that every other document keeps them.
+6. **Everything else in the plan goes ahead:** the annotated "how to read it" figures, `?te_tables` and the codebook for `te_example()`, and the README hero with its thumbnails.
+7. **Who builds it.** This cloud session writes everything and pushes to a branch, `docs-ggte`. CI runs `R CMD check` and renders the vignette, the articles and the figures. The figures are reviewed from CI before merging to main.
