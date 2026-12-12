@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.62.1 (2026-12-12)
+
+- **Trial 26, failed: a late-interaction model does not see the late link well enough** (`docs/trials/RESULTS.md`). `mixedbread-ai/mxbai-edge-colbert-v0-17m` (17 million parameters, Apache-2.0), found in FastEmbed's list of models, compares two spans word by word. It ran on trial 1's rule with only the closeness changed.
+  - On the second set it caught 4 of 7 late links, against a mark of 5. It met the other two marks: 1 false alarm in 7, and 5 of 6 unrelated sentences seen as fresh starts.
+  - Those two marks rest on gaps of a few hundredths, because small words match in every sentence. The pair of words it would name as the link was two small words in 18 of 20 pairs.
+  - The script gave trial 1's counts again with all-MiniLM-L6-v2, so it reads the cases as the page does.
+  - Where the page divides each sentence is taken from the page (`tools/trials/late_link_spans.py`, `tools/trials/late_link_spans.json`). The scorer is `tools/trials/late_link_colbert.py`, and `tests/colbert_trial26.test.js` checks the table against `docs/trials/results-colbert-mxbai-edge-17m.json`.
+- **Nothing in the page or the rule engine changed.** No note went or came.
+
 ## 0.62.0 (2026-12-09)
 
 - **`r/ggtopicemphasis` 0.5.0: a FatFonts vignette.** `vignette("fatfonts")`, *FatFonts: numbers you can see*, is a new vignette, built by `R CMD check` and linked from the website's navigation bar and the README. It shows:

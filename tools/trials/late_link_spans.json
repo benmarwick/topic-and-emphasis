@@ -1,0 +1,1257 @@
+{
+ "note": "Where the page divides each sentence of the link cases of trial 1 (gnSpans in src/ui.js). split is the character offset of the main verb; null when the page divides nothing.",
+ "sets": {
+  "link": [
+   {
+    "kind": "front",
+    "case": 0,
+    "sents": [
+     {
+      "text": "After the council lifted the rent cap, tenants in the old town began to move far more often.",
+      "para": 0,
+      "split": 18,
+      "t": "After the council",
+      "s": "lifted the rent cap, tenants in the old town began to move far more often.",
+      "wt": 3,
+      "ws": 15,
+      "cw": true
+     },
+     {
+      "text": "This surge in relocation surprised officials who had expected little change.",
+      "para": 0,
+      "split": 25,
+      "t": "This surge in relocation",
+      "s": "surprised officials who had expected little change.",
+      "wt": 4,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 1,
+    "sents": [
+     {
+      "text": "The new vaccine cut hospital admissions among people over seventy by half.",
+      "para": 1,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     },
+     {
+      "text": "That drop in serious illness among the elderly freed beds for other patients.",
+      "para": 1,
+      "split": 5,
+      "t": "That",
+      "s": "drop in serious illness among the elderly freed beds for other patients.",
+      "wt": 1,
+      "ws": 12,
+      "cw": false
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 2,
+    "sents": [
+     {
+      "text": "Farmers in the valley switched from wheat to drought-resistant sorghum.",
+      "para": 2,
+      "split": 22,
+      "t": "Farmers in the valley",
+      "s": "switched from wheat to drought-resistant sorghum.",
+      "wt": 4,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "The hardier crop needs a third of the water that wheat does.",
+      "para": 2,
+      "split": 17,
+      "t": "The hardier crop",
+      "s": "needs a third of the water that wheat does.",
+      "wt": 3,
+      "ws": 9,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 3,
+    "sents": [
+     {
+      "text": "The bridge was closed after engineers found cracks in two of its steel cables.",
+      "para": 3,
+      "split": 11,
+      "t": "The bridge",
+      "s": "was closed after engineers found cracks in two of its steel cables.",
+      "wt": 2,
+      "ws": 12,
+      "cw": true
+     },
+     {
+      "text": "The damaged supports had been corroding for at least a decade.",
+      "para": 3,
+      "split": 21,
+      "t": "The damaged supports",
+      "s": "had been corroding for at least a decade.",
+      "wt": 3,
+      "ws": 8,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 4,
+    "sents": [
+     {
+      "text": "Students who slept less than six hours scored lower on the memory test.",
+      "para": 4,
+      "split": 46,
+      "t": "Students who slept less than six hours scored",
+      "s": "lower on the memory test.",
+      "wt": 8,
+      "ws": 5,
+      "cw": true
+     },
+     {
+      "text": "Poor recall after short nights has been reported in adults as well.",
+      "para": 4,
+      "split": 31,
+      "t": "Poor recall after short nights",
+      "s": "has been reported in adults as well.",
+      "wt": 5,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 5,
+    "sents": [
+     {
+      "text": "The company replaced its call centre with an automated chat system.",
+      "para": 5,
+      "split": 12,
+      "t": "The company",
+      "s": "replaced its call centre with an automated chat system.",
+      "wt": 2,
+      "ws": 9,
+      "cw": true
+     },
+     {
+      "text": "The software now handles most customer questions without human staff.",
+      "para": 5,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 6,
+    "sents": [
+     {
+      "text": "Archaeologists dated the charcoal from the lowest layer to forty thousand years ago.",
+      "para": 6,
+      "split": 15,
+      "t": "Archaeologists",
+      "s": "dated the charcoal from the lowest layer to forty thousand years ago.",
+      "wt": 1,
+      "ws": 12,
+      "cw": true
+     },
+     {
+      "text": "Such an early age for the burnt wood places people at the site before the last ice age.",
+      "para": 6,
+      "split": 37,
+      "t": "Such an early age for the burnt wood",
+      "s": "places people at the site before the last ice age.",
+      "wt": 8,
+      "ws": 10,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 7,
+    "sents": [
+     {
+      "text": "The city planted ten thousand street trees to cool its hottest districts.",
+      "para": 7,
+      "split": 9,
+      "t": "The city",
+      "s": "planted ten thousand street trees to cool its hottest districts.",
+      "wt": 2,
+      "ws": 10,
+      "cw": true
+     },
+     {
+      "text": "The added shade lowered summer pavement temperatures by several degrees.",
+      "para": 7,
+      "split": 16,
+      "t": "The added shade",
+      "s": "lowered summer pavement temperatures by several degrees.",
+      "wt": 3,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 0,
+    "sents": [
+     {
+      "text": "After the council lifted the rent cap, tenants in the old town began to move far more often.",
+      "para": 8,
+      "split": 18,
+      "t": "After the council",
+      "s": "lifted the rent cap, tenants in the old town began to move far more often.",
+      "wt": 3,
+      "ws": 15,
+      "cw": true
+     },
+     {
+      "text": "Officials who had expected little change were surprised by this surge in relocation.",
+      "para": 8,
+      "split": 41,
+      "t": "Officials who had expected little change",
+      "s": "were surprised by this surge in relocation.",
+      "wt": 6,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 1,
+    "sents": [
+     {
+      "text": "The new vaccine cut hospital admissions among people over seventy by half.",
+      "para": 9,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     },
+     {
+      "text": "Beds for other patients were freed by that drop in serious illness among the elderly.",
+      "para": 9,
+      "split": 24,
+      "t": "Beds for other patients",
+      "s": "were freed by that drop in serious illness among the elderly.",
+      "wt": 4,
+      "ws": 11,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 2,
+    "sents": [
+     {
+      "text": "Farmers in the valley switched from wheat to drought-resistant sorghum.",
+      "para": 10,
+      "split": 22,
+      "t": "Farmers in the valley",
+      "s": "switched from wheat to drought-resistant sorghum.",
+      "wt": 4,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "A third of the water that wheat needs is enough for the hardier crop.",
+      "para": 10,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 3,
+    "sents": [
+     {
+      "text": "The bridge was closed after engineers found cracks in two of its steel cables.",
+      "para": 11,
+      "split": 11,
+      "t": "The bridge",
+      "s": "was closed after engineers found cracks in two of its steel cables.",
+      "wt": 2,
+      "ws": 12,
+      "cw": true
+     },
+     {
+      "text": "Salt and rain had been corroding the damaged supports for at least a decade.",
+      "para": 11,
+      "split": 14,
+      "t": "Salt and rain",
+      "s": "had been corroding the damaged supports for at least a decade.",
+      "wt": 3,
+      "ws": 11,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 4,
+    "sents": [
+     {
+      "text": "Students who slept less than six hours scored lower on the memory test.",
+      "para": 12,
+      "split": 46,
+      "t": "Students who slept less than six hours scored",
+      "s": "lower on the memory test.",
+      "wt": 8,
+      "ws": 5,
+      "cw": true
+     },
+     {
+      "text": "Adults, too, have been reported to show poor recall after short nights.",
+      "para": 12,
+      "split": 13,
+      "t": "Adults, too,",
+      "s": "have been reported to show poor recall after short nights.",
+      "wt": 2,
+      "ws": 10,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 5,
+    "sents": [
+     {
+      "text": "The company replaced its call centre with an automated chat system.",
+      "para": 13,
+      "split": 12,
+      "t": "The company",
+      "s": "replaced its call centre with an automated chat system.",
+      "wt": 2,
+      "ws": 9,
+      "cw": true
+     },
+     {
+      "text": "Most questions from customers are now handled without human staff by the software.",
+      "para": 13,
+      "split": 30,
+      "t": "Most questions from customers",
+      "s": "are now handled without human staff by the software.",
+      "wt": 4,
+      "ws": 9,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 6,
+    "sents": [
+     {
+      "text": "Archaeologists dated the charcoal from the lowest layer to forty thousand years ago.",
+      "para": 14,
+      "split": 15,
+      "t": "Archaeologists",
+      "s": "dated the charcoal from the lowest layer to forty thousand years ago.",
+      "wt": 1,
+      "ws": 12,
+      "cw": true
+     },
+     {
+      "text": "People were at the site before the last ice age, if such an early age for the burnt wood is right.",
+      "para": 14,
+      "split": 7,
+      "t": "People",
+      "s": "were at the site before the last ice age, if such an early age for the burnt wood is right.",
+      "wt": 1,
+      "ws": 20,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 7,
+    "sents": [
+     {
+      "text": "The city planted ten thousand street trees to cool its hottest districts.",
+      "para": 15,
+      "split": 9,
+      "t": "The city",
+      "s": "planted ten thousand street trees to cool its hottest districts.",
+      "wt": 2,
+      "ws": 10,
+      "cw": true
+     },
+     {
+      "text": "Summer pavement temperatures fell by several degrees under the added shade.",
+      "para": 15,
+      "split": 29,
+      "t": "Summer pavement temperatures",
+      "s": "fell by several degrees under the added shade.",
+      "wt": 3,
+      "ws": 8,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 0,
+    "sents": [
+     {
+      "text": "After the council lifted the rent cap, tenants in the old town began to move far more often.",
+      "para": 16,
+      "split": 18,
+      "t": "After the council",
+      "s": "lifted the rent cap, tenants in the old town began to move far more often.",
+      "wt": 3,
+      "ws": 15,
+      "cw": true
+     },
+     {
+      "text": "Granite forms when magma cools slowly deep below the surface.",
+      "para": 16,
+      "split": 8,
+      "t": "Granite",
+      "s": "forms when magma cools slowly deep below the surface.",
+      "wt": 1,
+      "ws": 9,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 1,
+    "sents": [
+     {
+      "text": "The new vaccine cut hospital admissions among people over seventy by half.",
+      "para": 17,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     },
+     {
+      "text": "The orchestra tuned for ten minutes before the conductor arrived.",
+      "para": 17,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 2,
+    "sents": [
+     {
+      "text": "Farmers in the valley switched from wheat to drought-resistant sorghum.",
+      "para": 18,
+      "split": 22,
+      "t": "Farmers in the valley",
+      "s": "switched from wheat to drought-resistant sorghum.",
+      "wt": 4,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "Medieval scribes copied manuscripts by candlelight.",
+      "para": 18,
+      "split": 17,
+      "t": "Medieval scribes",
+      "s": "copied manuscripts by candlelight.",
+      "wt": 2,
+      "ws": 4,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 3,
+    "sents": [
+     {
+      "text": "The bridge was closed after engineers found cracks in two of its steel cables.",
+      "para": 19,
+      "split": 11,
+      "t": "The bridge",
+      "s": "was closed after engineers found cracks in two of its steel cables.",
+      "wt": 2,
+      "ws": 12,
+      "cw": true
+     },
+     {
+      "text": "Honeybees tell each other where flowers are through a dance.",
+      "para": 19,
+      "split": 10,
+      "t": "Honeybees",
+      "s": "tell each other where flowers are through a dance.",
+      "wt": 1,
+      "ws": 9,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 4,
+    "sents": [
+     {
+      "text": "Students who slept less than six hours scored lower on the memory test.",
+      "para": 20,
+      "split": 46,
+      "t": "Students who slept less than six hours scored",
+      "s": "lower on the memory test.",
+      "wt": 8,
+      "ws": 5,
+      "cw": true
+     },
+     {
+      "text": "The printing press spread through Europe within fifty years.",
+      "para": 20,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 5,
+    "sents": [
+     {
+      "text": "The company replaced its call centre with an automated chat system.",
+      "para": 21,
+      "split": 12,
+      "t": "The company",
+      "s": "replaced its call centre with an automated chat system.",
+      "wt": 2,
+      "ws": 9,
+      "cw": true
+     },
+     {
+      "text": "Glaciers carve valleys into a U shape as they advance.",
+      "para": 21,
+      "split": 32,
+      "t": "Glaciers carve valleys into a U",
+      "s": "shape as they advance.",
+      "wt": 6,
+      "ws": 4,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 6,
+    "sents": [
+     {
+      "text": "Archaeologists dated the charcoal from the lowest layer to forty thousand years ago.",
+      "para": 22,
+      "split": 15,
+      "t": "Archaeologists",
+      "s": "dated the charcoal from the lowest layer to forty thousand years ago.",
+      "wt": 1,
+      "ws": 12,
+      "cw": true
+     },
+     {
+      "text": "A sonnet has fourteen lines and a fixed rhyme scheme.",
+      "para": 22,
+      "split": 9,
+      "t": "A sonnet",
+      "s": "has fourteen lines and a fixed rhyme scheme.",
+      "wt": 2,
+      "ws": 8,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 7,
+    "sents": [
+     {
+      "text": "The city planted ten thousand street trees to cool its hottest districts.",
+      "para": 23,
+      "split": 9,
+      "t": "The city",
+      "s": "planted ten thousand street trees to cool its hottest districts.",
+      "wt": 2,
+      "ws": 10,
+      "cw": true
+     },
+     {
+      "text": "Tax law separates income from capital gains.",
+      "para": 23,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     }
+    ]
+   }
+  ],
+  "link_heldout": [
+   {
+    "kind": "front",
+    "case": 0,
+    "sents": [
+     {
+      "text": "The museum moved its Roman coins into a climate-controlled vault.",
+      "para": 0,
+      "split": 11,
+      "t": "The museum",
+      "s": "moved its Roman coins into a climate-controlled vault.",
+      "wt": 2,
+      "ws": 8,
+      "cw": true
+     },
+     {
+      "text": "The sealed store keeps the metal from tarnishing.",
+      "para": 0,
+      "split": 17,
+      "t": "The sealed store",
+      "s": "keeps the metal from tarnishing.",
+      "wt": 3,
+      "ws": 5,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 1,
+    "sents": [
+     {
+      "text": "Heavy rain flooded the lower fields before the harvest.",
+      "para": 1,
+      "split": 11,
+      "t": "Heavy rain",
+      "s": "flooded the lower fields before the harvest.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "The waterlogged ground ruined most of the potato crop.",
+      "para": 1,
+      "split": 23,
+      "t": "The waterlogged ground",
+      "s": "ruined most of the potato crop.",
+      "wt": 3,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 2,
+    "sents": [
+     {
+      "text": "The airline cut its fares on routes to the islands.",
+      "para": 2,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     },
+     {
+      "text": "Cheaper tickets brought a wave of weekend visitors.",
+      "para": 2,
+      "split": 16,
+      "t": "Cheaper tickets",
+      "s": "brought a wave of weekend visitors.",
+      "wt": 2,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 3,
+    "sents": [
+     {
+      "text": "Researchers taught a group of crows to pull a string for food.",
+      "para": 3,
+      "split": 12,
+      "t": "Researchers",
+      "s": "taught a group of crows to pull a string for food.",
+      "wt": 1,
+      "ws": 11,
+      "cw": true
+     },
+     {
+      "text": "The birds solved the puzzle faster on each attempt.",
+      "para": 3,
+      "split": 10,
+      "t": "The birds",
+      "s": "solved the puzzle faster on each attempt.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 4,
+    "sents": [
+     {
+      "text": "The hospital introduced a checklist for surgical teams.",
+      "para": 4,
+      "split": 13,
+      "t": "The hospital",
+      "s": "introduced a checklist for surgical teams.",
+      "wt": 2,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "This simple list of steps halved infections after operations.",
+      "para": 4,
+      "split": 26,
+      "t": "This simple list of steps",
+      "s": "halved infections after operations.",
+      "wt": 5,
+      "ws": 4,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 5,
+    "sents": [
+     {
+      "text": "The town replaced its diesel buses with electric ones.",
+      "para": 5,
+      "split": 9,
+      "t": "The town",
+      "s": "replaced its diesel buses with electric ones.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "The battery-powered fleet runs almost silently through the centre.",
+      "para": 5,
+      "split": 26,
+      "t": "The battery-powered fleet",
+      "s": "runs almost silently through the centre.",
+      "wt": 3,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 6,
+    "sents": [
+     {
+      "text": "A long drought emptied the reservoir above the town.",
+      "para": 6,
+      "split": 15,
+      "t": "A long drought",
+      "s": "emptied the reservoir above the town.",
+      "wt": 3,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "The shortage of stored water forced the council to ration supplies.",
+      "para": 6,
+      "split": 29,
+      "t": "The shortage of stored water",
+      "s": "forced the council to ration supplies.",
+      "wt": 5,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "front",
+    "case": 7,
+    "sents": [
+     {
+      "text": "The lab switched from glass slides to digital scans.",
+      "para": 7,
+      "split": 8,
+      "t": "The lab",
+      "s": "switched from glass slides to digital scans.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "The scanned images can be shared with colleagues in seconds.",
+      "para": 7,
+      "split": 19,
+      "t": "The scanned images",
+      "s": "can be shared with colleagues in seconds.",
+      "wt": 3,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 0,
+    "sents": [
+     {
+      "text": "The museum moved its Roman coins into a climate-controlled vault.",
+      "para": 8,
+      "split": 11,
+      "t": "The museum",
+      "s": "moved its Roman coins into a climate-controlled vault.",
+      "wt": 2,
+      "ws": 8,
+      "cw": true
+     },
+     {
+      "text": "Tarnishing of the metal is prevented by the sealed store.",
+      "para": 8,
+      "split": 24,
+      "t": "Tarnishing of the metal",
+      "s": "is prevented by the sealed store.",
+      "wt": 4,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 1,
+    "sents": [
+     {
+      "text": "Heavy rain flooded the lower fields before the harvest.",
+      "para": 9,
+      "split": 11,
+      "t": "Heavy rain",
+      "s": "flooded the lower fields before the harvest.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "Most of the potato crop was ruined by the waterlogged ground.",
+      "para": 9,
+      "split": 24,
+      "t": "Most of the potato crop",
+      "s": "was ruined by the waterlogged ground.",
+      "wt": 5,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 2,
+    "sents": [
+     {
+      "text": "The airline cut its fares on routes to the islands.",
+      "para": 10,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     },
+     {
+      "text": "A wave of weekend visitors arrived on the cheaper tickets.",
+      "para": 10,
+      "split": 27,
+      "t": "A wave of weekend visitors",
+      "s": "arrived on the cheaper tickets.",
+      "wt": 5,
+      "ws": 5,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 3,
+    "sents": [
+     {
+      "text": "Researchers taught a group of crows to pull a string for food.",
+      "para": 11,
+      "split": 12,
+      "t": "Researchers",
+      "s": "taught a group of crows to pull a string for food.",
+      "wt": 1,
+      "ws": 11,
+      "cw": true
+     },
+     {
+      "text": "Each attempt at the puzzle went faster for the birds.",
+      "para": 11,
+      "split": 27,
+      "t": "Each attempt at the puzzle",
+      "s": "went faster for the birds.",
+      "wt": 5,
+      "ws": 5,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 4,
+    "sents": [
+     {
+      "text": "The hospital introduced a checklist for surgical teams.",
+      "para": 12,
+      "split": 13,
+      "t": "The hospital",
+      "s": "introduced a checklist for surgical teams.",
+      "wt": 2,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "Infections after operations halved once teams followed this simple list of steps.",
+      "para": 12,
+      "split": 28,
+      "t": "Infections after operations",
+      "s": "halved once teams followed this simple list of steps.",
+      "wt": 3,
+      "ws": 9,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 5,
+    "sents": [
+     {
+      "text": "The town replaced its diesel buses with electric ones.",
+      "para": 13,
+      "split": 9,
+      "t": "The town",
+      "s": "replaced its diesel buses with electric ones.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "The centre is now almost silent as the battery-powered fleet runs through it.",
+      "para": 13,
+      "split": 11,
+      "t": "The centre",
+      "s": "is now almost silent as the battery-powered fleet runs through it.",
+      "wt": 2,
+      "ws": 11,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 6,
+    "sents": [
+     {
+      "text": "A long drought emptied the reservoir above the town.",
+      "para": 14,
+      "split": 15,
+      "t": "A long drought",
+      "s": "emptied the reservoir above the town.",
+      "wt": 3,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "The council was forced to ration supplies by the shortage of stored water.",
+      "para": 14,
+      "split": 12,
+      "t": "The council",
+      "s": "was forced to ration supplies by the shortage of stored water.",
+      "wt": 2,
+      "ws": 11,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "late",
+    "case": 7,
+    "sents": [
+     {
+      "text": "The lab switched from glass slides to digital scans.",
+      "para": 15,
+      "split": 8,
+      "t": "The lab",
+      "s": "switched from glass slides to digital scans.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "Colleagues can be sent the scanned images in seconds.",
+      "para": 15,
+      "split": 11,
+      "t": "Colleagues",
+      "s": "can be sent the scanned images in seconds.",
+      "wt": 1,
+      "ws": 8,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 0,
+    "sents": [
+     {
+      "text": "The museum moved its Roman coins into a climate-controlled vault.",
+      "para": 16,
+      "split": 11,
+      "t": "The museum",
+      "s": "moved its Roman coins into a climate-controlled vault.",
+      "wt": 2,
+      "ws": 8,
+      "cw": true
+     },
+     {
+      "text": "Kangaroos carry their young in a pouch.",
+      "para": 16,
+      "split": 10,
+      "t": "Kangaroos",
+      "s": "carry their young in a pouch.",
+      "wt": 1,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 1,
+    "sents": [
+     {
+      "text": "Heavy rain flooded the lower fields before the harvest.",
+      "para": 17,
+      "split": 11,
+      "t": "Heavy rain",
+      "s": "flooded the lower fields before the harvest.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "Chess openings are named after players and places.",
+      "para": 17,
+      "split": 15,
+      "t": "Chess openings",
+      "s": "are named after players and places.",
+      "wt": 2,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 2,
+    "sents": [
+     {
+      "text": "The airline cut its fares on routes to the islands.",
+      "para": 18,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     },
+     {
+      "text": "Copper conducts electricity better than iron.",
+      "para": 18,
+      "split": 7,
+      "t": "Copper",
+      "s": "conducts electricity better than iron.",
+      "wt": 1,
+      "ws": 5,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 3,
+    "sents": [
+     {
+      "text": "Researchers taught a group of crows to pull a string for food.",
+      "para": 19,
+      "split": 12,
+      "t": "Researchers",
+      "s": "taught a group of crows to pull a string for food.",
+      "wt": 1,
+      "ws": 11,
+      "cw": true
+     },
+     {
+      "text": "The treaty was signed in a railway carriage.",
+      "para": 19,
+      "split": 11,
+      "t": "The treaty",
+      "s": "was signed in a railway carriage.",
+      "wt": 2,
+      "ws": 6,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 4,
+    "sents": [
+     {
+      "text": "The hospital introduced a checklist for surgical teams.",
+      "para": 20,
+      "split": 13,
+      "t": "The hospital",
+      "s": "introduced a checklist for surgical teams.",
+      "wt": 2,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "Volcanic soil is rich in minerals.",
+      "para": 20,
+      "split": 14,
+      "t": "Volcanic soil",
+      "s": "is rich in minerals.",
+      "wt": 2,
+      "ws": 4,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 5,
+    "sents": [
+     {
+      "text": "The town replaced its diesel buses with electric ones.",
+      "para": 21,
+      "split": 9,
+      "t": "The town",
+      "s": "replaced its diesel buses with electric ones.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "Shakespeare wrote thirty-seven plays.",
+      "para": 21,
+      "split": 12,
+      "t": "Shakespeare",
+      "s": "wrote thirty-seven plays.",
+      "wt": 1,
+      "ws": 3,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 6,
+    "sents": [
+     {
+      "text": "A long drought emptied the reservoir above the town.",
+      "para": 22,
+      "split": 15,
+      "t": "A long drought",
+      "s": "emptied the reservoir above the town.",
+      "wt": 3,
+      "ws": 6,
+      "cw": true
+     },
+     {
+      "text": "Jazz grew out of ragtime and the blues.",
+      "para": 22,
+      "split": 5,
+      "t": "Jazz",
+      "s": "grew out of ragtime and the blues.",
+      "wt": 1,
+      "ws": 7,
+      "cw": true
+     }
+    ]
+   },
+   {
+    "kind": "none",
+    "case": 7,
+    "sents": [
+     {
+      "text": "The lab switched from glass slides to digital scans.",
+      "para": 23,
+      "split": 8,
+      "t": "The lab",
+      "s": "switched from glass slides to digital scans.",
+      "wt": 2,
+      "ws": 7,
+      "cw": true
+     },
+     {
+      "text": "The Nile floods every summer.",
+      "para": 23,
+      "split": null,
+      "t": null,
+      "s": null,
+      "wt": null,
+      "ws": null,
+      "cw": null
+     }
+    ]
+   }
+  ]
+ }
+}

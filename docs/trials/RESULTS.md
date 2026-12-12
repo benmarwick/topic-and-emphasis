@@ -1132,6 +1132,40 @@ In both tables below, each cell gives true items let through and false alarms. T
 
 **Decision: all-MiniLM-L6-v2 stays.** No candidate passed every mark, which is the plan's rule for keeping it. bge-small-en-v1.5, the only candidate to reach stage 2, failed three lines of the fresh set and the WebGPU check. Nothing in the page was changed.
 
+## 26. Does a late-interaction model see the link that arrives after the verb?
+
+**The idea.** The page's meaning model gives a span of text one vector. A late-interaction (ColBERT) model gives every word a vector, and two spans are as close as their words are to their best partners on the other side. Such a model might see a link wherever it sits in the sentence, and could name the two words that make it. The model was found in FastEmbed's list of models in December 2026.
+
+**The model.** `mixedbread-ai/mxbai-edge-colbert-v0-17m` at revision `592c641`: 17 million parameters, a vector of 48 numbers for each token, English, Apache-2.0. FastEmbed lists its ONNX file at 68 MB. It was read in Python through PyLate, at full precision, on GitHub's servers, because Hugging Face cannot be reached where the page is built. No browser file was tried.
+
+**The method.** Trial 1's rule, as the page runs it, with one change: how close two spans are. The closeness of two spans is the mean of each word's best match on the other side, taken both ways and averaged. The lines, the kinds and the mark are the page's (`src/ui.js`). Where the page divides each sentence was taken from the page (`tools/trials/late_link_spans.py`). The margin was chosen on the first set by run_trials.py's rule. Two readings were run: each span read on its own, as the page reads spans, and each sentence read whole, with the words of each span taken from it. Which reading would be judged was fixed before the second set was scored: the one with more late links caught less false alarms on the first set.
+
+The same script, with all-MiniLM-L6-v2 at full precision in place of the late-interaction model, gave trial 1's counts on the second set again: 1 of 7 late links, 1 of 7 false alarms, 3 of 6 fresh starts, 6 of 7 front links seen as linked. So the script reads the cases as the page does.
+
+**The result.** The marks are for the second set, with the reading on its own, which was judged. A figure in bold misses its mark.
+
+| | pass mark | MiniLM, this script | on its own, first set | on its own, second set | read whole, second set |
+|---|---|---|---|---|---|
+| late links marked as late | at least 5 of 7 | 1 of 7 | 4 of 6 | **4 of 7** | 0 of 7 |
+| front links wrongly marked as late | at most 1 of 7 | 1 of 7 | 1 of 6 | 1 of 7 | 0 of 7 |
+| unrelated sentences marked as late | | 0 of 6 | 0 of 5 | 1 of 6 | 0 of 6 |
+| front links seen as linked | | 6 of 7 | 3 of 6 | 6 of 7 | 6 of 7 |
+| unrelated sentences seen as a fresh start | at least 5 of 6 | 3 of 6 | 4 of 5 | 5 of 6 | 5 of 6 |
+| the margin, chosen on the first set | | 0.20 | 0.01 | 0.01 | 0.30 |
+
+The counts are in [results-colbert-mxbai-edge-17m.json](results-colbert-mxbai-edge-17m.json).
+
+**What it shows.**
+
+- It misses the first mark by one late link. It meets the other two, and it is the first model to see 5 of 6 unrelated sentences as fresh starts.
+- The meeting is weaker than it looks. Every closeness falls between 0.85 and 0.98, because small words such as "the" and "a" match their like in any sentence at about 0.99. The gaps the mark reads are 0.014 to 0.045, and the margin chosen was 0.01, the lowest the rule tries. No other margin did as well on the first set.
+- The fresh-start line, taken from the draft, sits at 0.96. It catches unrelated sentences, and it also catches linked ones: 3 of the 7 late links and 1 of the 7 front links fell below it in the second set, and 5 of the 6 late links in the first.
+- The two words it would name are almost never the link. In 18 of the 20 pairs of the second set, the closest pair of words was two small words ("the" and "a", "of" and "a").
+- Read whole, it sees no late link at all. Each word of an opening carries the meaning of its whole sentence, so the opening is as close to the sentence before as the close is.
+- Leaving out small words might help. That idea came from the second set, so it would need a third set written before it is run.
+
+**Decision: not shipped.** It misses a mark, its two met marks rest on gaps of a few hundredths, and the words it would name are not the link.
+
 ## Not run when the marks were set
 
 Three models could not be downloaded where trials 1 to 3 were run, and their pass marks were written down then. All three have since been run: ModernBERT-base-nli (trial 4), EmbeddingGemma (trial 5) and LettuceDetect (trial 6). The marks for the last two are kept here as they were set. [LOCAL.md](LOCAL.md) says how to run the trials on a computer that can download the models.
@@ -1186,3 +1220,4 @@ The best-paper and outstanding-paper lists of ACL 2026 were read for anything th
 22. Three small entailment models built on the Ettin encoders, with windows of 7,999 tokens, failed trial 2's marks on two sets of claims at both precisions (trial 21). On a whole paragraph they found few supports and lost most contradictions; the two EttinX models read every long section as support, the unrelated ones too. On single sentences they were nearly as good as the shipped model. A long window is not the same as reading a section.
 23. On a third set of 40 diagrams written blind, the far-rebuttal flag met both its marks (0 of 28 real rebuttals, 37 of 40 swapped), and asking about evidence only when no grounds sentence has any met two of three, missing by one: 4 of 34 diagrams with evidence were asked, where the cue it replaces asked 14 (trial 22). The author shipped both. The four misses are evidence the cue cannot read: counts in words, and observations with no number.
 24. Judged on equal terms, with MiniLM's lines chosen by the same rule as the candidate's, bge-small-en-v1.5 met every mark on trial 10's held-out cases and missed three of five lines on a fresh set; its 16-bit WebGPU file still drifts by 0.1312 (trial 25). Trial 10's fail at 8 bits came from comparing against MiniLM's hand-set lines, and the fresh set fails it again. Three newer small models (mdbr-leaf-mt, mxbai-embed-xsmall-v1, granite-embedding-small-english-r2) did not pass the rank marks of trial 8. All-MiniLM-L6-v2 stays.
+25. A late-interaction model, which compares spans word by word, caught 4 of 7 late links against a mark of 5, and saw 5 of 6 unrelated sentences as fresh starts (trial 26). Its closeness is crowded between 0.85 and 0.98, because small words match everywhere, and the pair of words it would name as the link was two small words in 18 of 20 pairs.
