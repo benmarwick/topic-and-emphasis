@@ -1,0 +1,1787 @@
+{
+ "trial": 26,
+ "model": "mixedbread-ai/mxbai-edge-colbert-v0-17m",
+ "spans": "tools/trials/late_link_spans.json",
+ "runs": {
+  "minilm": {
+   "margin": 0.2,
+   "margins_that_tie": [
+    0.19,
+    0.21
+   ],
+   "late_caught_less_false_alarms_on_first_set": 4,
+   "first_set": {
+    "fresh_start_below": 0.1264,
+    "late_link_at_or_above": 0.2346,
+    "pairs": [
+     {
+      "kind_of_pair": "front",
+      "case": 0,
+      "kind": "chain",
+      "ts": 0.453,
+      "tt": 0.172,
+      "ls": 0.1867,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 2,
+      "kind": "both",
+      "ts": 0.3648,
+      "tt": 0.4069,
+      "ls": 0.5824,
+      "gap": 0.1755
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 3,
+      "kind": "chain",
+      "ts": 0.3854,
+      "tt": 0.2764,
+      "ls": 0.4207,
+      "gap": 0.0353
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 4,
+      "kind": "chain",
+      "ts": 0.4571,
+      "tt": 0.3707,
+      "ls": 0.1973,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 5,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 6,
+      "kind": "chain",
+      "ts": 0.5001,
+      "tt": 0.3516,
+      "ls": 0.4231,
+      "gap": -0.077
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 7,
+      "kind": "both",
+      "ts": 0.1932,
+      "tt": 0.1652,
+      "ls": 0.3792,
+      "gap": 0.1861
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.1766,
+      "tt": 0.1818,
+      "ls": 0.4507,
+      "gap": 0.2689
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 3,
+      "kind": "same",
+      "ts": 0.0429,
+      "tt": 0.2928,
+      "ls": 0.5036,
+      "gap": 0.2108
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 4,
+      "kind": "same",
+      "ts": -0.0339,
+      "tt": 0.1926,
+      "ls": 0.4093,
+      "gap": 0.2167
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 5,
+      "kind": "same",
+      "ts": 0.1256,
+      "tt": 0.2523,
+      "ls": 0.4167,
+      "gap": 0.1645
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 6,
+      "kind": "same",
+      "ts": 0.0504,
+      "tt": 0.291,
+      "ls": 0.545,
+      "gap": 0.254
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 7,
+      "kind": "chain",
+      "ts": 0.3345,
+      "tt": 0.0716,
+      "ls": 0.1621,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 0,
+      "kind": "same",
+      "ts": 0.0125,
+      "tt": 0.2018,
+      "ls": 0.1129,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 2,
+      "kind": "same",
+      "ts": 0.0893,
+      "tt": 0.2861,
+      "ls": 0.0876,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 3,
+      "kind": "same",
+      "ts": 0.0529,
+      "tt": 0.1931,
+      "ls": 0.1418,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 4,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 5,
+      "kind": "cold",
+      "ts": -0.0151,
+      "tt": 0.0436,
+      "ls": 0.1041,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 6,
+      "kind": "same",
+      "ts": 0.0337,
+      "tt": 0.1565,
+      "ls": 0.0875,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 7,
+      "kind": "na"
+     }
+    ],
+    "marks_by_kind": {
+     "front": {
+      "chain": 4,
+      "na": 2,
+      "both": 2
+     },
+     "late": {
+      "late": 4,
+      "na": 2,
+      "same": 1,
+      "chain": 1
+     },
+     "none": {
+      "same": 4,
+      "na": 3,
+      "cold": 1
+     }
+    },
+    "could_be_measured": {
+     "front": 6,
+     "late": 6,
+     "none": 5
+    },
+    "late_marked_late": 4,
+    "front_marked_late": 0,
+    "unrelated_marked_late": 0,
+    "front_seen_as_linked": 6,
+    "unrelated_marked_as_a_fresh_start": 1
+   },
+   "second_set": {
+    "fresh_start_below": 0.1588,
+    "late_link_at_or_above": 0.2892,
+    "pairs": [
+     {
+      "kind_of_pair": "front",
+      "case": 0,
+      "kind": "same",
+      "ts": 0.268,
+      "tt": 0.3999,
+      "ls": 0.2023,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 1,
+      "kind": "chain",
+      "ts": 0.5073,
+      "tt": 0.4123,
+      "ls": 0.4195,
+      "gap": -0.0877
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 3,
+      "kind": "chain",
+      "ts": 0.4962,
+      "tt": 0.3001,
+      "ls": 0.1235,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.1513,
+      "tt": 0.0485,
+      "ls": 0.3682,
+      "gap": 0.2169
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 5,
+      "kind": "chain",
+      "ts": 0.4068,
+      "tt": 0.2328,
+      "ls": 0.2144,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 6,
+      "kind": "same",
+      "ts": 0.3969,
+      "tt": 0.4952,
+      "ls": 0.289,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 7,
+      "kind": "chain",
+      "ts": 0.6002,
+      "tt": 0.2658,
+      "ls": 0.189,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.1818,
+      "tt": 0.1701,
+      "ls": 0.2006,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 1,
+      "kind": "chain",
+      "ts": 0.3359,
+      "tt": 0.0962,
+      "ls": 0.5037,
+      "gap": 0.1679
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 3,
+      "kind": "same",
+      "ts": 0.151,
+      "tt": 0.2369,
+      "ls": 0.4153,
+      "gap": 0.1784
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 4,
+      "kind": "both",
+      "ts": 0.3681,
+      "tt": 0.3488,
+      "ls": 0.3954,
+      "gap": 0.0273
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 5,
+      "kind": "same",
+      "ts": 0.1335,
+      "tt": 0.548,
+      "ls": 0.3101,
+      "gap": -0.2379
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.1769,
+      "tt": 0.1778,
+      "ls": 0.4274,
+      "gap": 0.2496
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 7,
+      "kind": "same",
+      "ts": 0.1181,
+      "tt": 0.3961,
+      "ls": 0.5094,
+      "gap": 0.1133
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 0,
+      "kind": "same",
+      "ts": 0.0761,
+      "tt": 0.1967,
+      "ls": 0.1259,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 1,
+      "kind": "cold",
+      "ts": 0.0881,
+      "tt": 0.0519,
+      "ls": 0.1322,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 3,
+      "kind": "same",
+      "ts": 0.0931,
+      "tt": 0.2688,
+      "ls": 0.059,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 4,
+      "kind": "cold",
+      "ts": -0.0514,
+      "tt": 0.0319,
+      "ls": 0.0481,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 5,
+      "kind": "same",
+      "ts": 0.0352,
+      "tt": 0.328,
+      "ls": 0.2209,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.1098,
+      "tt": 0.1375,
+      "ls": 0.1655,
+      "gap": null
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 7,
+      "kind": "na"
+     }
+    ],
+    "marks_by_kind": {
+     "front": {
+      "same": 2,
+      "chain": 4,
+      "na": 1,
+      "late": 1
+     },
+     "late": {
+      "both": 2,
+      "chain": 1,
+      "na": 1,
+      "same": 3,
+      "late": 1
+     },
+     "none": {
+      "same": 3,
+      "cold": 3,
+      "na": 2
+     }
+    },
+    "could_be_measured": {
+     "front": 7,
+     "late": 7,
+     "none": 6
+    },
+    "late_marked_late": 1,
+    "front_marked_late": 1,
+    "unrelated_marked_late": 0,
+    "front_seen_as_linked": 6,
+    "unrelated_marked_as_a_fresh_start": 3
+   }
+  },
+  "colbert-alone": {
+   "margin": 0.01,
+   "margins_that_tie": [
+    0.01,
+    0.01
+   ],
+   "late_caught_less_false_alarms_on_first_set": 3,
+   "first_set": {
+    "fresh_start_below": 0.9598,
+    "late_link_at_or_above": 0.9761,
+    "pairs": [
+     {
+      "kind_of_pair": "front",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.9722,
+      "tt": 0.9555,
+      "ls": 0.9691,
+      "gap": null,
+      "closest_words": [
+       "who",
+       "the",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 2,
+      "kind": "both",
+      "ts": 0.963,
+      "tt": 0.9614,
+      "ls": 0.9768,
+      "gap": 0.0138,
+      "closest_words": [
+       "wheat",
+       "wheat",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.9645,
+      "tt": 0.9478,
+      "ls": 0.9736,
+      "gap": null,
+      "closest_words": [
+       "for",
+       "was",
+       0.989
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9568,
+      "tt": 0.9523,
+      "ls": 0.9757,
+      "gap": null,
+      "closest_words": [
+       "as",
+       "the",
+       0.99
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 5,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.9804,
+      "tt": 0.931,
+      "ls": 0.9781,
+      "gap": -0.0023,
+      "closest_words": [
+       "the",
+       "the",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 7,
+      "kind": "cold",
+      "ts": 0.9541,
+      "tt": 0.9355,
+      "ls": 0.967,
+      "gap": null,
+      "closest_words": [
+       "by",
+       "its",
+       0.99
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.9584,
+      "tt": 0.9492,
+      "ls": 0.9778,
+      "gap": 0.0194,
+      "closest_words": [
+       "in",
+       "the",
+       0.994
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 3,
+      "kind": "cold",
+      "ts": 0.948,
+      "tt": 0.9258,
+      "ls": 0.9778,
+      "gap": 0.0298,
+      "closest_words": [
+       "the",
+       "in",
+       0.994
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9596,
+      "tt": 0.9538,
+      "ls": 0.9732,
+      "gap": null,
+      "closest_words": [
+       "to",
+       "the",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 5,
+      "kind": "both",
+      "ts": 0.968,
+      "tt": 0.9523,
+      "ls": 0.9799,
+      "gap": 0.012,
+      "closest_words": [
+       "the",
+       "an",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.9416,
+      "tt": 0.9036,
+      "ls": 0.9824,
+      "gap": 0.0408,
+      "closest_words": [
+       "the",
+       "the",
+       0.998
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 7,
+      "kind": "cold",
+      "ts": 0.9382,
+      "tt": 0.9041,
+      "ls": 0.966,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "its",
+       0.991
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.9268,
+      "tt": 0.9156,
+      "ls": 0.9666,
+      "gap": null,
+      "closest_words": [
+       "when",
+       "to",
+       0.992
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 2,
+      "kind": "cold",
+      "ts": 0.9558,
+      "tt": 0.9527,
+      "ls": 0.9581,
+      "gap": null,
+      "closest_words": [
+       "by",
+       "to",
+       0.986
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 3,
+      "kind": "cold",
+      "ts": 0.9378,
+      "tt": 0.9213,
+      "ls": 0.9719,
+      "gap": null,
+      "closest_words": [
+       "a",
+       "in",
+       0.988
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 4,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 5,
+      "kind": "cold",
+      "ts": 0.9565,
+      "tt": 0.9423,
+      "ls": 0.9658,
+      "gap": null,
+      "closest_words": [
+       "as",
+       "an",
+       0.982
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.9694,
+      "tt": 0.9302,
+      "ls": 0.9722,
+      "gap": null,
+      "closest_words": [
+       "a",
+       "the",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 7,
+      "kind": "na"
+     }
+    ],
+    "marks_by_kind": {
+     "front": {
+      "both": 3,
+      "na": 2,
+      "late": 1,
+      "cold": 2
+     },
+     "late": {
+      "late": 4,
+      "na": 2,
+      "cold": 2
+     },
+     "none": {
+      "cold": 4,
+      "na": 3,
+      "both": 1
+     }
+    },
+    "could_be_measured": {
+     "front": 6,
+     "late": 6,
+     "none": 5
+    },
+    "late_marked_late": 4,
+    "front_marked_late": 1,
+    "unrelated_marked_late": 0,
+    "front_seen_as_linked": 3,
+    "unrelated_marked_as_a_fresh_start": 4
+   },
+   "second_set": {
+    "fresh_start_below": 0.9611,
+    "late_link_at_or_above": 0.9749,
+    "pairs": [
+     {
+      "kind_of_pair": "front",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.9623,
+      "tt": 0.956,
+      "ls": 0.9635,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "its",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 1,
+      "kind": "both",
+      "ts": 0.9618,
+      "tt": 0.9255,
+      "ls": 0.9707,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 3,
+      "kind": "cold",
+      "ts": 0.9605,
+      "tt": 0.9222,
+      "ls": 0.9792,
+      "gap": 0.0187,
+      "closest_words": [
+       "the",
+       "a",
+       0.992
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 4,
+      "kind": "both",
+      "ts": 0.9795,
+      "tt": 0.9649,
+      "ls": 0.9653,
+      "gap": null,
+      "closest_words": [
+       "after",
+       "a",
+       0.981
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 5,
+      "kind": "both",
+      "ts": 0.9676,
+      "tt": 0.9482,
+      "ls": 0.9574,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "The",
+       0.988
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.9697,
+      "tt": 0.9668,
+      "ls": 0.9709,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 7,
+      "kind": "both",
+      "ts": 0.974,
+      "tt": 0.964,
+      "ls": 0.9663,
+      "gap": null,
+      "closest_words": [
+       "in",
+       "to",
+       0.986
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.9634,
+      "tt": 0.9459,
+      "ls": 0.9732,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "a",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 1,
+      "kind": "both",
+      "ts": 0.9678,
+      "tt": 0.9222,
+      "ls": 0.9737,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.9723,
+      "tt": 0.9531,
+      "ls": 0.9747,
+      "gap": null,
+      "closest_words": [
+       "for",
+       "to",
+       0.99
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9532,
+      "tt": 0.9415,
+      "ls": 0.9793,
+      "gap": 0.026,
+      "closest_words": [
+       "of",
+       "a",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 5,
+      "kind": "both",
+      "ts": 0.9469,
+      "tt": 0.9628,
+      "ls": 0.9766,
+      "gap": 0.0138,
+      "closest_words": [
+       "it",
+       "its",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.9599,
+      "tt": 0.9508,
+      "ls": 0.9754,
+      "gap": 0.0155,
+      "closest_words": [
+       "the",
+       "the",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 7,
+      "kind": "cold",
+      "ts": 0.9321,
+      "tt": 0.921,
+      "ls": 0.9771,
+      "gap": 0.045,
+      "closest_words": [
+       "the",
+       "to",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.9551,
+      "tt": 0.9439,
+      "ls": 0.9569,
+      "gap": null,
+      "closest_words": [
+       "a",
+       "a",
+       0.986
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 1,
+      "kind": "cold",
+      "ts": 0.8963,
+      "tt": 0.8529,
+      "ls": 0.9691,
+      "gap": null,
+      "closest_words": [
+       "are",
+       "the",
+       0.989
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.963,
+      "tt": 0.9383,
+      "ls": 0.9769,
+      "gap": 0.0139,
+      "closest_words": [
+       "a",
+       "a",
+       0.992
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9389,
+      "tt": 0.9248,
+      "ls": 0.968,
+      "gap": null,
+      "closest_words": [
+       "is",
+       "a",
+       0.987
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 5,
+      "kind": "cold",
+      "ts": 0.9557,
+      "tt": 0.9461,
+      "ls": 0.9432,
+      "gap": null,
+      "closest_words": [
+       "wrote",
+       "its",
+       0.955
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.9391,
+      "tt": 0.9209,
+      "ls": 0.9672,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.988
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 7,
+      "kind": "na"
+     }
+    ],
+    "marks_by_kind": {
+     "front": {
+      "both": 6,
+      "na": 1,
+      "late": 1
+     },
+     "late": {
+      "both": 3,
+      "na": 1,
+      "late": 4
+     },
+     "none": {
+      "cold": 5,
+      "na": 2,
+      "late": 1
+     }
+    },
+    "could_be_measured": {
+     "front": 7,
+     "late": 7,
+     "none": 6
+    },
+    "late_marked_late": 4,
+    "front_marked_late": 1,
+    "unrelated_marked_late": 1,
+    "front_seen_as_linked": 6,
+    "unrelated_marked_as_a_fresh_start": 5
+   }
+  },
+  "colbert-context": {
+   "margin": 0.3,
+   "margins_that_tie": [
+    0.01,
+    0.6
+   ],
+   "late_caught_less_false_alarms_on_first_set": 0,
+   "first_set": {
+    "fresh_start_below": 0.9736,
+    "late_link_at_or_above": 0.9782,
+    "pairs": [
+     {
+      "kind_of_pair": "front",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.9787,
+      "tt": 0.9817,
+      "ls": 0.9745,
+      "gap": null,
+      "closest_words": [
+       "who",
+       "the",
+       0.994
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 2,
+      "kind": "both",
+      "ts": 0.9692,
+      "tt": 0.9779,
+      "ls": 0.9746,
+      "gap": null,
+      "closest_words": [
+       "wheat",
+       "wheat",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.9745,
+      "tt": 0.976,
+      "ls": 0.9763,
+      "gap": null,
+      "closest_words": [
+       "been",
+       "was",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9686,
+      "tt": 0.9677,
+      "ls": 0.9796,
+      "gap": 0.011,
+      "closest_words": [
+       "in",
+       "the",
+       0.992
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 5,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.978,
+      "tt": 0.9629,
+      "ls": 0.9762,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 7,
+      "kind": "both",
+      "ts": 0.9695,
+      "tt": 0.9781,
+      "ls": 0.9684,
+      "gap": null,
+      "closest_words": [
+       "by",
+       "its",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 0,
+      "kind": "both",
+      "ts": 0.9724,
+      "tt": 0.9759,
+      "ls": 0.9793,
+      "gap": 0.0034,
+      "closest_words": [
+       "in",
+       "the",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 3,
+      "kind": "cold",
+      "ts": 0.9627,
+      "tt": 0.9613,
+      "ls": 0.9764,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "The",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9706,
+      "tt": 0.9707,
+      "ls": 0.9756,
+      "gap": null,
+      "closest_words": [
+       "to",
+       "the",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 5,
+      "kind": "both",
+      "ts": 0.9774,
+      "tt": 0.9804,
+      "ls": 0.9826,
+      "gap": 0.0021,
+      "closest_words": [
+       "the",
+       "an",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.9684,
+      "tt": 0.957,
+      "ls": 0.9802,
+      "gap": 0.0119,
+      "closest_words": [
+       "the",
+       "the",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 7,
+      "kind": "cold",
+      "ts": 0.9564,
+      "tt": 0.9547,
+      "ls": 0.9772,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "its",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.9394,
+      "tt": 0.9428,
+      "ls": 0.9683,
+      "gap": null,
+      "closest_words": [
+       "when",
+       "to",
+       0.991
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 1,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 2,
+      "kind": "cold",
+      "ts": 0.9591,
+      "tt": 0.9675,
+      "ls": 0.961,
+      "gap": null,
+      "closest_words": [
+       "by",
+       "in",
+       0.987
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 3,
+      "kind": "cold",
+      "ts": 0.9521,
+      "tt": 0.9538,
+      "ls": 0.9687,
+      "gap": null,
+      "closest_words": [
+       "a",
+       "in",
+       0.988
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 4,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 5,
+      "kind": "cold",
+      "ts": 0.9625,
+      "tt": 0.9713,
+      "ls": 0.9791,
+      "gap": 0.0078,
+      "closest_words": [
+       "as",
+       "The",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.966,
+      "tt": 0.953,
+      "ls": 0.9677,
+      "gap": null,
+      "closest_words": [
+       "a",
+       "the",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 7,
+      "kind": "na"
+     }
+    ],
+    "marks_by_kind": {
+     "front": {
+      "both": 5,
+      "na": 2,
+      "cold": 1
+     },
+     "late": {
+      "both": 2,
+      "na": 2,
+      "cold": 4
+     },
+     "none": {
+      "cold": 5,
+      "na": 3
+     }
+    },
+    "could_be_measured": {
+     "front": 6,
+     "late": 6,
+     "none": 5
+    },
+    "late_marked_late": 0,
+    "front_marked_late": 0,
+    "unrelated_marked_late": 0,
+    "front_seen_as_linked": 5,
+    "unrelated_marked_as_a_fresh_start": 5
+   },
+   "second_set": {
+    "fresh_start_below": 0.9727,
+    "late_link_at_or_above": 0.9759,
+    "pairs": [
+     {
+      "kind_of_pair": "front",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.9681,
+      "tt": 0.9718,
+      "ls": 0.9684,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "a",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 1,
+      "kind": "both",
+      "ts": 0.9751,
+      "tt": 0.9674,
+      "ls": 0.972,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.9772,
+      "tt": 0.9669,
+      "ls": 0.9745,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "a",
+       0.994
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 4,
+      "kind": "both",
+      "ts": 0.9814,
+      "tt": 0.9843,
+      "ls": 0.9746,
+      "gap": null,
+      "closest_words": [
+       "after",
+       "The",
+       0.984
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 5,
+      "kind": "both",
+      "ts": 0.9707,
+      "tt": 0.973,
+      "ls": 0.9736,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "The",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.9769,
+      "tt": 0.9799,
+      "ls": 0.9722,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "front",
+      "case": 7,
+      "kind": "both",
+      "ts": 0.9785,
+      "tt": 0.9806,
+      "ls": 0.9773,
+      "gap": -0.0033,
+      "closest_words": [
+       "can",
+       "The",
+       0.995
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.9679,
+      "tt": 0.971,
+      "ls": 0.9731,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "a",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 1,
+      "kind": "both",
+      "ts": 0.9731,
+      "tt": 0.9616,
+      "ls": 0.9749,
+      "gap": null,
+      "closest_words": [
+       "the",
+       "the",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.9781,
+      "tt": 0.9741,
+      "ls": 0.9773,
+      "gap": -0.0009,
+      "closest_words": [
+       "for",
+       "to",
+       0.993
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 4,
+      "kind": "both",
+      "ts": 0.9727,
+      "tt": 0.9751,
+      "ls": 0.9799,
+      "gap": 0.0048,
+      "closest_words": [
+       "of",
+       "a",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 5,
+      "kind": "both",
+      "ts": 0.968,
+      "tt": 0.9776,
+      "ls": 0.9772,
+      "gap": -0.0004,
+      "closest_words": [
+       "the",
+       "The",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 6,
+      "kind": "both",
+      "ts": 0.9727,
+      "tt": 0.9744,
+      "ls": 0.9778,
+      "gap": 0.0034,
+      "closest_words": [
+       "the",
+       "A",
+       0.997
+      ]
+     },
+     {
+      "kind_of_pair": "late",
+      "case": 7,
+      "kind": "cold",
+      "ts": 0.948,
+      "tt": 0.9572,
+      "ls": 0.9791,
+      "gap": 0.0219,
+      "closest_words": [
+       "the",
+       "The",
+       0.996
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 0,
+      "kind": "cold",
+      "ts": 0.956,
+      "tt": 0.9637,
+      "ls": 0.9629,
+      "gap": null,
+      "closest_words": [
+       "a",
+       "a",
+       0.987
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 1,
+      "kind": "cold",
+      "ts": 0.9263,
+      "tt": 0.9033,
+      "ls": 0.9714,
+      "gap": null,
+      "closest_words": [
+       "are",
+       "the",
+       0.994
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 2,
+      "kind": "na"
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 3,
+      "kind": "both",
+      "ts": 0.9752,
+      "tt": 0.9669,
+      "ls": 0.9739,
+      "gap": null,
+      "closest_words": [
+       "was",
+       "a",
+       0.994
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 4,
+      "kind": "cold",
+      "ts": 0.9406,
+      "tt": 0.9465,
+      "ls": 0.9684,
+      "gap": null,
+      "closest_words": [
+       "is",
+       "The",
+       0.987
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 5,
+      "kind": "cold",
+      "ts": 0.9557,
+      "tt": 0.9644,
+      "ls": 0.952,
+      "gap": null,
+      "closest_words": [
+       "wrote",
+       "The",
+       0.964
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 6,
+      "kind": "cold",
+      "ts": 0.9584,
+      "tt": 0.956,
+      "ls": 0.9688,
+      "gap": null,
+      "closest_words": [
+       "and",
+       "A",
+       0.989
+      ]
+     },
+     {
+      "kind_of_pair": "none",
+      "case": 7,
+      "kind": "na"
+     }
+    ],
+    "marks_by_kind": {
+     "front": {
+      "cold": 1,
+      "both": 6,
+      "na": 1
+     },
+     "late": {
+      "cold": 2,
+      "both": 5,
+      "na": 1
+     },
+     "none": {
+      "cold": 5,
+      "na": 2,
+      "both": 1
+     }
+    },
+    "could_be_measured": {
+     "front": 7,
+     "late": 7,
+     "none": 6
+    },
+    "late_marked_late": 0,
+    "front_marked_late": 0,
+    "unrelated_marked_late": 0,
+    "front_seen_as_linked": 6,
+    "unrelated_marked_as_a_fresh_start": 5
+   }
+  }
+ },
+ "revision": "592c6417c1c6687572043408ed1ae5196bce16b1",
+ "judged": "colbert-alone",
+ "judged_because": "more late links caught less false alarms on the first set; colbert-context if they tie (fixed before the second set was scored)",
+ "marks": {
+  "late_marked_late": [
+   4,
+   7,
+   "at least 5 of 7"
+  ],
+  "front_marked_late": [
+   1,
+   7,
+   "at most 1 of 7"
+  ],
+  "unrelated_marked_as_a_fresh_start": [
+   5,
+   6,
+   "at least 5 of 6"
+  ]
+ }
+}
