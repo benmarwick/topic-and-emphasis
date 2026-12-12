@@ -76,16 +76,16 @@ class Colbert:
         E = o['token_embeddings'][0].cpu().numpy()
         E = E / np.linalg.norm(E, axis=1, keepdims=True)
         ids = f['input_ids'][0].tolist()
-        # how PyLate joins the document marker to the text differs between versions, so try the ways it can, keep the one
-        # that gives PyLate's own tokens, and learn from it where each token sits in the text as given
-        lead = len(text) - len(text.lstrip())
-        pre = (getattr(self.m, 'document_prefix', '') or '')
-        off = None
-        for p in dict.fromkeys([pre, pre.strip(), '']):
-            h = self.tok(p + text.strip(), return_offsets_mapping=True)
-            if h['input_ids'] == ids:
-                off = [(x - len(p) + lead, y - len(p) + lead) if y > x and x >= len(p) else (0, 0) for (x, y) in h['offset_mapping']]; break
-        assert off is not None, ('tokens do not line up', text, ids, pre)
+        # find each of PyLate's own tokens in the text: decode it, and look for it from where the last one ended
+        special = set(self.tok.all_special_ids) | set(self.tok.convert_tokens_to_ids([t for t in self.tok.get_added_vocab()]))
+        off, at = [], 0
+        for t in ids:
+            piece = '' if t in special else self.tok.decode([t]).strip()
+            if not piece: off.append((0, 0)); continue
+            x = text.find(piece, at)
+            assert x >= 0 and not text[at:x].strip(), ('tokens do not line up', text, ids, piece)
+            off.append((x, x + len(piece))); at = x + len(piece)
+        if not hasattr(self, 'shown'): self.shown = print('token vectors:', E.shape, 'for', repr(text), [self.tok.decode([t]) for t in ids], flush=True)
         return E, off
     def words(self, E, off, lo, hi, text):
         """The tokens inside text[lo:hi], leaving out tokens that are only punctuation."""
