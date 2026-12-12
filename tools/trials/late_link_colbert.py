@@ -76,11 +76,15 @@ class Colbert:
         E = o['token_embeddings'][0].cpu().numpy()
         E = E / np.linalg.norm(E, axis=1, keepdims=True)
         ids = f['input_ids'][0].tolist()
-        # PyLate reads the document prefix and the text as one string; tokenize that string again to learn where each token sits
-        pre = getattr(self.m, 'document_prefix', '') or ''
-        h = self.tok(pre + text, return_offsets_mapping=True)
-        assert h['input_ids'] == ids, ('tokens do not line up', text, ids, h['input_ids'], pre)
-        off = [(x - len(pre), y - len(pre)) if y > x and x >= len(pre) else (0, 0) for (x, y) in h['offset_mapping']]
+        # PyLate strips the text, tokenizes it, and puts the document marker in as a token of its own after the first;
+        # tokenize the stripped text again to learn where each token sits in the text as given
+        lead = len(text) - len(text.lstrip())
+        h = self.tok(text.strip(), return_offsets_mapping=True)
+        hid, hoff = h['input_ids'], [(x + lead, y + lead) if y > x else (0, 0) for (x, y) in h['offset_mapping']]
+        if ids == hid[:1] + [ids[1]] + hid[1:]: off = hoff[:1] + [(0, 0)] + hoff[1:]
+        else:
+            assert ids == hid, ('tokens do not line up', text, ids, hid)
+            off = hoff
         return E, off
     def words(self, E, off, lo, hi, text):
         """The tokens inside text[lo:hi], leaving out tokens that are only punctuation."""
