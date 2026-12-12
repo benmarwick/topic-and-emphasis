@@ -1,0 +1,16 @@
+name: TEMPORARY trial 26
+on:
+  push:
+    branches: [trial-colbert]
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install pylate sentence-transformers huggingface_hub
+      - run: python tools/trials/late_link_colbert.py --model mixedbread-ai/mxbai-edge-colbert-v0-17m --out /tmp/r.json
+      - run: echo BEGINJSON; cat /tmp/r.json; echo ENDJSON
