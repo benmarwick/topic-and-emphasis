@@ -82,7 +82,7 @@ class Colbert:
         for t in ids:
             piece = '' if t in special else self.tok.decode([t]).strip()
             if not piece: off.append((0, 0)); continue
-            x = text.find(piece, at)
+            x = text.lower().find(piece.lower(), at)  # the model lowercases what it reads
             assert x >= 0 and not text[at:x].strip(), ('tokens do not line up', text, ids, piece)
             off.append((x, x + len(piece))); at = x + len(piece)
         if not hasattr(self, 'shown'): self.shown = print('token vectors:', E.shape, 'for', repr(text), [self.tok.decode([t]) for t in ids], flush=True)
