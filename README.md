@@ -20,7 +20,7 @@ Every mark and note comes from a **fixed rule**. The same text always gets the s
 
 If you use Topic & Emphasis in teaching or research, please cite it:
 
-> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.62.1) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
+> Marwick, B. (2026). *Topic & Emphasis: A revision workbench for research writing* (Version 0.63.0) [Computer software]. https://github.com/benmarwick/topic-and-emphasis
 
 In text: (Marwick 2026).
 
@@ -29,7 +29,7 @@ In text: (Marwick 2026).
   author  = {Marwick, Ben},
   title   = {Topic \& Emphasis: A revision workbench for research writing},
   year    = {2026},
-  version = {0.62.1},
+  version = {0.63.0},
   url     = {https://github.com/benmarwick/topic-and-emphasis}
 }
 ```
@@ -133,7 +133,7 @@ The page has **33 lenses** in eight groups. A lens reads the draft for one thing
 | [Topic position](https://benmarwick.github.io/topic-and-emphasis/#lens-topic-position) | What opens each sentence, and whether it names the topic | *How your sentences open*: the openings lined up, the most used first · *Whose story the draft tells*: every grammatical subject, by kind | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 3, 4; [Williams (1990)](https://catalog.hathitrust.org/Record/002224980); [Brath & Banissi (2016)](https://doi.org/10.1016/j.sheji.2016.05.003); Brath (2020) |
 | [Stress position](https://benmarwick.github.io/topic-and-emphasis/#lens-stress-position) | What closes each sentence, where readers place the emphasis | — | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 2, 7 |
 | [Old → new](https://benmarwick.github.io/topic-and-emphasis/#lens-old-new) | Whether each sentence starts from what the reader already holds | The share of content words already used, and sentences that point back with “this” and a noun · *Link ladder*: each sentence as a line, joined where it repeats a word of the sentence before · *Pointer ledger*: each sentence that opens with “this”, “it” or “they”, and the nouns in the sentence before that it could stand for · nouns that point back (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principles 4, 6; [Haviland & Clark (1974)](https://doi.org/10.1016/S0022-5371%2874%2980003-4); Tufte (1983) |
-| [Action in verbs](https://benmarwick.github.io/topic-and-emphasis/#lens-action-in-verbs) | Actions hidden in nouns while the verb says little; the sentences that rest on "be", "have" or a light verb, listed | Nouns made from verbs in every 100 words · *Buried verbs view*: the verb inside each noun in heavy ink, the empty verb in light ink · *What your sentences do*: every main verb, by kind · verbs hidden in phrases (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principle 5; [Biber & Gray (2010)](https://doi.org/10.1016/j.jeap.2010.01.001); [Hohmann et al. (2025)](https://doi.org/10.1007/s11192-025-05353-8) |
+| [Action in verbs](https://benmarwick.github.io/topic-and-emphasis/#lens-action-in-verbs) | Actions hidden in nouns while the verb says little; the sentences that rest on "be", "have" or a light verb, listed | Nouns made from verbs in every 100 words · *Buried verbs view*: the verb inside each noun in heavy ink, the empty verb in light ink, and the main verb in heavy ink once a sentence is rewritten · *What your sentences do*: every main verb, by kind · verbs hidden in phrases (optional data) | [Gopen & Swan](https://www.americanscientist.org/node/924), principle 5; [Biber & Gray (2010)](https://doi.org/10.1016/j.jeap.2010.01.001); [Hohmann et al. (2025)](https://doi.org/10.1007/s11192-025-05353-8) |
 
 ### Is the argument clear?
 

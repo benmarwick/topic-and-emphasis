@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.63.0 (2026-12-29)
+
+- **Action in verbs: a buried verbs view, off by default.** The button *Show the buried verbs*, above the text, draws this lens's notes another way. The verb inside each noun is in heavy ink and the ending of the noun in light ink ("**investigat**ion"). The verb that says little, such as "was carried out", is in light italics. Where the noun changes the verb, the verb is written beneath: "to decide" under "decision".
+  - Only nouns with an open note are drawn this way. A noun that names a known thing is left alone, and so is one whose note has been checked.
+  - The main verb is in heavy ink only in a sentence the writer has rewritten, and only when it says what happens. "Be", "have", light verbs, modals and verbs such as "seem" are left plain. A sentence that still stands as it was first given is never marked, nor is a new one put in beside it.
+  - The view adds no note and changes none, and it leaves the revision receipt alone. It repeats the lens's mistakes: in Darwin's *Origin* it treats "Selection" and "Extinction" as buried verbs.
+- **No note went or came.** The engine now records where the empty verb of each of these notes stands. On the built-in texts, the README and the Darwin passages (495 sentences) every note is the same (`tools/diff_engine.js`). `tests/buried.test.js` covers the view.
+
 ## 0.62.1 (2026-12-12)
 
 - **Trial 26, failed: a late-interaction model does not see the late link well enough** (`docs/trials/RESULTS.md`). `mixedbread-ai/mxbai-edge-colbert-v0-17m` (17 million parameters, Apache-2.0), found in FastEmbed's list of models, compares two spans word by word. It ran on trial 1's rule with only the closeness changed.

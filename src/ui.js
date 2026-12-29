@@ -1714,14 +1714,19 @@ function trunkMarks(st){const tr=trunkOf(st),ms=[];if(!tr)return ms;const M=MEAN
   return ms;}
 /* a main verb that names no action of its own: modals, and verbs that only join the subject to a description */
 const BV_QUIET=new Set('can cannot could may might must shall should will would ought seem appear become remain'.split(' '));
+/* The sentences the writer has rewritten, worked out once for each reading of the draft. It starts from the pairs the revision receipt makes, and is stricter: a sentence that still stands as it was first given is never counted, nor is a new one put in beside it. A sentence replaced outright does count, though the receipt lists it as cut. */
+function rewroteSet(){const A=state.A;if(A._rw&&A._rwB===state.base)return A._rw;const s=new Set();
+  if(state.base!==state.raw){const L=ledger(),was=new Set(state.A0.sents.map(x=>x.text.trim())),now=i=>A.sents[i].text.trim();
+    L.pairs.forEach(p=>{const b=state.A0.sents[p.b].text.trim();if(p.same||p.ids.some(i=>now(i)===b))return;p.ids.forEach(i=>{if(!was.has(now(i)))s.add(i);});});}
+  A._rwB=state.base;return A._rw=s;}
 /* The buried verbs view (Action in verbs): the same nouns and verbs the lens has notes on, drawn another way. It adds no note and changes none. */
 function buriedMarks(st){const A=state.A,fs=A.findings.filter(f=>f.lens==='action'&&f.s===st.i&&f.a!=null&&f.weak&&active(f)),ms=[],T=st.T;
   fs.forEach(f=>{const w=st.text.slice(f.a,f.b),h=E.hiddenVerb(w),c=f.a+h.cut,tip=(h.verb?'“'+w+'” has the verb “'+h.verb+'” inside it.':'“'+w+'” names an action. The rules do not know its verb.')+' Tap to open the note.';
     if(h.cut)ms.push({a:f.a,b:c,cls:'bvs',f:f.id,own:true,tip,vb:h.spell?'to '+h.verb:''});
     if(c<f.b)ms.push({a:c,b:f.b,cls:'bve',f:f.id,own:true,tip});
     if(!ms.some(m=>m.cls==='bvw'&&m.a===f.weak[0]))ms.push({a:f.weak[0],b:f.weak[1],cls:'bvw',own:true,tip:'“'+st.text.slice(f.weak[0],f.weak[1])+'” only reports that something happened. The action is in the noun.'});});
-  const t=st.ve>=0?T[st.ve]:null;
-  if(t&&t.w&&!ms.some(m=>m.a<t.e&&m.b>t.s)){const b=vbase(t.l);if(!VB_BE.has(b)&&!VB_LIGHT.has(b)&&!BV_QUIET.has(b)&&!BV_QUIET.has(t.l))ms.push({a:t.s,b:t.e,cls:'bva',own:true,tip:'The main verb. It says what happens.'});}
+  const t=st.ve>=0&&rewroteSet().has(st.i)?T[st.ve]:null;
+  if(t&&t.w&&!ms.some(m=>m.a<t.e&&m.b>t.s)){const b=vbase(t.l);if(!VB_BE.has(b)&&!VB_LIGHT.has(b)&&!BV_QUIET.has(b)&&!BV_QUIET.has(t.l))ms.push({a:t.s,b:t.e,cls:'bva',own:true,tip:'You rewrote this sentence, and its main verb says what happens.'});}
   return ms;}
 function trunkPanel(A){const S=A.sents,on=!!state.trunk,trs=S.map(trunkOf),ok=trs.filter(Boolean).length,buried=S.filter((st,i)=>trs[i]&&trs[i].share>0.5).map(st=>st.i),M=MEAN.on&&MEAN.M&&MEAN.M.tsm?MEAN.M.tsm:null;
   const low=M?S.map((st,i)=>M[i]&&trs[i]&&trs[i].spans.length?{i,v:M[i].fid}:null).filter(Boolean).sort((a,b)=>a.v-b.v).slice(0,6).filter(x=>x.v<0.85):[];
@@ -2341,7 +2346,7 @@ function renderRail(){
 }
 const BVKEY=[['<span class="mk bvs">investigat</span><span class="mk bve">ion</span>','the verb inside a noun','Heavy ink is the part of the noun that belongs to its verb, and light ink is the rest. Where the noun changes the verb, the verb is written beneath. Only nouns with an open note in this lens are drawn this way: a noun that names a known thing is left alone.'],
  [' <span class="mk bvw">was carried out</span>','a verb that says little','The verb of the same sentence. It only reports that something happened.'],
- [' <span class="mk bva">investigated</span>','a main verb that says what happens','The main verb the rules found, when it is not “be”, “have”, a light verb such as “make” or “do”, or a word like “may” or “seem”. This is where the heavy ink should end up.']];
+ [' <span class="mk bva">investigated</span>','the main verb of a sentence you rewrote','It appears only in sentences you have rewritten, when their main verb says what happens. It is the main verb the rules found, when it is not “be”, “have”, a light verb such as “make” or “do”, or a word like “may” or “seem”.']];
 function renderLensCard(){
   const l=LBY[state.lens];
   $('#lensCard').className='lenscard hb-'+l.hue;

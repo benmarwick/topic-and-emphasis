@@ -28,4 +28,17 @@ assert.ok(!fs1.some(f => /station/.test(at(f, f.a, f.b))));
 const ui = read('src/ui.js'), fn = ui.slice(ui.indexOf('function buriedMarks('), ui.indexOf('function trunkPanel('));
 assert.ok(fn.length > 200 && !/findings\.push|\badd\(|\.dis\s*=/.test(fn), 'the view must only draw');
 assert.ok(/id="btnBuried"[^>]*data-tip="/.test(read('src/body.html')), 'the switch has a tooltip');
+// the main verb is drawn heavy only in a sentence the writer rewrote: not in one that still stands as it was, nor in a new one beside it
+const rw = ui.slice(ui.indexOf('function rewroteSet('), ui.indexOf('/* The buried verbs view'));
+const rewrote = (was, now, pairs) => {
+  const S = a => a.map((text, i) => ({ text, i })), state = { A: { sents: S(now) }, A0: { sents: S(was) }, base: was.join(' '), raw: now.join(' ') };
+  return [...new Function('state', 'ledger', rw + ';return rewroteSet();')(state, () => ({ pairs }))];
+};
+const P = (b, ids, kind) => ({ b, ids, same: false, kind });
+assert.deepStrictEqual(rewrote(['A.', 'B.'], ['A.', 'B.'], [P(0, [0], {})]), [], 'an untouched draft');
+assert.deepStrictEqual(rewrote(['A.', 'B.'], ['A2.', 'B.'], [P(0, [0], {})]), [0], 'a rewritten sentence');
+assert.deepStrictEqual(rewrote(['A.', 'B.'], ['C.', 'B.'], [P(0, [0], null)]), [0], 'a sentence replaced outright');
+assert.deepStrictEqual(rewrote(['A.', 'B.'], ['A.', 'N.', 'B.'], [P(1, [1, 2], {})]), [], 'a new sentence put in beside an old one');
+assert.deepStrictEqual(rewrote(['A.', 'B.'], ['B.'], [P(0, [0], null)]), [], 'a deleted sentence');
+assert.ok(/rewroteSet\(\)\.has\(st\.i\)/.test(fn), 'the view asks before it draws a main verb heavy');
 console.log('buried verbs view: checks passed');
