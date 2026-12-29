@@ -76,6 +76,11 @@ function verbFor(l){const w=nomBase(l);if(NOMX[w])return NOMX[w];if(SMV[w])retur
   if(/ization$/.test(w))return w.slice(0,-5)+'e';if(/isation$/.test(w))return w.slice(0,-5)+'e';if(/ification$/.test(w))return w.slice(0,-7)+'y';
   if(/tion$/.test(w)){for(const c of[w.slice(0,-3)+'e',w.slice(0,-3),w.slice(0,-5)+'e',w.slice(0,-5)])if(VSET.has(c))return c;return null;}
   if(/ment$/.test(w)&&VSET.has(w.slice(0,-4)))return w.slice(0,-4);return null;}
+/* The verb inside a noun, for the buried verbs view: how many letters of the noun belong to the verb, and whether the verb has to be spelled out because the noun changes it. It reads a word and makes no note. */
+function hiddenVerb(word){const w=String(word||'').toLowerCase(),v=verbFor(w);
+  if(!v){const m=/(ations?|itions?|tions?|sions?|ments?)$/.exec(w);return{verb:null,cut:m?m.index:w.length,spell:false};}
+  let c=0;while(c<w.length&&c<v.length&&w[c]===v[c])c++;
+  const seen=w.slice(0,c);return{verb:v,cut:c,spell:nomBase(w)===v||(seen!==v&&(c<4||seen+'e'!==v))};}
 function isNom(l){const w=nomBase(l);if(NOMX[w])return true;if(w.length>=7&&/(tion|sion)$/.test(w)&&!NOT_NOM.has(w))return true;return w.length>=8&&/ment$/.test(w)&&VSET.has(w.slice(0,-4));}
 
 const CLUTTER=[
@@ -737,7 +742,7 @@ function analyze(raw,opts){opts=opts||{};let rPair=0,rPairN=0,flatN=0;
             if(p1==='of'||p1==='into'||(p1==='in'&&UPIN.has(nomBase(l)))||(p1==='to'&&UPTO.has(nomBase(l)))){let z=-1;for(let q=i+2;q<N;q++){if(!T[q].w)break;const x=lw(q);if(VK[q]||(x!=='of'&&PREP.has(x))||CONJ.has(x)||SUB.has(x)||REL.has(x))break;z=q;}if(z>=i+2){o.obj=tx(i+2,z);e=z;}}
             {const nf=FORMS.get(lw(e+1));if(VK[e+1]||(nf&&nf.k==='base'))return null;}if(head>=0&&w.a>=v&&w.i<=ve)o.subj=tx(st.m,head);
             o.kind='obj';o.s=st.s+T[w.a].s;o.e=st.s+T[e].e;o.cap=false;return o;}
-          return null;};{const wk=FORMS.get(T[w.i].l),bt=[];for(let q=w.i+1;q<i;q++)bt.push(lw(q));if(C&&vb&&wk&&bt.every(z=>/^(a|an|the|out)$/.test(z))&&!BE.has(lw(w.i-1))){const iv=inflect(vb,wk.k);let e2=i;if(/^(of|to|in|on|for)$/.test(lw(i+1)))e2=i+1;if(iv)fx={s:st.s+T[w.i].s,e:st.s+T[e2].e,text:iv};}}const id=add({lens:'action',s:st.i,a:T[i].s,b:T[i].e,sev:2,title:'The action is in a noun',
+          return null;};{const wk=FORMS.get(T[w.i].l),bt=[];for(let q=w.i+1;q<i;q++)bt.push(lw(q));if(C&&vb&&wk&&bt.every(z=>/^(a|an|the|out)$/.test(z))&&!BE.has(lw(w.i-1))){const iv=inflect(vb,wk.k);let e2=i;if(/^(of|to|in|on|for)$/.test(lw(i+1)))e2=i+1;if(iv)fx={s:st.s+T[w.i].s,e:st.s+T[e2].e,text:iv};}}let we=w.i;if((T[w.i+1]&&FORMS.get(T[w.i].l).b==='carry'&&lw(w.i+1)==='out')||(FORMS.get(T[w.i].l).b==='take'&&lw(w.i+1)==='place'))we++;const id=add({lens:'action',s:st.i,a:T[i].s,b:T[i].e,weak:[T[w.a].s,T[we].e],sev:2,title:'The action is in a noun',
           detail:'“'+T[i].t+'” names what happened, while the verb “'+tx(w.a,w.i)+'” only reports that something did.',
           tip:vb?'Make “'+vb+'” the verb, with whoever or whatever does it as the subject.':'Ask what is happening here and make that the verb.',fix:fx,unpack:unpackOf()});
         mk('action',i,i,'hl hb-violet',{f:id});}
@@ -1545,7 +1550,7 @@ function rates(text){const T=rgTokens(String(text||'')),W=T.filter(t=>!t.p),N=W.
   {const WL=W.map(t=>t.w),Wn=100;v.mattr=null;if(N>=Wn){const m=new Map();let types=0,sum=0,k=0;for(let i=0;i<N;i++){const w=WL[i];m.set(w,(m.get(w)||0)+1);if(m.get(w)===1)types++;if(i>=Wn){const o=WL[i-Wn];m.set(o,m.get(o)-1);if(m.get(o)===0)types--;}if(i>=Wn-1){sum+=types/Wn;k++;}}v.mattr=sum/k;}}
   v.wlen=nl?len/nl:null;
   return{n:N,counts:c,v};}
-return{countSpans,rates,analyze,parse,stem,isFunc,lemmas,revKind,parseNorms,norms,parsePos,pos,wordTier,isNom,verbBase:w=>{const f=FORMS.get(String(w||'').toLowerCase());return f?f.b:String(w||'').toLowerCase();},syl,sylGuess,docx,crc32,parseWordList,parseFormulas,HYPE,EVID,JOBS,PB,JOBPB,MOVES};
+return{countSpans,rates,analyze,parse,stem,isFunc,lemmas,revKind,parseNorms,norms,parsePos,pos,wordTier,isNom,hiddenVerb,verbBase:w=>{const f=FORMS.get(String(w||'').toLowerCase());return f?f.b:String(w||'').toLowerCase();},syl,sylGuess,docx,crc32,parseWordList,parseFormulas,HYPE,EVID,JOBS,PB,JOBPB,MOVES};
 })();
 
 /* Topic & Emphasis: the tables a researcher works with.
