@@ -308,13 +308,22 @@ function remap(marks,o,n){let p=0;const L=Math.min(o.length,n.length);while(p<L&
   return marks.map(m=>{let a=m.a<=p?m.a:m.a>=o.length-s?m.a+d:p,b=m.b<=p?m.b:m.b>=o.length-s?m.b+d:n.length-s;
     if(b<=a){a=Math.min(a,n.length);b=a;while(a>0&&/\S/.test(n[a-1]))a--;while(b<n.length&&/\S/.test(n[b]))b++;}
     return Object.assign({},m,{a,b});}).filter(m=>m.b>m.a);}
-function ledger(){baseline();const A0=state.A0,A=state.A,d=docDiff(),mapB=new Array(d.A.length).fill(-1);
-  d.ops.forEach(op=>{if(op.k==='eq')for(let j=op.a0;j<op.a1;j++)mapB[j]=op.b0+j-op.a0;});
-  const insOf=new Array(d.A.length).fill(null);d.ops.forEach((op,qi)=>{const nx=d.ops[qi+1];if(op.k==='del'&&nx&&nx.k==='ins'&&nx.b0===op.b0)for(let j=op.a0;j<op.a1;j++)insOf[j]=nx;});
-  const L={n0:A0.findings.length,open:A.findings.filter(active).length,dis:A.findings.filter(f=>f.dis).length,res:0,cutN:0,fresh:0,rew:0,cut:0,added:0,same:0,pairs:[],kinds:{surface:0,add:0,cut:0,both:0}},baseSig=new Map();let ti=0;
-  A0.sents.forEach(bs=>{while(ti<d.A.length&&d.A[ti].e<=bs.s)ti++;let lo=-1,hi=-1;for(let k=ti;k<d.A.length&&d.A[k].s<bs.e;k++){const b=mapB[k];if(b>=0){if(lo<0)lo=b;hi=b;}}
-    if(lo<0)for(let k=ti;k<d.A.length&&d.A[k].s<bs.e;k++){const x=insOf[k];if(x){if(lo<0)lo=x.b0;hi=Math.max(hi,x.b1-1);}}
-    const cs=lo<0?[]:A.sents.filter(s=>s.s<d.B[hi].e&&s.e>d.B[lo].s),now=cs.map(s=>s.text).join(' '),ok=cs.length>0&&keptShare(bs.text,now)>=KEEP,same=cs.length===1&&cs[0].text.trim()===bs.text.trim();
+/* Which sentences of the draft now stand for each sentence of the starting text. Whole sentences come first: one that still reads as it did is paired with itself, in its old place or a new one. Only what is left between them is compared word by word, so that a shared "The" cannot tie a new sentence to a neighbor nobody touched. was, now: lists of sentence texts. */
+function pairSentences(was,now){const W=was.map(t=>t.trim()),N=now.map(t=>t.trim()),out=W.map(()=>({ids:[],same:false,moved:false})),used=new Set(),gaps=[];let g=null;
+  const keep=(i,j,moved)=>{out[i]={ids:[j],same:true,moved};used.add(j);};
+  diff(W.map(t=>({t})),N.map(t=>({t}))).forEach(op=>{if(op.k==='eq'){g=null;for(let k=op.a0;k<op.a1;k++)keep(k,op.b0+k-op.a0,false);return;}
+    if(!g)gaps.push(g={a:[],b:[]});for(let k=op.a0;k<op.a1;k++)g.a.push(k);for(let k=op.b0;k<op.b1;k++)g.b.push(k);});
+  W.forEach((t,i)=>{if(out[i].same)return;const j=N.findIndex((u,k)=>u===t&&!used.has(k));if(j>=0)keep(i,j,true);});
+  gaps.forEach(gp=>{const a=gp.a.filter(i=>!out[i].same),b=gp.b.filter(j=>!used.has(j));if(!a.length||!b.length)return;
+    const flat=(ids,T)=>ids.flatMap(i=>toks(T[i]).map(x=>({t:x.t,i}))),A=flat(a,W),B=flat(b,N),hit=new Map(a.map(i=>[i,[]])),put=new Map(a.map(i=>[i,[]])),ops=diff(A,B);
+    ops.forEach((op,q)=>{const nx=ops[q+1];if(op.k==='eq')for(let k=op.a0;k<op.a1;k++)hit.get(A[k].i).push(B[op.b0+k-op.a0].i);
+      if(op.k==='del'&&nx&&nx.k==='ins'&&nx.b0===op.b0)for(let k=op.a0;k<op.a1;k++)put.get(A[k].i).push(B[nx.b0].i,B[nx.b1-1].i);});
+    a.forEach(i=>{const h=hit.get(i).length?hit.get(i):put.get(i);if(!h.length)return;const lo=Math.min(...h),hi=Math.max(...h),near=b.filter(j=>j>=lo&&j<=hi),sw=stems(W[i]),kin=near.filter(j=>stems(N[j]).some(y=>sw.some(x=>nearS(x,y))));out[i].ids=kin.length?kin:near;});});
+  return out;}
+function sentPairs(){const c=state.sp;if(c&&c.A===state.A&&c.A0===state.A0)return c.P;const P=pairSentences(state.A0.sents.map(s=>s.text),state.A.sents.map(s=>s.text));state.sp={A:state.A,A0:state.A0,P};return P;}
+function ledger(){baseline();const A0=state.A0,A=state.A,SP=sentPairs();
+  const L={n0:A0.findings.length,open:A.findings.filter(active).length,dis:A.findings.filter(f=>f.dis).length,res:0,cutN:0,fresh:0,rew:0,cut:0,added:0,same:0,moved:0,pairs:[],kinds:{surface:0,add:0,cut:0,both:0}},baseSig=new Map();
+  A0.sents.forEach(bs=>{const sp=SP[bs.i],cs=sp.ids.map(j=>A.sents[j]),now=cs.map(s=>s.text).join(' '),same=sp.same,ok=cs.length>0&&keptShare(bs.text,now)>=KEEP;if(sp.moved)L.moved++;
     let kind=null;if(same)L.same++;else if(ok){L.rew++;kind=E.revKind(bs.text,now);L.kinds[kind.kind]++;}else L.cut++;L.pairs.push({b:bs.i,ids:cs.map(s=>s.i),same,kind});
     const sig0=new Set(A0.findings.filter(f=>f.s===bs.i&&!f.para).map(nsig)),ids=new Set(cs.map(s=>s.i)),sigN=new Set(A.findings.filter(f=>ids.has(f.s)&&!f.para).map(nsig));
     sig0.forEach(s=>{if(!sigN.has(s)){if(ok)L.res++;else L.cutN++;}});
@@ -323,7 +332,7 @@ function ledger(){baseline();const A0=state.A0,A=state.A,d=docDiff(),mapB=new Ar
   return L;}
 function receipt(){const L=ledger(),A0=state.A0,A=state.A,R0=A0.rhythm.all,R1=A.rhythm.all,f1=v=>v==null?'–':String(Math.round(v*10)/10),mx=X=>X.sents.reduce((a,s)=>Math.max(a,s.preV||0),0),np=A.paras.filter(p=>p.ord!=null).length;
   return ['Revision receipt · Topic & Emphasis · '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}),'',
-    'Sentences rewritten: '+L.rew+' of '+A0.sents.length+(L.cut?' · cut: '+L.cut:'')+(L.added?' · added: '+L.added:''),
+    'Sentences rewritten: '+L.rew+' of '+A0.sents.length+(L.cut?' · cut: '+L.cut:'')+(L.added?' · added: '+L.added:'')+(L.moved?' · moved: '+L.moved:''),
     ...(L.rew?['  of these: wording only '+L.kinds.surface+' · content added '+L.kinds.add+' · content removed '+L.kinds.cut+' · both '+L.kinds.both]:[]),
     'Notes resolved by rewriting: '+L.res,
     'Notes weighed and kept as they are: '+L.dis,
@@ -1714,11 +1723,8 @@ function trunkMarks(st){const tr=trunkOf(st),ms=[];if(!tr)return ms;const M=MEAN
   return ms;}
 /* a main verb that names no action of its own: modals, and verbs that only join the subject to a description */
 const BV_QUIET=new Set('can cannot could may might must shall should will would ought seem appear become remain'.split(' '));
-/* The sentences the writer has rewritten, worked out once for each reading of the draft. It starts from the pairs the revision receipt makes, and is stricter: a sentence that still stands as it was first given is never counted, nor is a new one put in beside it. A sentence replaced outright does count, though the receipt lists it as cut. */
-function rewroteSet(){const A=state.A;if(A._rw&&A._rwB===state.base)return A._rw;const s=new Set();
-  if(state.base!==state.raw){const L=ledger(),was=new Set(state.A0.sents.map(x=>x.text.trim())),now=i=>A.sents[i].text.trim();
-    L.pairs.forEach(p=>{const b=state.A0.sents[p.b].text.trim();if(p.same||p.ids.some(i=>now(i)===b))return;p.ids.forEach(i=>{if(!was.has(now(i)))s.add(i);});});}
-  A._rwB=state.base;return A._rw=s;}
+/* The sentences the writer has rewritten, from the pairs the revision receipt makes, worked out once for each reading of the draft. A sentence replaced outright counts here, though the receipt lists it as cut. */
+function rewroteSet(){const A=state.A;if(A._rw&&A._rwB===state.base)return A._rw;const s=new Set();if(state.base!==state.raw)ledger().pairs.forEach(p=>{if(!p.same)p.ids.forEach(i=>s.add(i));});A._rwB=state.base;return A._rw=s;}
 /* The buried verbs view (Action in verbs): the same nouns and verbs the lens has notes on, drawn another way. It adds no note and changes none. */
 function buriedMarks(st){const A=state.A,fs=A.findings.filter(f=>f.lens==='action'&&f.s===st.i&&f.a!=null&&f.weak&&active(f)),ms=[],T=st.T;
   fs.forEach(f=>{const w=st.text.slice(f.a,f.b),h=E.hiddenVerb(w),c=f.a+h.cut,tip=(h.verb?'“'+w+'” has the verb “'+h.verb+'” inside it.':'“'+w+'” names an action. The rules do not know its verb.')+' Tap to open the note.';
@@ -2887,7 +2893,7 @@ function extraHTML(){
     const same=state.base===state.raw;
     const any=!same||Object.keys(state.dismissed).length>0,rc=any?receipt():'';
     h=(any?'<div class="panel"><span class="cap"'+tipA('A plain account of the revising done since your starting text. It is worked out from the two texts each time, so it cannot be inflated by deleting sentences.')+'>Revision receipt</span>'+(state.passDone?'<p><b>Your '+state.passDone.min+'-minute pass is over.</b> This is what your revising has changed so far.</p>':'')+'<textarea readonly class="rcpt" id="rcText" rows="'+rc.split('\n').length+'" aria-label="Revision receipt">'+esc(rc)+'</textarea><div class="tilebar"><button type="button" class="btn sm" id="rcCopy"'+tipA('Copy the receipt as plain text, to keep or to hand in.')+'>Copy the receipt</button><span class="hint" id="rcMsg" aria-live="polite"></span></div>'+
-      '<p>A note counts as resolved only when the rewritten sentence keeps at least four in ten of the content words it started with. Notes that vanish because the text was cut are listed apart and earn nothing. Notes you marked “I checked this” count as work done, because weighing a note and keeping your sentence is a real decision.</p></div>':'<div class="panel"><span class="cap">Revision receipt</span>'+(state.passDone?'<p><b>Your '+state.passDone.min+'-minute pass is over.</b></p>':'')+'<p>Nothing to report yet. Rewrite a sentence or mark a note as checked, and a receipt of your revising appears here.</p></div>')+
+      '<p>A note counts as resolved only when the rewritten sentence keeps at least four in ten of the content words it started with. Notes that vanish because the text was cut are listed apart and earn nothing. A sentence that only changed its place is listed as moved, not as rewritten. Notes you marked “I checked this” count as work done, because weighing a note and keeping your sentence is a real decision.</p></div>':'<div class="panel"><span class="cap">Revision receipt</span>'+(state.passDone?'<p><b>Your '+state.passDone.min+'-minute pass is over.</b></p>':'')+'<p>Nothing to report yet. Rewrite a sentence or mark a note as checked, and a receipt of your revising appears here.</p></div>')+
       '<div class="panel"><span class="cap">Open notes, before and now</span><div class="tblwrap"><table class="cmp"><thead><tr><th>Lens</th><th>Before</th><th>Now</th><th>Change</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
       '<p>'+(same?'You have not changed the text yet. Tap a sentence in any lens and rewrite it, then come back.':'Notes you marked as checked are not counted under Now. In the text below, struck-through red was removed and green was added.')+'</p>'+
       (same?'':'<div class="tilebar"><button type="button" class="btn sm" id="setBase"'+tipA('Later comparisons will start from the text as it is now.')+'>Make the current text the new starting point</button></div>')+'</div>'+
