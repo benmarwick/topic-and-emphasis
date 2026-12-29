@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.63.1 (2026-12-29)
+
+- **The revision receipt no longer counts an untouched sentence as rewritten.** It paired old and new sentences word by word, so a new sentence that began with "The" could be tied to the unchanged sentence after it. The receipt then said one sentence was rewritten and none was added. Whole sentences are now paired first, and only what is left is compared word by word.
+  - A sentence that only changed its place was listed as one cut and one added. It is now listed as moved, and its notes no longer go with cut text.
+  - The rule for a rewrite is the same: it must keep at least four in ten of the content words.
+  - Tested on 2,400 made-up edits to passages of Darwin's *Origin* where the right counts are known. Adding a sentence: right in 287 of 300 before, 300 now. Moving one: 125 before, 300 now. Four edits at once: 288 before, 300 now. A new sentence beside a rewritten one: 271 before, 292 now. Deleting, rewriting, splitting and joining were right before and still are.
+  - The 8 still wrong are new sentences that share a content word with the rewritten one beside them. They look the same as a sentence made into two.
+  - The portfolio, the list of rewritten sentences and the buried verbs view use the same pairs. `tests/receipt.test.js` covers them.
+- **A receipt copied from an earlier version can differ from one made now for the same two texts.** No note went or came.
+
 ## 0.63.0 (2026-12-29)
 
 - **Action in verbs: a buried verbs view, off by default.** The button *Show the buried verbs*, above the text, draws this lens's notes another way. The verb inside each noun is in heavy ink and the ending of the noun in light ink ("**investigat**ion"). The verb that says little, such as "was carried out", is in light italics. Where the noun changes the verb, the verb is written beneath: "to decide" under "decision".
