@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.64.2 (2027-01-02)
+
+- **`r/ggtopicemphasis` 0.6.2: corrections to what the Darwin case study says other authors said.** Three of its sources had been cited without being read: Peckham (1959), Mayr (1964) and Vorzimmer (1970). The passages that matter have now been read in scans of the books, and several credits were wrong.
+  - **Hedging.** Vorzimmer was cited for the view that the sixth edition is more hedged. He says the reverse: much of the hedging in the fifth edition was gone in the sixth (p. 246). Mayr is the one who says that it grew worse (p. xxiv), and the fall in hedges that we count runs against him. The article no longer credits Vorzimmer with an account of William Thomson, who is not in his index.
+  - **Heavier sentences.** Neither Mayr nor Peckham says this. The nearest source is the publisher's text on the back cover of the facsimile that Mayr introduced, and the article now says so. Peckham says that Darwin kept trying to make his style clearer.
+  - **Broken flow.** Neither Mayr nor Peckham says this either, and there was no "consensus" to support. The article now gives it as its own conjecture. The test of it is the same, and it still holds.
+  - **Confirmed.** Peckham does count about 75 per cent of the sentences as rewritten, and the sixth edition as nearly a third longer (p. 9). His count of dropped sentences, nearly 325, is now given beside the limit on ours.
+  - Hoquet (2013) is cited only for the two figures in its published summary. Hoquet (2018), which has not been read, is no longer cited. Barzun (1958) is new.
+- **Not read in full.** The introduction to Peckham was read whole. Of Mayr's, pp. xxiii–xxvii were read, and the rest was searched for what it says on style and on revision. Of Vorzimmer, the pages on the fifth and sixth editions and part of the epilogue were read, and the rest was searched. The other sources of the article were not checked again.
+- **No count, test or table changed.** The verdict on flow goes from "Supported and sharpened" to "Supported". The rule engine and the page are the same, and no note went or came.
+
 ## 0.64.1 (2027-01-02)
 
 - **Correction to 0.64.0: the Darwin case study no longer says how many sentences Darwin dropped.** The author marked 29 of the test sentences and found matches that the pairing rule had missed. Every disputed sentence was then read in its place in both editions, the rule was revised, and it was tested again on 140 new sentences (`docs/trials/RESULTS.md`, trial 27).
