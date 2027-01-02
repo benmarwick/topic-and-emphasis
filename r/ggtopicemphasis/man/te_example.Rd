@@ -43,8 +43,8 @@ word), \code{given_content_words_pct}, \code{pct_fluid_link}, \code{pct_inverted
 (sentences that join a negation and a modal verb).
 \item \emph{The page's notes}: \code{notes_total}, and one column \code{notes_<lens>} for each of the page's lenses,
 such as \code{notes_sv}, \code{notes_topic}, \code{notes_stress} and \code{notes_flow}.
-\item \emph{Aesthetic-emotional words}: \code{aesthetic_count} and \code{aesthetic_per_10000}, from the 32 terms of
-Jiménez-Pazos (2022).
+\item \emph{Aesthetic-emotional words}: \code{aesthetic_count} and \code{aesthetic_per_10000}, from the 32 terms in
+Table 1 of Jiménez-Pazos (2022).
 }
 }
 \item{\code{sentences}}{One row for each sentence of the 39 passages, with the columns described in
