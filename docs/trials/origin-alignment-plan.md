@@ -44,3 +44,19 @@ Each question is answered for the 15 matched units, with Chapter VII of 1872 lef
 5. **Nominalization (Claim 3) and aesthetic words (Claim 6).** The same two questions, to see whether the flat totals hide opposite shifts.
 
 The tests are paired by chapter, since sentences in one chapter are not independent: a Wilcoxon signed-rank test on the 15 chapter differences, with Benjamini-Hochberg adjustment across all the tests made. Each total is also split into parts that add up to the whole change. Everything is repeated with the cut-off for "rewritten" set lower and higher, and a result that depends on the cut-off is reported as such.
+
+## Second version, written on 2 January 2027 before the new rule was run on any new sentence
+
+The first rule met its pass marks on a language model's marks. Then the author marked 29 of the sentences, and every disputed sentence was read again in its place in both editions. By the corrected marks the rule is right on 22 of the 30 sentences it calls dropped, and the pass mark is 24. So the first rule does not pass, and the groups it made are not to be used.
+
+**What the new rule adds.** The 120 sentences of the first test and Chapters I and II are now used up: they may be read to build the rule, and no later figure may be taken from them as a test. Three things are added, each for a cause seen among the misses.
+
+1. *Folded in.* A sentence with no partner may be joined to the partner of the sentence next to it, if it shares enough with the words there that its neighbour does not account for.
+2. *Small gaps.* Where two paired sentences have at most two sentences between them in each edition, an unpaired sentence on each side needs less in common.
+3. *Same chapter.* A pair that stands in the same chapter but out of place needs less in common than a pair in another chapter.
+
+**The new test.** New sentences are drawn at random with a fixed seed from the same chapters as before, leaving out the 120 already used: 30 called kept, 30 rewritten, 30 dropped and 30 added. A further 20 are drawn from the pairs that only the new rule makes, to see whether those are right. That sample is reported by itself and has its own pass mark of 80% (16 of 20).
+
+**How they are marked.** Each sentence is read in its place: the sentences around it, all the sentences of the other edition that stand between its paired neighbours and some beyond, and the five most similar sentences anywhere. The first sheet showed only the most similar sentences, and not even the neighbours that this plan had promised, and that is how misses were missed. A language model (Claude) marks them, the same that wrote the rule. The sheet does not show the rule's answer, but the layout can hint at it. So this test is weaker than a person's marking, and every report says so.
+
+**Pass marks.** The same three as before, and the one for the new pairs. All four must be met, or the groups are taken out of the article.
