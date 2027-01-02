@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.64.3 (2027-01-02)
+
+- **`r/ggtopicemphasis` 0.6.3: the other sources of the Darwin case study checked, and one of its word lists corrected.** 0.64.2 found that all three of the sources then checked had been misreported, so the rest were checked too.
+- **Correction: the aesthetic words were not Jiménez-Pazos's words.** The article said that it used her list of 32 terms. It used a list of our own with the same length, which had *striking*, *grand*, *noble* and *charming* in it and left out *prodigious*, *attractive* and others. The counts are now of the 32 terms in Table 1 of her 2022 paper. We count 160 uses in 1859 and 236 in 1872, where she has 165 and 248, and 25 of the 32 terms agree in both editions.
+  - The rate still does not rise significantly (10.8 to 12.4 per 10,000 words, p = 0.17; it was 12.8 to 14.3, p = 0.24).
+  - **One finding is reversed.** These words do come after the main verb more often than the words of the same sentences do on average: 88% and 87%, against 80% and 79% (p = 0.017 and 0.003). The article had said that they do not.
+  - `te_example("origin")` has new values in `aesthetics`, in `chapters` (`aesthetic_count`, `aesthetic_per_10000`) and in `alignment` (`aesthetic`). Nothing else in the tables changed but the engine's version number.
+- **Corrections to what other authors are said to have said.**
+  - **Disenchantment.** Jiménez-Pazos does not argue that the *Origin* resists disenchantment. She calls it disenchanted in the strict sense, because it explains without the supernatural, and finds its view of nature aesthetically enriched. The verdict is now "No loss; growth not significant".
+  - **Nominalization.** Halliday studies only the book's last two paragraphs, and traces the pattern to Newton. He does not say that Darwin helped to form it, and he does not compare editions. The claim is now given as our own question, and its verdict goes from "Qualified" to "Not supported".
+  - **The first person.** The claim that Darwin retreated from it is now credited to Bordalejo (2009), who makes it, and to the Darwin Correspondence Project. Beer is cited for what she says about nature as an agent. Kohn's article is about something else.
+  - Da (2019) warns about word counts without context. She does not discuss base rates.
+  - Sources that could not be read, or that do not bear on the claim, are no longer cited: Banks (2008), Campbell (1975, 1986), Depew (2008), Kohn (1989) and Levine (2011). Where only an abstract was read, the reference says so.
+- **The rule engine and the page are the same, and no note went or came.**
+
 ## 0.64.2 (2027-01-02)
 
 - **`r/ggtopicemphasis` 0.6.2: corrections to what the Darwin case study says other authors said.** Three of its sources had been cited without being read: Peckham (1959), Mayr (1964) and Vorzimmer (1970). The passages that matter have now been read in scans of the books, and several credits were wrong.

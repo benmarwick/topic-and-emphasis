@@ -353,14 +353,16 @@ ch_out <- ch_out[match(full_passages$doc_id, ch_out$doc_id), ]
 neg_pat <- "\\b(not|no|never|neither|nor|nothing|none|hardly|scarcely|cannot|can't|couldn't|wouldn't|shouldn't|won't|mightn't|mustn't)\\b"
 mod_pat <- "\\b(can|cannot|could|may|might|must|shall|should|will|would)\\b"
 direct_nm_pat <- "\\b(cannot|can not|could not|may not|might not|must not|shall not|should not|will not|would not|never can|never could|never would|never will|never may|hardly can|hardly could|scarcely can|scarcely could)\\b"
+# The 32 aesthetic-emotional adjectives and adverbs of Table 1 in Jimenez-Pazos (2022), and no others. Until version
+# 0.6.2 this was a list of our own with the same length, wrongly given as hers.
 jp_words <- c(
-  "admirable", "admirably", "amazing", "astonishing", "astonishingly",
-  "beautiful", "beautifully", "charming", "delicate", "delicately",
-  "enchanting", "exquisite", "exquisitely", "extraordinary", "extraordinarily",
-  "fascinating", "gorgeous", "grand", "magnificent", "magnificently",
-  "marvellous", "marvelous", "marvellously", "marvelously", "noble",
-  "splendid", "striking", "strikingly", "sublime", "superb",
-  "wonderful", "wonderfully"
+  "admirable", "admirably", "astonishing", "astonishingly", "attractive",
+  "beautiful", "beautifully", "delicate", "delicately", "enthusiastic",
+  "exquisite", "exquisitely", "extraordinarily", "extraordinary", "formidable",
+  "gorgeous", "harmonious", "harmoniously", "magnificent", "magnificently",
+  "marvellous", "marvellously", "nicely", "picturesque", "pretty",
+  "prodigious", "splendid", "stupendous", "sweet", "wonderful",
+  "wonderfully", "wondrous"
 )
 jp_pat <- paste0("\\b(", paste(jp_words, collapse = "|"), ")\\b")
 
