@@ -74,7 +74,7 @@ function align(A, B, cut) { cut = Object.assign({}, CUT, cut || {});
   const fold = (S, one, wx, Wx, other, wy, add) => { const found = []; for (let i = 0; i < S.length; i++) { if (one(i).length || !wx[i].length) continue; let best = null; for (const m of [i - 1, i + 1]) { if (m < 0 || m >= S.length || S[m].ch !== S[i].ch) continue; for (const j of one(m)) { const r = other(j).reduce((t, k) => rest(t, wx[k]), wy[j]), wr = sum(r), sh = shared(wx[i], r, W), f = sh / Math.min(Wx[i], wr || 1e9); if (sh >= cut.leastFold && f >= cut.fold && sh >= cut.own * Wx[i] && (!best || f > best.f)) best = { i, j, sh, f, n: true }; } } if (best) found.push(best); } found.forEach(add); };
   fold(A, A1, wa, Wa, B1, wb, p => { if (keptB[p.j] < 0) { pa[p.i].push(p); pb[p.j].push(p); } });
   fold(B, B1, wb, Wb, A1, wa, p => { if (kept[p.j] < 0) { const q = { i: p.j, j: p.i, sh: p.sh, f: p.f, n: true }; pa[q.i].push(q); pb[q.j].push(q); } });
-  const row = (k, q, i, side) => (side ? B : A)[i].heading ? { group: 'heading', with: [], score: 0 } : k[i] >= 0 ? { group: 'kept', with: [k[i]], score: 1 } : q[i].length ? { group: 'rewritten', with: q[i].map(p => side ? p.i : p.j).sort((x, y) => x - y), score: Math.max(...q[i].map(p => p.f)) } : { group: side ? 'added' : 'dropped', with: [], score: 0 };
+  const row = (k, q, i, side) => (side ? B : A)[i].heading ? { group: 'heading', with: [], score: 0 } : k[i] >= 0 ? { group: 'kept', with: [k[i]], score: 1 } : q[i].length ? { group: 'rewritten', with: q[i].map(p => side ? p.i : p.j).sort((x, y) => x - y), score: Math.max(...q[i].map(p => p.f)) } : { group: side ? 'added' : 'unmatched', with: [], score: 0 };
   return { a: A.map((_, i) => row(kept, pa, i, 0)), b: B.map((_, j) => row(keptB, pb, j, 1)) }; }
 
 /* ---------- the texts: the same extraction as origin.R ---------- */
@@ -106,10 +106,10 @@ function joins(X, Y, g) { return X.map((s, i) => { if (!i || X[i - 1].ch !== s.c
 /* the words of a sentence that stand, in the same order, in its partner or partners */
 const same = (a, b) => { let p = new Int32Array(b.length + 1); a.forEach(x => { const q = new Int32Array(b.length + 1); b.forEach((y, j) => { q[j + 1] = x === y ? p[j] + 1 : Math.max(p[j + 1], q[j]); }); p = q; }); return p[b.length]; };
 
-/* the 120 marked sentences of Trial 27 (origin_alignment_marks.csv), scored again on these texts: the marks were made on an older copy of the same books */
-function rescore(A, B, run) { const M = fs.readFileSync(path.join(__dirname, 'origin_alignment_marks.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.match(/^(\d+),(\d+),(\w+),(\w+),(\w+),"(.*)"$/).slice(1)), n = { found: 0, asThen: 0, agree: 0 }, odd = [];
-  M.forEach(([item, ed, ch, rule, mark, text]) => { const X = ed === '1859' ? A : B, g = run[ed === '1859' ? 'a' : 'b'], k = words(text.replace(/""/g, '"')).join(' '), at = X.map((r, i) => i).filter(i => X[i].ch === ch && words(X[i].text).join(' ') === k); if (!at.length) { odd.push('#' + item + ' not found'); return; } n.found++; const got = g[at[0]].group; if (got === rule) n.asThen++; else odd.push('#' + item + ' was ' + rule + ', now ' + got + ', marked ' + mark); if (got === mark) n.agree++; });
-  console.log('marked sentences found', n.found, 'of', M.length + '; the rule answers as it did then on', n.asThen + '; it agrees with the marks on', n.agree); odd.forEach(x => console.log('  ' + x)); }
+/* the marked sentences of Trial 27 (origin_alignment_marks.csv), scored on these texts: the marks were made on an older copy of the same books. Test 2 is this rule's test */
+function rescore(A, B, run) { const M = fs.readFileSync(path.join(__dirname, 'origin_alignment_marks.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.match(/^(\d),(\d+),(\d+),(\w+),(\w+),(\w+),(\w+),(\w*),"(.*)"$/).slice(1)), lab = x => x === 'dropped' ? 'unmatched' : x === 'new_pair' ? 'rewritten' : x;
+  for (const t of ['1', '2']) { const n = { all: 0, found: 0, asThen: 0, agree: 0 }, odd = []; M.filter(m => m[0] === t).forEach(([, item, ed, ch, rule, , reread, , text]) => { n.all++; const X = ed === '1859' ? A : B, g = run[ed === '1859' ? 'a' : 'b'], k = words(text.replace(/""/g, '"')).join(' '), at = X.map((r, i) => i).filter(i => X[i].ch === ch && words(X[i].text).join(' ') === k); if (!at.length) { odd.push('#' + item + ' not found'); return; } n.found++; const got = g[at[0]].group; if (got === lab(rule)) n.asThen++; else odd.push('#' + item + ' was ' + rule + ', now ' + got + ', marked ' + reread); if (got === lab(reread)) n.agree++; });
+    console.log('test', t + ': marked sentences found', n.found, 'of', n.all + '; the answer given in the test on', n.asThen + '; agrees with the marks on', n.agree); odd.forEach(x => console.log('  ' + x)); } }
 
 async function main() { const T = {}, want = new Map(fs.readFileSync(path.join(EXT, 'origin_chapters.csv'), 'utf8').trim().split('\n').slice(1).map(l => { const q = l.match(/("[^"]*"|[^,]*)(,|$)/g).map(x => x.replace(/,$/, '').replace(/^"|"$/g, '')); return [q[0], q]; }));
   const head = fs.readFileSync(path.join(EXT, 'origin_chapters.csv'), 'utf8').split('\n')[0].split(',').map(x => x.replace(/"/g, '').trim()), col = (id, c) => want.get(id)[head.indexOf(c)];
@@ -125,10 +125,11 @@ async function main() { const T = {}, want = new Map(fs.readFileSync(path.join(E
   [[A, B, 'a'], [B, A, 'b']].forEach(([X, Y, s]) => { const J = ['main', 'lower', 'higher'].map(k => joins(X, Y, runs[k][s])); X.forEach((r, i) => { const m = runs.main[s][i]; L.push([r.ed, r.ch, r.sid, m.group, runs.lower[s][i].group, runs.higher[s][i].group, m.with.map(j => Y[j].ch + ':' + Y[j].sid).join(' '), words(r.text).length, m.with.length ? same(words(r.text), m.with.flatMap(j => words(Y[j].text))) : 0, r.words, r.tokens, r.first_person, r.hedges, r.boosters, r.passive, r.nominalizations, r.aesthetic, tf(r.neg_modal), r.before_verb, tf(r.shares_prev), ...J.map(j => j[i])].join(',')); }); });
   rescore(A, B, runs.main);
   fs.writeFileSync(path.join(EXT, 'origin_alignment.csv'), L.join('\n') + '\n');
-  const n = (s, g) => runs.main[s].filter(r => r.group === g).length; console.log('1859: kept', n('a', 'kept'), 'rewritten', n('a', 'rewritten'), 'dropped', n('a', 'dropped')); console.log('1872: kept', n('b', 'kept'), 'rewritten', n('b', 'rewritten'), 'added', n('b', 'added')); }
+  const n = (s, g) => runs.main[s].filter(r => r.group === g).length; console.log('1859: kept', n('a', 'kept'), 'rewritten', n('a', 'rewritten'), 'unmatched', n('a', 'unmatched')); console.log('1872: kept', n('b', 'kept'), 'rewritten', n('b', 'rewritten'), 'added', n('b', 'added')); }
 
 /* the same rule with every cut-off a third lower and a third higher, to see what depends on them */
-const LOWER = { near: 0.30, gap: 0.21, far: 0.50, least: 9, leastFar: 24 }, HIGHER = { near: 0.60, gap: 0.45, far: 0.75, least: 16, leastFar: 36 };
+const LOWER = { near: 0.30, gap: 0.21, chap: 0.35, far: 0.50, least: 9, leastFar: 24, fold: 0.23, leastFold: 8, own: 0.14, small: 0.17, leastSmall: 4 },
+  HIGHER = { near: 0.60, gap: 0.45, chap: 0.65, far: 0.75, least: 16, leastFar: 36, fold: 0.45, leastFold: 15, own: 0.27, small: 0.33, leastSmall: 7 };
 
 module.exports = { align, words, joins, rows, engine, main, CUT, LOWER, HIGHER, ROOT, EXT, CACHE };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
