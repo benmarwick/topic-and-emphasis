@@ -142,7 +142,7 @@ test_that("the shared cases draw, and missing columns are named plainly", {
 
 test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matches the page", {
   og <- te_example("origin")
-  expect_true(all(c("documents", "chapters", "sentences", "terms", "aesthetics") %in% names(og)))
+  expect_true(all(c("documents", "chapters", "sentences", "terms", "aesthetics", "alignment") %in% names(og)))
   expect_equal(nrow(og$documents), 39L)
   expect_equal(nrow(og$chapters), 31L)
   expect_equal(sum(og$documents$kind != "case_study"), 33L)
@@ -151,6 +151,21 @@ test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matche
   expect_equal(sum(og$documents$edition == 1872L), 21L)
   expect_equal(sum(og$documents$new_in_1872 & og$documents$kind != "case_study"), 1L)
   expect_true(nrow(og$aesthetics) > 400L)
+
+  # the alignment: every sentence of every chapter once, and its counts add up to the chapters table
+  al <- og$alignment
+  for (i in seq_len(nrow(og$chapters))) {
+    x <- al[al$edition == og$chapters$edition[i] & al$passage == og$chapters$passage[i], ]
+    expect_equal(x$sentence_id, seq_len(og$chapters$n_sentences[i]))
+    expect_equal(sum(x$n_words), og$chapters$n_words[i])
+    expect_equal(round(1000 * sum(x$hedges) / sum(x$n_words), 2), og$chapters$hedges_per_1000[i], tolerance = 0.002)
+    expect_equal(sum(x$aesthetic), og$chapters$aesthetic_count[i])
+  }
+  expect_setequal(al$group[al$edition == 1859L], c("kept", "rewritten", "dropped"))
+  expect_setequal(al$group[al$edition == 1872L], c("kept", "rewritten", "added"))
+  expect_equal(sum(al$group == "kept" & al$edition == 1859L), sum(al$group == "kept" & al$edition == 1872L))
+  expect_equal(is.na(al$partners), al$group %in% c("dropped", "added"))
+
   expect_true(all(nzchar(og$documents$text_sha256)))
 
   pg <- page()

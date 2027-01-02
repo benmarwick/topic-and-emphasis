@@ -14,7 +14,7 @@ A list of data frames, read from the CSV files in \code{system.file("extdata", p
 
 \code{te_example("pair")}: \code{sentences} and \code{terms} for two documents, \code{"abstract"} and \code{"summary"}.
 
-\code{te_example("origin")}: five tables.
+\code{te_example("origin")}: six tables.
 \describe{
 \item{\code{documents}}{One row for each of 39 passages: the Introduction, the closing paragraph and the first
 paragraph of every chapter in both editions (\code{kind} is \code{"introduction"}, \code{"closing"} or
@@ -22,7 +22,8 @@ paragraph of every chapter in both editions (\code{kind} is \code{"introduction"
 comb (1859), the opening of the reply to Mivart (1872) and a longer part of it, and Darwin's defence of the term
 natural selection, which he added in 1861 and which is read here in its 1872 wording. The columns are the same as those of \code{chapters}, below, without its last ten.}
 \item{\code{chapters}}{One row for each Introduction and full chapter: 15 in 1859 and 16 in 1872, the 1872 edition
-adding Chapter VII, "Miscellaneous Objections to the Theory of Natural Selection". Its 69 columns fall into groups:
+adding Chapter VII, "Miscellaneous Objections to the Theory of Natural Selection". The section headings are left out of
+both editions, because the two source files set them differently. Its 69 columns fall into groups:
 \itemize{
 \item \emph{What it is}: \code{doc_id}, \code{edition}, \code{passage}, \code{kind}, \code{chapter_num}, \code{title},
 \code{matched} (the unit has a counterpart in the other edition), \code{new_in_1872} (the passage has no
@@ -52,6 +53,25 @@ Jiménez-Pazos (2022).
 \item{\code{aesthetics}}{One row for each use of the 32 aesthetic-emotional terms in the body of both full editions:
 the word, its sentence, where it stands against the main verb (\code{words_from_main_verb}, \code{after_main_verb}),
 and whether it falls in the last third of its sentence (\code{in_stress_third}).}
+\item{\code{alignment}}{One row for each sentence of both full editions, paired with its counterpart in the other one. It
+holds counts and no text.
+\itemize{
+\item \emph{Which sentence}: \code{edition}, \code{passage}, \code{sentence_id} (its place in the chapter).
+\item \emph{Its group}: \code{group} is \code{"kept"} (the same words in the same order), \code{"rewritten"},
+\code{"dropped"} (1859 only) or \code{"added"} (1872 only). \code{group_lower} and \code{group_higher} give the group
+with the rule's cut-offs a third lower and a third higher. \code{partners} names the counterparts, as
+\code{passage:sentence_id}; a split or joined sentence has more than one. \code{n_words_unchanged} of its
+\code{n_words_compared} words stand in the same order in its counterparts.
+\item \emph{Its counts}: \code{n_words} (the divisor for hedges, boosters and aesthetic words), \code{n_tokens} (the
+divisor for first person, passives and nominalizations), \code{first_person}, \code{hedges}, \code{boosters},
+\code{passive}, \code{nominalizations}, \code{aesthetic}, \code{neg_modal} and \code{words_before_main_verb}. They add up
+to the figures in \code{chapters}.
+\item \emph{Its join with the sentence before}: \code{shares_word_with_previous}, and \code{join}, which is
+\code{"together"} (the two also follow each other in the other edition), \code{"unpaired"} (one or both have no
+counterpart there) or \code{"parted"}. \code{join_lower} and \code{join_higher} go with the other two sets of cut-offs.
+}
+The pairing is made by a fixed rule (\code{data-raw/origin_align.js}). It was tested on 120 sentences that a language model
+marked; no person has checked those marks.}
 }
 }
 \description{
@@ -60,8 +80,8 @@ package.
 }
 \section{Source}{
 The Darwin texts are public domain: Project Gutenberg ebooks #1228 (first edition, 1859) and #2009 (sixth edition,
-1872), with Project Gutenberg's header and footer removed and published spelling and punctuation kept. The script
-that builds the tables is \code{data-raw/origin.R} in the source repository. Background on Darwin's revisions across
+1872), with Project Gutenberg's header and footer removed and published spelling and punctuation kept. The scripts
+that build the tables are \code{data-raw/origin.R} and \code{data-raw/origin_align.js} in the source repository. Background on Darwin's revisions across
 editions is in Barbara Bordalejo's Online Variorum of Darwin's \emph{Origin of Species}
 (\url{https://darwin-online.org.uk/Variorum/Introduction.html}).
 }

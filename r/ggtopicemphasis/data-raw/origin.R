@@ -30,6 +30,9 @@
 #   - Join wrapped lines within each paragraph with a single space.
 #   - Strip Project Gutenberg plain-text italic underscores (_word_ -> word).
 #   - Keep spelling, punctuation and capitalisation as published.
+#   - In the full chapters, leave out the section headings. The two files set them differently: 1859 runs most of them
+#     into the first sentence of a section, and 1872 puts most of them on lines of their own, where the rules read each
+#     one as a very short sentence. Kept, they make the 1872 sentences look shorter and less linked than they are.
 
 args <- commandArgs(trailingOnly = TRUE)
 
@@ -68,6 +71,20 @@ split_paragraphs <- function(lines) {
   grp <- cumsum(is_blank)
   blocks <- split(lines[!is_blank], grp[!is_blank])
   vapply(blocks, clean_para, character(1), USE.NAMES = FALSE)
+}
+
+# The paragraphs of a full chapter, without its section headings: a heading on its own line (all italics or all
+# capitals) goes, and so does one in italics that runs into the first sentence ("_Extinction_.\u2014This subject").
+body_paragraphs <- function(lines, skip = 0L) {
+  is_blank <- !nzchar(trimws(lines))
+  grp <- cumsum(is_blank)
+  raw <- vapply(split(lines[!is_blank], grp[!is_blank]), function(x) {
+    trimws(gsub("\\s+", " ", paste(trimws(x), collapse = " ")))
+  }, character(1), USE.NAMES = FALSE)
+  if (length(raw) > skip && skip > 0L) raw <- raw[-seq_len(skip)]
+  alone <- grepl("^_[^_]+_\\.?$", raw) | !grepl("[[:lower:]]", raw)
+  raw <- sub("^_[^_]+_\\.?\\s*\u2014\\s*", "", raw[!alone])
+  trimws(gsub("_([^_]+)_", "\\1", raw))
 }
 
 # Canonical chapter map: key -> 1859 chapter index, 1872 chapter index, short title
@@ -285,7 +302,7 @@ extract_full_chapters <- function(body, edition, body_start_line, end_pattern) {
   end_line <- grep(end_pattern, body)
   end_line <- end_line[end_line > max(ch_starts)][1]
 
-  intro_text <- paste(split_paragraphs(body[(intro_start + 1):(ch_starts[1] - 1)]), collapse = "\n\n")
+  intro_text <- paste(body_paragraphs(body[(intro_start + 1):(ch_starts[1] - 1)]), collapse = "\n\n")
   intro_row <- data.frame(
     doc_id = sprintf("full-%d-introduction", edition),
     edition = edition,
@@ -302,9 +319,8 @@ extract_full_chapters <- function(body, edition, body_start_line, end_pattern) {
   ch_rows <- lapply(seq_along(ch_starts), function(k) {
     i <- ch_starts[k]
     j <- if (k < length(ch_starts)) ch_starts[k + 1] - 1 else end_line - 1
-    paras <- split_paragraphs(body[i:j])
-    # drop chapter heading (para 1) and synopsis (para 2)
-    if (length(paras) > 2L) paras <- paras[-(1:2)]
+    # drop chapter heading (para 1) and synopsis (para 2), then the section headings
+    paras <- body_paragraphs(body[i:j], skip = 2L)
     map_col <- if (edition == 1859L) "ch_1859" else "ch_1872"
     m_idx <- match(k, chapter_map[[map_col]])
     data.frame(

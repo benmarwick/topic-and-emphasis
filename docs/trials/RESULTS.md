@@ -1,6 +1,6 @@
 # Trials of the optional models
 
-What was tried, what it showed, and what was decided. The numbers for trials 1 to 3 are in [results.json](results.json) and come from `tools/trials/run_trials.py`, which drives the page itself with the two models it ships: the meaning model (all-MiniLM-L6-v2, 8-bit) and the entailment model (nli-deberta-v3-xsmall, 8-bit). Trials 4 to 10 try models that the page does not ship. Trials 11, 12, 22 and 23 try the cues of the Toulmin layout, which use no model, and trial 13 tries the shipped meaning model on that layout. Each has results files of its own, which its section names. Most of the cases are invented texts in the case files of `tools/trials/` (`cases.json`, `embed_cases.json`, `llm_cases.json`, `scale_cases.json`, `toulmin_stage1_cases.json`, `toulmin_stage1_cases_2.json` and `toulmin_stage2_cases.json`). They are small sets, written to answer one question each, and they show what a model can and cannot do here. They are not benchmarks. Trials 3, 7 and 8 also read published corpora, which are kept outside the repository.
+What was tried, what it showed, and what was decided. The numbers for trials 1 to 3 are in [results.json](results.json) and come from `tools/trials/run_trials.py`, which drives the page itself with the two models it ships: the meaning model (all-MiniLM-L6-v2, 8-bit) and the entailment model (nli-deberta-v3-xsmall, 8-bit). Trials 4 to 10 try models that the page does not ship. Trials 11, 12, 22 and 23 try the cues of the Toulmin layout, which use no model, and trial 13 tries the shipped meaning model on that layout. Trial 27 tests a rule that pairs the sentences of two editions, and uses no model. Each has results files of its own, which its section names. Most of the cases are invented texts in the case files of `tools/trials/` (`cases.json`, `embed_cases.json`, `llm_cases.json`, `scale_cases.json`, `toulmin_stage1_cases.json`, `toulmin_stage1_cases_2.json` and `toulmin_stage2_cases.json`). They are small sets, written to answer one question each, and they show what a model can and cannot do here. They are not benchmarks. Trials 3, 7 and 8 also read published corpora, which are kept outside the repository.
 
 Run on 29 November 2026 with version 0.50.0. Trials 4 to 13 were run the same day, on a computer that could download their models.
 
@@ -1165,6 +1165,36 @@ The counts are in [results-colbert-mxbai-edge-17m.json](results-colbert-mxbai-ed
 - Leaving out small words might help. That idea came from the second set, so it would need a third set written before it is run.
 
 **Decision: not shipped.** It misses a mark, its two met marks rest on gaps of a few hundredths, and the words it would name are not the link.
+
+## 27. Can a rule pair the sentences of two editions of Darwin's *Origin*?
+
+**The idea.** The Darwin case study of `ggtopicemphasis` compared whole chapters of 1859 and 1872. A chapter's rate can fall because Darwin rewrote old sentences, dropped them, or added new ones, and the rate cannot say which. So each sentence of one edition is paired with its counterpart in the other, and sorted into kept, rewritten, dropped or added. This trial uses no model to do the pairing. It is here because the rule had to pass a written test before its groups were used.
+
+**The plan** is in [origin-alignment-plan.md](origin-alignment-plan.md). It was written before the rule, with the four groups, the test, the pass marks and the questions to be asked.
+
+**The rule** is `align()` in `r/ggtopicemphasis/data-raw/origin_align.js`. Two sentences are kept if they have the same words in the same order. Any others are scored by the weight of the words they share, rare words counting for more, over the weight of the shorter sentence. Less is asked of two sentences that stand where the order of the book puts them. The cut-offs are this project's own. They were set by reading Chapters I and II, and then fixed.
+
+**The test.** 120 sentences were drawn at random from the other chapters, 30 from each group the rule makes. A language model (Claude) marked them on a sheet that did not show the rule's answers. **It is the model that wrote the rule, and no person has checked the marks**, so this is a weaker test than a person's marking. The sentences and both sets of answers are in `r/ggtopicemphasis/data-raw/origin_alignment_marks.csv`.
+
+| | pass mark | result |
+|---|---|---|
+| all 120 | at least 90% | 115 (95.8%) |
+| called kept | at least 24 of 30 | 30 |
+| called rewritten | at least 24 of 30 | 30 |
+| called dropped | at least 24 of 30 | 25 |
+| called added | at least 24 of 30 | 30 |
+| the 90 not called kept | at least 85% | 85 (94.4%) |
+
+**What it shows.**
+
+- It meets all three marks. All five misses are sentences that the rule called dropped and the marks called rewritten, so it leans slightly toward "dropped".
+- Nine of the marked sentences were looked up by eye in Bordalejo's Online Variorum. Of the five misses, the Variorum sides with the rule on four and with the marks on one. On the other four sentences all three agree.
+- The test was run on an older copy of the two Gutenberg texts, because the build computer cannot reach Gutenberg. On the texts the article uses, 114 of the 120 sentences occur with the same words, and the rule gives all 114 the answer it gave in the test. The other six differ in wording or in where a sentence ends.
+- No sentence of the 1872 Chapter VII is paired with one of 1859, at the main cut-offs or with every cut-off a third lower.
+
+**One thing was added after the plan: section headings are left out.** The two Gutenberg files set them differently. The 1859 file runs most of them into the first sentence of a section. The 1872 file puts most of them on lines of their own, where the rule engine read 74 of them as very short sentences. That was a fault in the published chapter figures too, and it made the 1872 sentences look shorter and less linked than they are. The headings are now left out of both editions and every table was built again. Each group holds the same number of sentences either way.
+
+**Decision: used in the article.** The findings on voice, hedging and flow hold with every cut-off a third lower and a third higher. The finding on sentence length does not, and the article says so.
 
 ## Not run when the marks were set
 

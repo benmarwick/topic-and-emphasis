@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.64.0 (2027-01-02)
+
+- **`r/ggtopicemphasis` 0.6.0: the Darwin case study now pairs the sentences of the two editions.** Each of the 3,814 sentences of 1859 and the 5,013 of 1872 is kept, rewritten, dropped or added. So the article can say where a change came from, which a rate for a whole chapter cannot.
+  - **First person.** It fell in 15 of 15 matched units. Half of the fall (50%) comes from Darwin taking the first person out of old sentences as he revised them, and half (49%) from new text that uses it less. This replaces the caution in 0.63.2 that new text alone could explain up to 87% of it.
+  - **Hedging.** Hedges fell inside rewritten sentences, in 13 of 15 units. The new sentences are hedged about as often as the 1859 text.
+  - **Flow.** Two neighbours share a word 72% of the time where they also stood together in 1859, and 66% of the time where one or both have no counterpart there.
+  - **Nominalizations and aesthetic words** show no significant change in old sentences or in new ones.
+  - A new picture shows both books whole, one bar for each sentence, coloured by its group.
+- **The pairing rule passed a written test before it was used** (`docs/trials/RESULTS.md`, trial 27): 115 of 120 sentences. A language model marked them, the one that wrote the rule, and no person has checked the marks.
+- **Correction: section headings had been counted as sentences.** The 1872 source file puts most headings on lines of their own, and 74 of them were read as very short sentences. The 1859 file runs most of them into the text. Headings are now left out of both editions, and the chapter tables were built again.
+  - Sentences are shorter in 11 of 15 units, not 13 (p = 0.025, was 0.005).
+  - The rise in Flesch reading ease is no longer significant (p = 0.18, was 0.02).
+  - Word-sharing between neighbours is still lower in 14 of 15 units (p = 0.002, was 0.001).
+  - The verdict on heavier sentences goes from "Challenged" to "Not supported". How far the sentences got shorter depends on how they are paired, and the article says so.
+- **New table: `te_example("origin")$alignment`**, one row for each sentence, with its group, its counterparts and its counts. `?te_example` describes it. `tests/origin_alignment.test.js` covers the rule, the marks and the table.
+- **The rule engine and the page are the same, and no note went or came.**
+
 ## 0.63.2 (2027-01-02)
 
 - **`r/ggtopicemphasis` 0.5.1: corrections to the Darwin case study** (`vignettes/articles/darwin.Rmd`), after a review of the scholarship on comparing editions.
