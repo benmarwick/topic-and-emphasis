@@ -19,14 +19,15 @@ A list of data frames, read from the CSV files in \code{system.file("extdata", p
 \item{\code{documents}}{One row for each of 39 passages: the Introduction, the closing paragraph and the first
 paragraph of every chapter in both editions (\code{kind} is \code{"introduction"}, \code{"closing"} or
 \code{"chapter_opening"}), and six case studies (\code{kind = "case_study"}): the eye (1859 and 1872), the hive-bee's
-comb (1859), the opening of the reply to Mivart (1872) and a longer part of it, and Darwin's 1872 defence of the term
-natural selection. The columns are the same as those of \code{chapters}, below, without its last ten.}
+comb (1859), the opening of the reply to Mivart (1872) and a longer part of it, and Darwin's defence of the term
+natural selection, which he added in 1861 and which is read here in its 1872 wording. The columns are the same as those of \code{chapters}, below, without its last ten.}
 \item{\code{chapters}}{One row for each Introduction and full chapter: 15 in 1859 and 16 in 1872, the 1872 edition
 adding Chapter VII, "Miscellaneous Objections to the Theory of Natural Selection". Its 69 columns fall into groups:
 \itemize{
 \item \emph{What it is}: \code{doc_id}, \code{edition}, \code{passage}, \code{kind}, \code{chapter_num}, \code{title},
-\code{matched} (the unit has a counterpart in the other edition), \code{new_in_1872}, \code{engine_version},
-\code{text_sha256}.
+\code{matched} (the unit has a counterpart in the other edition), \code{new_in_1872} (the passage has no
+counterpart in the 1859 edition; some or all of it may have come in with an edition between the two),
+\code{engine_version}, \code{text_sha256}.
 \item \emph{Size}: \code{n_paragraphs}, \code{n_sentences}, \code{n_words}, \code{words_per_sentence},
 \code{mean_word_length}, \code{flesch_reading_ease}.
 \item \emph{The wait before the verb}: \code{median_words_before_main_verb}, \code{max_words_before_main_verb},
