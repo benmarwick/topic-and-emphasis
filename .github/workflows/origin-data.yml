@@ -1,0 +1,24 @@
+# Temporary: builds origin_alignment.csv from Project Gutenberg's files and prints it. Removed before the branch is merged.
+name: Origin data
+on:
+  push:
+    branches: [origin-alignment]
+    paths: ['.github/workflows/origin-data.yml', 'r/ggtopicemphasis/data-raw/origin_align.js']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: How the headings are set
+        run: node r/ggtopicemphasis/data-raw/origin_align.js --headings
+      - name: Build
+        run: node r/ggtopicemphasis/data-raw/origin_align.js
+      - name: The table
+        run: |
+          sha256sum r/ggtopicemphasis/inst/extdata/origin_alignment.csv
+          gzip -9nc r/ggtopicemphasis/inst/extdata/origin_alignment.csv | base64 -w 160 | sed 's/^/TABLE /'
