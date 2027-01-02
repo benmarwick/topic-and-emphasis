@@ -14,13 +14,16 @@
 #   2. The closing paragraph of the book ("It is interesting to contemplate..."), in both editions.
 #   3. The first prose paragraph of each chapter, in both editions, matched by canonical topic.
 #      The 1872 edition adds Chapter VII ("Miscellaneous Objections to the Theory of Natural
-#      Selection"); it is kept and marked with new_in_1872 = TRUE.
+#      Selection"); it is kept and marked with new_in_1872 = TRUE. The mark means "no counterpart in
+#      1859", not "written for 1872": Darwin's own list of additions says that the first part of the
+#      chapter reworks portions of Chapter IV from the former editions.
 #   4. Six canonical scholarly case-study passages (kind = "case_study"), anchored by opening
 #      phrase, tied directly to debates in the Origin literature:
 #      - origin-1859-eye / origin-1872-eye: Ch. VI "Organs of extreme perfection" (the eye)
 #      - origin-1859-hive: Ch. VII "Cell-making instinct of the Hive-Bee" (first 2 paragraphs)
 #      - origin-1872-mivart / origin-1872-mivart-ext: Ch. VII Mivart rebuttal (3 paras / 12 paras)
-#      - origin-1872-natsel-defence: Ch. IV inserted rebuttal on personifying Natural Selection
+#      - origin-1872-natsel-defence: Ch. IV rebuttal on personifying Natural Selection, added in the
+#        third edition (1861; Online Variorum, 1860 p. 81) and read here in its 1872 wording
 #
 # Cleaning rules:
 #   - Strip Project Gutenberg header and footer (*** START OF ... *** to *** END OF ... ***).

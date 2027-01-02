@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.63.2 (2027-01-02)
+
+- **`r/ggtopicemphasis` 0.5.1: corrections to the Darwin case study** (`vignettes/articles/darwin.Rmd`), after a review of the scholarship on comparing editions.
+  - **Liepman (1981) was cited for two things her abstract does not say.** She is no longer cited for broken flow or for rising hedging. Her abstract reports a more positive tone in the later editions, and the article now says so. Only the abstract has been read, and the reference says that too.
+  - **The defence of the term natural selection is not an 1872 insertion.** Darwin added it in the third edition (1861). The eye passage's overview dates from the fourth (1866). Both dates are from the Online Variorum and are now given. The text analysed is still the 1872 wording.
+  - **Chapter VII is new as a chapter, but not all of its text is.** Darwin's own list of additions says that its first part reworks portions of the old Chapter IV. The article and `?te_example` now say what `new_in_1872` means: no counterpart in 1859.
+  - **Bordalejo's (2009) counts of change at each revision, and her six kinds of change, are in the introduction.** The figure that three-quarters of the sentences were rewritten is now credited to Peckham and Hoquet, not to her.
+  - **The fall in first person comes with a caution.** The 15 matched units hold about 2,829 first-person words in 1859 and 2,755 in 1872, while the units grew by 17%. New text alone could account for up to 87% of the fall in the rate. The article no longer says in its abstract that Darwin retreated from the first person, and its limits say what whole-chapter rates cannot show.
+- **No verdict, test or table changed.** The rule engine and the page are the same, and no note went or came.
+
 ## 0.63.1 (2026-12-29)
 
 - **The revision receipt no longer counts an untouched sentence as rewritten.** It paired old and new sentences word by word, so a new sentence that began with "The" could be tied to the unchanged sentence after it. The receipt then said one sentence was rewritten and none was added. Whole sentences are now paired first, and only what is left is compared word by word.
