@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.64.1 (2027-01-02)
+
+- **Correction to 0.64.0: the Darwin case study no longer says how many sentences Darwin dropped.** The author marked 29 of the test sentences and found matches that the pairing rule had missed. Every disputed sentence was then read in its place in both editions, the rule was revised, and it was tested again on 140 new sentences (`docs/trials/RESULTS.md`, trial 27).
+  - The rule is right when it calls a sentence kept (30 of 30), rewritten (30 of 30) or added (28 of 30).
+  - It is right on only 17 of the 30 that it had called dropped. So 0.64.0 was wrong to say that Darwin dropped 6% of his sentences, and that those were the most hedged. Both claims are gone.
+  - The plan asked for all four groups to pass. The article uses the three that did, and says that this departs from the plan.
+  - A language model made the final marks, the one that wrote the rule. No person has marked the second test.
+- **The main findings stand.** About half of the fall in first-person words (51%) comes from Darwin's old text as he revised it, and half (49%) from new text. Hedges fell inside rewritten sentences in 13 of 15 units. New joins between sentences share a word less often than old ones in 12 of 14.
+- **`r/ggtopicemphasis` 0.6.1.** In `te_example("origin")$alignment`, the group `"dropped"` is now `"unmatched"`: no counterpart was found, which does not mean that the sentence was cut. The revised rule pairs a few more sentences.
+- **The rule engine and the page are the same, and no note went or came.**
+
 ## 0.64.0 (2027-01-02)
 
 - **`r/ggtopicemphasis` 0.6.0: the Darwin case study now pairs the sentences of the two editions.** Each of the 3,814 sentences of 1859 and the 5,013 of 1872 is kept, rewritten, dropped or added. So the article can say where a change came from, which a rate for a whole chapter cannot.

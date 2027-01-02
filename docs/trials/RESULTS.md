@@ -1172,29 +1172,45 @@ The counts are in [results-colbert-mxbai-edge-17m.json](results-colbert-mxbai-ed
 
 **The plan** is in [origin-alignment-plan.md](origin-alignment-plan.md). It was written before the rule, with the four groups, the test, the pass marks and the questions to be asked.
 
-**The rule** is `align()` in `r/ggtopicemphasis/data-raw/origin_align.js`. Two sentences are kept if they have the same words in the same order. Any others are scored by the weight of the words they share, rare words counting for more, over the weight of the shorter sentence. Less is asked of two sentences that stand where the order of the book puts them. The cut-offs are this project's own. They were set by reading Chapters I and II, and then fixed.
+**The rule** is `align()` in `r/ggtopicemphasis/data-raw/origin_align.js`. Two sentences are kept if they have the same words in the same order. Any others are scored by the weight of the words they share, rare words counting for more, over the weight of the shorter sentence. Less is asked of two sentences that stand where the order of the book puts them. The cut-offs are this project's own.
 
-**The test.** 120 sentences were drawn at random from the other chapters, 30 from each group the rule makes. A language model (Claude) marked them on a sheet that did not show the rule's answers. **It is the model that wrote the rule, and no person has checked the marks**, so this is a weaker test than a person's marking. The sentences and both sets of answers are in `r/ggtopicemphasis/data-raw/origin_alignment_marks.csv`.
+**First test, and why it was not enough.** 120 sentences were drawn at random, 30 from each group the rule made. A language model (Claude) marked them on a sheet that showed the five most similar sentences of the other edition. It is the model that wrote the rule. By those marks the rule was right on 115 of 120 and met every pass mark, and version 0.64.0 used it.
 
-| | pass mark | result |
+Then the author marked 29 of the sentences, in random order, without seeing the rule's answers. He and the rule agreed on 18. All 11 differences went one way: he had found a match, and the rule had not.
+
+| | the author agrees | by the marks after reading in place |
 |---|---|---|
-| all 120 | at least 90% | 115 (95.8%) |
-| called kept | at least 24 of 30 | 30 |
-| called rewritten | at least 24 of 30 | 30 |
-| called dropped | at least 24 of 30 | 25 |
-| called added | at least 24 of 30 | 30 |
-| the 90 not called kept | at least 85% | 85 (94.4%) |
+| called rewritten | 11 of 11, with the same partner each time | 11 of 11 |
+| called dropped | 4 of 12 | 8 of 12 |
+| called added | 3 of 6 | 6 of 6 |
+
+Each disputed sentence was read again in its place in both editions. In four of the 11 the rule was wrong. In the other seven, the sentence he had picked was the later version of a different sentence, which the marking page did not show him. A second look on the page could not be used, because a note added to it was badly worded and read as the opposite of what it meant. The model did the rest of the marking.
+
+Reading in place also showed what the sheet had missed. The plan had promised the sentences on either side, and the sheet left them out. All the sentences called dropped or added were read again that way. Eight of the 30 called dropped turned out to be rewritten, so the rule was right on 22, and the pass mark is 24. **The first rule does not pass.**
+
+**Second rule, second test.** Three things were added for the causes seen among the misses: a sentence folded into its neighbour's counterpart, a small gap between two pairs, and a passage that moved within its chapter. The plan for the new test was written first. 120 new sentences were drawn, and 20 more from the pairs that only the new rule makes. The same model marked each one in its place, before the rule's answers were opened.
+
+| | pass mark | first test, final marks | second test |
+|---|---|---|---|
+| called kept | 24 of 30 | 30 | 30 |
+| called rewritten | 24 of 30 | 30 | 30 |
+| called added | 24 of 30 | 30 | 28 |
+| called dropped | 24 of 30 | 22 | **17** |
+| all 120 | 90% | 112 (93.3%) | **105 (87.5%)** |
+| the 90 not called kept | 85% | 82 (91.1%) | **75 (83.3%)** |
+| pairs only the new rule makes | 16 of 20 | | 19 |
 
 **What it shows.**
 
-- It meets all three marks. All five misses are sentences that the rule called dropped and the marks called rewritten, so it leans slightly toward "dropped".
-- Nine of the marked sentences were looked up by eye in Bordalejo's Online Variorum. Of the five misses, the Variorum sides with the rule on four and with the marks on one. On the other four sentences all three agree.
-- The test was run on an older copy of the two Gutenberg texts, because the build computer cannot reach Gutenberg. On the texts the article uses, 114 of the 120 sentences occur with the same words, and the rule gives all 114 the answer it gave in the test. The other six differ in wording or in where a sentence ends.
+- When the rule pairs two sentences, it is right. When it says that a sentence of 1872 is new, it is nearly always right.
+- When it finds no partner for a sentence of 1859, that is right only about half the time. The others were reworked heavily, or folded into the sentence beside them. Darwin cut fewer sentences than the rule suggests.
+- The marks are a model's, and the model wrote the rule. No person has marked the second test. A few of the marks were close calls.
+- On the texts the article uses, 134 of the 140 sentences of the second test occur with the same words, and the rule gives all 134 the answer it gave in the test.
 - No sentence of the 1872 Chapter VII is paired with one of 1859, at the main cut-offs or with every cut-off a third lower.
 
 **One thing was added after the plan: section headings are left out.** The two Gutenberg files set them differently. The 1859 file runs most of them into the first sentence of a section. The 1872 file puts most of them on lines of their own, where the rule engine read 74 of them as very short sentences. That was a fault in the published chapter figures too, and it made the 1872 sentences look shorter and less linked than they are. The headings are now left out of both editions and every table was built again. Each group holds the same number of sentences either way.
 
-**Decision: used in the article.** The findings on voice, hedging and flow hold with every cut-off a third lower and a third higher. The finding on sentence length does not, and the article says so.
+**Decision: three groups are used, and the fourth is not.** The plan said that all the groups must pass or none is used. This departs from it. Kept, rewritten and added passed in both tests, and the article uses them. "Dropped" failed in both. The table now calls it "unmatched", the article makes no claim about what Darwin cut, and unmatched sentences are counted with rewritten ones as old text. The choice was made after the results were seen, and the article says that it departs from the plan. The findings on voice, hedging and flow hold with every cut-off a third lower and a third higher. The finding on sentence length does not.
 
 ## Not run when the marks were set
 

@@ -1,0 +1,31 @@
+# Temporary: builds the Darwin article on the branch and prints its text and one picture. Removed before the branch is merged.
+name: Origin article
+on:
+  push:
+    branches: [origin-alignment-2]
+    paths: ['.github/workflows/origin-article.yml', 'r/ggtopicemphasis/**']
+permissions:
+  contents: read
+jobs:
+  article:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: r/ggtopicemphasis
+          extra-packages: any::ragg, any::patchwork, local::.
+      - name: Build
+        working-directory: r/ggtopicemphasis/vignettes/articles
+        run: Rscript -e 'rmarkdown::render("darwin.Rmd", output_format = rmarkdown::md_document(variant = "gfm", preserve_yaml = TRUE), output_file = "out.md")'
+      - name: Print
+        working-directory: r/ggtopicemphasis/vignettes/articles
+        run: |
+          gzip -9nc out.md | base64 -w 160 | sed 's/^/TEXT /'
+          f=$(find . -name 'alignment-book*.png' | head -1); ls -la "$f"
+          Rscript -e 'a <- commandArgs(TRUE); i <- png::readPNG(a[1]); print(dim(i))' "$f" || true
+          base64 -w 160 "$f" | sed 's/^/PIC /'
