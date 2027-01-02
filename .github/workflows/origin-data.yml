@@ -1,9 +1,9 @@
-# Temporary: builds origin_alignment.csv from Project Gutenberg's files and prints it. Removed before the branch is merged.
+# Temporary: builds the Origin tables from Project Gutenberg's files and prints them. Removed before the branch is merged.
 name: Origin data
 on:
   push:
     branches: [origin-alignment]
-    paths: ['.github/workflows/origin-data.yml', 'r/ggtopicemphasis/data-raw/origin_align.js']
+    paths: ['.github/workflows/origin-data.yml', 'r/ggtopicemphasis/data-raw/**']
 permissions:
   contents: read
 jobs:
@@ -14,11 +14,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: How the headings are set
-        run: node r/ggtopicemphasis/data-raw/origin_align.js --headings
-      - name: Build
-        run: node r/ggtopicemphasis/data-raw/origin_align.js
-      - name: The table
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: r/topicemphasis
+          extra-packages: local::.
+      - name: Chapters
         run: |
-          sha256sum r/ggtopicemphasis/inst/extdata/origin_alignment.csv
-          gzip -9nc r/ggtopicemphasis/inst/extdata/origin_alignment.csv | base64 -w 160 | sed 's/^/TABLE /'
+          Rscript r/ggtopicemphasis/data-raw/origin.R
+          git diff --stat
+      - name: Alignment
+        run: node r/ggtopicemphasis/data-raw/origin_align.js
+      - name: The tables
+        run: |
+          cd r/ggtopicemphasis/inst/extdata
+          for f in origin_chapters origin_aesthetics origin_alignment; do
+            echo "SHA $f $(sha256sum < $f.csv)"
+            gzip -9nc $f.csv | base64 -w 160 | sed "s/^/TABLE $f /"
+          done
