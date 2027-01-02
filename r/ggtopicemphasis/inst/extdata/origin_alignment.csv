@@ -50,7 +50,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch01,1,rewritten,rewritten,rewritten,ch01:1,53,50,52,53,3,0,0,0,0,0,FALSE,27,,,,
 1859,ch01,2,rewritten,rewritten,rewritten,ch01:2,74,68,73,74,4,1,0,4,4,0,FALSE,31,TRUE,together,together,together
 1859,ch01,3,rewritten,rewritten,rewritten,ch01:3,25,23,25,25,1,1,0,1,2,0,FALSE,1,TRUE,together,together,together
-1859,ch01,4,rewritten,rewritten,rewritten,ch01:4,44,37,44,44,0,1,0,1,4,0,FALSE,1,FALSE,together,together,together
+1859,ch01,4,rewritten,rewritten,rewritten,ch01:4,44,37,44,44,0,1,0,1,4,1,FALSE,1,FALSE,together,together,together
 1859,ch01,5,rewritten,rewritten,rewritten,ch01:5,15,12,15,15,0,0,0,0,1,0,FALSE,2,FALSE,together,together,together
 1859,ch01,6,rewritten,rewritten,rewritten,ch01:6,24,23,24,24,2,0,0,0,2,0,FALSE,2,FALSE,together,together,together
 1859,ch01,7,unmatched,unmatched,unmatched,,37,0,37,37,0,1,0,1,3,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
@@ -61,7 +61,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch01,12,rewritten,rewritten,rewritten,ch01:24,21,14,21,21,0,0,0,0,1,0,TRUE,4,TRUE,together,together,together
 1859,ch01,13,rewritten,rewritten,rewritten,ch01:25 ch01:26,22,20,22,22,0,0,1,1,0,0,FALSE,1,TRUE,together,together,together
 1859,ch01,14,rewritten,rewritten,rewritten,ch01:27,38,30,38,38,0,1,0,1,0,0,TRUE,6,TRUE,together,together,together
-1859,ch01,15,rewritten,rewritten,rewritten,ch01:28,72,67,72,73,3,1,0,0,5,0,TRUE,1,TRUE,together,together,together
+1859,ch01,15,rewritten,rewritten,rewritten,ch01:28,72,67,72,73,3,1,0,0,5,1,TRUE,1,TRUE,together,together,together
 1859,ch01,16,rewritten,rewritten,rewritten,ch01:29,18,17,18,18,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
 1859,ch01,17,rewritten,rewritten,rewritten,ch01:30,96,84,95,96,4,1,0,1,2,0,TRUE,6,TRUE,together,together,together
 1859,ch01,18,unmatched,unmatched,unmatched,,37,0,37,37,1,0,0,1,5,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
@@ -265,7 +265,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch01,216,kept,kept,kept,ch01:232,18,18,18,18,1,0,0,1,2,0,FALSE,,TRUE,together,together,together
 1859,ch01,217,rewritten,rewritten,rewritten,ch01:233,36,35,35,36,1,2,0,2,0,0,TRUE,1,FALSE,together,together,together
 1859,ch01,218,kept,kept,kept,ch01:234,27,27,27,27,1,0,0,1,1,1,FALSE,1,FALSE,together,together,together
-1859,ch01,219,kept,kept,kept,ch01:235,43,43,41,43,0,0,0,0,0,0,FALSE,12,FALSE,together,together,together
+1859,ch01,219,kept,kept,kept,ch01:235,43,43,41,43,0,0,0,0,0,1,FALSE,12,FALSE,together,together,together
 1859,ch01,220,rewritten,rewritten,rewritten,ch01:236,26,22,26,26,0,0,1,0,1,0,FALSE,6,FALSE,together,together,together
 1859,ch01,221,kept,kept,kept,ch01:237,84,84,82,84,0,0,0,1,4,0,FALSE,5,TRUE,together,together,together
 1859,ch01,222,kept,kept,kept,ch01:238,53,53,53,53,0,0,0,0,1,0,FALSE,8,TRUE,together,together,together
@@ -534,7 +534,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch03,37,kept,kept,kept,ch03:38,41,41,41,41,0,0,0,0,0,0,TRUE,1,TRUE,together,together,together
 1859,ch03,38,rewritten,rewritten,rewritten,ch03:39,83,65,83,83,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch03,39,kept,kept,kept,ch03:40,43,43,43,43,1,0,0,0,1,1,FALSE,2,TRUE,together,together,together
-1859,ch03,40,rewritten,rewritten,rewritten,ch03:41,55,54,54,55,1,0,0,1,1,1,TRUE,3,TRUE,together,together,together
+1859,ch03,40,rewritten,rewritten,rewritten,ch03:41,55,54,54,55,1,0,0,1,1,0,TRUE,3,TRUE,together,together,together
 1859,ch03,41,kept,kept,kept,ch03:42,27,27,27,27,0,1,0,1,0,0,FALSE,2,FALSE,together,together,together
 1859,ch03,42,rewritten,rewritten,rewritten,ch03:43,62,58,62,62,1,0,0,2,0,0,FALSE,27,TRUE,together,together,together
 1859,ch03,43,rewritten,rewritten,rewritten,ch03:44,30,28,30,30,0,1,0,1,1,0,TRUE,6,TRUE,together,together,together
@@ -577,7 +577,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch03,80,kept,kept,kept,ch03:81,33,33,33,33,2,1,0,2,0,0,FALSE,12,TRUE,together,together,together
 1859,ch03,81,rewritten,rewritten,rewritten,ch03:82,62,60,62,62,3,1,0,0,1,0,FALSE,2,TRUE,together,together,together
 1859,ch03,82,kept,kept,kept,ch03:83,23,23,22,23,1,0,0,0,0,0,FALSE,7,FALSE,together,together,together
-1859,ch03,83,rewritten,rewritten,rewritten,ch03:84,51,49,51,52,5,1,2,0,1,0,TRUE,12,FALSE,together,together,together
+1859,ch03,83,rewritten,rewritten,rewritten,ch03:84,51,49,51,52,5,1,2,0,1,1,TRUE,12,FALSE,together,together,together
 1859,ch03,84,kept,kept,kept,ch03:85,43,43,43,43,2,1,0,0,0,0,FALSE,20,TRUE,together,together,together
 1859,ch03,85,rewritten,rewritten,rewritten,ch03:86,48,46,47,48,0,2,0,1,1,0,FALSE,7,TRUE,together,together,together
 1859,ch03,86,kept,kept,kept,ch03:87,29,29,29,29,0,1,0,0,1,0,FALSE,23,FALSE,together,together,together
@@ -604,7 +604,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch03,107,rewritten,rewritten,rewritten,ch03:108,78,63,77,78,2,1,2,1,2,0,FALSE,23,TRUE,together,together,together
 1859,ch03,108,unmatched,rewritten,unmatched,,13,0,13,13,2,0,0,0,0,0,FALSE,1,TRUE,unpaired,together,unpaired
 1859,ch03,109,rewritten,rewritten,rewritten,ch03:109,13,11,13,13,0,0,0,0,1,0,TRUE,,FALSE,unpaired,together,unpaired
-1859,ch03,110,rewritten,rewritten,rewritten,ch03:110,50,47,49,50,0,0,0,1,0,0,FALSE,3,TRUE,together,together,together
+1859,ch03,110,rewritten,rewritten,rewritten,ch03:110,50,47,49,50,0,0,0,1,0,1,FALSE,3,TRUE,together,together,together
 1859,ch03,111,kept,kept,kept,ch03:111,50,50,50,50,6,0,0,0,3,0,FALSE,3,TRUE,together,together,together
 1859,ch03,112,rewritten,rewritten,rewritten,ch03:112,29,28,29,29,1,0,0,2,1,0,FALSE,1,FALSE,together,together,together
 1859,ch03,113,rewritten,rewritten,rewritten,ch03:113,33,26,33,33,1,0,2,1,0,0,TRUE,1,FALSE,together,together,together
@@ -678,7 +678,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch04,19,rewritten,rewritten,rewritten,ch04:30 ch04:31,75,46,75,75,1,0,0,1,5,0,TRUE,1,TRUE,together,together,together
 1859,ch04,20,rewritten,rewritten,rewritten,ch04:33,44,25,44,44,1,1,1,0,2,0,TRUE,4,TRUE,parted,parted,parted
 1859,ch04,21,rewritten,rewritten,rewritten,ch04:34,45,40,45,45,1,0,1,0,3,0,FALSE,1,TRUE,together,together,together
-1859,ch04,22,rewritten,rewritten,rewritten,ch04:35,49,48,49,49,0,0,0,0,2,0,FALSE,8,TRUE,together,together,together
+1859,ch04,22,rewritten,rewritten,rewritten,ch04:35,49,48,49,49,0,0,0,0,2,1,FALSE,8,TRUE,together,together,together
 1859,ch04,23,rewritten,rewritten,rewritten,ch04:36,62,61,62,62,0,1,0,3,1,0,TRUE,2,TRUE,together,together,together
 1859,ch04,24,rewritten,rewritten,rewritten,ch04:37,32,30,32,32,1,2,0,1,0,0,FALSE,3,TRUE,together,together,together
 1859,ch04,25,rewritten,rewritten,rewritten,ch04:38,24,23,24,24,0,1,1,0,1,0,TRUE,2,FALSE,together,together,together
@@ -728,12 +728,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch04,69,rewritten,rewritten,rewritten,ch04:94,61,54,60,61,0,2,0,2,1,0,FALSE,5,TRUE,together,together,together
 1859,ch04,70,rewritten,rewritten,rewritten,ch04:95,11,10,11,11,0,0,0,0,0,0,FALSE,4,FALSE,together,together,together
 1859,ch04,71,kept,kept,kept,ch04:96,27,27,27,27,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
-1859,ch04,72,rewritten,rewritten,rewritten,ch04:97,38,37,37,38,0,0,0,0,0,1,FALSE,,TRUE,together,together,together
-1859,ch04,73,rewritten,rewritten,rewritten,ch04:98,37,36,37,37,0,0,0,0,1,0,FALSE,,TRUE,together,together,together
+1859,ch04,72,rewritten,rewritten,rewritten,ch04:97,38,37,37,38,0,0,0,0,0,2,FALSE,,TRUE,together,together,together
+1859,ch04,73,rewritten,rewritten,rewritten,ch04:98,37,36,37,37,0,0,0,0,1,1,FALSE,,TRUE,together,together,together
 1859,ch04,74,rewritten,rewritten,rewritten,ch04:99,81,61,81,82,2,4,0,0,1,1,TRUE,1,TRUE,together,together,together
 1859,ch04,75,rewritten,rewritten,rewritten,ch04:100,89,46,88,89,2,0,0,3,2,0,TRUE,,TRUE,together,together,together
 1859,ch04,76,rewritten,rewritten,rewritten,ch04:101,70,66,70,70,1,0,0,1,3,0,FALSE,2,TRUE,together,together,together
-1859,ch04,77,rewritten,rewritten,rewritten,ch04:102,64,26,63,65,4,0,0,0,1,0,TRUE,2,TRUE,together,together,together
+1859,ch04,77,rewritten,rewritten,rewritten,ch04:102,64,26,63,65,4,0,0,0,1,1,TRUE,2,TRUE,together,together,together
 1859,ch04,78,rewritten,rewritten,rewritten,ch04:103,44,29,43,44,1,1,1,1,2,0,TRUE,1,TRUE,together,together,together
 1859,ch04,79,kept,kept,kept,ch04:104,24,24,24,24,2,0,0,0,2,0,FALSE,9,FALSE,together,together,together
 1859,ch04,80,rewritten,rewritten,rewritten,ch04:105,68,67,68,68,2,0,0,0,1,0,FALSE,,FALSE,together,together,together
@@ -748,22 +748,22 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch04,89,kept,kept,kept,ch04:115,21,21,21,21,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch04,90,kept,kept,kept,ch04:108,48,48,47,49,1,1,0,0,0,0,FALSE,1,TRUE,parted,parted,parted
 1859,ch04,91,unmatched,rewritten,unmatched,,8,0,8,8,1,0,0,0,0,0,FALSE,,FALSE,unpaired,parted,unpaired
-1859,ch04,92,rewritten,rewritten,rewritten,ch04:138,42,38,42,42,0,1,0,1,0,0,FALSE,,FALSE,unpaired,parted,unpaired
+1859,ch04,92,rewritten,rewritten,rewritten,ch04:138,42,38,42,42,0,1,0,1,0,1,FALSE,,FALSE,unpaired,parted,unpaired
 1859,ch04,93,rewritten,rewritten,rewritten,ch04:139,11,11,11,11,0,0,0,1,1,0,FALSE,,TRUE,together,together,together
-1859,ch04,94,rewritten,rewritten,rewritten,ch04:140,23,12,23,23,1,0,0,1,0,0,FALSE,,TRUE,together,together,together
+1859,ch04,94,rewritten,rewritten,rewritten,ch04:140,23,12,23,23,1,0,0,1,0,1,FALSE,,TRUE,together,together,together
 1859,ch04,95,rewritten,rewritten,rewritten,ch04:141,29,19,29,29,0,0,1,0,0,0,FALSE,8,TRUE,together,together,together
 1859,ch04,96,rewritten,rewritten,rewritten,ch04:142,49,36,49,49,1,0,0,1,0,0,FALSE,10,TRUE,together,together,together
 1859,ch04,97,unmatched,rewritten,unmatched,,11,0,10,11,0,1,0,0,0,0,FALSE,4,TRUE,unpaired,together,unpaired
 1859,ch04,98,rewritten,rewritten,rewritten,ch04:143,37,28,36,37,0,0,0,0,0,0,FALSE,15,FALSE,unpaired,together,unpaired
 1859,ch04,99,rewritten,rewritten,rewritten,ch04:144,46,37,46,46,0,0,0,1,1,0,FALSE,9,TRUE,together,together,together
 1859,ch04,100,rewritten,rewritten,rewritten,ch04:145,102,98,100,102,1,3,0,4,2,0,FALSE,1,TRUE,together,together,together
-1859,ch04,101,rewritten,rewritten,rewritten,ch04:146,55,38,55,55,2,1,0,1,2,1,FALSE,19,TRUE,together,together,together
-1859,ch04,102,rewritten,rewritten,rewritten,ch04:147,30,18,30,30,1,0,0,1,1,1,TRUE,1,TRUE,together,together,together
+1859,ch04,101,rewritten,rewritten,rewritten,ch04:146,55,38,55,55,2,1,0,1,2,2,FALSE,19,TRUE,together,together,together
+1859,ch04,102,rewritten,rewritten,rewritten,ch04:147,30,18,30,30,1,0,0,1,1,0,TRUE,1,TRUE,together,together,together
 1859,ch04,103,rewritten,rewritten,rewritten,ch04:148,51,50,48,51,0,1,0,1,1,0,TRUE,,FALSE,together,together,together
 1859,ch04,104,rewritten,rewritten,rewritten,ch04:149,42,40,41,42,1,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1859,ch04,105,kept,kept,kept,ch04:150,23,23,23,23,0,1,0,1,0,0,TRUE,3,TRUE,together,together,together
 1859,ch04,106,rewritten,rewritten,rewritten,ch04:151,41,36,41,41,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
-1859,ch04,107,kept,kept,kept,ch04:152,33,33,33,33,1,1,0,2,0,0,FALSE,,TRUE,together,together,together
+1859,ch04,107,kept,kept,kept,ch04:152,33,33,33,33,1,1,0,2,0,1,FALSE,,TRUE,together,together,together
 1859,ch04,108,kept,kept,kept,ch04:153,49,49,49,49,1,1,0,1,0,0,TRUE,2,TRUE,together,together,together
 1859,ch04,109,rewritten,rewritten,rewritten,ch04:154,100,99,100,100,2,1,0,3,2,0,FALSE,20,TRUE,together,together,together
 1859,ch04,110,rewritten,rewritten,rewritten,ch04:156,48,44,47,48,4,1,0,0,1,0,FALSE,,TRUE,parted,parted,parted
@@ -775,7 +775,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch04,116,rewritten,rewritten,unmatched,ch04:164,36,17,36,36,1,0,0,0,1,0,FALSE,5,FALSE,together,together,unpaired
 1859,ch04,117,rewritten,rewritten,rewritten,ch04:164,43,33,41,43,0,2,0,0,0,0,FALSE,12,TRUE,together,together,unpaired
 1859,ch04,118,rewritten,rewritten,rewritten,ch04:165,45,37,45,45,1,1,0,0,2,0,FALSE,2,TRUE,together,together,together
-1859,ch04,119,rewritten,rewritten,rewritten,ch04:166,83,66,82,84,2,0,0,0,5,1,FALSE,1,FALSE,together,together,together
+1859,ch04,119,rewritten,rewritten,rewritten,ch04:166,83,66,82,84,2,0,0,0,5,0,FALSE,1,FALSE,together,together,together
 1859,ch04,120,rewritten,rewritten,rewritten,ch04:167,73,64,73,73,0,0,0,0,8,0,FALSE,2,TRUE,together,together,together
 1859,ch04,121,kept,kept,kept,ch04:168,7,7,7,7,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch04,122,rewritten,rewritten,rewritten,ch04:169,35,35,35,35,0,0,1,0,0,0,FALSE,11,FALSE,together,together,together
@@ -1068,7 +1068,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch05,9,unmatched,unmatched,unmatched,,31,0,31,31,2,1,0,0,1,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
 1859,ch05,10,unmatched,rewritten,unmatched,,16,0,16,16,0,0,0,0,0,0,FALSE,9,FALSE,unpaired,unpaired,unpaired
 1859,ch05,11,unmatched,unmatched,unmatched,,22,0,22,22,1,2,0,0,0,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
-1859,ch05,12,rewritten,rewritten,rewritten,ch05:12,33,16,32,34,2,1,0,0,1,1,TRUE,1,FALSE,unpaired,unpaired,unpaired
+1859,ch05,12,rewritten,rewritten,rewritten,ch05:12,33,16,32,34,2,1,0,0,1,0,TRUE,1,FALSE,unpaired,unpaired,unpaired
 1859,ch05,13,rewritten,rewritten,rewritten,ch05:13,43,30,43,43,0,1,0,2,0,0,FALSE,3,TRUE,together,together,together
 1859,ch05,14,rewritten,rewritten,rewritten,ch05:14,25,23,25,25,0,0,0,1,0,0,FALSE,1,TRUE,together,together,together
 1859,ch05,15,rewritten,rewritten,rewritten,ch05:14,14,10,14,14,0,0,0,1,0,0,FALSE,4,TRUE,together,together,together
@@ -1144,7 +1144,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch05,85,rewritten,rewritten,rewritten,ch05:86,41,39,41,41,0,0,0,0,4,0,FALSE,11,TRUE,together,together,together
 1859,ch05,86,rewritten,rewritten,rewritten,ch05:87 ch05:88,76,74,75,76,2,1,0,0,1,0,TRUE,4,TRUE,together,together,together
 1859,ch05,87,rewritten,rewritten,rewritten,ch05:89,32,18,32,32,1,1,0,1,2,0,TRUE,5,TRUE,together,together,together
-1859,ch05,88,rewritten,rewritten,rewritten,ch05:90,68,67,68,69,0,0,0,3,0,1,TRUE,10,FALSE,together,together,together
+1859,ch05,88,rewritten,rewritten,rewritten,ch05:90,68,67,68,69,0,0,0,3,0,0,TRUE,10,FALSE,together,together,together
 1859,ch05,89,rewritten,rewritten,rewritten,ch05:91,43,36,43,44,0,0,1,4,1,0,TRUE,22,TRUE,together,together,together
 1859,ch05,90,kept,kept,kept,ch05:92,81,81,79,82,0,0,0,4,3,0,TRUE,6,TRUE,together,together,together
 1859,ch05,91,rewritten,rewritten,rewritten,ch05:93,34,29,33,34,0,2,0,2,1,0,FALSE,19,TRUE,together,together,together
@@ -1169,7 +1169,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch05,110,rewritten,rewritten,rewritten,ch05:113,61,44,60,61,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch05,111,rewritten,rewritten,rewritten,ch05:114,49,37,48,49,0,1,0,1,3,0,FALSE,1,TRUE,together,together,together
 1859,ch05,112,rewritten,rewritten,rewritten,ch05:115 ch05:116,42,35,42,42,1,2,0,1,1,0,FALSE,4,TRUE,together,together,together
-1859,ch05,113,rewritten,rewritten,rewritten,ch05:117 ch05:118,73,56,73,73,2,1,0,2,1,1,FALSE,1,TRUE,together,together,together
+1859,ch05,113,rewritten,rewritten,rewritten,ch05:117 ch05:118,73,56,73,73,2,1,0,2,1,0,FALSE,1,TRUE,together,together,together
 1859,ch05,114,rewritten,rewritten,rewritten,ch05:119,75,35,73,76,1,3,0,0,2,0,TRUE,20,TRUE,together,together,together
 1859,ch05,115,rewritten,rewritten,rewritten,ch05:120,87,55,87,87,0,2,1,1,0,0,TRUE,28,TRUE,together,together,together
 1859,ch05,116,rewritten,rewritten,rewritten,ch05:121,40,33,40,40,2,1,0,0,1,0,FALSE,2,TRUE,together,together,together
@@ -1225,7 +1225,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch05,166,rewritten,rewritten,rewritten,ch05:171,9,6,9,9,0,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch05,167,rewritten,rewritten,rewritten,ch05:172,53,52,53,54,1,1,0,1,2,0,TRUE,22,FALSE,together,together,together
 1859,ch05,168,rewritten,rewritten,rewritten,ch05:173,33,30,33,33,2,0,0,0,2,0,FALSE,7,TRUE,together,together,together
-1859,ch05,169,rewritten,rewritten,rewritten,ch05:174,52,45,52,52,1,0,0,0,0,0,FALSE,,TRUE,together,together,together
+1859,ch05,169,rewritten,rewritten,rewritten,ch05:174,52,45,52,52,1,0,0,0,0,1,FALSE,,TRUE,together,together,together
 1859,ch05,170,rewritten,rewritten,rewritten,ch05:175,32,21,30,32,0,0,0,1,1,0,FALSE,10,TRUE,together,together,together
 1859,ch05,171,rewritten,rewritten,rewritten,ch05:176,53,46,53,53,0,1,1,1,2,0,FALSE,1,TRUE,together,together,together
 1859,ch05,172,rewritten,rewritten,rewritten,ch05:177,34,33,33,34,1,0,0,0,1,0,FALSE,5,TRUE,together,together,together
@@ -1356,7 +1356,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch05,297,kept,kept,kept,ch05:310,96,96,95,96,1,0,0,0,4,3,TRUE,26,TRUE,together,together,together
 1859,ch05,298,rewritten,rewritten,rewritten,ch05:311,59,53,58,59,1,2,0,1,1,1,FALSE,37,TRUE,together,together,together
 1859,ch05,299,rewritten,rewritten,rewritten,ch05:312,38,36,38,38,0,2,0,0,2,0,FALSE,15,TRUE,together,together,together
-1859,ch05,300,kept,kept,kept,ch05:313,25,25,25,25,0,1,0,0,4,1,TRUE,15,TRUE,together,together,together
+1859,ch05,300,kept,kept,kept,ch05:313,25,25,25,25,0,1,0,0,4,2,TRUE,15,TRUE,together,together,together
 1859,ch05,301,rewritten,rewritten,rewritten,ch05:314,73,39,73,73,0,1,0,1,3,0,FALSE,3,TRUE,together,together,together
 1859,ch06,1,rewritten,rewritten,rewritten,ch06:1,20,17,20,20,1,0,0,0,0,0,FALSE,14,,,,
 1859,ch06,2,rewritten,rewritten,rewritten,ch06:2,45,42,45,45,4,0,1,1,1,0,TRUE,3,FALSE,together,together,together
@@ -1400,7 +1400,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch06,40,rewritten,rewritten,rewritten,ch06:37,51,51,51,51,0,0,0,1,2,0,FALSE,15,TRUE,together,together,together
 1859,ch06,41,rewritten,rewritten,rewritten,ch06:38,94,82,94,94,3,2,0,1,1,0,TRUE,16,TRUE,together,together,together
 1859,ch06,42,kept,kept,kept,ch06:39,36,36,36,36,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
-1859,ch06,43,kept,kept,kept,ch06:40,23,23,22,23,1,0,0,0,0,1,FALSE,1,TRUE,together,together,together
+1859,ch06,43,kept,kept,kept,ch06:40,23,23,22,23,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch06,44,kept,kept,kept,ch06:41,38,38,38,38,1,1,0,0,1,0,FALSE,2,TRUE,together,together,together
 1859,ch06,45,rewritten,rewritten,rewritten,ch06:42,67,63,67,67,3,1,0,1,0,0,TRUE,33,TRUE,together,together,together
 1859,ch06,46,kept,kept,kept,ch06:43,49,49,49,49,0,0,0,1,0,0,FALSE,7,TRUE,together,together,together
@@ -1424,7 +1424,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch06,64,kept,kept,kept,ch06:61,56,56,56,56,0,0,0,0,0,0,FALSE,,TRUE,together,together,together
 1859,ch06,65,rewritten,rewritten,rewritten,ch06:62,40,34,40,40,1,3,0,3,1,0,TRUE,9,FALSE,together,together,together
 1859,ch06,66,rewritten,rewritten,rewritten,ch06:63,9,8,9,9,1,0,0,0,0,0,FALSE,2,FALSE,together,together,together
-1859,ch06,67,rewritten,rewritten,rewritten,ch06:64,55,50,55,55,3,0,0,0,0,1,FALSE,6,FALSE,together,together,together
+1859,ch06,67,rewritten,rewritten,rewritten,ch06:64,55,50,55,55,3,0,0,0,0,0,FALSE,6,FALSE,together,together,together
 1859,ch06,68,kept,kept,kept,ch06:65,30,30,30,30,1,1,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch06,69,kept,kept,kept,ch06:66,94,94,93,94,1,2,0,0,1,1,FALSE,,FALSE,together,together,together
 1859,ch06,70,rewritten,rewritten,rewritten,ch06:67,48,46,48,49,1,0,0,0,0,0,TRUE,1,TRUE,together,together,together
@@ -1455,7 +1455,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch06,95,unmatched,unmatched,unmatched,,66,0,66,66,1,0,0,2,1,0,TRUE,28,TRUE,unpaired,unpaired,unpaired
 1859,ch06,96,rewritten,rewritten,rewritten,ch06:93,63,49,63,63,3,1,0,0,0,0,FALSE,29,TRUE,unpaired,unpaired,unpaired
 1859,ch06,97,rewritten,rewritten,rewritten,ch06:94,7,6,7,7,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
-1859,ch06,98,rewritten,rewritten,rewritten,ch06:95,27,26,27,27,0,0,0,1,1,1,FALSE,,TRUE,together,together,together
+1859,ch06,98,rewritten,rewritten,rewritten,ch06:95,27,26,27,27,0,0,0,1,1,0,FALSE,,TRUE,together,together,together
 1859,ch06,99,rewritten,rewritten,rewritten,ch06:96 ch06:99 ch06:100,83,48,82,83,2,0,1,0,1,0,FALSE,5,TRUE,together,together,together
 1859,ch06,100,rewritten,rewritten,rewritten,ch06:103,69,65,69,69,0,0,0,1,1,1,FALSE,1,TRUE,parted,parted,parted
 1859,ch06,101,rewritten,rewritten,rewritten,ch06:104,50,29,48,50,0,0,1,0,0,0,TRUE,15,TRUE,together,together,together
@@ -1516,7 +1516,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch06,156,rewritten,rewritten,rewritten,ch06:177,47,46,47,47,0,0,0,1,1,0,FALSE,4,TRUE,together,together,together
 1859,ch06,157,rewritten,rewritten,rewritten,ch06:188,38,26,38,38,2,2,1,2,1,0,TRUE,27,TRUE,parted,parted,parted
 1859,ch06,158,rewritten,rewritten,rewritten,ch06:189,33,31,33,33,0,0,0,2,0,0,FALSE,4,TRUE,together,together,together
-1859,ch06,159,rewritten,rewritten,rewritten,ch06:190 ch06:215,88,30,88,88,2,1,0,2,2,0,TRUE,5,TRUE,together,together,together
+1859,ch06,159,rewritten,rewritten,rewritten,ch06:190 ch06:215,88,30,88,88,2,1,0,2,2,1,TRUE,5,TRUE,together,together,together
 1859,ch06,160,rewritten,rewritten,rewritten,ch06:197,28,23,28,28,0,0,0,0,1,0,FALSE,3,TRUE,parted,parted,parted
 1859,ch06,161,rewritten,rewritten,rewritten,ch06:198,50,47,50,50,1,2,0,0,1,0,FALSE,,TRUE,together,together,together
 1859,ch06,162,rewritten,rewritten,rewritten,ch06:199,30,27,30,30,1,1,0,2,0,0,FALSE,15,TRUE,together,together,together
@@ -1542,7 +1542,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch06,182,kept,kept,kept,ch06:278,45,45,44,45,0,2,0,1,1,0,FALSE,9,TRUE,together,together,together
 1859,ch06,183,rewritten,rewritten,rewritten,ch06:279,59,57,57,59,0,1,0,2,0,0,TRUE,11,TRUE,together,together,together
 1859,ch06,184,rewritten,rewritten,rewritten,ch06:280,30,13,30,30,1,1,0,0,1,0,FALSE,5,FALSE,together,together,together
-1859,ch06,185,unmatched,unmatched,unmatched,,72,0,72,72,1,1,0,0,3,1,FALSE,1,TRUE,unpaired,unpaired,unpaired
+1859,ch06,185,unmatched,unmatched,unmatched,,72,0,72,72,1,1,0,0,3,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1859,ch06,186,rewritten,rewritten,rewritten,ch06:282,52,25,52,52,0,2,0,1,1,0,TRUE,17,TRUE,unpaired,unpaired,unpaired
 1859,ch06,187,unmatched,unmatched,unmatched,,10,0,10,10,0,0,0,0,0,0,FALSE,,FALSE,unpaired,unpaired,unpaired
 1859,ch06,188,rewritten,rewritten,rewritten,ch06:283,82,68,81,82,4,2,1,1,3,1,TRUE,,FALSE,unpaired,unpaired,unpaired
@@ -1655,11 +1655,11 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch07,30,rewritten,rewritten,rewritten,ch07:29,48,47,48,48,0,2,0,2,1,0,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1859,ch07,31,kept,kept,kept,ch07:30,18,18,18,18,0,0,0,1,1,0,FALSE,11,TRUE,together,together,together
 1859,ch07,32,rewritten,rewritten,rewritten,ch07:31,39,38,39,39,2,0,1,1,0,0,TRUE,18,TRUE,together,together,together
-1859,ch07,33,rewritten,rewritten,rewritten,ch07:32,43,43,43,43,1,1,0,1,2,0,FALSE,23,TRUE,together,together,together
+1859,ch07,33,rewritten,rewritten,rewritten,ch07:32,43,43,43,43,1,1,0,1,2,1,FALSE,23,TRUE,together,together,together
 1859,ch07,34,kept,kept,kept,ch07:33,24,24,23,24,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch07,35,kept,kept,kept,ch07:34,13,13,13,13,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
 1859,ch07,36,kept,kept,kept,ch07:35,42,42,42,42,3,1,0,0,0,0,TRUE,1,TRUE,together,together,together
-1859,ch07,37,rewritten,rewritten,rewritten,ch07:36,79,78,79,79,1,1,0,1,0,0,FALSE,2,TRUE,together,together,together
+1859,ch07,37,rewritten,rewritten,rewritten,ch07:36,79,78,79,79,1,1,0,1,0,1,FALSE,2,TRUE,together,together,together
 1859,ch07,38,kept,kept,kept,ch07:37,21,21,21,21,0,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1859,ch07,39,rewritten,rewritten,rewritten,ch07:39,35,29,35,35,0,2,0,0,1,0,FALSE,4,TRUE,parted,parted,parted
 1859,ch07,40,rewritten,rewritten,rewritten,ch07:40,47,35,47,47,1,0,0,0,1,0,FALSE,2,TRUE,together,together,together
@@ -1677,7 +1677,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch07,52,kept,kept,kept,ch07:58,26,26,26,26,0,0,0,1,4,0,FALSE,15,FALSE,together,together,together
 1859,ch07,53,rewritten,rewritten,rewritten,ch07:59,32,28,31,32,2,0,0,1,2,0,FALSE,1,TRUE,together,together,together
 1859,ch07,54,rewritten,rewritten,rewritten,ch07:63,36,31,36,36,0,1,0,1,1,0,FALSE,7,FALSE,parted,parted,parted
-1859,ch07,55,rewritten,rewritten,rewritten,ch07:64,70,67,69,71,3,0,1,2,0,1,TRUE,,TRUE,together,together,together
+1859,ch07,55,rewritten,rewritten,rewritten,ch07:64,70,67,69,71,3,0,1,2,0,0,TRUE,,TRUE,together,together,together
 1859,ch07,56,kept,kept,kept,ch07:65,76,76,76,78,2,0,0,1,2,0,TRUE,1,TRUE,together,together,together
 1859,ch07,57,rewritten,rewritten,rewritten,ch07:66,64,63,64,64,2,0,0,0,1,0,FALSE,,TRUE,together,together,together
 1859,ch07,58,rewritten,rewritten,rewritten,ch07:67,43,41,43,43,0,1,1,3,1,0,FALSE,4,TRUE,together,together,together
@@ -1773,7 +1773,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch07,148,kept,kept,kept,ch07:194,52,52,52,52,0,1,0,1,1,0,FALSE,3,TRUE,together,together,together
 1859,ch07,149,rewritten,rewritten,rewritten,ch07:195,78,70,78,78,3,0,1,2,2,0,TRUE,24,TRUE,together,together,together
 1859,ch07,150,kept,kept,kept,ch07:196,25,25,25,25,2,0,0,0,0,0,TRUE,1,FALSE,together,together,together
-1859,ch07,151,kept,kept,kept,ch07:197,24,24,24,24,0,0,0,0,1,2,FALSE,1,FALSE,together,together,together
+1859,ch07,151,kept,kept,kept,ch07:197,24,24,24,24,0,0,0,0,1,3,FALSE,1,FALSE,together,together,together
 1859,ch07,152,kept,kept,kept,ch07:198,40,40,40,40,1,2,0,0,2,0,FALSE,1,FALSE,together,together,together
 1859,ch07,153,rewritten,rewritten,rewritten,ch07:199,42,41,42,42,0,0,0,2,0,0,FALSE,1,TRUE,together,together,together
 1859,ch07,154,rewritten,rewritten,rewritten,ch07:200,30,28,30,30,0,1,0,1,0,0,FALSE,7,TRUE,together,together,together
@@ -1830,12 +1830,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch07,205,kept,kept,kept,ch07:252,46,46,46,46,0,1,0,0,2,0,FALSE,4,TRUE,together,together,together
 1859,ch07,206,rewritten,rewritten,rewritten,ch07:253,47,46,47,47,0,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch07,207,kept,kept,kept,ch07:254,74,74,74,74,0,0,0,1,1,0,FALSE,52,TRUE,together,together,together
-1859,ch07,208,kept,kept,kept,ch07:255,79,79,79,79,1,0,1,2,0,1,TRUE,25,TRUE,together,together,together
+1859,ch07,208,kept,kept,kept,ch07:255,79,79,79,79,1,0,1,2,0,0,TRUE,25,TRUE,together,together,together
 1859,ch07,209,rewritten,rewritten,rewritten,ch07:256,66,65,64,66,1,1,0,0,0,0,FALSE,21,TRUE,together,together,together
 1859,ch07,210,rewritten,rewritten,rewritten,ch07:257,67,67,66,67,1,1,1,0,0,0,FALSE,,TRUE,together,together,together
 1859,ch07,211,unmatched,unmatched,unmatched,,94,0,94,94,1,1,0,4,2,0,TRUE,1,TRUE,unpaired,unpaired,unpaired
 1859,ch07,212,kept,kept,kept,ch07:258,58,58,57,58,0,2,0,1,4,0,FALSE,26,TRUE,unpaired,unpaired,unpaired
-1859,ch07,213,rewritten,rewritten,rewritten,ch07:260,92,81,92,92,2,0,0,5,4,0,TRUE,1,TRUE,parted,together,parted
+1859,ch07,213,rewritten,rewritten,rewritten,ch07:260,92,81,92,92,2,0,0,5,4,1,TRUE,1,TRUE,parted,together,parted
 1859,ch07,214,kept,kept,kept,ch07:261,15,15,15,15,0,0,0,0,1,0,FALSE,3,TRUE,together,together,together
 1859,ch07,215,kept,kept,kept,ch07:262,36,36,36,36,0,0,0,2,1,0,FALSE,5,TRUE,together,together,together
 1859,ch07,216,rewritten,rewritten,rewritten,ch07:263,22,19,22,22,0,0,0,0,0,0,FALSE,9,TRUE,together,together,together
@@ -1851,10 +1851,10 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch07,226,rewritten,rewritten,rewritten,ch07:283,31,30,31,31,4,1,1,0,0,0,TRUE,1,TRUE,together,together,together
 1859,ch07,227,kept,kept,kept,ch07:284,39,39,38,40,1,0,0,0,1,0,TRUE,,FALSE,together,together,together
 1859,ch07,228,kept,kept,kept,ch07:285,25,25,25,25,1,0,0,1,0,0,FALSE,3,TRUE,together,together,together
-1859,ch07,229,rewritten,rewritten,rewritten,ch07:286,87,83,87,87,1,0,0,4,4,1,TRUE,3,TRUE,together,together,together
+1859,ch07,229,rewritten,rewritten,rewritten,ch07:286,87,83,87,87,1,0,0,4,4,0,TRUE,3,TRUE,together,together,together
 1859,ch07,230,kept,kept,kept,ch07:287,8,8,8,8,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch07,231,kept,kept,kept,ch07:288,40,40,40,40,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
-1859,ch07,232,rewritten,rewritten,rewritten,ch07:289,30,28,29,30,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
+1859,ch07,232,rewritten,rewritten,rewritten,ch07:289,30,28,29,30,0,0,0,1,0,1,FALSE,5,TRUE,together,together,together
 1859,ch07,233,rewritten,rewritten,rewritten,ch07:290,62,47,62,62,1,0,0,3,2,0,FALSE,17,FALSE,together,together,together
 1859,ch07,234,kept,kept,kept,ch07:291,34,34,34,34,1,1,1,0,1,0,TRUE,6,TRUE,together,together,together
 1859,ch07,235,rewritten,rewritten,rewritten,ch07:292,19,18,19,19,0,2,0,1,1,0,FALSE,1,FALSE,together,together,together
@@ -1866,7 +1866,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch07,241,rewritten,rewritten,rewritten,ch07:298 ch07:299,58,25,57,58,0,0,0,4,0,0,FALSE,4,TRUE,together,together,together
 1859,ch07,242,rewritten,rewritten,rewritten,ch07:300,57,47,57,57,2,2,1,1,1,1,TRUE,1,TRUE,together,together,together
 1859,ch07,243,rewritten,rewritten,rewritten,ch07:303 ch07:304,60,42,60,60,1,0,0,0,5,0,FALSE,2,TRUE,parted,parted,parted
-1859,ch07,244,rewritten,rewritten,rewritten,ch07:305,35,30,35,35,2,0,0,2,0,0,FALSE,2,TRUE,together,together,together
+1859,ch07,244,rewritten,rewritten,rewritten,ch07:305,35,30,35,35,2,0,0,2,0,1,FALSE,2,TRUE,together,together,together
 1859,ch07,245,rewritten,rewritten,rewritten,ch07:306,51,50,51,51,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch07,246,kept,kept,kept,ch07:307,40,40,40,40,0,1,0,1,0,0,FALSE,3,TRUE,together,together,together
 1859,ch07,247,rewritten,rewritten,rewritten,ch07:308,99,98,99,99,1,1,1,2,0,2,TRUE,4,TRUE,together,together,together
@@ -1958,7 +1958,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch08,51,rewritten,rewritten,rewritten,ch08:50,27,26,27,27,0,0,0,1,0,0,FALSE,1,FALSE,together,together,together
 1859,ch08,52,rewritten,rewritten,rewritten,ch08:51,36,35,36,36,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1859,ch08,53,kept,kept,kept,ch08:52,30,30,30,30,2,0,0,1,1,0,FALSE,1,TRUE,together,together,together
-1859,ch08,54,rewritten,rewritten,rewritten,ch08:53,34,33,34,34,1,1,0,0,0,1,FALSE,,TRUE,together,together,together
+1859,ch08,54,rewritten,rewritten,rewritten,ch08:53,34,33,34,34,1,1,0,0,0,0,FALSE,,TRUE,together,together,together
 1859,ch08,55,rewritten,rewritten,rewritten,ch08:54,29,28,29,29,0,1,0,0,2,0,FALSE,0,TRUE,together,together,together
 1859,ch08,56,rewritten,rewritten,rewritten,ch08:55,44,37,44,44,0,1,0,3,0,0,FALSE,1,TRUE,together,together,together
 1859,ch08,57,kept,kept,kept,ch08:56,42,42,41,42,0,1,0,0,0,0,TRUE,2,TRUE,together,together,together
@@ -2016,7 +2016,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch08,109,unmatched,rewritten,unmatched,,27,0,27,27,1,0,1,1,0,0,FALSE,7,TRUE,unpaired,together,unpaired
 1859,ch08,110,rewritten,rewritten,rewritten,ch08:108,19,15,19,19,0,0,0,0,0,0,FALSE,13,TRUE,unpaired,together,unpaired
 1859,ch08,111,rewritten,rewritten,rewritten,ch08:109,50,48,50,50,0,0,0,1,0,0,FALSE,,TRUE,together,together,together
-1859,ch08,112,kept,kept,kept,ch08:110,8,8,8,8,0,1,0,1,0,1,FALSE,5,FALSE,together,together,together
+1859,ch08,112,kept,kept,kept,ch08:110,8,8,8,8,0,1,0,1,0,0,FALSE,5,FALSE,together,together,together
 1859,ch08,113,kept,kept,kept,ch08:111,12,12,11,12,0,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch08,114,kept,kept,kept,ch08:112,19,19,19,19,0,0,0,0,1,0,FALSE,2,FALSE,together,together,together
 1859,ch08,115,rewritten,rewritten,rewritten,ch08:113,23,19,23,23,0,0,0,0,0,0,FALSE,1,FALSE,together,together,together
@@ -2139,7 +2139,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch08,232,rewritten,rewritten,rewritten,ch08:292,45,42,43,45,1,2,0,0,1,0,FALSE,16,TRUE,together,together,together
 1859,ch08,233,rewritten,rewritten,rewritten,ch08:293,14,13,14,14,0,0,0,0,0,0,FALSE,6,FALSE,together,together,together
 1859,ch08,234,kept,kept,kept,ch08:294,9,9,9,9,1,0,0,0,1,0,FALSE,1,FALSE,together,together,together
-1859,ch08,235,kept,kept,kept,ch08:295,45,45,45,45,2,0,0,1,3,1,FALSE,4,FALSE,together,together,together
+1859,ch08,235,kept,kept,kept,ch08:295,45,45,45,45,2,0,0,1,3,0,FALSE,4,FALSE,together,together,together
 1859,ch08,236,kept,kept,kept,ch08:296,32,32,32,32,0,0,0,0,1,0,FALSE,2,TRUE,together,together,together
 1859,ch08,237,rewritten,rewritten,rewritten,ch08:297,39,34,39,39,0,1,0,2,3,0,FALSE,7,TRUE,together,together,together
 1859,ch08,238,kept,kept,kept,ch08:298,15,15,15,15,0,1,0,0,2,0,FALSE,9,TRUE,together,together,together
@@ -2209,7 +2209,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch09,24,rewritten,rewritten,rewritten,ch09:24,13,12,13,13,0,0,0,0,0,0,FALSE,8,TRUE,together,together,together
 1859,ch09,25,rewritten,rewritten,rewritten,ch09:25,41,35,41,41,1,1,0,2,1,0,TRUE,6,FALSE,together,together,together
 1859,ch09,26,rewritten,rewritten,rewritten,ch09:26,31,28,31,31,1,2,0,0,0,0,TRUE,1,TRUE,together,together,together
-1859,ch09,27,rewritten,rewritten,rewritten,ch09:27,48,47,48,49,0,1,0,0,1,1,TRUE,22,TRUE,together,together,together
+1859,ch09,27,rewritten,rewritten,rewritten,ch09:27,48,47,48,49,0,1,0,0,1,0,TRUE,22,TRUE,together,together,together
 1859,ch09,28,rewritten,rewritten,rewritten,ch09:28,43,43,43,43,0,0,0,0,3,0,FALSE,14,TRUE,together,together,together
 1859,ch09,29,rewritten,rewritten,rewritten,ch09:31,47,28,47,47,2,0,0,0,2,0,FALSE,2,FALSE,parted,parted,parted
 1859,ch09,30,rewritten,rewritten,rewritten,ch09:32,22,19,21,22,0,0,0,0,1,0,FALSE,1,TRUE,together,together,together
@@ -2237,7 +2237,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch09,52,rewritten,rewritten,rewritten,ch09:46,68,63,67,68,1,0,0,2,1,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1859,ch09,53,rewritten,rewritten,rewritten,ch09:47,70,63,70,70,0,0,0,3,2,0,FALSE,3,TRUE,together,together,together
 1859,ch09,54,rewritten,rewritten,rewritten,ch09:48,28,23,28,28,0,0,0,0,1,0,FALSE,5,TRUE,together,together,together
-1859,ch09,55,rewritten,rewritten,rewritten,ch09:49,61,56,61,60,1,0,0,1,1,0,FALSE,2,TRUE,together,together,together
+1859,ch09,55,rewritten,rewritten,rewritten,ch09:49,61,56,61,60,1,0,0,1,1,1,FALSE,2,TRUE,together,together,together
 1859,ch09,56,rewritten,rewritten,rewritten,ch09:60,25,24,25,25,1,0,0,0,2,0,FALSE,14,FALSE,parted,parted,parted
 1859,ch09,57,unmatched,unmatched,unmatched,,18,0,17,18,1,0,0,1,1,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1859,ch09,58,unmatched,unmatched,unmatched,,45,0,45,46,1,0,0,1,2,0,FALSE,,TRUE,unpaired,unpaired,unpaired
@@ -2313,7 +2313,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch09,128,rewritten,rewritten,rewritten,ch09:145,43,38,43,43,2,1,0,0,3,0,FALSE,7,TRUE,together,together,together
 1859,ch09,129,rewritten,rewritten,rewritten,ch09:146,39,38,39,39,0,3,0,2,1,0,FALSE,1,TRUE,together,together,together
 1859,ch09,130,rewritten,rewritten,rewritten,ch09:147,56,55,56,56,0,0,0,1,0,0,FALSE,12,TRUE,together,together,together
-1859,ch09,131,rewritten,rewritten,rewritten,ch09:148,62,57,62,62,0,0,0,0,1,0,FALSE,1,FALSE,together,together,together
+1859,ch09,131,rewritten,rewritten,rewritten,ch09:148,62,57,62,62,0,0,0,0,1,1,FALSE,1,FALSE,together,together,together
 1859,ch09,132,kept,kept,kept,ch09:149,31,31,31,31,0,1,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch09,133,rewritten,rewritten,rewritten,ch09:150,52,50,52,52,1,0,0,1,1,0,TRUE,1,TRUE,together,together,together
 1859,ch09,134,rewritten,rewritten,rewritten,ch09:151,47,46,47,47,0,2,0,2,1,0,FALSE,27,TRUE,together,together,together
@@ -2376,13 +2376,13 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch09,191,rewritten,rewritten,rewritten,ch09:221,37,32,36,37,1,1,1,1,1,0,TRUE,1,FALSE,parted,parted,parted
 1859,ch09,192,rewritten,rewritten,rewritten,ch09:222,39,36,39,39,0,0,0,1,2,0,FALSE,11,TRUE,together,together,together
 1859,ch09,193,rewritten,rewritten,rewritten,ch09:223,34,32,34,34,0,0,0,1,0,0,FALSE,1,TRUE,together,together,together
-1859,ch09,194,rewritten,rewritten,unmatched,ch09:225,68,6,68,68,0,1,0,2,2,1,FALSE,5,TRUE,parted,parted,unpaired
+1859,ch09,194,rewritten,rewritten,unmatched,ch09:225,68,6,68,68,0,1,0,2,2,0,FALSE,5,TRUE,parted,parted,unpaired
 1859,ch09,195,unmatched,rewritten,unmatched,,34,0,34,35,1,1,0,0,1,0,FALSE,3,TRUE,unpaired,together,unpaired
 1859,ch09,196,kept,kept,kept,ch09:228,17,17,17,17,3,1,0,0,0,0,FALSE,1,FALSE,unpaired,parted,unpaired
 1859,ch09,197,rewritten,rewritten,rewritten,ch09:225 ch09:229,135,133,135,135,3,0,1,5,2,1,TRUE,8,FALSE,together,together,together
 1859,ch09,198,rewritten,rewritten,rewritten,ch09:230,24,24,24,24,2,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch09,199,rewritten,rewritten,rewritten,ch09:231,36,35,36,36,2,0,0,1,0,0,FALSE,3,FALSE,together,together,together
-1859,ch09,200,rewritten,rewritten,rewritten,ch09:232,39,37,39,39,0,1,0,1,0,1,FALSE,14,TRUE,together,together,together
+1859,ch09,200,rewritten,rewritten,rewritten,ch09:232,39,37,39,39,0,1,0,1,0,0,FALSE,14,TRUE,together,together,together
 1859,ch09,201,rewritten,rewritten,rewritten,ch09:229,28,12,28,28,2,1,0,0,0,0,FALSE,,TRUE,parted,parted,together
 1859,ch09,202,rewritten,rewritten,rewritten,ch09:234,31,31,31,31,0,1,0,0,0,0,FALSE,19,TRUE,parted,parted,together
 1859,ch09,203,kept,kept,kept,ch09:235,9,9,9,9,0,0,0,0,1,0,FALSE,2,TRUE,together,together,together
@@ -2440,9 +2440,9 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch10,6,rewritten,rewritten,rewritten,ch10:5,29,22,29,29,0,0,0,1,2,0,FALSE,3,FALSE,unpaired,unpaired,unpaired
 1859,ch10,7,rewritten,rewritten,rewritten,ch10:6,18,17,18,18,0,0,0,0,0,0,FALSE,6,TRUE,together,together,together
 1859,ch10,8,rewritten,rewritten,rewritten,ch10:7,22,21,22,22,0,1,0,1,0,0,FALSE,9,FALSE,together,together,together
-1859,ch10,9,rewritten,rewritten,rewritten,ch10:8,28,25,27,28,0,0,0,0,0,1,FALSE,1,FALSE,together,together,together
+1859,ch10,9,rewritten,rewritten,rewritten,ch10:8,28,25,27,28,0,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch10,10,kept,kept,kept,ch10:9,27,27,27,27,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
-1859,ch10,11,rewritten,rewritten,rewritten,ch10:10,28,26,28,28,0,1,0,1,1,1,FALSE,5,TRUE,together,together,together
+1859,ch10,11,rewritten,rewritten,rewritten,ch10:10,28,26,28,28,0,1,0,1,1,0,FALSE,5,TRUE,together,together,together
 1859,ch10,12,rewritten,rewritten,rewritten,ch10:11,30,27,30,30,0,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1859,ch10,13,rewritten,rewritten,rewritten,ch10:12,39,12,39,39,1,0,0,0,2,0,FALSE,7,TRUE,together,together,together
 1859,ch10,14,kept,kept,kept,ch10:13,22,22,22,22,1,0,0,1,1,0,FALSE,14,TRUE,together,together,together
@@ -2511,7 +2511,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch10,77,kept,kept,kept,ch10:81,36,36,36,36,4,0,0,0,2,0,TRUE,1,TRUE,together,together,together
 1859,ch10,78,kept,kept,kept,ch10:82,35,35,35,35,2,1,1,1,1,0,FALSE,31,TRUE,together,together,together
 1859,ch10,79,rewritten,rewritten,rewritten,ch10:83,53,51,53,54,3,1,0,1,1,0,TRUE,21,TRUE,together,together,together
-1859,ch10,80,kept,kept,kept,ch10:84,21,21,21,21,0,0,0,0,0,1,FALSE,4,FALSE,together,together,together
+1859,ch10,80,kept,kept,kept,ch10:84,21,21,21,21,0,0,0,0,0,0,FALSE,4,FALSE,together,together,together
 1859,ch10,81,rewritten,rewritten,rewritten,ch10:85,56,52,56,56,1,0,0,2,2,0,TRUE,5,TRUE,together,together,together
 1859,ch10,82,rewritten,rewritten,rewritten,ch10:86,22,19,22,22,0,0,0,0,0,0,FALSE,7,TRUE,together,together,together
 1859,ch10,83,kept,kept,kept,ch10:87,46,46,46,46,0,1,0,2,0,0,FALSE,1,TRUE,together,together,together
@@ -2553,15 +2553,15 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch10,119,rewritten,rewritten,rewritten,ch10:116,11,9,11,11,1,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1859,ch10,120,kept,kept,kept,ch10:117,98,98,98,98,0,0,1,1,1,1,FALSE,14,FALSE,together,together,together
 1859,ch10,121,kept,kept,kept,ch10:118,12,12,12,12,0,0,0,0,2,0,FALSE,1,FALSE,together,together,together
-1859,ch10,122,kept,kept,kept,ch10:119,30,30,30,30,0,0,0,0,0,1,FALSE,,FALSE,together,together,together
+1859,ch10,122,kept,kept,kept,ch10:119,30,30,30,30,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1859,ch10,123,rewritten,rewritten,rewritten,ch10:120,114,113,114,114,0,3,0,2,5,0,TRUE,68,TRUE,together,together,together
 1859,ch10,124,kept,kept,kept,ch10:121,13,13,13,13,1,0,0,0,1,0,FALSE,,TRUE,together,together,together
-1859,ch10,125,rewritten,rewritten,rewritten,ch10:122,20,16,20,20,0,0,0,0,0,1,FALSE,,FALSE,together,together,together
+1859,ch10,125,rewritten,rewritten,rewritten,ch10:122,20,16,20,20,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1859,ch10,126,kept,kept,kept,ch10:123,17,17,17,17,0,0,0,0,0,0,FALSE,5,FALSE,together,together,together
 1859,ch10,127,rewritten,rewritten,rewritten,ch10:124,19,17,19,19,0,0,0,1,0,0,FALSE,5,FALSE,together,together,together
 1859,ch10,128,rewritten,rewritten,rewritten,ch10:125,22,19,22,23,0,0,0,1,0,0,TRUE,19,TRUE,together,together,together
 1859,ch10,129,rewritten,rewritten,rewritten,ch10:126,30,28,30,30,3,0,0,0,0,0,FALSE,17,TRUE,together,together,together
-1859,ch10,130,unmatched,unmatched,unmatched,,27,0,27,27,1,1,0,1,1,1,FALSE,7,TRUE,unpaired,unpaired,unpaired
+1859,ch10,130,unmatched,unmatched,unmatched,,27,0,27,27,1,1,0,1,1,0,FALSE,7,TRUE,unpaired,unpaired,unpaired
 1859,ch10,131,rewritten,rewritten,rewritten,ch10:129,64,53,63,64,0,1,0,0,2,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1859,ch10,132,rewritten,rewritten,rewritten,ch10:136,55,28,55,55,0,1,0,1,1,0,TRUE,10,TRUE,parted,parted,parted
 1859,ch10,133,rewritten,rewritten,rewritten,ch10:137,21,21,21,21,0,0,0,1,0,0,FALSE,2,TRUE,together,together,together
@@ -2612,7 +2612,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch10,178,rewritten,rewritten,rewritten,ch10:182,21,20,21,21,0,1,0,0,2,0,FALSE,6,TRUE,together,together,together
 1859,ch10,179,rewritten,rewritten,rewritten,ch10:183,43,42,43,43,0,0,0,1,2,0,TRUE,13,TRUE,together,together,together
 1859,ch10,180,kept,kept,kept,ch10:184,31,31,31,31,0,0,0,1,0,0,FALSE,,TRUE,together,together,together
-1859,ch10,181,rewritten,rewritten,rewritten,ch10:185,32,31,32,32,0,0,0,1,0,0,FALSE,29,TRUE,together,together,together
+1859,ch10,181,rewritten,rewritten,rewritten,ch10:185,32,31,32,32,0,0,0,1,0,1,FALSE,29,TRUE,together,together,together
 1859,ch10,182,rewritten,rewritten,rewritten,ch10:186,28,23,28,28,0,0,0,1,1,0,FALSE,13,FALSE,together,together,together
 1859,ch10,183,rewritten,rewritten,rewritten,ch10:187,99,98,99,99,4,1,0,2,5,0,FALSE,6,TRUE,together,together,together
 1859,ch10,184,rewritten,rewritten,rewritten,ch10:188,26,21,26,26,2,0,0,0,1,0,FALSE,1,TRUE,together,together,together
@@ -2636,7 +2636,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch10,202,rewritten,rewritten,rewritten,ch10:222,15,13,15,15,0,2,1,0,0,0,TRUE,2,FALSE,together,together,together
 1859,ch10,203,rewritten,rewritten,rewritten,ch10:223,82,76,82,82,0,0,0,1,0,0,FALSE,35,FALSE,together,together,together
 1859,ch10,204,kept,kept,kept,ch10:224,24,24,24,24,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
-1859,ch10,205,kept,kept,kept,ch10:225,58,58,58,58,0,0,0,1,0,1,FALSE,6,TRUE,together,together,together
+1859,ch10,205,kept,kept,kept,ch10:225,58,58,58,58,0,0,0,1,0,0,FALSE,6,TRUE,together,together,together
 1859,ch10,206,kept,kept,kept,ch10:226,17,17,17,17,0,0,1,1,1,1,FALSE,2,TRUE,together,together,together
 1859,ch10,207,kept,kept,kept,ch10:227,8,8,8,8,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1859,ch10,208,kept,kept,kept,ch10:228,38,38,38,38,2,0,0,1,0,1,FALSE,1,FALSE,together,together,together
@@ -2680,7 +2680,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch10,246,kept,kept,kept,ch10:267,19,19,19,19,0,0,0,1,1,0,FALSE,8,TRUE,together,together,together
 1859,ch10,247,rewritten,rewritten,rewritten,ch10:268,56,35,56,56,1,1,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch10,248,rewritten,rewritten,rewritten,ch10:269,17,16,17,17,0,1,0,0,1,0,FALSE,11,TRUE,together,together,together
-1859,ch10,249,rewritten,rewritten,rewritten,ch10:270,26,18,26,26,1,0,0,1,1,1,FALSE,1,FALSE,together,together,together
+1859,ch10,249,rewritten,rewritten,rewritten,ch10:270,26,18,26,26,1,0,0,1,1,0,FALSE,1,FALSE,together,together,together
 1859,ch10,250,kept,kept,kept,ch10:271,27,27,27,27,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch10,251,rewritten,rewritten,rewritten,ch10:272,34,33,34,34,0,1,0,0,0,0,FALSE,19,TRUE,together,together,together
 1859,ch10,252,rewritten,rewritten,rewritten,ch10:273,48,45,48,48,0,1,0,1,0,0,FALSE,5,TRUE,together,together,together
@@ -2748,7 +2748,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,55,kept,kept,kept,ch11:55,28,28,28,28,1,0,0,1,0,0,TRUE,13,TRUE,together,together,together
 1859,ch11,56,kept,kept,kept,ch11:56,44,44,44,44,0,0,0,0,0,0,FALSE,4,TRUE,together,together,together
 1859,ch11,57,rewritten,rewritten,rewritten,ch11:57,31,29,31,31,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
-1859,ch11,58,rewritten,rewritten,rewritten,ch11:58,44,35,44,44,0,0,0,1,2,1,FALSE,14,TRUE,together,together,together
+1859,ch11,58,rewritten,rewritten,rewritten,ch11:58,44,35,44,44,0,0,0,1,2,0,FALSE,14,TRUE,together,together,together
 1859,ch11,59,rewritten,rewritten,rewritten,ch11:59,59,52,58,59,0,0,0,3,0,0,FALSE,17,TRUE,together,together,together
 1859,ch11,60,rewritten,rewritten,rewritten,ch11:60,43,25,43,43,0,0,0,1,0,0,TRUE,5,TRUE,together,together,together
 1859,ch11,61,kept,kept,kept,ch11:61,51,51,51,51,1,1,0,1,1,0,FALSE,2,TRUE,together,together,together
@@ -2756,7 +2756,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,63,rewritten,rewritten,rewritten,ch11:63,27,24,27,27,0,0,1,0,0,0,FALSE,14,TRUE,together,together,together
 1859,ch11,64,kept,kept,kept,ch11:64,54,54,54,54,2,1,0,2,3,0,FALSE,3,TRUE,together,together,together
 1859,ch11,65,rewritten,rewritten,rewritten,ch11:65,39,37,39,39,1,1,0,1,1,0,TRUE,1,TRUE,together,together,together
-1859,ch11,66,rewritten,rewritten,rewritten,ch11:66,77,76,76,77,1,0,0,0,2,1,FALSE,6,TRUE,together,together,together
+1859,ch11,66,rewritten,rewritten,rewritten,ch11:66,77,76,76,77,1,0,0,0,2,0,FALSE,6,TRUE,together,together,together
 1859,ch11,67,rewritten,rewritten,rewritten,ch11:67,67,62,67,68,2,1,0,1,0,0,FALSE,16,TRUE,together,together,together
 1859,ch11,68,rewritten,rewritten,rewritten,ch11:68,58,47,58,58,3,0,0,1,2,0,FALSE,5,TRUE,together,together,together
 1859,ch11,69,rewritten,rewritten,rewritten,ch11:69,83,24,83,83,2,1,1,5,1,0,FALSE,37,TRUE,together,together,together
@@ -2783,7 +2783,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,90,rewritten,rewritten,rewritten,ch11:93,23,20,22,23,1,0,0,1,0,0,FALSE,7,TRUE,together,together,together
 1859,ch11,91,rewritten,rewritten,rewritten,ch11:94,53,51,53,53,3,0,0,2,2,0,FALSE,7,TRUE,together,together,together
 1859,ch11,92,rewritten,rewritten,rewritten,ch11:95,39,38,39,39,1,0,1,1,0,0,TRUE,2,TRUE,together,together,together
-1859,ch11,93,rewritten,rewritten,rewritten,ch11:96,95,80,95,95,2,1,0,1,5,0,FALSE,45,TRUE,together,together,together
+1859,ch11,93,rewritten,rewritten,rewritten,ch11:96,95,80,95,95,2,1,0,1,5,1,FALSE,45,TRUE,together,together,together
 1859,ch11,94,rewritten,rewritten,rewritten,ch11:97,25,21,25,25,1,1,0,0,2,0,FALSE,15,TRUE,together,together,together
 1859,ch11,95,rewritten,rewritten,rewritten,ch11:98,62,56,60,62,0,0,0,1,1,0,TRUE,,TRUE,together,together,together
 1859,ch11,96,rewritten,rewritten,rewritten,ch11:99,24,23,24,24,1,1,0,2,1,0,FALSE,1,FALSE,together,together,together
@@ -2843,7 +2843,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,150,rewritten,rewritten,rewritten,ch11:167,40,33,39,40,1,0,0,1,0,0,TRUE,1,TRUE,together,together,together
 1859,ch11,151,rewritten,rewritten,rewritten,ch11:168,45,37,45,45,1,1,0,2,1,0,TRUE,4,TRUE,together,together,together
 1859,ch11,152,rewritten,rewritten,rewritten,ch11:169,28,25,28,28,0,0,0,0,0,0,TRUE,21,FALSE,together,together,together
-1859,ch11,153,rewritten,rewritten,rewritten,ch11:170,57,56,56,57,0,2,0,0,1,1,TRUE,27,TRUE,together,together,together
+1859,ch11,153,rewritten,rewritten,rewritten,ch11:170,57,56,56,57,0,2,0,0,1,0,TRUE,27,TRUE,together,together,together
 1859,ch11,154,rewritten,rewritten,rewritten,ch11:171,78,77,78,78,1,0,1,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch11,155,rewritten,rewritten,rewritten,ch11:172,59,58,59,59,2,1,0,1,1,0,TRUE,8,TRUE,together,together,together
 1859,ch11,156,kept,kept,kept,ch11:173,28,28,28,28,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
@@ -2888,7 +2888,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,195,rewritten,rewritten,rewritten,ch11:211,40,37,39,40,1,0,0,0,3,0,FALSE,2,TRUE,together,together,together
 1859,ch11,196,kept,kept,kept,ch11:212,82,82,82,82,3,0,0,2,1,0,FALSE,2,TRUE,together,together,together
 1859,ch11,197,rewritten,rewritten,rewritten,ch11:213,58,58,58,58,0,1,0,0,2,0,FALSE,29,TRUE,together,together,together
-1859,ch11,198,rewritten,rewritten,rewritten,ch11:214,72,62,72,73,2,0,0,0,0,2,FALSE,2,TRUE,together,together,together
+1859,ch11,198,rewritten,rewritten,rewritten,ch11:214,72,62,72,73,2,0,0,0,0,1,FALSE,2,TRUE,together,together,together
 1859,ch11,199,rewritten,rewritten,rewritten,ch11:215,37,25,37,37,0,0,0,0,1,0,FALSE,12,TRUE,together,together,together
 1859,ch11,200,rewritten,rewritten,rewritten,ch11:216,55,45,55,56,3,0,0,1,0,0,TRUE,1,TRUE,together,together,together
 1859,ch11,201,rewritten,rewritten,rewritten,ch11:217,12,9,12,12,2,0,0,0,0,0,FALSE,2,FALSE,together,together,together
@@ -2921,10 +2921,10 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,228,rewritten,rewritten,rewritten,ch11:247,41,39,41,41,0,0,0,3,0,0,FALSE,28,TRUE,together,together,together
 1859,ch11,229,kept,kept,kept,ch11:252,53,53,52,53,0,0,0,0,0,0,FALSE,46,TRUE,parted,parted,parted
 1859,ch11,230,rewritten,rewritten,rewritten,ch11:253,24,23,24,24,0,0,0,0,1,0,FALSE,12,TRUE,together,together,together
-1859,ch11,231,rewritten,rewritten,rewritten,ch11:254,24,22,24,24,0,0,1,1,0,1,FALSE,3,FALSE,together,together,together
+1859,ch11,231,rewritten,rewritten,rewritten,ch11:254,24,22,24,24,0,0,1,1,0,0,FALSE,3,FALSE,together,together,together
 1859,ch11,232,rewritten,rewritten,rewritten,ch11:255,39,39,39,39,1,0,0,1,0,0,FALSE,7,TRUE,together,together,together
 1859,ch11,233,kept,kept,kept,ch11:256,51,51,51,51,1,0,0,2,0,0,TRUE,9,TRUE,together,together,together
-1859,ch11,234,kept,kept,kept,ch11:257,28,28,28,28,0,0,0,1,1,2,FALSE,17,TRUE,together,together,together
+1859,ch11,234,kept,kept,kept,ch11:257,28,28,28,28,0,0,0,1,1,1,FALSE,17,TRUE,together,together,together
 1859,ch11,235,rewritten,rewritten,rewritten,ch11:258,48,21,48,48,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch11,236,rewritten,rewritten,rewritten,ch11:261,20,12,20,20,0,1,0,1,1,0,FALSE,3,TRUE,parted,parted,parted
 1859,ch11,237,rewritten,rewritten,rewritten,ch11:262,51,49,51,51,1,1,1,0,2,1,FALSE,,TRUE,together,together,together
@@ -2944,7 +2944,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,251,unmatched,unmatched,unmatched,,54,0,54,54,1,4,0,0,1,0,TRUE,2,TRUE,unpaired,unpaired,unpaired
 1859,ch11,252,unmatched,unmatched,unmatched,,45,0,45,45,1,1,0,1,0,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1859,ch11,253,unmatched,unmatched,unmatched,,19,0,19,19,0,0,0,0,0,0,FALSE,10,FALSE,unpaired,unpaired,unpaired
-1859,ch11,254,unmatched,unmatched,unmatched,,69,0,66,69,1,1,0,0,0,1,FALSE,,TRUE,unpaired,unpaired,unpaired
+1859,ch11,254,unmatched,unmatched,unmatched,,69,0,66,69,1,1,0,0,0,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1859,ch11,255,unmatched,rewritten,unmatched,,52,0,51,52,1,0,0,0,1,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
 1859,ch11,256,rewritten,rewritten,unmatched,ch11:266,38,25,38,38,1,0,0,0,0,0,FALSE,7,TRUE,unpaired,parted,unpaired
 1859,ch11,257,rewritten,rewritten,unmatched,ch11:267,41,23,41,41,1,0,0,1,1,0,FALSE,,TRUE,together,together,unpaired
@@ -2973,7 +2973,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch11,280,rewritten,rewritten,rewritten,ch11:301,64,58,64,64,2,1,0,1,1,0,FALSE,2,TRUE,together,together,together
 1859,ch11,281,rewritten,rewritten,rewritten,ch11:302,54,37,53,54,1,1,0,2,1,0,FALSE,15,TRUE,together,together,together
 1859,ch11,282,rewritten,rewritten,rewritten,ch11:303,26,19,26,26,1,0,0,0,0,0,FALSE,5,TRUE,together,together,together
-1859,ch11,283,rewritten,rewritten,rewritten,ch11:304,26,26,26,26,0,0,0,0,2,1,FALSE,7,FALSE,together,together,together
+1859,ch11,283,rewritten,rewritten,rewritten,ch11:304,26,26,26,26,0,0,0,0,2,0,FALSE,7,FALSE,together,together,together
 1859,ch11,284,rewritten,rewritten,unmatched,ch11:305,47,21,47,47,1,0,0,1,3,0,FALSE,1,TRUE,together,together,unpaired
 1859,ch11,285,rewritten,rewritten,rewritten,ch11:306,45,31,45,45,0,1,0,1,0,0,FALSE,3,FALSE,together,together,unpaired
 1859,ch11,286,rewritten,rewritten,rewritten,ch11:307,49,47,48,49,1,0,0,0,0,0,FALSE,3,TRUE,together,together,together
@@ -3002,12 +3002,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,22,rewritten,rewritten,rewritten,ch12:26,66,56,66,67,0,1,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch12,23,rewritten,rewritten,rewritten,ch12:27,66,63,63,66,1,1,0,1,0,0,TRUE,,TRUE,together,together,together
 1859,ch12,24,kept,kept,kept,ch12:28,30,30,28,30,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
-1859,ch12,25,rewritten,rewritten,rewritten,ch12:29,39,31,39,39,0,1,0,1,0,1,FALSE,1,TRUE,together,together,together
+1859,ch12,25,rewritten,rewritten,rewritten,ch12:29,39,31,39,39,0,1,0,1,0,0,FALSE,1,TRUE,together,together,together
 1859,ch12,26,kept,kept,kept,ch12:30,9,9,9,9,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch12,27,rewritten,rewritten,rewritten,ch12:31,20,18,20,20,1,0,0,0,1,0,FALSE,1,FALSE,together,together,together
 1859,ch12,28,kept,kept,kept,ch12:32,21,21,21,21,0,1,0,0,0,0,FALSE,,TRUE,together,together,together
 1859,ch12,29,rewritten,rewritten,rewritten,ch12:33,65,53,64,65,1,1,0,2,0,0,TRUE,5,TRUE,together,together,together
-1859,ch12,30,rewritten,rewritten,rewritten,ch12:34,108,106,106,108,5,0,0,0,0,1,TRUE,1,FALSE,together,together,together
+1859,ch12,30,rewritten,rewritten,rewritten,ch12:34,108,106,106,108,5,0,0,0,0,0,TRUE,1,FALSE,together,together,together
 1859,ch12,31,rewritten,rewritten,rewritten,ch12:35,38,26,36,38,1,0,0,0,0,0,TRUE,4,TRUE,together,together,together
 1859,ch12,32,kept,kept,kept,ch12:36,19,19,18,19,0,1,0,0,0,0,FALSE,3,TRUE,together,together,together
 1859,ch12,33,kept,kept,kept,ch12:37,10,10,10,10,0,1,0,0,0,0,FALSE,5,TRUE,together,together,together
@@ -3045,7 +3045,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,65,rewritten,rewritten,rewritten,ch12:74,23,19,23,23,1,1,0,1,1,0,FALSE,2,TRUE,together,together,together
 1859,ch12,66,rewritten,rewritten,rewritten,ch12:75,17,12,17,17,1,0,0,0,2,0,FALSE,4,TRUE,together,together,together
 1859,ch12,67,rewritten,rewritten,rewritten,ch12:76,15,14,15,15,0,1,0,1,0,0,FALSE,4,FALSE,together,together,together
-1859,ch12,68,rewritten,rewritten,rewritten,ch12:77,39,31,39,39,0,0,0,0,2,2,FALSE,14,TRUE,together,together,together
+1859,ch12,68,rewritten,rewritten,rewritten,ch12:77,39,31,39,39,0,0,0,0,2,1,FALSE,14,TRUE,together,together,together
 1859,ch12,69,rewritten,rewritten,rewritten,ch12:78,63,34,63,63,1,1,0,1,0,0,TRUE,12,TRUE,together,together,together
 1859,ch12,70,kept,kept,kept,ch12:79,33,33,33,33,0,1,0,0,0,0,FALSE,,TRUE,together,together,together
 1859,ch12,71,rewritten,rewritten,rewritten,ch12:80,59,38,59,59,0,2,0,0,0,0,TRUE,2,TRUE,together,together,together
@@ -3060,7 +3060,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,80,rewritten,rewritten,rewritten,ch12:89,62,53,62,62,3,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch12,81,rewritten,rewritten,rewritten,ch12:90,59,56,58,60,0,1,0,2,1,0,TRUE,,TRUE,together,together,together
 1859,ch12,82,rewritten,rewritten,rewritten,ch12:91,50,49,50,51,1,0,0,2,0,0,TRUE,2,TRUE,together,together,together
-1859,ch12,83,rewritten,rewritten,rewritten,ch12:92,77,76,77,78,0,1,0,2,4,0,TRUE,1,TRUE,together,together,together
+1859,ch12,83,rewritten,rewritten,rewritten,ch12:92,77,76,77,78,0,1,0,2,4,1,TRUE,1,TRUE,together,together,together
 1859,ch12,84,rewritten,rewritten,rewritten,ch12:93,17,15,17,17,0,0,0,0,0,0,FALSE,11,TRUE,together,together,together
 1859,ch12,85,kept,kept,kept,ch12:94,31,31,31,31,0,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch12,86,kept,kept,kept,ch12:95,19,19,19,19,0,1,0,1,0,0,TRUE,2,TRUE,together,together,together
@@ -3069,7 +3069,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,89,rewritten,rewritten,rewritten,ch12:98,30,27,30,30,1,0,0,1,0,0,FALSE,1,TRUE,together,together,together
 1859,ch12,90,rewritten,rewritten,rewritten,ch12:99,44,41,44,44,2,0,0,1,2,0,FALSE,2,TRUE,together,together,together
 1859,ch12,91,unmatched,unmatched,rewritten,,61,0,61,61,0,2,0,0,3,0,FALSE,16,TRUE,unpaired,unpaired,together
-1859,ch12,92,rewritten,rewritten,rewritten,ch12:101,38,37,38,38,0,0,0,1,1,1,FALSE,3,TRUE,unpaired,unpaired,together
+1859,ch12,92,rewritten,rewritten,rewritten,ch12:101,38,37,38,38,0,0,0,1,1,0,FALSE,3,TRUE,unpaired,unpaired,together
 1859,ch12,93,rewritten,rewritten,rewritten,ch12:102,22,15,22,22,0,0,0,2,0,0,FALSE,5,TRUE,together,together,together
 1859,ch12,94,unmatched,unmatched,unmatched,,57,0,57,58,1,1,1,0,2,1,TRUE,5,FALSE,unpaired,unpaired,unpaired
 1859,ch12,95,rewritten,rewritten,rewritten,ch12:103,31,29,31,31,2,0,0,0,1,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
@@ -3089,7 +3089,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,109,kept,kept,kept,ch12:115,35,35,34,35,1,1,0,1,0,0,FALSE,1,FALSE,together,together,together
 1859,ch12,110,rewritten,rewritten,rewritten,ch12:116 ch12:117 ch12:122,47,33,45,47,2,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch12,111,rewritten,rewritten,rewritten,ch12:119,43,34,42,43,2,0,0,1,0,0,FALSE,3,TRUE,parted,parted,parted
-1859,ch12,112,rewritten,rewritten,rewritten,ch12:126,30,22,30,30,1,0,1,0,1,1,FALSE,15,TRUE,parted,parted,parted
+1859,ch12,112,rewritten,rewritten,rewritten,ch12:126,30,22,30,30,1,0,1,0,1,0,FALSE,15,TRUE,parted,parted,parted
 1859,ch12,113,rewritten,rewritten,rewritten,ch12:127,8,5,8,8,0,1,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch12,114,rewritten,rewritten,rewritten,ch12:128,25,18,25,25,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch12,115,rewritten,rewritten,rewritten,ch12:129,17,16,17,17,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
@@ -3100,7 +3100,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,120,rewritten,rewritten,rewritten,ch12:136 ch12:137,53,52,53,53,0,0,1,1,2,0,FALSE,1,FALSE,together,together,together
 1859,ch12,121,rewritten,rewritten,rewritten,ch12:138,44,43,44,44,0,0,0,0,0,0,FALSE,5,TRUE,together,together,together
 1859,ch12,122,rewritten,rewritten,rewritten,ch12:139,21,20,21,21,0,0,0,1,0,0,FALSE,8,TRUE,together,together,together
-1859,ch12,123,rewritten,rewritten,rewritten,ch12:140,76,64,76,76,1,1,1,0,3,1,TRUE,1,TRUE,together,together,together
+1859,ch12,123,rewritten,rewritten,rewritten,ch12:140,76,64,76,76,1,1,1,0,3,0,TRUE,1,TRUE,together,together,together
 1859,ch12,124,rewritten,rewritten,rewritten,ch12:141,32,29,32,32,0,1,1,2,1,0,FALSE,3,TRUE,together,together,together
 1859,ch12,125,kept,kept,kept,ch12:142,11,11,11,11,0,0,0,1,1,0,FALSE,2,FALSE,together,together,together
 1859,ch12,126,rewritten,rewritten,rewritten,ch12:143,59,54,59,60,1,0,0,2,0,0,FALSE,,FALSE,together,together,together
@@ -3142,7 +3142,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,162,rewritten,rewritten,rewritten,ch12:178,49,37,49,49,0,0,0,1,2,0,FALSE,41,TRUE,together,together,together
 1859,ch12,163,kept,kept,kept,ch12:179,26,26,26,26,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1859,ch12,164,rewritten,rewritten,rewritten,ch12:180,18,12,18,18,1,0,0,0,0,0,TRUE,1,FALSE,together,together,together
-1859,ch12,165,rewritten,rewritten,rewritten,ch12:181,19,18,19,19,1,0,0,0,0,1,FALSE,3,FALSE,together,together,together
+1859,ch12,165,rewritten,rewritten,rewritten,ch12:181,19,18,19,19,1,0,0,0,0,0,FALSE,3,FALSE,together,together,together
 1859,ch12,166,rewritten,rewritten,rewritten,ch12:182,12,8,12,12,2,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1859,ch12,167,rewritten,rewritten,rewritten,ch12:183,24,19,23,24,0,0,0,0,1,0,FALSE,2,FALSE,together,together,together
 1859,ch12,168,rewritten,rewritten,rewritten,ch12:184,58,16,56,58,0,0,0,1,1,0,TRUE,1,TRUE,together,together,together
@@ -3152,13 +3152,13 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,172,rewritten,rewritten,rewritten,ch12:188,82,16,82,82,1,1,0,0,3,0,FALSE,9,TRUE,together,together,together
 1859,ch12,173,rewritten,rewritten,rewritten,ch12:189,52,40,52,52,0,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1859,ch12,174,rewritten,rewritten,rewritten,ch12:190,63,54,63,63,0,1,0,2,1,1,FALSE,59,TRUE,together,together,together
-1859,ch12,175,rewritten,rewritten,rewritten,ch12:191,139,87,137,139,1,0,0,1,9,1,FALSE,3,TRUE,together,together,together
+1859,ch12,175,rewritten,rewritten,rewritten,ch12:191,139,87,137,139,1,0,0,1,9,0,FALSE,3,TRUE,together,together,together
 1859,ch12,176,rewritten,rewritten,rewritten,ch12:192,135,105,135,135,7,2,1,1,0,0,TRUE,4,TRUE,together,together,together
 1859,ch12,177,rewritten,rewritten,rewritten,ch12:193,45,42,44,45,1,0,0,2,4,0,FALSE,2,FALSE,together,together,together
 1859,ch12,178,rewritten,rewritten,rewritten,ch12:194,80,62,79,80,4,0,0,1,1,0,TRUE,52,FALSE,together,together,together
 1859,ch12,179,rewritten,rewritten,rewritten,ch12:195,41,22,41,41,2,0,0,1,1,0,FALSE,10,TRUE,together,together,together
 1859,ch12,180,kept,kept,kept,ch12:196,25,25,24,25,1,0,0,0,1,0,FALSE,4,TRUE,together,together,together
-1859,ch12,181,rewritten,rewritten,rewritten,ch12:197,68,57,68,68,1,0,0,0,4,1,FALSE,,FALSE,together,together,together
+1859,ch12,181,rewritten,rewritten,rewritten,ch12:197,68,57,68,68,1,0,0,0,4,0,FALSE,,FALSE,together,together,together
 1859,ch12,182,rewritten,rewritten,rewritten,ch12:198,22,19,22,22,2,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch12,183,rewritten,rewritten,rewritten,ch12:199,62,52,61,62,1,0,0,0,2,0,FALSE,1,TRUE,together,together,together
 1859,ch12,184,rewritten,rewritten,rewritten,ch12:200,177,165,177,177,3,2,0,1,5,0,TRUE,17,TRUE,together,together,together
@@ -3167,7 +3167,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch12,187,rewritten,rewritten,rewritten,ch12:203,33,31,33,33,1,1,0,0,1,0,FALSE,1,TRUE,together,together,together
 1859,ch12,188,rewritten,rewritten,rewritten,ch12:204,46,44,46,46,1,1,1,3,0,0,FALSE,1,TRUE,together,together,together
 1859,ch12,189,rewritten,rewritten,rewritten,ch12:205,34,14,34,34,1,0,0,0,1,0,FALSE,1,TRUE,together,together,together
-1859,ch12,190,kept,kept,kept,ch12:206,47,47,47,47,0,0,0,0,0,1,FALSE,6,TRUE,together,together,together
+1859,ch12,190,kept,kept,kept,ch12:206,47,47,47,47,0,0,0,0,0,0,FALSE,6,TRUE,together,together,together
 1859,ch12,191,kept,kept,kept,ch12:207,6,6,6,6,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch12,192,rewritten,rewritten,rewritten,ch12:208,119,110,119,119,2,3,1,2,3,0,TRUE,9,FALSE,together,together,together
 1859,ch12,193,kept,kept,kept,ch12:209,16,16,16,16,0,0,0,0,1,0,FALSE,10,TRUE,together,together,together
@@ -3190,7 +3190,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch13,13,rewritten,rewritten,rewritten,ch13:13,35,31,35,35,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1859,ch13,14,kept,kept,kept,ch13:14,17,17,17,17,1,0,0,0,0,0,FALSE,14,TRUE,together,together,together
 1859,ch13,15,rewritten,rewritten,rewritten,ch13:15,34,24,33,34,1,0,0,1,0,0,FALSE,4,TRUE,together,together,together
-1859,ch13,16,rewritten,rewritten,rewritten,ch13:16,30,23,30,30,2,0,1,0,3,1,FALSE,18,TRUE,together,together,together
+1859,ch13,16,rewritten,rewritten,rewritten,ch13:16,30,23,30,30,2,0,1,0,3,0,FALSE,18,TRUE,together,together,together
 1859,ch13,17,rewritten,rewritten,rewritten,ch13:21,19,19,19,19,0,0,0,1,0,0,FALSE,1,TRUE,parted,parted,parted
 1859,ch13,18,kept,kept,kept,ch13:22,7,7,7,7,0,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch13,19,rewritten,rewritten,rewritten,ch13:23,87,85,86,87,0,1,0,1,2,0,FALSE,2,FALSE,together,together,together
@@ -3322,7 +3322,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch13,145,kept,kept,kept,ch13:189,50,50,50,50,0,1,0,0,0,0,FALSE,31,TRUE,parted,parted,parted
 1859,ch13,146,rewritten,rewritten,rewritten,ch13:190,23,23,23,23,0,1,0,0,0,0,FALSE,7,TRUE,together,together,together
 1859,ch13,147,rewritten,rewritten,rewritten,ch13:191,31,24,31,31,1,0,0,1,0,0,FALSE,2,FALSE,together,together,together
-1859,ch13,148,rewritten,rewritten,rewritten,ch13:192,62,57,62,62,1,0,0,0,0,1,FALSE,7,TRUE,together,together,together
+1859,ch13,148,rewritten,rewritten,rewritten,ch13:192,62,57,62,62,1,0,0,0,0,0,FALSE,7,TRUE,together,together,together
 1859,ch13,149,rewritten,rewritten,rewritten,ch13:193,50,49,49,50,1,0,0,0,1,0,FALSE,7,TRUE,together,together,together
 1859,ch13,150,rewritten,rewritten,rewritten,ch13:194,29,22,27,29,2,0,0,0,0,0,FALSE,16,TRUE,together,together,together
 1859,ch13,151,rewritten,rewritten,rewritten,ch13:195,25,22,25,25,1,0,0,1,0,0,FALSE,5,TRUE,together,together,together
@@ -3338,7 +3338,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch13,161,rewritten,rewritten,rewritten,ch13:205,21,20,21,21,0,0,0,0,2,0,FALSE,4,FALSE,together,together,together
 1859,ch13,162,rewritten,rewritten,rewritten,ch13:206,54,53,54,54,1,0,0,1,3,0,FALSE,31,TRUE,together,together,together
 1859,ch13,163,rewritten,rewritten,rewritten,ch13:207,71,64,70,71,0,1,0,2,2,0,FALSE,20,TRUE,together,together,together
-1859,ch13,164,rewritten,rewritten,rewritten,ch13:208,73,72,72,73,1,0,0,0,1,2,FALSE,2,TRUE,together,together,together
+1859,ch13,164,rewritten,rewritten,rewritten,ch13:208,73,72,72,73,1,0,0,0,1,1,FALSE,2,TRUE,together,together,together
 1859,ch13,165,kept,kept,kept,ch13:209,27,27,27,27,1,0,0,0,1,0,FALSE,3,TRUE,together,together,together
 1859,ch13,166,rewritten,rewritten,rewritten,ch13:210,55,54,55,55,1,1,0,2,1,0,FALSE,1,TRUE,together,together,together
 1859,ch13,167,rewritten,rewritten,rewritten,ch13:211,17,16,17,17,0,0,0,0,1,0,FALSE,1,TRUE,together,together,together
@@ -3403,7 +3403,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch13,226,rewritten,rewritten,rewritten,ch13:286,25,21,25,25,0,0,0,0,2,0,TRUE,3,TRUE,together,together,together
 1859,ch13,227,rewritten,rewritten,rewritten,ch13:287,54,37,54,54,1,2,0,3,0,1,FALSE,5,FALSE,together,together,together
 1859,ch13,228,rewritten,rewritten,rewritten,ch13:300,29,19,29,29,0,0,0,1,0,0,FALSE,1,FALSE,parted,parted,parted
-1859,ch13,229,unmatched,rewritten,unmatched,,54,0,54,56,0,0,0,1,0,1,TRUE,10,TRUE,unpaired,parted,unpaired
+1859,ch13,229,unmatched,rewritten,unmatched,,54,0,54,56,0,0,0,1,0,0,TRUE,10,TRUE,unpaired,parted,unpaired
 1859,ch13,230,unmatched,unmatched,unmatched,,38,0,38,38,0,0,0,1,0,0,FALSE,15,TRUE,unpaired,unpaired,unpaired
 1859,ch13,231,rewritten,rewritten,rewritten,ch13:308,47,42,47,47,1,1,0,0,0,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1859,ch13,232,rewritten,rewritten,rewritten,ch13:309,26,26,26,26,0,0,0,2,0,0,FALSE,8,TRUE,together,together,together
@@ -3537,7 +3537,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch13,360,rewritten,rewritten,rewritten,ch13:478,57,38,57,57,1,0,0,1,2,0,FALSE,6,TRUE,parted,parted,parted
 1859,ch13,361,rewritten,rewritten,rewritten,ch13:479,33,31,33,33,0,1,0,1,2,0,FALSE,2,TRUE,together,together,together
 1859,ch13,362,rewritten,rewritten,rewritten,ch13:480,56,46,56,56,1,2,0,2,2,0,FALSE,8,TRUE,together,together,together
-1859,ch13,363,rewritten,rewritten,rewritten,ch13:481,143,117,143,143,1,0,0,2,8,1,FALSE,4,TRUE,together,together,together
+1859,ch13,363,rewritten,rewritten,rewritten,ch13:481,143,117,143,143,1,0,0,2,8,0,FALSE,4,TRUE,together,together,together
 1859,ch13,364,rewritten,rewritten,rewritten,ch13:482,41,39,41,41,0,1,0,2,1,0,FALSE,7,TRUE,together,together,together
 1859,ch13,365,rewritten,rewritten,rewritten,ch13:483,54,53,54,54,2,0,1,1,2,0,FALSE,21,TRUE,together,together,together
 1859,ch13,366,rewritten,rewritten,rewritten,ch13:484,55,39,55,55,1,0,0,0,1,0,FALSE,31,TRUE,together,together,together
@@ -3656,7 +3656,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch14,108,rewritten,rewritten,rewritten,ch14:117,35,35,35,35,0,2,0,0,0,0,FALSE,7,TRUE,together,together,together
 1859,ch14,109,rewritten,rewritten,rewritten,ch14:118,26,24,26,27,0,0,0,0,0,0,TRUE,4,TRUE,together,together,together
 1859,ch14,110,rewritten,rewritten,rewritten,ch14:119,59,50,59,59,2,0,0,0,2,0,FALSE,25,TRUE,together,together,together
-1859,ch14,111,rewritten,rewritten,rewritten,ch14:120,20,17,20,20,1,1,0,0,1,1,FALSE,10,TRUE,together,together,together
+1859,ch14,111,rewritten,rewritten,rewritten,ch14:120,20,17,20,20,1,1,0,0,1,0,FALSE,10,TRUE,together,together,together
 1859,ch14,112,rewritten,rewritten,rewritten,ch14:121,29,27,29,29,0,0,0,0,3,0,TRUE,12,FALSE,together,together,together
 1859,ch14,113,rewritten,rewritten,rewritten,ch14:122,27,22,27,27,1,1,0,0,1,0,FALSE,21,FALSE,together,together,together
 1859,ch14,114,rewritten,rewritten,rewritten,ch14:124,14,13,14,14,1,0,0,0,1,0,FALSE,1,FALSE,parted,together,parted
@@ -3694,12 +3694,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch14,146,rewritten,rewritten,rewritten,ch14:163,18,16,18,18,0,0,0,1,1,0,FALSE,,TRUE,together,together,together
 1859,ch14,147,kept,kept,kept,ch14:164,34,34,34,34,0,1,0,0,1,0,FALSE,,FALSE,together,together,together
 1859,ch14,148,kept,kept,kept,ch14:165,37,37,37,37,0,0,0,1,2,0,FALSE,5,FALSE,together,together,together
-1859,ch14,149,rewritten,rewritten,rewritten,ch14:166,38,23,38,38,0,0,0,0,0,1,FALSE,25,TRUE,together,together,together
+1859,ch14,149,rewritten,rewritten,rewritten,ch14:166,38,23,38,38,0,0,0,0,0,0,FALSE,25,TRUE,together,together,together
 1859,ch14,150,rewritten,rewritten,rewritten,ch14:167,58,21,58,58,1,0,0,0,0,0,FALSE,21,TRUE,together,together,together
 1859,ch14,151,rewritten,rewritten,rewritten,ch14:168,46,35,46,46,0,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1859,ch14,152,rewritten,rewritten,rewritten,ch14:170,44,40,44,44,0,0,0,1,0,0,FALSE,9,TRUE,parted,parted,parted
 1859,ch14,153,rewritten,rewritten,rewritten,ch14:171,63,62,63,63,2,0,0,0,4,0,FALSE,46,TRUE,together,together,together
-1859,ch14,154,kept,kept,kept,ch14:172,50,50,50,50,1,0,0,1,3,1,FALSE,1,TRUE,together,together,together
+1859,ch14,154,kept,kept,kept,ch14:172,50,50,50,50,1,0,0,1,3,0,FALSE,1,TRUE,together,together,together
 1859,ch14,155,rewritten,rewritten,rewritten,ch14:173,62,57,62,62,1,0,0,1,0,1,FALSE,1,TRUE,together,together,together
 1859,ch14,156,rewritten,rewritten,rewritten,ch14:174,73,68,73,73,1,0,0,0,2,0,FALSE,14,TRUE,together,together,together
 1859,ch14,157,rewritten,rewritten,rewritten,ch14:175,86,70,86,86,1,1,0,0,4,0,TRUE,12,TRUE,together,together,together
@@ -3709,9 +3709,9 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch14,161,rewritten,rewritten,rewritten,ch14:179,50,46,50,50,1,0,0,0,1,0,FALSE,4,TRUE,together,together,together
 1859,ch14,162,rewritten,rewritten,rewritten,ch14:180,19,16,19,19,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1859,ch14,163,kept,kept,kept,ch14:181,28,28,28,28,0,1,0,2,1,0,FALSE,1,FALSE,together,together,together
-1859,ch14,164,rewritten,rewritten,rewritten,ch14:182,56,49,56,56,1,0,0,1,0,1,FALSE,1,TRUE,together,together,together
+1859,ch14,164,rewritten,rewritten,rewritten,ch14:182,56,49,56,56,1,0,0,1,0,0,FALSE,1,TRUE,together,together,together
 1859,ch14,165,kept,kept,kept,ch14:183,15,15,15,15,0,0,0,1,2,0,TRUE,1,FALSE,together,together,together
-1859,ch14,166,rewritten,rewritten,rewritten,ch14:184,50,42,50,50,1,0,0,0,2,1,FALSE,4,TRUE,together,together,together
+1859,ch14,166,rewritten,rewritten,rewritten,ch14:184,50,42,50,50,1,0,0,0,2,0,FALSE,4,TRUE,together,together,together
 1859,ch14,167,rewritten,rewritten,rewritten,ch14:185,26,23,26,26,1,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1859,ch14,168,rewritten,rewritten,rewritten,ch14:186,59,57,59,59,1,0,0,0,2,0,FALSE,1,TRUE,together,together,together
 1859,ch14,169,rewritten,rewritten,rewritten,ch14:187,15,15,15,15,0,0,0,0,2,0,FALSE,7,FALSE,together,together,together
@@ -3777,7 +3777,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch14,229,kept,kept,kept,ch14:277,14,14,14,14,0,0,0,0,1,0,FALSE,9,FALSE,together,together,together
 1859,ch14,230,rewritten,rewritten,rewritten,ch14:278,31,30,31,31,0,0,0,0,4,0,FALSE,2,FALSE,together,together,together
 1859,ch14,231,rewritten,rewritten,rewritten,ch14:279,111,103,111,111,6,0,0,0,2,0,TRUE,,FALSE,together,together,together
-1859,ch14,232,rewritten,rewritten,rewritten,ch14:280,39,37,39,39,0,0,0,1,3,1,FALSE,8,FALSE,together,together,together
+1859,ch14,232,rewritten,rewritten,rewritten,ch14:280,39,37,39,39,0,0,0,1,3,0,FALSE,8,FALSE,together,together,together
 1859,ch14,233,kept,kept,kept,ch14:281,10,10,10,10,0,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1859,ch14,234,kept,kept,kept,ch14:282,29,29,29,29,0,0,0,0,0,0,FALSE,6,TRUE,together,together,together
 1859,ch14,235,kept,kept,kept,ch14:283,28,28,28,28,1,1,1,2,2,0,FALSE,2,TRUE,together,together,together
@@ -3788,7 +3788,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1859,ch14,240,rewritten,rewritten,rewritten,ch14:288,18,18,18,18,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1859,ch14,241,rewritten,rewritten,rewritten,ch14:289,96,95,96,96,3,0,1,1,2,1,TRUE,17,FALSE,together,together,together
 1859,ch14,242,rewritten,rewritten,rewritten,ch14:290,46,45,46,46,0,0,0,1,2,0,FALSE,,TRUE,together,together,together
-1859,ch14,243,kept,kept,kept,ch14:291,14,14,14,14,0,0,0,0,1,1,FALSE,5,FALSE,together,together,together
+1859,ch14,243,kept,kept,kept,ch14:291,14,14,14,14,0,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1859,ch14,244,kept,kept,kept,ch14:292,31,31,30,31,0,0,0,1,1,0,TRUE,8,FALSE,together,together,together
 1859,ch14,245,rewritten,rewritten,rewritten,ch14:293,33,32,33,33,0,0,0,1,3,0,FALSE,7,TRUE,together,together,together
 1859,ch14,246,kept,kept,kept,ch14:294,25,25,25,25,1,0,0,0,2,0,FALSE,2,TRUE,together,together,together
@@ -3887,7 +3887,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch01,25,rewritten,rewritten,rewritten,ch01:13,9,7,9,9,0,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch01,26,rewritten,rewritten,rewritten,ch01:13,13,13,13,13,0,0,1,0,0,0,FALSE,3,FALSE,together,together,together
 1872,ch01,27,rewritten,rewritten,rewritten,ch01:14,37,30,37,37,0,1,0,1,0,0,TRUE,5,TRUE,together,together,together
-1872,ch01,28,rewritten,rewritten,rewritten,ch01:15,76,67,76,77,3,1,0,0,5,0,TRUE,1,TRUE,together,together,together
+1872,ch01,28,rewritten,rewritten,rewritten,ch01:15,76,67,76,77,3,1,0,0,5,1,TRUE,1,TRUE,together,together,together
 1872,ch01,29,rewritten,rewritten,rewritten,ch01:16,17,17,17,17,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
 1872,ch01,30,rewritten,rewritten,rewritten,ch01:17,89,84,88,89,4,2,0,1,2,0,TRUE,6,TRUE,together,together,together
 1872,ch01,31,rewritten,rewritten,rewritten,ch01:19,54,49,54,54,1,2,0,1,2,0,TRUE,1,TRUE,parted,parted,parted
@@ -4094,7 +4094,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch01,232,kept,kept,kept,ch01:216,18,18,18,18,1,0,0,1,2,0,FALSE,,TRUE,together,together,together
 1872,ch01,233,rewritten,rewritten,rewritten,ch01:217,36,35,35,36,1,1,0,2,0,0,TRUE,1,FALSE,together,together,together
 1872,ch01,234,kept,kept,kept,ch01:218,27,27,27,27,1,0,0,1,1,1,FALSE,1,FALSE,together,together,together
-1872,ch01,235,kept,kept,kept,ch01:219,43,43,41,43,0,0,0,0,0,0,FALSE,12,FALSE,together,together,together
+1872,ch01,235,kept,kept,kept,ch01:219,43,43,41,43,0,0,0,0,0,1,FALSE,12,FALSE,together,together,together
 1872,ch01,236,rewritten,rewritten,rewritten,ch01:220,25,22,25,25,0,0,1,0,1,0,FALSE,6,FALSE,together,together,together
 1872,ch01,237,kept,kept,kept,ch01:221,84,84,82,84,0,0,0,1,4,0,FALSE,5,TRUE,together,together,together
 1872,ch01,238,kept,kept,kept,ch01:222,53,53,53,53,0,0,0,0,1,0,FALSE,8,TRUE,together,together,together
@@ -4428,7 +4428,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch03,38,kept,kept,kept,ch03:37,41,41,41,41,0,0,0,0,0,0,TRUE,1,TRUE,together,together,together
 1872,ch03,39,rewritten,rewritten,rewritten,ch03:38,88,65,88,88,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1872,ch03,40,kept,kept,kept,ch03:39,43,43,43,43,1,0,0,0,1,1,FALSE,2,TRUE,together,together,together
-1872,ch03,41,rewritten,rewritten,rewritten,ch03:40,54,54,53,54,1,0,0,1,1,1,TRUE,3,TRUE,together,together,together
+1872,ch03,41,rewritten,rewritten,rewritten,ch03:40,54,54,53,54,1,0,0,1,1,0,TRUE,3,TRUE,together,together,together
 1872,ch03,42,kept,kept,kept,ch03:41,27,27,27,27,0,1,0,1,0,0,FALSE,2,FALSE,together,together,together
 1872,ch03,43,rewritten,rewritten,rewritten,ch03:42,72,58,72,72,1,0,0,2,0,0,FALSE,37,TRUE,together,together,together
 1872,ch03,44,rewritten,rewritten,rewritten,ch03:43,30,28,30,30,0,1,0,1,1,0,TRUE,6,TRUE,together,together,together
@@ -4471,7 +4471,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch03,81,kept,kept,kept,ch03:80,33,33,33,33,2,1,0,2,0,0,FALSE,12,TRUE,together,together,together
 1872,ch03,82,rewritten,rewritten,rewritten,ch03:81,62,60,62,62,3,1,0,0,1,0,FALSE,2,TRUE,together,together,together
 1872,ch03,83,kept,kept,kept,ch03:82,23,23,22,23,1,0,0,0,0,0,FALSE,7,FALSE,together,together,together
-1872,ch03,84,rewritten,rewritten,rewritten,ch03:83,50,49,50,51,5,0,2,0,1,0,TRUE,13,FALSE,together,together,together
+1872,ch03,84,rewritten,rewritten,rewritten,ch03:83,50,49,50,51,5,0,2,0,1,1,TRUE,13,FALSE,together,together,together
 1872,ch03,85,kept,kept,kept,ch03:84,43,43,43,43,2,1,0,0,0,0,FALSE,20,TRUE,together,together,together
 1872,ch03,86,rewritten,rewritten,rewritten,ch03:85,48,46,47,48,0,2,0,1,1,0,FALSE,7,TRUE,together,together,together
 1872,ch03,87,kept,kept,kept,ch03:86,29,29,29,29,0,1,0,0,1,0,FALSE,23,FALSE,together,together,together
@@ -4497,7 +4497,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch03,107,rewritten,rewritten,rewritten,ch03:106,21,18,21,21,0,1,0,1,0,0,FALSE,8,TRUE,together,together,together
 1872,ch03,108,rewritten,rewritten,rewritten,ch03:107,80,63,78,80,2,1,2,0,2,0,FALSE,13,TRUE,together,together,together
 1872,ch03,109,rewritten,rewritten,rewritten,ch03:109,13,11,13,13,0,0,0,0,1,0,TRUE,,FALSE,parted,together,parted
-1872,ch03,110,rewritten,rewritten,rewritten,ch03:110,49,47,48,49,0,0,0,1,0,0,FALSE,3,TRUE,together,together,together
+1872,ch03,110,rewritten,rewritten,rewritten,ch03:110,49,47,48,49,0,0,0,1,0,1,FALSE,3,TRUE,together,together,together
 1872,ch03,111,kept,kept,kept,ch03:111,50,50,50,50,6,0,0,0,3,0,FALSE,3,TRUE,together,together,together
 1872,ch03,112,rewritten,rewritten,rewritten,ch03:112,28,28,28,28,1,0,0,2,1,0,FALSE,1,FALSE,together,together,together
 1872,ch03,113,rewritten,rewritten,rewritten,ch03:113,30,26,30,30,2,0,2,1,0,0,TRUE,1,FALSE,together,together,together
@@ -4589,7 +4589,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch04,32,added,added,added,,16,0,16,16,0,0,1,2,1,0,TRUE,6,FALSE,unpaired,unpaired,unpaired
 1872,ch04,33,rewritten,rewritten,rewritten,ch04:20,37,25,37,37,0,1,0,0,3,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch04,34,rewritten,rewritten,rewritten,ch04:21,46,40,46,46,1,0,0,1,3,0,TRUE,1,TRUE,together,together,together
-1872,ch04,35,rewritten,rewritten,rewritten,ch04:22,70,48,70,70,0,0,0,0,2,0,FALSE,8,TRUE,together,together,together
+1872,ch04,35,rewritten,rewritten,rewritten,ch04:22,70,48,70,70,0,0,0,0,2,1,FALSE,8,TRUE,together,together,together
 1872,ch04,36,rewritten,rewritten,rewritten,ch04:23,66,61,66,66,0,1,0,2,1,0,TRUE,2,TRUE,together,together,together
 1872,ch04,37,rewritten,rewritten,rewritten,ch04:24,34,30,34,34,1,2,0,1,0,0,FALSE,3,TRUE,together,together,together
 1872,ch04,38,rewritten,rewritten,rewritten,ch04:25,25,23,25,25,0,1,1,0,2,0,TRUE,2,FALSE,together,together,together
@@ -4651,8 +4651,8 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch04,94,rewritten,rewritten,rewritten,ch04:69,55,54,55,55,0,2,0,2,1,0,FALSE,5,TRUE,together,together,together
 1872,ch04,95,rewritten,rewritten,rewritten,ch04:70,11,10,11,11,0,0,0,0,0,0,FALSE,4,FALSE,together,together,together
 1872,ch04,96,kept,kept,kept,ch04:71,27,27,27,27,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
-1872,ch04,97,rewritten,rewritten,rewritten,ch04:72,51,37,50,51,0,0,0,0,0,1,FALSE,14,TRUE,together,together,together
-1872,ch04,98,rewritten,rewritten,rewritten,ch04:73,37,36,37,37,0,0,0,0,1,0,FALSE,,TRUE,together,together,together
+1872,ch04,97,rewritten,rewritten,rewritten,ch04:72,51,37,50,51,0,0,0,0,0,2,FALSE,14,TRUE,together,together,together
+1872,ch04,98,rewritten,rewritten,rewritten,ch04:73,37,36,37,37,0,0,0,0,1,1,FALSE,,TRUE,together,together,together
 1872,ch04,99,rewritten,rewritten,rewritten,ch04:74,65,61,65,66,2,1,0,0,1,1,TRUE,1,TRUE,together,together,together
 1872,ch04,100,rewritten,rewritten,rewritten,ch04:75,62,46,61,62,1,0,0,1,3,0,TRUE,21,TRUE,together,together,together
 1872,ch04,101,rewritten,rewritten,rewritten,ch04:76,71,66,71,71,1,0,0,1,3,0,FALSE,2,TRUE,together,together,together
@@ -4692,7 +4692,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch04,135,added,added,added,,43,0,42,43,0,1,0,0,0,0,FALSE,4,FALSE,unpaired,unpaired,unpaired
 1872,ch04,136,added,added,added,,34,0,33,34,0,0,0,0,0,0,FALSE,12,TRUE,unpaired,unpaired,unpaired
 1872,ch04,137,added,added,added,,18,0,18,18,0,1,0,0,3,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
-1872,ch04,138,rewritten,rewritten,rewritten,ch04:92,43,38,43,43,0,1,0,1,0,0,FALSE,,FALSE,unpaired,unpaired,unpaired
+1872,ch04,138,rewritten,rewritten,rewritten,ch04:92,43,38,43,43,0,1,0,1,0,1,FALSE,,FALSE,unpaired,unpaired,unpaired
 1872,ch04,139,rewritten,rewritten,rewritten,ch04:93,22,11,22,22,0,0,0,1,1,0,FALSE,,TRUE,together,together,together
 1872,ch04,140,rewritten,rewritten,rewritten,ch04:94,26,12,26,26,1,0,0,1,0,0,FALSE,,TRUE,together,together,together
 1872,ch04,141,rewritten,rewritten,rewritten,ch04:95,20,19,20,20,0,0,0,0,0,0,FALSE,5,TRUE,together,together,together
@@ -4706,7 +4706,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch04,149,rewritten,rewritten,rewritten,ch04:104,42,40,41,42,1,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1872,ch04,150,kept,kept,kept,ch04:105,23,23,23,23,0,1,0,1,0,0,TRUE,3,TRUE,together,together,together
 1872,ch04,151,rewritten,rewritten,rewritten,ch04:106,38,36,38,38,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
-1872,ch04,152,kept,kept,kept,ch04:107,33,33,33,33,1,1,0,2,0,0,FALSE,,TRUE,together,together,together
+1872,ch04,152,kept,kept,kept,ch04:107,33,33,33,33,1,1,0,2,0,1,FALSE,,TRUE,together,together,together
 1872,ch04,153,kept,kept,kept,ch04:108,49,49,49,49,1,1,0,1,0,0,TRUE,2,TRUE,together,together,together
 1872,ch04,154,rewritten,rewritten,rewritten,ch04:109,100,99,100,100,2,2,0,3,2,0,FALSE,20,TRUE,together,together,together
 1872,ch04,155,added,added,added,,69,0,69,69,1,3,0,0,1,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
@@ -4720,7 +4720,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch04,163,rewritten,rewritten,rewritten,ch04:115,29,20,28,29,0,1,0,0,0,0,FALSE,11,TRUE,unpaired,together,unpaired
 1872,ch04,164,rewritten,rewritten,rewritten,ch04:116 ch04:117,57,46,55,57,0,1,0,1,1,0,FALSE,11,TRUE,together,together,parted
 1872,ch04,165,rewritten,rewritten,rewritten,ch04:118,50,37,50,50,1,1,0,0,2,0,FALSE,2,TRUE,together,together,together
-1872,ch04,166,rewritten,rewritten,rewritten,ch04:119,81,66,81,82,3,0,0,0,4,1,FALSE,1,FALSE,together,together,together
+1872,ch04,166,rewritten,rewritten,rewritten,ch04:119,81,66,81,82,3,0,0,0,4,0,FALSE,1,FALSE,together,together,together
 1872,ch04,167,rewritten,rewritten,rewritten,ch04:120,65,64,65,65,0,0,0,0,8,0,FALSE,2,TRUE,together,together,together
 1872,ch04,168,kept,kept,kept,ch04:121,7,7,7,7,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch04,169,rewritten,rewritten,rewritten,ch04:122,48,35,48,48,0,0,1,0,1,0,TRUE,11,FALSE,together,together,together
@@ -5008,7 +5008,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch04,451,added,added,added,,34,0,33,34,1,1,0,2,0,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch04,452,added,added,added,,29,0,29,29,0,1,0,1,1,0,TRUE,7,TRUE,unpaired,unpaired,unpaired
 1872,ch04,453,added,added,added,,26,0,26,26,1,0,0,0,0,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
-1872,ch04,454,added,added,added,,57,0,57,57,0,0,0,1,1,1,TRUE,24,TRUE,unpaired,unpaired,unpaired
+1872,ch04,454,added,added,added,,57,0,57,57,0,0,0,1,1,2,TRUE,24,TRUE,unpaired,unpaired,unpaired
 1872,ch04,455,added,added,added,,71,0,68,71,1,0,0,0,2,0,FALSE,4,TRUE,unpaired,unpaired,unpaired
 1872,ch04,456,added,added,added,,40,0,40,40,0,0,0,0,2,0,TRUE,,TRUE,unpaired,unpaired,unpaired
 1872,ch04,457,added,added,added,,43,0,42,43,0,0,0,1,1,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
@@ -5164,10 +5164,10 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch05,87,rewritten,rewritten,rewritten,ch05:86,41,40,41,41,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
 1872,ch05,88,rewritten,rewritten,rewritten,ch05:86,36,35,35,36,1,1,0,0,1,0,TRUE,3,TRUE,together,together,together
 1872,ch05,89,rewritten,rewritten,rewritten,ch05:87,26,18,26,26,0,1,0,1,2,0,FALSE,6,TRUE,together,together,together
-1872,ch05,90,rewritten,rewritten,rewritten,ch05:88,67,67,66,68,0,0,0,3,0,1,TRUE,10,FALSE,together,together,together
+1872,ch05,90,rewritten,rewritten,rewritten,ch05:88,67,67,66,68,0,0,0,3,0,0,TRUE,10,FALSE,together,together,together
 1872,ch05,91,rewritten,rewritten,rewritten,ch05:89,45,36,45,46,0,0,1,4,1,0,TRUE,20,TRUE,together,together,together
 1872,ch05,92,kept,kept,kept,ch05:90,81,81,79,82,0,0,0,4,3,0,TRUE,6,TRUE,together,together,together
-1872,ch05,93,rewritten,rewritten,rewritten,ch05:91,41,29,40,41,2,1,1,2,1,1,FALSE,18,TRUE,together,together,together
+1872,ch05,93,rewritten,rewritten,rewritten,ch05:91,41,29,40,41,2,1,1,2,1,0,FALSE,18,TRUE,together,together,together
 1872,ch05,94,rewritten,rewritten,rewritten,ch05:92,48,46,48,48,1,2,0,1,4,0,FALSE,4,TRUE,together,together,together
 1872,ch05,95,kept,kept,kept,ch05:93,37,37,37,37,1,0,0,1,4,0,FALSE,1,TRUE,together,together,together
 1872,ch05,96,rewritten,rewritten,rewritten,ch05:94,23,9,23,23,0,1,1,0,0,0,TRUE,1,FALSE,together,together,together
@@ -5191,7 +5191,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch05,114,rewritten,rewritten,rewritten,ch05:111,49,37,48,49,0,1,0,1,3,0,TRUE,1,TRUE,together,together,together
 1872,ch05,115,rewritten,rewritten,rewritten,ch05:112,19,18,19,19,0,2,0,1,1,0,FALSE,4,TRUE,together,together,together
 1872,ch05,116,rewritten,rewritten,rewritten,ch05:112,24,17,24,24,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
-1872,ch05,117,rewritten,rewritten,rewritten,ch05:113,56,39,56,56,1,1,0,1,1,1,FALSE,1,TRUE,together,together,together
+1872,ch05,117,rewritten,rewritten,rewritten,ch05:113,56,39,56,56,1,1,0,1,1,0,FALSE,1,TRUE,together,together,together
 1872,ch05,118,rewritten,rewritten,rewritten,ch05:113,23,18,23,23,0,0,0,2,0,0,FALSE,15,TRUE,together,together,together
 1872,ch05,119,rewritten,rewritten,rewritten,ch05:114,44,35,43,45,0,1,0,0,3,0,FALSE,30,FALSE,together,together,together
 1872,ch05,120,rewritten,rewritten,rewritten,ch05:115,72,55,72,72,0,1,1,1,0,0,TRUE,7,TRUE,together,together,together
@@ -5248,7 +5248,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch05,171,rewritten,rewritten,rewritten,ch05:165 ch05:166,48,43,48,48,1,1,0,3,1,0,TRUE,32,FALSE,unpaired,unpaired,unpaired
 1872,ch05,172,rewritten,rewritten,rewritten,ch05:167,52,52,52,53,1,1,0,1,2,0,TRUE,22,TRUE,together,together,together
 1872,ch05,173,rewritten,rewritten,rewritten,ch05:168,33,30,33,33,2,0,0,0,2,0,FALSE,7,TRUE,together,together,together
-1872,ch05,174,rewritten,rewritten,rewritten,ch05:169,52,45,52,52,0,0,0,0,0,0,FALSE,,TRUE,together,together,together
+1872,ch05,174,rewritten,rewritten,rewritten,ch05:169,52,45,52,52,0,0,0,0,0,1,FALSE,,TRUE,together,together,together
 1872,ch05,175,rewritten,rewritten,rewritten,ch05:170,29,21,27,29,0,0,0,0,0,0,FALSE,,TRUE,together,together,together
 1872,ch05,176,rewritten,rewritten,rewritten,ch05:171,50,46,50,50,0,1,1,1,2,0,FALSE,1,TRUE,together,together,together
 1872,ch05,177,rewritten,rewritten,rewritten,ch05:172,35,33,34,35,1,0,0,0,1,0,FALSE,5,TRUE,together,together,together
@@ -5387,7 +5387,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch05,310,kept,kept,kept,ch05:297,96,96,95,96,1,0,0,0,4,3,TRUE,26,TRUE,together,together,together
 1872,ch05,311,rewritten,rewritten,rewritten,ch05:298,58,53,58,58,1,1,0,1,1,2,FALSE,38,TRUE,together,together,together
 1872,ch05,312,rewritten,rewritten,rewritten,ch05:299,37,36,37,37,0,2,0,0,2,0,FALSE,11,TRUE,together,together,together
-1872,ch05,313,kept,kept,kept,ch05:300,25,25,25,25,0,1,0,0,4,1,TRUE,15,TRUE,together,together,together
+1872,ch05,313,kept,kept,kept,ch05:300,25,25,25,25,0,1,0,0,4,2,TRUE,15,TRUE,together,together,together
 1872,ch05,314,rewritten,rewritten,rewritten,ch05:301,56,39,56,56,1,1,0,0,3,0,FALSE,3,TRUE,together,together,together
 1872,ch06,1,rewritten,rewritten,rewritten,ch06:1,21,17,21,21,1,0,0,0,0,0,FALSE,4,,,,
 1872,ch06,2,rewritten,rewritten,rewritten,ch06:2,48,42,48,48,3,0,0,0,1,0,TRUE,3,FALSE,together,together,together
@@ -5428,7 +5428,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch06,37,rewritten,rewritten,rewritten,ch06:40,54,51,54,54,0,0,0,1,2,0,FALSE,15,TRUE,together,together,together
 1872,ch06,38,rewritten,rewritten,rewritten,ch06:41,89,82,89,89,2,2,0,1,0,0,TRUE,10,TRUE,together,together,together
 1872,ch06,39,kept,kept,kept,ch06:42,36,36,36,36,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
-1872,ch06,40,kept,kept,kept,ch06:43,23,23,22,23,1,0,0,0,0,1,FALSE,1,TRUE,together,together,together
+1872,ch06,40,kept,kept,kept,ch06:43,23,23,22,23,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch06,41,kept,kept,kept,ch06:44,38,38,38,38,1,1,0,0,1,0,FALSE,2,TRUE,together,together,together
 1872,ch06,42,rewritten,rewritten,rewritten,ch06:45,64,63,64,64,2,1,0,1,0,0,TRUE,32,TRUE,together,together,together
 1872,ch06,43,kept,kept,kept,ch06:46,49,49,49,49,0,0,0,1,0,0,FALSE,7,TRUE,together,together,together
@@ -5452,7 +5452,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch06,61,kept,kept,kept,ch06:64,56,56,56,56,0,0,0,0,0,0,FALSE,,TRUE,together,together,together
 1872,ch06,62,rewritten,rewritten,rewritten,ch06:65,35,34,35,35,0,2,0,3,1,0,FALSE,9,FALSE,together,together,together
 1872,ch06,63,rewritten,rewritten,rewritten,ch06:66,8,8,8,8,1,0,0,0,0,0,FALSE,2,FALSE,together,together,together
-1872,ch06,64,rewritten,rewritten,rewritten,ch06:67,50,50,50,50,3,0,0,0,0,1,FALSE,6,FALSE,together,together,together
+1872,ch06,64,rewritten,rewritten,rewritten,ch06:67,50,50,50,50,3,0,0,0,0,0,FALSE,6,FALSE,together,together,together
 1872,ch06,65,kept,kept,kept,ch06:68,30,30,30,30,1,1,0,0,0,0,FALSE,2,TRUE,together,together,together
 1872,ch06,66,kept,kept,kept,ch06:69,94,94,93,94,1,2,0,0,1,1,FALSE,,FALSE,together,together,together
 1872,ch06,67,rewritten,rewritten,rewritten,ch06:70,48,46,48,49,1,0,0,0,0,0,TRUE,1,TRUE,together,together,together
@@ -5483,7 +5483,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch06,92,rewritten,rewritten,rewritten,ch06:94,27,26,27,27,0,0,0,1,0,0,FALSE,6,TRUE,together,together,together
 1872,ch06,93,rewritten,rewritten,rewritten,ch06:96,53,49,53,53,2,1,0,0,0,0,FALSE,24,FALSE,parted,parted,parted
 1872,ch06,94,rewritten,rewritten,rewritten,ch06:97,6,6,6,6,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
-1872,ch06,95,rewritten,rewritten,rewritten,ch06:98,26,26,26,26,0,0,0,1,1,1,FALSE,,TRUE,together,together,together
+1872,ch06,95,rewritten,rewritten,rewritten,ch06:98,26,26,26,26,0,0,0,1,1,0,FALSE,,TRUE,together,together,together
 1872,ch06,96,rewritten,rewritten,rewritten,ch06:99,23,23,23,23,0,0,0,0,0,0,FALSE,5,TRUE,together,together,together
 1872,ch06,97,added,rewritten,added,,60,0,57,60,0,0,0,0,0,0,FALSE,12,TRUE,unpaired,together,unpaired
 1872,ch06,98,added,added,added,,24,0,24,24,0,0,0,0,0,0,FALSE,3,TRUE,unpaired,unpaired,unpaired
@@ -5570,7 +5570,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch06,179,added,added,added,,15,0,15,15,0,0,0,1,0,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch06,180,added,added,added,,74,0,74,74,0,1,0,3,2,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch06,181,added,added,added,,19,0,19,19,0,0,0,0,1,0,FALSE,,TRUE,unpaired,unpaired,unpaired
-1872,ch06,182,added,added,added,,26,0,26,26,0,0,0,1,0,1,FALSE,9,FALSE,unpaired,unpaired,unpaired
+1872,ch06,182,added,added,added,,26,0,26,26,0,0,0,1,0,0,FALSE,9,FALSE,unpaired,unpaired,unpaired
 1872,ch06,183,added,added,added,,27,0,27,27,0,0,0,0,0,0,FALSE,8,FALSE,unpaired,unpaired,unpaired
 1872,ch06,184,added,added,added,,16,0,16,16,0,0,0,0,0,0,FALSE,,FALSE,unpaired,unpaired,unpaired
 1872,ch06,185,added,added,added,,21,0,21,21,0,0,0,0,1,0,FALSE,10,FALSE,unpaired,unpaired,unpaired
@@ -5578,7 +5578,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch06,187,added,added,added,,50,0,50,50,1,0,0,2,1,0,TRUE,16,TRUE,unpaired,unpaired,unpaired
 1872,ch06,188,rewritten,rewritten,rewritten,ch06:157,28,26,28,28,1,1,1,1,1,0,TRUE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch06,189,rewritten,rewritten,rewritten,ch06:158,33,31,33,33,0,0,0,2,0,0,FALSE,5,TRUE,together,together,together
-1872,ch06,190,rewritten,rewritten,rewritten,ch06:159,26,25,26,26,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
+1872,ch06,190,rewritten,rewritten,rewritten,ch06:159,26,25,26,26,0,0,0,1,0,1,FALSE,5,TRUE,together,together,together
 1872,ch06,191,added,rewritten,added,,16,0,16,16,1,0,0,0,0,0,FALSE,2,TRUE,unpaired,together,unpaired
 1872,ch06,192,added,added,added,,58,0,58,58,0,1,1,1,1,0,TRUE,,FALSE,unpaired,unpaired,unpaired
 1872,ch06,193,added,added,added,,43,0,43,43,0,1,0,0,0,0,FALSE,11,TRUE,unpaired,unpaired,unpaired
@@ -5789,7 +5789,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07_objections,14,added,added,added,,23,0,23,23,0,1,0,1,0,0,FALSE,15,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,15,added,added,added,,44,0,44,44,0,0,2,1,3,0,TRUE,,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,16,added,added,added,,18,0,18,18,0,0,0,1,1,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
-1872,ch07_objections,17,added,added,added,,49,0,49,49,1,2,0,4,2,1,FALSE,9,TRUE,unpaired,unpaired,unpaired
+1872,ch07_objections,17,added,added,added,,49,0,49,49,1,2,0,4,2,0,FALSE,9,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,18,added,added,added,,28,0,28,29,0,0,0,2,2,0,FALSE,8,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,19,added,added,added,,13,0,12,13,0,0,0,0,0,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,20,added,added,added,,50,0,50,50,2,1,0,2,1,0,TRUE,8,FALSE,unpaired,unpaired,unpaired
@@ -5868,7 +5868,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07_objections,93,added,added,added,,40,0,40,40,2,0,0,0,3,0,FALSE,22,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,94,added,added,added,,47,0,47,47,0,1,0,3,3,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,95,added,added,added,,44,0,44,44,2,0,0,1,2,1,FALSE,7,TRUE,unpaired,unpaired,unpaired
-1872,ch07_objections,96,added,added,added,,51,0,51,52,0,1,0,1,1,0,TRUE,4,FALSE,unpaired,unpaired,unpaired
+1872,ch07_objections,96,added,added,added,,51,0,51,52,0,1,0,1,1,1,TRUE,4,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,97,added,added,added,,45,0,45,45,3,0,1,0,2,0,FALSE,28,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,98,added,added,added,,42,0,41,42,3,0,0,1,2,0,TRUE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,99,added,added,added,,56,0,56,57,3,1,1,0,1,0,TRUE,2,FALSE,unpaired,unpaired,unpaired
@@ -6044,7 +6044,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07_objections,269,added,added,added,,17,0,17,17,1,0,0,0,0,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,270,added,added,added,,30,0,30,30,0,1,0,0,0,0,FALSE,10,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,271,added,added,added,,18,0,18,18,0,0,0,0,0,0,TRUE,7,FALSE,unpaired,unpaired,unpaired
-1872,ch07_objections,272,added,added,added,,32,0,32,32,0,2,0,0,0,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
+1872,ch07_objections,272,added,added,added,,32,0,32,32,0,2,0,0,0,1,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,273,added,added,added,,39,0,39,39,1,0,0,1,1,0,TRUE,3,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,274,added,added,added,,35,0,35,35,0,0,0,1,1,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,275,added,added,added,,17,0,17,17,0,0,0,0,2,0,FALSE,8,FALSE,unpaired,unpaired,unpaired
@@ -6118,7 +6118,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07_objections,343,added,added,added,,72,0,72,72,0,0,0,0,3,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,344,added,added,added,,25,0,25,25,0,0,0,0,1,0,FALSE,,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,345,added,added,added,,36,0,36,36,0,0,0,2,2,0,FALSE,6,TRUE,unpaired,unpaired,unpaired
-1872,ch07_objections,346,added,added,added,,34,0,34,34,2,0,0,0,1,1,FALSE,2,FALSE,unpaired,unpaired,unpaired
+1872,ch07_objections,346,added,added,added,,34,0,34,34,2,0,0,0,1,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,347,added,added,added,,30,0,28,30,0,0,0,0,0,0,FALSE,5,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,348,added,added,added,,17,0,17,17,0,0,0,0,0,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,349,added,added,added,,59,0,58,59,2,2,0,2,0,0,TRUE,4,FALSE,unpaired,unpaired,unpaired
@@ -6227,7 +6227,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07_objections,452,added,added,added,,29,0,29,29,1,0,0,0,2,0,FALSE,20,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,453,added,added,added,,26,0,26,26,0,0,0,0,2,0,FALSE,6,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,454,added,added,added,,23,0,23,23,0,0,0,0,0,0,FALSE,12,TRUE,unpaired,unpaired,unpaired
-1872,ch07_objections,455,added,added,added,,55,0,55,55,2,0,0,1,4,0,FALSE,37,FALSE,unpaired,unpaired,unpaired
+1872,ch07_objections,455,added,added,added,,55,0,55,55,2,0,0,1,4,1,FALSE,37,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,456,added,added,added,,13,0,13,13,0,0,0,0,0,0,FALSE,9,TRUE,unpaired,unpaired,unpaired
 1872,ch07_objections,457,added,added,added,,34,0,34,34,0,0,0,0,0,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch07_objections,458,added,added,added,,40,0,39,40,2,0,0,1,0,0,FALSE,5,TRUE,unpaired,unpaired,unpaired
@@ -6270,11 +6270,11 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07,29,rewritten,rewritten,rewritten,ch07:30,49,47,49,49,0,2,0,2,1,0,FALSE,3,TRUE,parted,parted,parted
 1872,ch07,30,kept,kept,kept,ch07:31,18,18,18,18,0,0,0,1,1,0,FALSE,11,TRUE,together,together,together
 1872,ch07,31,rewritten,rewritten,rewritten,ch07:32,39,38,39,39,2,0,1,1,0,0,TRUE,18,TRUE,together,together,together
-1872,ch07,32,rewritten,rewritten,rewritten,ch07:33,49,43,49,49,1,1,0,1,2,0,FALSE,23,TRUE,together,together,together
+1872,ch07,32,rewritten,rewritten,rewritten,ch07:33,49,43,49,49,1,1,0,1,2,1,FALSE,23,TRUE,together,together,together
 1872,ch07,33,kept,kept,kept,ch07:34,24,24,23,24,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch07,34,kept,kept,kept,ch07:35,13,13,13,13,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
 1872,ch07,35,kept,kept,kept,ch07:36,42,42,42,42,3,1,0,0,0,0,TRUE,1,TRUE,together,together,together
-1872,ch07,36,rewritten,rewritten,rewritten,ch07:37,78,78,78,78,1,1,0,1,0,0,FALSE,2,TRUE,together,together,together
+1872,ch07,36,rewritten,rewritten,rewritten,ch07:37,78,78,78,78,1,1,0,1,0,1,FALSE,2,TRUE,together,together,together
 1872,ch07,37,kept,kept,kept,ch07:38,21,21,21,21,0,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1872,ch07,38,added,added,added,,32,0,32,32,0,0,0,0,2,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1872,ch07,39,rewritten,rewritten,rewritten,ch07:39,33,29,33,33,0,1,1,0,1,0,FALSE,4,TRUE,unpaired,unpaired,unpaired
@@ -6302,7 +6302,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07,61,added,added,added,,21,0,21,21,0,0,0,2,0,0,FALSE,6,FALSE,unpaired,unpaired,unpaired
 1872,ch07,62,added,added,added,,29,0,29,29,0,0,1,0,0,0,FALSE,8,TRUE,unpaired,unpaired,unpaired
 1872,ch07,63,rewritten,rewritten,rewritten,ch07:54,33,31,33,33,0,1,0,1,1,0,FALSE,7,FALSE,unpaired,unpaired,unpaired
-1872,ch07,64,rewritten,rewritten,rewritten,ch07:55,68,67,67,69,3,0,1,2,0,1,TRUE,,TRUE,together,together,together
+1872,ch07,64,rewritten,rewritten,rewritten,ch07:55,68,67,67,69,3,0,1,2,0,0,TRUE,,TRUE,together,together,together
 1872,ch07,65,kept,kept,kept,ch07:56,76,76,76,78,2,0,0,1,2,0,TRUE,1,TRUE,together,together,together
 1872,ch07,66,rewritten,rewritten,rewritten,ch07:57,64,63,64,64,2,0,0,0,1,0,FALSE,,TRUE,together,together,together
 1872,ch07,67,rewritten,rewritten,rewritten,ch07:58,41,41,41,41,0,1,1,3,1,0,FALSE,4,TRUE,together,together,together
@@ -6435,7 +6435,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07,194,kept,kept,kept,ch07:148,52,52,52,52,0,1,0,1,1,0,FALSE,35,TRUE,together,together,together
 1872,ch07,195,rewritten,rewritten,rewritten,ch07:149,73,70,73,73,2,1,1,2,2,0,FALSE,24,TRUE,together,together,together
 1872,ch07,196,kept,kept,kept,ch07:150,25,25,25,25,2,0,0,0,0,0,TRUE,1,FALSE,together,together,together
-1872,ch07,197,kept,kept,kept,ch07:151,24,24,24,24,0,0,0,0,1,2,FALSE,1,FALSE,together,together,together
+1872,ch07,197,kept,kept,kept,ch07:151,24,24,24,24,0,0,0,0,1,3,FALSE,1,FALSE,together,together,together
 1872,ch07,198,kept,kept,kept,ch07:152,40,40,40,40,1,2,0,0,2,0,FALSE,1,FALSE,together,together,together
 1872,ch07,199,rewritten,rewritten,rewritten,ch07:153,41,41,41,41,0,0,0,2,0,0,FALSE,1,TRUE,together,together,together
 1872,ch07,200,rewritten,rewritten,rewritten,ch07:154,29,28,29,29,0,1,0,1,0,0,FALSE,6,TRUE,together,together,together
@@ -6493,12 +6493,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07,252,kept,kept,kept,ch07:205,46,46,46,46,0,1,0,0,2,0,FALSE,4,TRUE,together,together,together
 1872,ch07,253,rewritten,rewritten,rewritten,ch07:206,46,46,46,46,0,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch07,254,kept,kept,kept,ch07:207,74,74,74,74,0,0,0,1,1,0,FALSE,52,TRUE,together,together,together
-1872,ch07,255,kept,kept,kept,ch07:208,79,79,79,79,1,0,1,2,0,1,TRUE,25,TRUE,together,together,together
+1872,ch07,255,kept,kept,kept,ch07:208,79,79,79,79,1,0,1,2,0,0,TRUE,25,TRUE,together,together,together
 1872,ch07,256,rewritten,rewritten,rewritten,ch07:209,65,65,63,65,1,1,0,0,0,0,FALSE,21,TRUE,together,together,together
 1872,ch07,257,rewritten,rewritten,rewritten,ch07:210,69,67,68,69,1,1,1,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch07,258,kept,kept,kept,ch07:212,58,58,57,58,0,2,0,1,4,0,FALSE,26,TRUE,parted,parted,parted
 1872,ch07,259,added,rewritten,added,,36,0,36,36,1,0,0,1,0,0,FALSE,1,FALSE,unpaired,together,unpaired
-1872,ch07,260,rewritten,rewritten,rewritten,ch07:213,89,81,89,89,1,0,1,5,5,0,FALSE,8,TRUE,unpaired,together,unpaired
+1872,ch07,260,rewritten,rewritten,rewritten,ch07:213,89,81,89,89,1,0,1,5,5,1,FALSE,8,TRUE,unpaired,together,unpaired
 1872,ch07,261,kept,kept,kept,ch07:214,15,15,15,15,0,0,0,0,1,0,FALSE,3,TRUE,together,together,together
 1872,ch07,262,kept,kept,kept,ch07:215,36,36,36,36,0,0,0,2,1,0,FALSE,5,TRUE,together,together,together
 1872,ch07,263,rewritten,rewritten,rewritten,ch07:216,28,19,28,28,0,0,0,0,0,0,FALSE,17,TRUE,together,together,together
@@ -6524,7 +6524,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07,283,rewritten,rewritten,rewritten,ch07:226,31,30,31,31,3,1,1,0,0,0,TRUE,1,TRUE,together,together,together
 1872,ch07,284,kept,kept,kept,ch07:227,39,39,39,40,1,0,0,0,1,0,TRUE,,FALSE,together,together,together
 1872,ch07,285,kept,kept,kept,ch07:228,25,25,25,25,1,0,0,1,0,0,FALSE,3,TRUE,together,together,together
-1872,ch07,286,rewritten,rewritten,rewritten,ch07:229,87,83,87,87,1,0,0,4,4,1,TRUE,3,TRUE,together,together,together
+1872,ch07,286,rewritten,rewritten,rewritten,ch07:229,87,83,87,87,1,0,0,4,4,0,TRUE,3,TRUE,together,together,together
 1872,ch07,287,kept,kept,kept,ch07:230,8,8,8,8,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1872,ch07,288,kept,kept,kept,ch07:231,40,40,40,40,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1872,ch07,289,rewritten,rewritten,rewritten,ch07:232,29,28,28,29,0,0,0,1,0,1,FALSE,5,TRUE,together,together,together
@@ -6543,7 +6543,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch07,302,added,rewritten,added,,32,0,32,32,0,1,0,2,1,0,FALSE,10,TRUE,unpaired,unpaired,unpaired
 1872,ch07,303,rewritten,rewritten,added,ch07:243,31,11,31,31,0,0,0,1,1,0,FALSE,12,TRUE,unpaired,parted,unpaired
 1872,ch07,304,rewritten,rewritten,rewritten,ch07:243,50,38,50,50,1,1,0,0,3,0,FALSE,2,FALSE,together,together,unpaired
-1872,ch07,305,rewritten,rewritten,rewritten,ch07:244,34,30,34,34,1,0,0,2,0,0,FALSE,2,TRUE,together,together,together
+1872,ch07,305,rewritten,rewritten,rewritten,ch07:244,34,30,34,34,1,0,0,2,0,1,FALSE,2,TRUE,together,together,together
 1872,ch07,306,rewritten,rewritten,rewritten,ch07:245,51,50,51,51,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
 1872,ch07,307,kept,kept,kept,ch07:246,40,40,40,40,0,1,0,1,0,0,FALSE,3,TRUE,together,together,together
 1872,ch07,308,rewritten,rewritten,rewritten,ch07:247,99,98,99,99,1,1,1,2,0,2,TRUE,4,TRUE,together,together,together
@@ -6636,7 +6636,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch08,50,rewritten,rewritten,rewritten,ch08:51,27,26,27,27,0,0,0,1,0,0,FALSE,1,FALSE,together,together,together
 1872,ch08,51,rewritten,rewritten,rewritten,ch08:52,36,35,36,36,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1872,ch08,52,kept,kept,kept,ch08:53,30,30,30,30,2,0,0,1,1,0,FALSE,1,TRUE,together,together,together
-1872,ch08,53,rewritten,rewritten,rewritten,ch08:54,34,33,34,34,1,1,0,0,0,1,FALSE,,FALSE,together,together,together
+1872,ch08,53,rewritten,rewritten,rewritten,ch08:54,34,33,34,34,1,1,0,0,0,0,FALSE,,FALSE,together,together,together
 1872,ch08,54,rewritten,rewritten,rewritten,ch08:55,30,28,30,30,0,1,1,0,2,0,FALSE,0,TRUE,together,together,together
 1872,ch08,55,rewritten,rewritten,rewritten,ch08:56,39,37,39,39,0,1,0,3,0,0,FALSE,1,TRUE,together,together,together
 1872,ch08,56,kept,kept,kept,ch08:57,42,42,42,42,0,1,0,0,0,0,TRUE,2,TRUE,together,together,together
@@ -6693,7 +6693,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch08,107,rewritten,rewritten,rewritten,ch08:108,40,30,40,40,0,0,1,0,2,0,FALSE,2,TRUE,together,together,together
 1872,ch08,108,rewritten,rewritten,rewritten,ch08:110,19,15,19,19,0,0,0,0,1,0,FALSE,13,TRUE,parted,together,parted
 1872,ch08,109,rewritten,rewritten,rewritten,ch08:111,50,48,50,50,0,0,0,1,0,0,FALSE,,TRUE,together,together,together
-1872,ch08,110,kept,kept,kept,ch08:112,8,8,8,8,0,1,0,1,0,1,FALSE,5,FALSE,together,together,together
+1872,ch08,110,kept,kept,kept,ch08:112,8,8,8,8,0,1,0,1,0,0,FALSE,5,FALSE,together,together,together
 1872,ch08,111,kept,kept,kept,ch08:113,12,12,11,12,0,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch08,112,kept,kept,kept,ch08:114,19,19,19,19,0,0,0,0,1,0,FALSE,2,FALSE,together,together,together
 1872,ch08,113,rewritten,rewritten,rewritten,ch08:115,21,19,21,21,0,0,0,0,0,0,FALSE,1,FALSE,together,together,together
@@ -6758,7 +6758,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch08,172,rewritten,rewritten,rewritten,ch08:164,47,44,47,47,2,0,0,1,2,0,FALSE,3,TRUE,together,together,together
 1872,ch08,173,added,added,added,,70,0,70,70,0,0,0,2,3,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch08,174,added,added,added,,41,0,40,41,0,1,0,2,1,0,FALSE,9,TRUE,unpaired,unpaired,unpaired
-1872,ch08,175,added,added,added,,48,0,48,48,0,1,0,1,0,1,FALSE,,FALSE,unpaired,unpaired,unpaired
+1872,ch08,175,added,added,added,,48,0,48,48,0,1,0,1,0,0,FALSE,,FALSE,unpaired,unpaired,unpaired
 1872,ch08,176,added,added,added,,45,0,45,45,0,2,0,1,1,0,TRUE,1,TRUE,unpaired,unpaired,unpaired
 1872,ch08,177,rewritten,rewritten,rewritten,ch08:165,40,26,39,40,2,0,0,0,0,0,FALSE,7,TRUE,unpaired,unpaired,unpaired
 1872,ch08,178,rewritten,rewritten,rewritten,ch08:166,30,30,30,30,0,0,0,2,0,0,FALSE,2,TRUE,together,together,together
@@ -6878,7 +6878,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch08,292,rewritten,rewritten,rewritten,ch08:232,44,42,42,44,1,2,0,0,0,0,FALSE,15,TRUE,together,together,together
 1872,ch08,293,rewritten,rewritten,rewritten,ch08:233,13,13,13,13,0,0,0,0,0,0,FALSE,6,FALSE,together,together,together
 1872,ch08,294,kept,kept,kept,ch08:234,9,9,9,9,1,0,0,0,1,0,FALSE,1,FALSE,together,together,together
-1872,ch08,295,kept,kept,kept,ch08:235,45,45,45,45,2,0,0,1,3,1,FALSE,4,FALSE,together,together,together
+1872,ch08,295,kept,kept,kept,ch08:235,45,45,45,45,2,0,0,1,3,0,FALSE,4,FALSE,together,together,together
 1872,ch08,296,kept,kept,kept,ch08:236,32,32,32,32,0,0,0,0,1,0,FALSE,2,TRUE,together,together,together
 1872,ch08,297,rewritten,rewritten,rewritten,ch08:237,42,34,42,42,0,1,0,2,2,0,FALSE,23,TRUE,together,together,together
 1872,ch08,298,kept,kept,kept,ch08:238,15,15,15,15,0,1,0,0,2,0,FALSE,9,TRUE,together,together,together
@@ -6956,7 +6956,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch09,24,rewritten,rewritten,rewritten,ch09:24,13,12,13,13,0,0,0,0,0,0,FALSE,8,TRUE,together,together,together
 1872,ch09,25,rewritten,rewritten,rewritten,ch09:25,36,35,36,37,1,1,0,2,0,0,TRUE,6,FALSE,together,together,together
 1872,ch09,26,rewritten,rewritten,rewritten,ch09:26,29,28,29,29,1,1,0,0,0,0,FALSE,1,TRUE,together,together,together
-1872,ch09,27,rewritten,rewritten,rewritten,ch09:27,48,47,48,49,0,1,0,0,1,1,TRUE,22,TRUE,together,together,together
+1872,ch09,27,rewritten,rewritten,rewritten,ch09:27,48,47,48,49,0,1,0,0,1,0,TRUE,22,TRUE,together,together,together
 1872,ch09,28,rewritten,rewritten,rewritten,ch09:28,44,43,44,44,0,0,0,0,3,0,FALSE,14,TRUE,together,together,together
 1872,ch09,29,added,added,added,,34,0,34,34,1,0,0,2,1,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1872,ch09,30,rewritten,rewritten,rewritten,ch09:39,29,18,29,30,1,0,0,0,3,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
@@ -6971,14 +6971,14 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch09,39,added,added,added,,77,0,77,77,0,1,0,4,2,0,FALSE,6,FALSE,unpaired,unpaired,unpaired
 1872,ch09,40,added,added,added,,26,0,26,26,1,0,0,0,1,0,FALSE,11,TRUE,unpaired,unpaired,unpaired
 1872,ch09,41,added,added,added,,1,0,1,1,0,0,0,0,0,0,FALSE,,FALSE,unpaired,unpaired,unpaired
-1872,ch09,42,added,added,added,,66,0,64,67,1,0,0,3,5,1,TRUE,3,FALSE,unpaired,unpaired,unpaired
+1872,ch09,42,added,added,added,,66,0,64,67,1,0,0,3,5,0,TRUE,3,FALSE,unpaired,unpaired,unpaired
 1872,ch09,43,added,added,added,,50,0,50,50,1,0,0,3,2,0,FALSE,5,TRUE,unpaired,unpaired,unpaired
 1872,ch09,44,added,added,added,,43,0,43,43,1,2,0,0,2,0,FALSE,22,TRUE,unpaired,unpaired,unpaired
 1872,ch09,45,added,rewritten,added,,60,0,60,60,1,0,0,2,4,0,FALSE,20,TRUE,unpaired,unpaired,unpaired
 1872,ch09,46,rewritten,rewritten,rewritten,ch09:52,63,63,62,63,1,0,0,2,0,0,FALSE,1,TRUE,unpaired,parted,unpaired
 1872,ch09,47,rewritten,rewritten,rewritten,ch09:53,88,63,88,88,0,0,0,3,1,0,FALSE,3,TRUE,together,together,together
 1872,ch09,48,rewritten,rewritten,rewritten,ch09:54,28,23,28,27,0,0,0,0,1,0,FALSE,5,TRUE,together,together,together
-1872,ch09,49,rewritten,rewritten,rewritten,ch09:55,66,56,66,64,1,0,0,1,1,0,FALSE,2,TRUE,together,together,together
+1872,ch09,49,rewritten,rewritten,rewritten,ch09:55,66,56,66,64,1,0,0,1,1,1,FALSE,2,TRUE,together,together,together
 1872,ch09,50,added,added,added,,19,0,19,19,0,0,0,0,1,1,FALSE,15,TRUE,unpaired,unpaired,unpaired
 1872,ch09,51,rewritten,rewritten,rewritten,ch09:38,58,38,58,58,1,1,0,3,1,0,FALSE,4,FALSE,unpaired,unpaired,unpaired
 1872,ch09,52,rewritten,rewritten,rewritten,ch09:41,29,25,29,29,1,0,0,0,3,0,FALSE,2,FALSE,parted,parted,parted
@@ -7018,7 +7018,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch09,86,rewritten,rewritten,rewritten,ch09:84,30,26,30,30,0,0,0,2,1,0,FALSE,5,TRUE,together,together,together
 1872,ch09,87,rewritten,rewritten,rewritten,ch09:85,23,14,23,23,0,1,0,1,0,0,FALSE,18,TRUE,together,together,together
 1872,ch09,88,rewritten,rewritten,rewritten,ch09:86,75,74,74,75,0,0,0,3,2,0,FALSE,,TRUE,together,together,together
-1872,ch09,89,added,added,added,,85,0,85,85,1,0,0,2,3,1,FALSE,13,TRUE,unpaired,unpaired,unpaired
+1872,ch09,89,added,added,added,,85,0,85,85,1,0,0,2,3,0,FALSE,13,TRUE,unpaired,unpaired,unpaired
 1872,ch09,90,rewritten,rewritten,rewritten,ch09:88,28,28,28,28,1,0,0,0,1,0,FALSE,15,FALSE,unpaired,unpaired,unpaired
 1872,ch09,91,rewritten,rewritten,rewritten,ch09:89,48,28,46,48,0,0,0,2,1,0,FALSE,7,TRUE,together,together,together
 1872,ch09,92,rewritten,rewritten,rewritten,ch09:90,33,33,33,34,0,0,0,0,1,0,FALSE,4,FALSE,together,together,together
@@ -7161,7 +7161,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch09,229,rewritten,rewritten,rewritten,ch09:197 ch09:201,136,133,136,136,3,0,1,5,2,1,TRUE,8,FALSE,together,together,together
 1872,ch09,230,rewritten,rewritten,rewritten,ch09:198,25,24,25,25,2,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch09,231,rewritten,rewritten,rewritten,ch09:199,36,35,36,36,2,0,0,1,0,0,FALSE,3,FALSE,together,together,together
-1872,ch09,232,rewritten,rewritten,rewritten,ch09:200,38,37,38,38,0,1,0,1,0,1,FALSE,13,TRUE,together,together,together
+1872,ch09,232,rewritten,rewritten,rewritten,ch09:200,38,37,38,38,0,1,0,1,0,0,FALSE,13,TRUE,together,together,together
 1872,ch09,233,added,rewritten,rewritten,,43,0,43,43,1,0,0,1,0,0,FALSE,14,TRUE,unpaired,parted,together
 1872,ch09,234,rewritten,rewritten,rewritten,ch09:202,34,31,34,34,0,1,0,0,0,0,FALSE,19,TRUE,unpaired,parted,together
 1872,ch09,235,kept,kept,kept,ch09:203,9,9,9,9,0,0,0,0,1,0,FALSE,2,TRUE,together,together,together
@@ -7178,7 +7178,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch09,246,rewritten,rewritten,rewritten,ch09:214,37,30,37,38,0,1,0,2,0,0,TRUE,3,TRUE,together,together,together
 1872,ch09,247,rewritten,rewritten,rewritten,ch09:215,56,44,56,57,1,1,0,1,0,0,TRUE,11,TRUE,together,together,together
 1872,ch09,248,rewritten,rewritten,rewritten,ch09:217,51,48,51,51,0,1,1,1,0,0,FALSE,,TRUE,parted,parted,parted
-1872,ch09,249,added,added,added,,27,0,27,27,1,1,0,0,2,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
+1872,ch09,249,added,added,added,,27,0,27,27,1,1,0,0,2,1,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch09,250,added,added,added,,39,0,38,39,0,1,0,0,1,0,TRUE,3,FALSE,unpaired,unpaired,unpaired
 1872,ch09,251,added,added,added,,22,0,22,22,0,1,0,1,0,0,FALSE,4,FALSE,unpaired,unpaired,unpaired
 1872,ch09,252,added,rewritten,added,,83,0,83,83,0,1,1,1,4,0,TRUE,2,FALSE,unpaired,unpaired,unpaired
@@ -7229,9 +7229,9 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,5,rewritten,rewritten,rewritten,ch10:6,27,22,27,27,0,0,0,1,2,0,FALSE,3,TRUE,parted,parted,parted
 1872,ch10,6,rewritten,rewritten,rewritten,ch10:7,19,17,19,19,0,0,0,0,0,0,FALSE,7,TRUE,together,together,together
 1872,ch10,7,rewritten,rewritten,rewritten,ch10:8,22,21,22,22,0,1,0,1,0,0,FALSE,9,FALSE,together,together,together
-1872,ch10,8,rewritten,rewritten,rewritten,ch10:9,27,25,26,27,0,0,0,1,0,1,FALSE,1,FALSE,together,together,together
+1872,ch10,8,rewritten,rewritten,rewritten,ch10:9,27,25,26,27,0,0,0,1,0,0,FALSE,1,FALSE,together,together,together
 1872,ch10,9,kept,kept,kept,ch10:10,27,27,27,27,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
-1872,ch10,10,rewritten,rewritten,rewritten,ch10:11,28,26,28,28,0,1,0,1,1,1,FALSE,5,TRUE,together,together,together
+1872,ch10,10,rewritten,rewritten,rewritten,ch10:11,28,26,28,28,0,1,0,1,1,0,FALSE,5,TRUE,together,together,together
 1872,ch10,11,rewritten,rewritten,rewritten,ch10:12,27,27,27,27,0,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1872,ch10,12,rewritten,rewritten,rewritten,ch10:13,19,12,18,19,0,0,0,0,1,0,FALSE,7,TRUE,together,together,together
 1872,ch10,13,kept,kept,kept,ch10:14,22,22,22,22,1,0,0,1,1,0,FALSE,14,TRUE,together,together,together
@@ -7305,7 +7305,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,81,kept,kept,kept,ch10:77,36,36,36,36,4,0,0,0,2,0,TRUE,1,TRUE,together,together,together
 1872,ch10,82,kept,kept,kept,ch10:78,35,35,35,35,2,1,1,1,1,0,FALSE,31,TRUE,together,together,together
 1872,ch10,83,rewritten,rewritten,rewritten,ch10:79,53,51,53,54,3,1,0,1,1,0,TRUE,21,TRUE,together,together,together
-1872,ch10,84,kept,kept,kept,ch10:80,21,21,21,21,0,0,0,0,0,1,FALSE,4,FALSE,together,together,together
+1872,ch10,84,kept,kept,kept,ch10:80,21,21,21,21,0,0,0,0,0,0,FALSE,4,FALSE,together,together,together
 1872,ch10,85,rewritten,rewritten,rewritten,ch10:81,53,52,53,53,1,0,0,2,2,0,TRUE,5,FALSE,together,together,together
 1872,ch10,86,rewritten,rewritten,rewritten,ch10:82,20,19,20,20,0,0,0,0,0,0,FALSE,7,TRUE,together,together,together
 1872,ch10,87,kept,kept,kept,ch10:83,46,46,46,46,0,1,0,2,0,0,FALSE,1,TRUE,together,together,together
@@ -7340,18 +7340,18 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,116,rewritten,rewritten,rewritten,ch10:119,10,9,10,10,1,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1872,ch10,117,kept,kept,kept,ch10:120,98,98,98,98,0,0,1,1,1,1,FALSE,14,FALSE,together,together,together
 1872,ch10,118,kept,kept,kept,ch10:121,12,12,12,12,0,0,0,0,2,0,FALSE,1,FALSE,together,together,together
-1872,ch10,119,kept,kept,kept,ch10:122,30,30,30,30,0,0,0,0,0,1,FALSE,,FALSE,together,together,together
+1872,ch10,119,kept,kept,kept,ch10:122,30,30,30,30,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1872,ch10,120,rewritten,rewritten,rewritten,ch10:123,114,113,114,114,0,3,0,2,5,0,TRUE,68,TRUE,together,together,together
 1872,ch10,121,kept,kept,kept,ch10:124,13,13,13,13,1,0,0,0,1,0,FALSE,,TRUE,together,together,together
-1872,ch10,122,rewritten,rewritten,rewritten,ch10:125,19,16,19,19,0,0,0,0,0,1,FALSE,,FALSE,together,together,together
+1872,ch10,122,rewritten,rewritten,rewritten,ch10:125,19,16,19,19,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1872,ch10,123,kept,kept,kept,ch10:126,17,17,17,17,0,0,0,0,0,0,FALSE,5,FALSE,together,together,together
 1872,ch10,124,rewritten,rewritten,rewritten,ch10:127,20,17,20,20,0,0,0,1,0,0,FALSE,5,FALSE,together,together,together
 1872,ch10,125,rewritten,rewritten,rewritten,ch10:128,48,19,48,48,0,1,1,1,1,0,FALSE,18,TRUE,together,together,together
 1872,ch10,126,rewritten,rewritten,rewritten,ch10:129,33,28,33,33,3,0,0,0,0,0,FALSE,20,TRUE,together,together,together
 1872,ch10,127,added,added,added,,45,0,45,45,1,0,1,0,0,0,FALSE,8,TRUE,unpaired,unpaired,unpaired
-1872,ch10,128,added,added,added,,32,0,32,32,0,0,0,0,0,1,FALSE,5,FALSE,unpaired,unpaired,unpaired
+1872,ch10,128,added,added,added,,32,0,32,32,0,0,0,0,0,0,FALSE,5,FALSE,unpaired,unpaired,unpaired
 1872,ch10,129,rewritten,rewritten,rewritten,ch10:131,60,53,59,60,0,1,0,1,2,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
-1872,ch10,130,added,added,added,,31,0,29,31,0,1,0,1,0,1,FALSE,3,TRUE,unpaired,unpaired,unpaired
+1872,ch10,130,added,added,added,,31,0,29,31,0,1,0,1,0,0,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch10,131,added,added,added,,18,0,18,18,0,0,0,0,0,0,TRUE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch10,132,added,added,added,,35,0,35,36,0,0,0,1,0,1,TRUE,10,TRUE,unpaired,unpaired,unpaired
 1872,ch10,133,added,added,added,,76,0,74,76,0,0,0,1,2,0,FALSE,22,TRUE,unpaired,unpaired,unpaired
@@ -7406,7 +7406,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,182,rewritten,rewritten,rewritten,ch10:178,20,20,20,20,0,1,0,0,2,0,FALSE,6,TRUE,together,together,together
 1872,ch10,183,rewritten,rewritten,rewritten,ch10:179,42,42,42,42,0,0,0,1,2,0,TRUE,13,TRUE,together,together,together
 1872,ch10,184,kept,kept,kept,ch10:180,31,31,31,31,0,0,0,1,0,0,FALSE,,TRUE,together,together,together
-1872,ch10,185,rewritten,rewritten,rewritten,ch10:181,32,31,32,32,0,0,0,1,0,0,FALSE,29,TRUE,together,together,together
+1872,ch10,185,rewritten,rewritten,rewritten,ch10:181,32,31,32,32,0,0,0,1,0,1,FALSE,29,TRUE,together,together,together
 1872,ch10,186,rewritten,rewritten,rewritten,ch10:182,26,23,26,26,0,0,0,1,1,0,FALSE,11,FALSE,together,together,together
 1872,ch10,187,rewritten,rewritten,rewritten,ch10:183,101,98,101,101,4,1,0,2,5,0,FALSE,6,TRUE,together,together,together
 1872,ch10,188,rewritten,rewritten,rewritten,ch10:184,23,21,23,23,2,0,0,0,1,0,FALSE,1,TRUE,together,together,together
@@ -7429,7 +7429,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,205,added,added,added,,51,0,51,51,0,0,0,1,2,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch10,206,added,added,added,,49,0,48,49,0,1,1,0,1,0,FALSE,13,TRUE,unpaired,unpaired,unpaired
 1872,ch10,207,rewritten,rewritten,rewritten,ch10:190,55,9,55,55,0,1,0,0,0,0,TRUE,7,TRUE,unpaired,unpaired,unpaired
-1872,ch10,208,added,added,added,,59,0,59,59,2,1,1,0,1,1,FALSE,,TRUE,unpaired,unpaired,unpaired
+1872,ch10,208,added,added,added,,59,0,59,59,2,1,1,0,1,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch10,209,rewritten,rewritten,added,ch10:185,86,6,86,86,1,0,0,4,2,0,FALSE,14,TRUE,unpaired,unpaired,unpaired
 1872,ch10,210,added,added,added,,81,0,81,81,3,0,0,0,2,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch10,211,added,added,added,,30,0,29,30,1,0,0,0,3,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
@@ -7446,7 +7446,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,222,rewritten,rewritten,rewritten,ch10:202,13,13,13,13,0,2,1,0,0,0,TRUE,2,FALSE,together,together,together
 1872,ch10,223,rewritten,rewritten,rewritten,ch10:203,83,76,83,83,0,0,0,1,0,0,FALSE,34,FALSE,together,together,together
 1872,ch10,224,kept,kept,kept,ch10:204,24,24,24,24,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
-1872,ch10,225,kept,kept,kept,ch10:205,58,58,58,58,0,0,0,1,0,1,FALSE,6,TRUE,together,together,together
+1872,ch10,225,kept,kept,kept,ch10:205,58,58,58,58,0,0,0,1,0,0,FALSE,6,TRUE,together,together,together
 1872,ch10,226,kept,kept,kept,ch10:206,17,17,17,17,0,0,1,1,1,1,FALSE,2,TRUE,together,together,together
 1872,ch10,227,kept,kept,kept,ch10:207,8,8,8,8,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
 1872,ch10,228,kept,kept,kept,ch10:208,38,38,38,38,2,0,0,1,0,1,FALSE,1,FALSE,together,together,together
@@ -7491,7 +7491,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch10,267,kept,kept,kept,ch10:246,19,19,19,19,0,0,0,1,1,0,FALSE,8,TRUE,together,together,together
 1872,ch10,268,rewritten,rewritten,rewritten,ch10:247,47,35,47,47,1,1,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch10,269,rewritten,rewritten,rewritten,ch10:248,16,16,16,16,0,1,0,0,1,0,FALSE,11,TRUE,together,together,together
-1872,ch10,270,rewritten,rewritten,rewritten,ch10:249,21,18,21,21,1,0,0,0,0,1,FALSE,1,FALSE,together,together,together
+1872,ch10,270,rewritten,rewritten,rewritten,ch10:249,21,18,21,21,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch10,271,kept,kept,kept,ch10:250,27,27,27,27,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch10,272,rewritten,rewritten,rewritten,ch10:251,34,33,34,34,0,1,0,0,0,0,FALSE,19,TRUE,together,together,together
 1872,ch10,273,rewritten,rewritten,rewritten,ch10:252,46,45,46,46,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
@@ -7560,7 +7560,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,55,kept,kept,kept,ch11:55,28,28,28,28,1,0,0,1,0,0,TRUE,13,TRUE,together,together,together
 1872,ch11,56,kept,kept,kept,ch11:56,44,44,44,44,0,0,0,0,0,0,FALSE,4,TRUE,together,together,together
 1872,ch11,57,rewritten,rewritten,rewritten,ch11:57,31,29,31,31,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
-1872,ch11,58,rewritten,rewritten,rewritten,ch11:58,39,35,39,39,0,0,0,1,1,1,FALSE,10,TRUE,together,together,together
+1872,ch11,58,rewritten,rewritten,rewritten,ch11:58,39,35,39,39,0,0,0,1,1,0,FALSE,10,TRUE,together,together,together
 1872,ch11,59,rewritten,rewritten,rewritten,ch11:59,68,52,68,68,0,0,0,4,0,0,FALSE,16,TRUE,together,together,together
 1872,ch11,60,rewritten,rewritten,rewritten,ch11:60,47,25,47,47,1,0,0,0,0,0,TRUE,5,TRUE,together,together,together
 1872,ch11,61,kept,kept,kept,ch11:61,51,51,51,51,1,1,0,1,1,0,FALSE,2,TRUE,together,together,together
@@ -7568,7 +7568,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,63,rewritten,rewritten,rewritten,ch11:63,25,24,25,25,0,0,1,0,0,0,FALSE,14,TRUE,together,together,together
 1872,ch11,64,kept,kept,kept,ch11:64,54,54,54,54,2,1,0,2,3,0,FALSE,3,TRUE,together,together,together
 1872,ch11,65,rewritten,rewritten,rewritten,ch11:65,38,37,38,38,1,1,0,1,1,0,TRUE,1,TRUE,together,together,together
-1872,ch11,66,rewritten,rewritten,rewritten,ch11:66,79,76,79,79,1,0,0,0,2,1,FALSE,6,TRUE,together,together,together
+1872,ch11,66,rewritten,rewritten,rewritten,ch11:66,79,76,79,79,1,0,0,0,2,0,FALSE,6,TRUE,together,together,together
 1872,ch11,67,rewritten,rewritten,rewritten,ch11:67,69,62,69,70,2,1,0,1,0,0,FALSE,63,TRUE,together,together,together
 1872,ch11,68,rewritten,rewritten,rewritten,ch11:68,52,47,52,52,3,0,0,2,2,0,FALSE,5,TRUE,together,together,together
 1872,ch11,69,rewritten,rewritten,rewritten,ch11:69,60,24,60,60,1,1,0,2,3,0,FALSE,22,TRUE,together,together,together
@@ -7598,7 +7598,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,93,rewritten,rewritten,rewritten,ch11:90,20,20,19,20,0,0,0,1,0,0,FALSE,7,TRUE,together,together,together
 1872,ch11,94,rewritten,rewritten,rewritten,ch11:91,51,51,51,51,2,0,0,2,2,0,FALSE,7,FALSE,together,together,together
 1872,ch11,95,rewritten,rewritten,rewritten,ch11:92,42,38,42,42,2,0,1,1,0,0,TRUE,2,FALSE,together,together,together
-1872,ch11,96,rewritten,rewritten,rewritten,ch11:93,102,80,102,102,1,0,0,1,4,0,FALSE,56,TRUE,together,together,together
+1872,ch11,96,rewritten,rewritten,rewritten,ch11:93,102,80,102,102,1,0,0,1,4,1,FALSE,56,TRUE,together,together,together
 1872,ch11,97,rewritten,rewritten,rewritten,ch11:94,23,21,23,23,0,0,0,0,2,0,FALSE,11,TRUE,together,together,together
 1872,ch11,98,rewritten,rewritten,rewritten,ch11:95,62,56,62,62,0,0,0,1,1,0,TRUE,,TRUE,together,together,together
 1872,ch11,99,rewritten,rewritten,rewritten,ch11:96,24,23,24,24,1,0,0,2,1,0,FALSE,1,FALSE,together,together,together
@@ -7672,7 +7672,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,167,rewritten,rewritten,rewritten,ch11:150,39,33,38,39,0,1,0,1,0,0,TRUE,9,TRUE,together,together,together
 1872,ch11,168,rewritten,rewritten,rewritten,ch11:151,38,37,38,38,0,0,0,2,1,0,TRUE,2,TRUE,together,together,together
 1872,ch11,169,rewritten,rewritten,rewritten,ch11:152,30,25,30,30,0,0,0,0,0,0,TRUE,26,FALSE,together,together,together
-1872,ch11,170,rewritten,rewritten,rewritten,ch11:153,57,56,56,57,0,2,0,0,1,1,TRUE,26,TRUE,together,together,together
+1872,ch11,170,rewritten,rewritten,rewritten,ch11:153,57,56,56,57,0,2,0,0,1,0,TRUE,26,TRUE,together,together,together
 1872,ch11,171,rewritten,rewritten,rewritten,ch11:154,79,77,79,79,1,0,1,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch11,172,rewritten,rewritten,rewritten,ch11:155,59,58,59,59,2,1,0,1,1,0,TRUE,8,TRUE,together,together,together
 1872,ch11,173,kept,kept,kept,ch11:156,28,28,28,28,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
@@ -7716,7 +7716,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,211,rewritten,rewritten,rewritten,ch11:195,41,37,41,41,1,0,0,0,3,0,FALSE,2,TRUE,together,together,together
 1872,ch11,212,kept,kept,kept,ch11:196,82,82,82,82,3,0,0,2,1,0,FALSE,2,TRUE,together,together,together
 1872,ch11,213,rewritten,rewritten,rewritten,ch11:197,59,58,59,59,0,1,0,0,2,0,FALSE,29,TRUE,together,together,together
-1872,ch11,214,rewritten,rewritten,rewritten,ch11:198,79,62,79,80,2,0,0,1,0,2,FALSE,2,TRUE,together,together,together
+1872,ch11,214,rewritten,rewritten,rewritten,ch11:198,79,62,79,80,2,0,0,1,0,1,FALSE,2,TRUE,together,together,together
 1872,ch11,215,rewritten,rewritten,rewritten,ch11:199,43,25,43,43,0,0,0,0,1,0,FALSE,36,TRUE,together,together,together
 1872,ch11,216,rewritten,rewritten,rewritten,ch11:200,54,45,54,55,3,0,0,1,0,0,TRUE,1,TRUE,together,together,together
 1872,ch11,217,rewritten,rewritten,rewritten,ch11:201,9,9,9,9,2,0,0,0,0,0,FALSE,2,FALSE,together,together,together
@@ -7756,10 +7756,10 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,251,added,added,added,,40,0,40,40,0,0,0,0,1,1,FALSE,26,TRUE,unpaired,unpaired,unpaired
 1872,ch11,252,kept,kept,kept,ch11:229,53,53,53,53,0,0,0,0,0,0,FALSE,47,TRUE,unpaired,unpaired,unpaired
 1872,ch11,253,rewritten,rewritten,rewritten,ch11:230,26,23,26,26,0,0,0,0,1,0,FALSE,14,TRUE,together,together,together
-1872,ch11,254,rewritten,rewritten,rewritten,ch11:231,24,22,24,24,0,0,0,1,0,1,FALSE,3,TRUE,together,together,together
+1872,ch11,254,rewritten,rewritten,rewritten,ch11:231,24,22,24,24,0,0,0,1,0,0,FALSE,3,TRUE,together,together,together
 1872,ch11,255,rewritten,rewritten,rewritten,ch11:232,40,39,40,40,1,0,0,1,0,0,FALSE,7,TRUE,together,together,together
 1872,ch11,256,kept,kept,kept,ch11:233,51,51,51,51,1,0,0,2,0,0,TRUE,9,TRUE,together,together,together
-1872,ch11,257,kept,kept,kept,ch11:234,28,28,28,28,0,0,0,1,1,2,FALSE,17,TRUE,together,together,together
+1872,ch11,257,kept,kept,kept,ch11:234,28,28,28,28,0,0,0,1,1,1,FALSE,17,TRUE,together,together,together
 1872,ch11,258,rewritten,rewritten,rewritten,ch11:235,42,21,42,42,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1872,ch11,259,rewritten,rewritten,rewritten,ch11:240 ch11:241,39,31,38,39,0,0,0,1,0,0,TRUE,1,TRUE,parted,parted,parted
 1872,ch11,260,added,added,added,,26,0,26,26,0,0,0,0,0,0,FALSE,5,TRUE,unpaired,unpaired,unpaired
@@ -7771,7 +7771,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,266,rewritten,rewritten,added,ch11:256,40,25,40,40,0,3,0,0,0,0,FALSE,12,TRUE,unpaired,unpaired,unpaired
 1872,ch11,267,rewritten,rewritten,added,ch11:257,56,23,56,56,0,1,0,1,1,0,FALSE,10,TRUE,together,together,unpaired
 1872,ch11,268,added,added,added,,31,0,31,31,0,1,0,0,0,0,FALSE,16,TRUE,unpaired,unpaired,unpaired
-1872,ch11,269,added,added,added,,35,0,35,35,0,0,0,0,1,0,FALSE,15,TRUE,unpaired,unpaired,unpaired
+1872,ch11,269,added,added,added,,35,0,35,35,0,0,0,0,1,1,FALSE,15,TRUE,unpaired,unpaired,unpaired
 1872,ch11,270,added,rewritten,added,,56,0,56,57,1,1,1,0,1,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch11,271,kept,kept,kept,ch11:244,42,42,42,42,1,0,0,0,1,0,FALSE,7,TRUE,unpaired,together,unpaired
 1872,ch11,272,added,rewritten,added,,45,0,44,45,1,0,1,0,0,0,TRUE,3,FALSE,unpaired,parted,unpaired
@@ -7806,12 +7806,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch11,301,rewritten,rewritten,rewritten,ch11:280,65,58,65,65,1,1,0,1,1,0,FALSE,2,TRUE,together,together,together
 1872,ch11,302,rewritten,rewritten,rewritten,ch11:281,46,37,45,46,0,1,0,3,0,0,FALSE,1,TRUE,together,together,together
 1872,ch11,303,rewritten,rewritten,rewritten,ch11:282,22,19,22,22,0,1,0,0,0,0,FALSE,10,TRUE,together,together,together
-1872,ch11,304,rewritten,rewritten,rewritten,ch11:283,29,26,29,29,0,0,0,0,2,1,FALSE,7,FALSE,together,together,together
+1872,ch11,304,rewritten,rewritten,rewritten,ch11:283,29,26,29,29,0,0,0,0,2,0,FALSE,7,FALSE,together,together,together
 1872,ch11,305,rewritten,rewritten,added,ch11:284,59,21,59,60,1,0,0,0,2,0,FALSE,2,TRUE,together,together,unpaired
 1872,ch11,306,rewritten,rewritten,rewritten,ch11:285,51,31,51,51,0,0,0,0,1,0,FALSE,3,TRUE,together,together,unpaired
 1872,ch11,307,rewritten,rewritten,rewritten,ch11:286,48,47,48,48,1,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1872,ch11,308,rewritten,rewritten,rewritten,ch11:287,44,43,44,44,1,1,0,1,1,0,FALSE,4,TRUE,together,together,together
-1872,ch12,1,rewritten,rewritten,rewritten,ch12:1,52,50,50,52,0,2,1,2,1,0,TRUE,4,,,,
+1872,ch12,1,rewritten,rewritten,rewritten,ch12:1,52,50,50,52,0,2,1,2,1,1,TRUE,4,,,,
 1872,ch12,2,kept,kept,kept,ch12:2,7,7,7,7,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
 1872,ch12,3,rewritten,rewritten,rewritten,ch12:3,25,25,24,25,0,0,0,0,0,0,FALSE,2,FALSE,together,together,together
 1872,ch12,4,rewritten,rewritten,rewritten,ch12:4,39,35,38,39,1,0,0,0,2,0,FALSE,11,TRUE,together,together,together
@@ -7839,12 +7839,12 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,26,rewritten,rewritten,rewritten,ch12:22,67,56,66,68,0,1,0,0,0,0,FALSE,,TRUE,together,together,together
 1872,ch12,27,rewritten,rewritten,rewritten,ch12:23,66,63,63,66,1,1,0,2,0,0,TRUE,,TRUE,together,together,together
 1872,ch12,28,kept,kept,kept,ch12:24,30,30,28,30,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
-1872,ch12,29,rewritten,rewritten,rewritten,ch12:25,36,31,36,36,0,1,0,1,0,1,FALSE,1,TRUE,together,together,together
+1872,ch12,29,rewritten,rewritten,rewritten,ch12:25,36,31,36,36,0,1,0,1,0,0,FALSE,1,TRUE,together,together,together
 1872,ch12,30,kept,kept,kept,ch12:26,9,9,9,9,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch12,31,rewritten,rewritten,rewritten,ch12:27,18,18,18,18,1,0,0,0,1,0,FALSE,1,FALSE,together,together,together
 1872,ch12,32,kept,kept,kept,ch12:28,21,21,21,21,0,1,0,0,0,0,FALSE,,TRUE,together,together,together
 1872,ch12,33,rewritten,rewritten,rewritten,ch12:29,68,53,67,68,0,1,0,2,0,0,TRUE,,TRUE,together,together,together
-1872,ch12,34,rewritten,rewritten,rewritten,ch12:30,108,106,107,108,5,0,0,0,0,1,TRUE,1,FALSE,together,together,together
+1872,ch12,34,rewritten,rewritten,rewritten,ch12:30,108,106,107,108,5,0,0,0,0,0,TRUE,1,FALSE,together,together,together
 1872,ch12,35,rewritten,rewritten,rewritten,ch12:31,33,26,31,33,1,0,0,0,0,0,TRUE,4,TRUE,together,together,together
 1872,ch12,36,kept,kept,kept,ch12:32,19,19,18,19,0,1,0,0,0,0,FALSE,3,TRUE,together,together,together
 1872,ch12,37,kept,kept,kept,ch12:33,10,10,10,10,0,1,0,0,0,0,FALSE,5,TRUE,together,together,together
@@ -7902,7 +7902,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,89,rewritten,rewritten,rewritten,ch12:80,54,53,54,54,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch12,90,rewritten,rewritten,rewritten,ch12:81,66,56,65,67,0,1,0,2,2,0,TRUE,,TRUE,together,together,together
 1872,ch12,91,rewritten,rewritten,rewritten,ch12:82,53,49,53,54,1,0,0,2,0,0,TRUE,2,TRUE,together,together,together
-1872,ch12,92,rewritten,rewritten,rewritten,ch12:83,80,76,80,81,0,1,0,2,4,0,TRUE,1,TRUE,together,together,together
+1872,ch12,92,rewritten,rewritten,rewritten,ch12:83,80,76,80,81,0,1,0,2,4,1,TRUE,1,TRUE,together,together,together
 1872,ch12,93,rewritten,rewritten,rewritten,ch12:84,17,15,17,17,0,0,0,0,0,0,FALSE,11,TRUE,together,together,together
 1872,ch12,94,kept,kept,kept,ch12:85,31,31,31,31,0,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1872,ch12,95,kept,kept,kept,ch12:86,19,19,19,19,0,1,0,1,0,0,TRUE,2,TRUE,together,together,together
@@ -7911,7 +7911,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,98,rewritten,rewritten,rewritten,ch12:89,27,27,27,27,1,0,0,1,0,0,FALSE,1,TRUE,together,together,together
 1872,ch12,99,rewritten,rewritten,rewritten,ch12:90,43,41,43,43,2,0,0,1,1,0,FALSE,2,TRUE,together,together,together
 1872,ch12,100,rewritten,rewritten,rewritten,ch12:98,30,15,30,30,0,0,0,0,2,0,FALSE,3,TRUE,parted,parted,together
-1872,ch12,101,rewritten,rewritten,rewritten,ch12:92,45,37,45,46,0,0,0,1,1,2,FALSE,3,TRUE,parted,parted,together
+1872,ch12,101,rewritten,rewritten,rewritten,ch12:92,45,37,45,46,0,0,0,1,1,1,FALSE,3,TRUE,parted,parted,together
 1872,ch12,102,rewritten,rewritten,rewritten,ch12:93,25,15,25,25,0,0,0,1,0,0,FALSE,5,FALSE,together,together,together
 1872,ch12,103,rewritten,rewritten,rewritten,ch12:95,29,29,29,29,2,0,0,0,1,0,FALSE,1,FALSE,parted,parted,parted
 1872,ch12,104,rewritten,rewritten,rewritten,ch12:96,33,20,33,33,0,0,0,1,0,0,FALSE,3,FALSE,together,together,together
@@ -7921,7 +7921,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,108,rewritten,rewritten,rewritten,ch12:100,38,35,38,38,1,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch12,109,rewritten,rewritten,rewritten,ch12:101,23,21,22,23,0,0,0,1,1,0,TRUE,18,TRUE,together,together,together
 1872,ch12,110,rewritten,rewritten,added,ch12:102,6,3,6,6,1,0,0,0,0,0,FALSE,1,FALSE,together,together,unpaired
-1872,ch12,111,rewritten,rewritten,rewritten,ch12:103 ch12:105,42,31,40,42,0,0,0,2,1,1,FALSE,10,FALSE,together,together,unpaired
+1872,ch12,111,rewritten,rewritten,rewritten,ch12:103 ch12:105,42,31,40,42,0,0,0,2,1,0,FALSE,10,FALSE,together,together,unpaired
 1872,ch12,112,rewritten,rewritten,rewritten,ch12:106,28,25,26,28,1,0,0,2,0,0,FALSE,2,TRUE,together,together,parted
 1872,ch12,113,rewritten,rewritten,rewritten,ch12:107,13,12,13,13,0,0,0,0,0,0,FALSE,2,FALSE,together,together,together
 1872,ch12,114,rewritten,rewritten,rewritten,ch12:108,20,19,19,20,0,0,0,0,0,0,FALSE,0,FALSE,together,together,together
@@ -7936,7 +7936,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,123,added,added,added,,25,0,25,25,0,1,0,1,0,0,FALSE,5,TRUE,unpaired,unpaired,unpaired
 1872,ch12,124,added,added,added,,33,0,31,33,1,0,0,0,0,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
 1872,ch12,125,added,added,added,,24,0,23,24,0,0,0,1,0,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
-1872,ch12,126,rewritten,rewritten,rewritten,ch12:112,28,22,28,28,1,0,1,0,1,1,FALSE,8,FALSE,unpaired,unpaired,unpaired
+1872,ch12,126,rewritten,rewritten,rewritten,ch12:112,28,22,28,28,1,0,1,0,1,0,FALSE,8,FALSE,unpaired,unpaired,unpaired
 1872,ch12,127,rewritten,rewritten,rewritten,ch12:113,5,5,5,5,0,1,0,1,0,0,FALSE,2,FALSE,together,together,together
 1872,ch12,128,rewritten,rewritten,rewritten,ch12:114,23,18,23,23,0,0,0,0,0,0,FALSE,3,FALSE,together,together,together
 1872,ch12,129,rewritten,rewritten,rewritten,ch12:115,19,16,19,19,0,0,0,0,0,0,FALSE,,FALSE,together,together,together
@@ -7991,7 +7991,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,178,rewritten,rewritten,rewritten,ch12:162,42,37,42,42,0,0,0,1,2,0,FALSE,32,TRUE,together,together,together
 1872,ch12,179,kept,kept,kept,ch12:163,26,26,26,26,1,0,0,0,0,0,FALSE,2,TRUE,together,together,together
 1872,ch12,180,rewritten,rewritten,rewritten,ch12:164,14,12,14,14,1,0,0,0,0,0,TRUE,1,FALSE,together,together,together
-1872,ch12,181,rewritten,rewritten,rewritten,ch12:165,19,18,19,19,1,0,0,0,0,1,FALSE,3,FALSE,together,together,together
+1872,ch12,181,rewritten,rewritten,rewritten,ch12:165,19,18,19,19,1,0,0,0,0,0,FALSE,3,FALSE,together,together,together
 1872,ch12,182,rewritten,rewritten,rewritten,ch12:166,12,8,12,12,1,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1872,ch12,183,rewritten,rewritten,rewritten,ch12:167,33,19,33,33,0,0,0,0,0,0,FALSE,2,FALSE,together,together,together
 1872,ch12,184,rewritten,rewritten,rewritten,ch12:168,23,16,23,23,0,0,0,1,0,0,FALSE,1,TRUE,together,together,together
@@ -8001,13 +8001,13 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,188,rewritten,rewritten,rewritten,ch12:172,31,16,31,31,1,0,0,0,1,0,FALSE,1,TRUE,together,together,together
 1872,ch12,189,rewritten,rewritten,rewritten,ch12:173,44,40,44,44,0,0,0,0,0,0,FALSE,1,TRUE,together,together,together
 1872,ch12,190,rewritten,rewritten,rewritten,ch12:174,62,54,62,62,0,1,0,2,0,0,FALSE,25,TRUE,together,together,together
-1872,ch12,191,rewritten,rewritten,rewritten,ch12:175,114,87,113,114,1,0,0,1,5,1,FALSE,3,TRUE,together,together,together
+1872,ch12,191,rewritten,rewritten,rewritten,ch12:175,114,87,113,114,1,0,0,1,5,0,FALSE,3,TRUE,together,together,together
 1872,ch12,192,rewritten,rewritten,rewritten,ch12:176,120,105,120,120,6,2,1,1,1,0,TRUE,4,TRUE,together,together,together
 1872,ch12,193,rewritten,rewritten,rewritten,ch12:177,47,42,47,47,1,0,0,2,4,0,FALSE,2,TRUE,together,together,together
 1872,ch12,194,rewritten,rewritten,rewritten,ch12:178,77,62,76,77,3,0,0,1,1,0,FALSE,54,FALSE,together,together,together
 1872,ch12,195,rewritten,rewritten,rewritten,ch12:179,68,22,67,68,1,0,0,0,3,0,FALSE,10,TRUE,together,together,together
 1872,ch12,196,kept,kept,kept,ch12:180,25,25,24,25,1,0,0,0,1,0,FALSE,4,TRUE,together,together,together
-1872,ch12,197,rewritten,rewritten,rewritten,ch12:181,65,57,65,65,0,0,0,0,4,1,FALSE,,FALSE,together,together,together
+1872,ch12,197,rewritten,rewritten,rewritten,ch12:181,65,57,65,65,0,0,0,0,4,0,FALSE,,FALSE,together,together,together
 1872,ch12,198,rewritten,rewritten,rewritten,ch12:182,28,19,28,28,1,1,0,0,0,0,TRUE,1,TRUE,together,together,together
 1872,ch12,199,rewritten,rewritten,rewritten,ch12:183,61,52,61,61,1,0,0,1,1,0,FALSE,1,TRUE,together,together,together
 1872,ch12,200,rewritten,rewritten,rewritten,ch12:184,185,165,185,185,3,2,0,1,5,0,TRUE,17,TRUE,together,together,together
@@ -8016,7 +8016,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch12,203,rewritten,rewritten,rewritten,ch12:187,35,31,35,35,1,1,0,0,1,0,FALSE,1,TRUE,together,together,together
 1872,ch12,204,rewritten,rewritten,rewritten,ch12:188,48,44,48,48,1,1,1,3,0,0,FALSE,1,TRUE,together,together,together
 1872,ch12,205,rewritten,rewritten,rewritten,ch12:189,30,14,30,30,1,0,1,1,0,0,FALSE,1,TRUE,together,together,together
-1872,ch12,206,kept,kept,kept,ch12:190,47,47,47,47,0,0,0,0,0,1,FALSE,6,TRUE,together,together,together
+1872,ch12,206,kept,kept,kept,ch12:190,47,47,47,47,0,0,0,0,0,0,FALSE,6,TRUE,together,together,together
 1872,ch12,207,kept,kept,kept,ch12:191,6,6,6,6,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch12,208,rewritten,rewritten,rewritten,ch12:192,118,110,118,118,2,3,1,2,3,0,TRUE,9,FALSE,together,together,together
 1872,ch12,209,kept,kept,kept,ch12:193,16,16,16,16,0,0,0,0,1,0,FALSE,10,TRUE,together,together,together
@@ -8039,7 +8039,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,13,rewritten,rewritten,rewritten,ch13:13,39,31,39,39,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1872,ch13,14,kept,kept,kept,ch13:14,17,17,17,17,1,0,0,0,0,0,FALSE,14,TRUE,together,together,together
 1872,ch13,15,rewritten,rewritten,rewritten,ch13:15,28,24,28,28,1,0,0,0,0,0,FALSE,4,TRUE,together,together,together
-1872,ch13,16,rewritten,rewritten,rewritten,ch13:16,30,23,30,30,2,0,1,0,3,1,FALSE,18,TRUE,together,together,together
+1872,ch13,16,rewritten,rewritten,rewritten,ch13:16,30,23,30,30,2,0,1,0,3,0,FALSE,18,TRUE,together,together,together
 1872,ch13,17,added,added,added,,27,0,27,27,0,0,1,1,0,0,TRUE,8,TRUE,unpaired,unpaired,unpaired
 1872,ch13,18,added,added,added,,14,0,14,14,1,0,0,1,0,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch13,19,added,added,added,,25,0,25,25,0,0,0,1,1,0,TRUE,4,FALSE,unpaired,unpaired,unpaired
@@ -8161,13 +8161,13 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,135,added,added,added,,38,0,37,38,0,0,0,0,0,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch13,136,added,added,added,,27,0,27,27,1,2,0,1,3,0,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch13,137,rewritten,rewritten,rewritten,ch13:136,20,19,20,20,0,0,1,0,0,0,FALSE,3,FALSE,unpaired,unpaired,unpaired
-1872,ch13,138,rewritten,rewritten,rewritten,ch13:137,51,22,51,51,2,0,0,1,0,1,FALSE,1,FALSE,together,together,together
+1872,ch13,138,rewritten,rewritten,rewritten,ch13:137,51,22,51,51,2,0,0,1,0,0,FALSE,1,FALSE,together,together,together
 1872,ch13,139,rewritten,rewritten,rewritten,ch13:138,26,21,25,26,0,0,0,1,0,0,FALSE,7,FALSE,together,together,together
 1872,ch13,140,rewritten,rewritten,rewritten,ch13:139,45,43,45,45,1,0,1,0,1,0,FALSE,17,FALSE,together,together,together
 1872,ch13,141,rewritten,rewritten,rewritten,ch13:140,39,36,38,39,0,3,0,0,0,0,TRUE,10,TRUE,together,together,together
 1872,ch13,142,rewritten,rewritten,rewritten,ch13:141,114,89,112,115,2,0,0,4,3,0,TRUE,1,TRUE,together,together,together
 1872,ch13,143,kept,kept,kept,ch13:142,5,5,5,5,0,0,0,0,0,0,FALSE,2,TRUE,together,together,together
-1872,ch13,144,added,added,added,,25,0,25,25,0,1,0,2,0,1,FALSE,2,FALSE,unpaired,unpaired,unpaired
+1872,ch13,144,added,added,added,,25,0,25,25,0,1,0,2,0,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
 1872,ch13,145,added,added,added,,29,0,29,29,0,0,0,2,0,0,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch13,146,added,added,added,,24,0,24,24,0,0,0,1,0,0,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch13,147,added,added,added,,34,0,32,34,0,0,0,0,0,0,FALSE,,TRUE,unpaired,unpaired,unpaired
@@ -8179,7 +8179,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,153,added,added,added,,17,0,17,17,1,0,0,1,1,1,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch13,154,added,added,added,,24,0,24,24,0,0,0,1,1,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch13,155,added,added,added,,19,0,19,19,0,0,0,0,0,0,FALSE,3,FALSE,unpaired,unpaired,unpaired
-1872,ch13,156,added,added,added,,83,0,83,83,0,1,1,0,4,1,FALSE,11,TRUE,unpaired,unpaired,unpaired
+1872,ch13,156,added,added,added,,83,0,83,83,0,1,1,0,4,0,FALSE,11,TRUE,unpaired,unpaired,unpaired
 1872,ch13,157,rewritten,rewritten,rewritten,ch13:143,53,48,53,53,1,1,0,2,1,0,FALSE,6,TRUE,unpaired,unpaired,unpaired
 1872,ch13,158,rewritten,rewritten,rewritten,ch13:144,55,49,55,55,1,2,0,0,2,0,FALSE,34,TRUE,together,together,together
 1872,ch13,159,added,added,added,,32,0,32,32,0,0,0,1,2,0,FALSE,1,TRUE,unpaired,unpaired,unpaired
@@ -8206,7 +8206,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,180,added,added,added,,79,0,79,79,0,0,0,0,3,0,FALSE,7,TRUE,unpaired,unpaired,unpaired
 1872,ch13,181,added,added,added,,11,0,11,11,1,0,0,0,2,0,FALSE,4,FALSE,unpaired,unpaired,unpaired
 1872,ch13,182,added,added,added,,1,0,1,1,0,0,0,0,0,0,FALSE,,FALSE,unpaired,unpaired,unpaired
-1872,ch13,183,added,added,added,,26,0,26,26,0,0,0,0,1,1,FALSE,3,FALSE,unpaired,unpaired,unpaired
+1872,ch13,183,added,added,added,,26,0,26,26,0,0,0,0,1,0,FALSE,3,FALSE,unpaired,unpaired,unpaired
 1872,ch13,184,added,added,added,,18,0,18,18,1,0,0,0,0,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch13,185,added,added,added,,78,0,78,80,1,1,2,2,2,0,TRUE,12,TRUE,unpaired,unpaired,unpaired
 1872,ch13,186,added,added,added,,18,0,18,18,0,1,1,1,1,0,TRUE,1,TRUE,unpaired,unpaired,unpaired
@@ -8215,7 +8215,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,189,kept,kept,kept,ch13:145,50,50,50,50,0,1,0,0,0,0,FALSE,31,TRUE,unpaired,unpaired,unpaired
 1872,ch13,190,rewritten,rewritten,rewritten,ch13:146,26,23,26,26,0,1,0,0,0,0,FALSE,,TRUE,together,together,together
 1872,ch13,191,rewritten,rewritten,rewritten,ch13:147,25,24,25,25,1,0,0,1,0,0,FALSE,2,TRUE,together,together,together
-1872,ch13,192,rewritten,rewritten,rewritten,ch13:148,61,57,61,61,1,0,0,0,0,1,FALSE,7,TRUE,together,together,together
+1872,ch13,192,rewritten,rewritten,rewritten,ch13:148,61,57,61,61,1,0,0,0,0,0,FALSE,7,TRUE,together,together,together
 1872,ch13,193,rewritten,rewritten,rewritten,ch13:149,49,49,48,49,1,0,0,0,1,0,FALSE,7,TRUE,together,together,together
 1872,ch13,194,rewritten,rewritten,rewritten,ch13:150,28,22,27,28,1,0,0,0,0,0,FALSE,18,TRUE,together,together,together
 1872,ch13,195,rewritten,rewritten,rewritten,ch13:151,22,22,22,22,0,0,0,1,0,0,FALSE,5,TRUE,together,together,together
@@ -8231,7 +8231,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,205,rewritten,rewritten,rewritten,ch13:161,21,20,21,21,0,0,0,0,2,0,FALSE,4,FALSE,together,together,together
 1872,ch13,206,rewritten,rewritten,rewritten,ch13:162,54,53,54,54,1,0,0,1,3,0,FALSE,31,TRUE,together,together,together
 1872,ch13,207,rewritten,rewritten,rewritten,ch13:163,68,64,68,68,0,1,0,2,2,0,FALSE,18,TRUE,together,together,together
-1872,ch13,208,rewritten,rewritten,rewritten,ch13:164,73,72,72,73,1,0,0,0,1,2,FALSE,2,TRUE,together,together,together
+1872,ch13,208,rewritten,rewritten,rewritten,ch13:164,73,72,72,73,1,0,0,0,1,1,FALSE,2,TRUE,together,together,together
 1872,ch13,209,kept,kept,kept,ch13:165,27,27,27,27,1,0,0,0,1,0,FALSE,3,TRUE,together,together,together
 1872,ch13,210,rewritten,rewritten,rewritten,ch13:166,60,54,60,60,1,1,0,2,1,0,FALSE,1,TRUE,together,together,together
 1872,ch13,211,rewritten,rewritten,rewritten,ch13:167,17,16,17,17,0,0,0,0,1,0,FALSE,1,TRUE,together,together,together
@@ -8258,9 +8258,9 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,232,rewritten,rewritten,rewritten,ch13:186,11,10,11,11,0,0,0,1,0,0,FALSE,3,TRUE,together,together,together
 1872,ch13,233,rewritten,rewritten,rewritten,ch13:187,21,17,21,21,0,1,0,1,1,0,FALSE,1,FALSE,together,together,together
 1872,ch13,234,rewritten,rewritten,rewritten,ch13:188,55,54,55,55,0,0,0,1,0,0,FALSE,1,FALSE,together,together,together
-1872,ch13,235,added,added,added,,101,0,98,101,0,1,0,2,0,2,FALSE,3,TRUE,unpaired,unpaired,unpaired
+1872,ch13,235,added,added,added,,101,0,98,101,0,1,0,2,0,1,FALSE,3,TRUE,unpaired,unpaired,unpaired
 1872,ch13,236,added,added,added,,29,0,29,29,0,1,1,1,1,0,FALSE,6,TRUE,unpaired,unpaired,unpaired
-1872,ch13,237,added,added,added,,33,0,33,33,0,0,0,1,0,1,FALSE,2,TRUE,unpaired,unpaired,unpaired
+1872,ch13,237,added,added,added,,33,0,33,33,0,0,0,1,0,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch13,238,added,added,added,,47,0,47,47,1,1,0,1,3,0,TRUE,,FALSE,unpaired,unpaired,unpaired
 1872,ch13,239,rewritten,rewritten,rewritten,ch13:189,39,33,39,39,0,1,0,0,0,0,FALSE,3,FALSE,unpaired,unpaired,unpaired
 1872,ch13,240,kept,kept,kept,ch13:190,19,19,19,19,1,0,1,0,0,0,FALSE,2,FALSE,together,together,together
@@ -8504,7 +8504,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch13,478,rewritten,rewritten,rewritten,ch13:360,80,38,80,80,1,1,0,2,1,0,FALSE,8,FALSE,unpaired,parted,unpaired
 1872,ch13,479,rewritten,rewritten,rewritten,ch13:361,31,31,31,31,0,1,0,1,2,0,FALSE,2,TRUE,together,together,together
 1872,ch13,480,rewritten,rewritten,rewritten,ch13:362,53,46,53,53,1,2,0,1,2,0,FALSE,8,TRUE,together,together,together
-1872,ch13,481,rewritten,rewritten,rewritten,ch13:363,137,117,137,137,2,0,0,1,9,1,FALSE,4,TRUE,together,together,together
+1872,ch13,481,rewritten,rewritten,rewritten,ch13:363,137,117,137,137,2,0,0,1,9,0,FALSE,4,TRUE,together,together,together
 1872,ch13,482,rewritten,rewritten,rewritten,ch13:364,46,39,46,46,0,1,0,2,1,0,FALSE,7,TRUE,together,together,together
 1872,ch13,483,rewritten,rewritten,rewritten,ch13:365,54,53,54,54,2,0,1,1,2,0,FALSE,31,TRUE,together,together,together
 1872,ch13,484,rewritten,rewritten,rewritten,ch13:366,54,39,54,54,1,0,0,0,1,0,FALSE,40,TRUE,together,together,together
@@ -8632,7 +8632,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch14,117,rewritten,rewritten,rewritten,ch14:108,38,35,38,38,0,2,0,0,0,0,FALSE,,TRUE,together,together,together
 1872,ch14,118,rewritten,rewritten,rewritten,ch14:109,26,24,26,27,0,0,0,0,0,0,TRUE,4,TRUE,together,together,together
 1872,ch14,119,rewritten,rewritten,rewritten,ch14:110,50,50,50,50,0,0,0,0,2,0,FALSE,24,TRUE,together,together,together
-1872,ch14,120,rewritten,rewritten,rewritten,ch14:111,25,17,25,25,0,0,0,1,1,1,FALSE,12,TRUE,together,together,together
+1872,ch14,120,rewritten,rewritten,rewritten,ch14:111,25,17,25,25,0,0,0,1,1,0,FALSE,12,TRUE,together,together,together
 1872,ch14,121,rewritten,rewritten,rewritten,ch14:112,28,27,28,28,0,0,0,0,3,0,TRUE,12,TRUE,together,together,together
 1872,ch14,122,rewritten,rewritten,rewritten,ch14:113,23,22,23,23,1,1,0,0,1,0,FALSE,18,FALSE,together,together,together
 1872,ch14,123,added,rewritten,added,,45,0,45,45,1,0,0,2,2,0,FALSE,1,FALSE,unpaired,together,unpaired
@@ -8678,13 +8678,13 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch14,163,rewritten,rewritten,rewritten,ch14:146,17,16,17,17,0,0,0,0,1,0,FALSE,,TRUE,together,together,together
 1872,ch14,164,kept,kept,kept,ch14:147,34,34,34,34,0,1,0,0,1,0,FALSE,,FALSE,together,together,together
 1872,ch14,165,kept,kept,kept,ch14:148,37,37,37,37,0,0,0,1,2,0,FALSE,5,FALSE,together,together,together
-1872,ch14,166,rewritten,rewritten,rewritten,ch14:149,28,23,28,28,0,0,0,1,0,1,FALSE,15,TRUE,together,together,together
+1872,ch14,166,rewritten,rewritten,rewritten,ch14:149,28,23,28,28,0,0,0,1,0,0,FALSE,15,TRUE,together,together,together
 1872,ch14,167,rewritten,rewritten,rewritten,ch14:150,44,21,44,44,1,0,0,0,1,0,FALSE,2,FALSE,together,together,together
 1872,ch14,168,rewritten,rewritten,rewritten,ch14:151,60,35,60,60,0,0,0,1,1,0,FALSE,2,TRUE,together,together,together
 1872,ch14,169,added,added,added,,50,0,50,50,0,0,0,0,1,0,FALSE,2,TRUE,unpaired,unpaired,unpaired
 1872,ch14,170,rewritten,rewritten,rewritten,ch14:152,45,40,45,45,0,0,0,1,0,1,FALSE,10,TRUE,unpaired,unpaired,unpaired
 1872,ch14,171,rewritten,rewritten,rewritten,ch14:153,63,62,63,63,2,0,0,0,4,0,FALSE,46,TRUE,together,together,together
-1872,ch14,172,kept,kept,kept,ch14:154,50,50,50,50,1,0,0,1,3,1,FALSE,1,TRUE,together,together,together
+1872,ch14,172,kept,kept,kept,ch14:154,50,50,50,50,1,0,0,1,3,0,FALSE,1,TRUE,together,together,together
 1872,ch14,173,rewritten,rewritten,rewritten,ch14:155,60,57,60,60,1,0,0,1,0,1,FALSE,1,TRUE,together,together,together
 1872,ch14,174,rewritten,rewritten,rewritten,ch14:156,76,68,76,76,1,0,0,0,2,0,FALSE,14,TRUE,together,together,together
 1872,ch14,175,rewritten,rewritten,rewritten,ch14:157,92,70,92,92,1,1,0,0,4,0,TRUE,17,TRUE,together,together,together
@@ -8694,7 +8694,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch14,179,rewritten,rewritten,rewritten,ch14:161,50,46,49,50,1,0,0,0,1,0,FALSE,4,TRUE,together,together,together
 1872,ch14,180,rewritten,rewritten,rewritten,ch14:162,19,16,19,19,0,0,0,0,0,0,FALSE,3,TRUE,together,together,together
 1872,ch14,181,kept,kept,kept,ch14:163,28,28,28,28,0,1,0,2,1,0,FALSE,1,FALSE,together,together,together
-1872,ch14,182,rewritten,rewritten,rewritten,ch14:164,56,49,56,56,1,0,0,0,1,1,FALSE,1,FALSE,together,together,together
+1872,ch14,182,rewritten,rewritten,rewritten,ch14:164,56,49,56,56,1,0,0,0,1,0,FALSE,1,FALSE,together,together,together
 1872,ch14,183,kept,kept,kept,ch14:165,15,15,15,15,0,0,0,1,2,0,TRUE,1,FALSE,together,together,together
 1872,ch14,184,rewritten,rewritten,rewritten,ch14:166,55,42,55,55,1,0,0,1,2,0,FALSE,4,TRUE,together,together,together
 1872,ch14,185,rewritten,rewritten,rewritten,ch14:167,24,23,24,24,1,0,0,0,1,0,FALSE,5,TRUE,together,together,together
@@ -8724,7 +8724,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch14,209,added,added,added,,30,0,30,30,0,0,0,0,1,0,FALSE,,TRUE,unpaired,unpaired,unpaired
 1872,ch14,210,added,added,added,,20,0,20,20,1,0,0,0,0,0,TRUE,1,FALSE,unpaired,unpaired,unpaired
 1872,ch14,211,added,added,added,,42,0,42,42,0,0,0,1,2,0,FALSE,1,FALSE,unpaired,unpaired,unpaired
-1872,ch14,212,added,added,added,,67,0,66,67,1,0,0,0,5,1,FALSE,5,TRUE,unpaired,unpaired,unpaired
+1872,ch14,212,added,added,added,,67,0,66,67,1,0,0,0,5,0,FALSE,5,TRUE,unpaired,unpaired,unpaired
 1872,ch14,213,rewritten,rewritten,rewritten,ch14:181,23,17,23,23,0,1,0,1,1,0,FALSE,2,FALSE,unpaired,unpaired,unpaired
 1872,ch14,214,kept,kept,kept,ch14:182,51,51,50,53,0,0,1,2,4,0,TRUE,1,TRUE,together,together,together
 1872,ch14,215,kept,kept,kept,ch14:183,26,26,26,27,0,0,0,1,3,0,TRUE,1,TRUE,together,together,together
@@ -8792,7 +8792,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch14,277,kept,kept,kept,ch14:229,14,14,14,14,0,0,0,0,1,0,FALSE,9,FALSE,together,together,together
 1872,ch14,278,rewritten,rewritten,rewritten,ch14:230,31,30,31,31,0,0,0,0,4,0,FALSE,2,FALSE,together,together,together
 1872,ch14,279,rewritten,rewritten,rewritten,ch14:231,106,103,106,106,5,0,0,0,2,0,FALSE,66,FALSE,together,together,together
-1872,ch14,280,rewritten,rewritten,rewritten,ch14:232,37,37,37,37,0,0,0,1,3,1,FALSE,8,FALSE,together,together,together
+1872,ch14,280,rewritten,rewritten,rewritten,ch14:232,37,37,37,37,0,0,0,1,3,0,FALSE,8,FALSE,together,together,together
 1872,ch14,281,kept,kept,kept,ch14:233,10,10,10,10,0,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1872,ch14,282,kept,kept,kept,ch14:234,29,29,29,29,0,0,0,0,0,0,FALSE,6,TRUE,together,together,together
 1872,ch14,283,kept,kept,kept,ch14:235,28,28,28,28,1,1,1,2,2,0,FALSE,2,TRUE,together,together,together
@@ -8803,7 +8803,7 @@ edition,passage,sentence_id,group,group_lower,group_higher,partners,n_words_comp
 1872,ch14,288,rewritten,rewritten,rewritten,ch14:240,19,18,19,19,1,0,0,0,0,0,FALSE,1,FALSE,together,together,together
 1872,ch14,289,rewritten,rewritten,rewritten,ch14:241,97,95,96,97,3,0,1,1,2,1,TRUE,17,FALSE,together,together,together
 1872,ch14,290,rewritten,rewritten,rewritten,ch14:242,46,45,46,46,0,0,0,1,2,0,FALSE,,TRUE,together,together,together
-1872,ch14,291,kept,kept,kept,ch14:243,14,14,14,14,0,0,0,0,1,1,FALSE,5,FALSE,together,together,together
+1872,ch14,291,kept,kept,kept,ch14:243,14,14,14,14,0,0,0,0,1,0,FALSE,5,FALSE,together,together,together
 1872,ch14,292,kept,kept,kept,ch14:244,31,31,30,31,0,0,0,1,1,0,TRUE,8,FALSE,together,together,together
 1872,ch14,293,rewritten,rewritten,rewritten,ch14:245,34,32,34,34,0,0,0,1,3,0,FALSE,7,TRUE,together,together,together
 1872,ch14,294,kept,kept,kept,ch14:246,25,25,25,25,1,0,0,0,2,0,FALSE,2,TRUE,together,together,together

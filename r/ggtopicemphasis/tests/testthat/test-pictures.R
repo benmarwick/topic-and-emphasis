@@ -150,7 +150,9 @@ test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matche
   expect_equal(sum(og$documents$edition == 1859L), 18L)
   expect_equal(sum(og$documents$edition == 1872L), 21L)
   expect_equal(sum(og$documents$new_in_1872 & og$documents$kind != "case_study"), 1L)
-  expect_true(nrow(og$aesthetics) > 400L)
+  expect_equal(nrow(og$aesthetics), 396L)
+  # only the words of Jimenez-Pazos (2022), Table 1
+  expect_false(any(c("striking", "grand", "noble", "charming") %in% og$aesthetics$word))
 
   # the alignment: every sentence of every chapter once, and its counts add up to the chapters table
   al <- og$alignment
