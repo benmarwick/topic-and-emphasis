@@ -15,7 +15,10 @@ const ROOT = path.join(__dirname, '..', '..', '..'), EXT = path.join(__dirname, 
 /* near: how much of the shorter sentence must be found in the other when the two stand where the order of the book puts them.
    gap: the same for two sentences that are both still unpaired and stand between the same two kept ones.
    far: the same for a pair that stands anywhere else. least, leastFar: the least weight of shared words. reach: how many sentences count as near. */
-const CUT = { near: 0.45, gap: 0.32, far: 0.62, least: 12, leastFar: 30, reach: 8 };
+/* chap: the same for a pair in the same chapter but out of place. fold, leastFold: for a sentence folded into the one that its neighbour became, or split off it,
+   counting only the words there that the neighbour does not account for; own: how much of the sentence itself they must make up. small, leastSmall: for two unpaired sentences in a gap of at most two sentences in each
+   edition, between two pairs. */
+const CUT = { near: 0.45, gap: 0.32, chap: 0.50, far: 0.62, least: 12, leastFar: 30, reach: 8, fold: 0.34, leastFold: 11, own: 0.2, small: 0.25, leastSmall: 5 };
 
 const words = s => s.toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[-\u2010-\u2015]+/g, ' ').match(/[\p{L}\p{N}]+/gu) || [];
 
@@ -52,7 +55,7 @@ function align(A, B, cut) { cut = Object.assign({}, CUT, cut || {});
     const near = j => B[j].ch === s.ch && span[i] && ((j > span[i][0] && j < span[i][1]) || Math.abs(j - expect[i]) <= cut.reach);
     const c = [...sc].sort((x, y) => y[1] / Math.min(Wa[i], Wb[y[0]]) - x[1] / Math.min(Wa[i], Wb[x[0]])), C = new Set(c.slice(0, 15).map(x => x[0])); c.forEach(x => { if (near(x[0])) C.add(x[0]); });
     [...sc].sort((x, y) => y[1] - x[1]).slice(0, 15).forEach(x => C.add(x[0]));
-    C.forEach(j => { if (keptB[j] >= 0) return; const sh = shared(wa[i], wb[j], W), f = sh / Math.min(Wa[i], Wb[j]), n = near(j), g = !!span[i] && j > span[i][0] && j < span[i][1] && B[j].ch === s.ch; if (sh >= (n ? cut.least : cut.leastFar) && f >= (n ? Math.min(cut.near, g ? cut.gap : 1) : cut.far)) P.push({ i, j, sh, f, n, weak: n && f < cut.near }); }); });
+    C.forEach(j => { if (keptB[j] >= 0) return; const sh = shared(wa[i], wb[j], W), f = sh / Math.min(Wa[i], Wb[j]), n = near(j), g = !!span[i] && j > span[i][0] && j < span[i][1] && B[j].ch === s.ch; if (sh >= (n ? cut.least : cut.leastFar) && f >= (n ? Math.min(cut.near, g ? cut.gap : 1) : B[j].ch === s.ch ? cut.chap : cut.far)) P.push({ i, j, sh, f, n, weak: n && f < cut.near }); }); });
   /* 4. join each sentence to its best partner, from either side, so that a split or a joined sentence keeps all its parts */
   const val = p => p.f * Math.sqrt(p.sh) * (p.n ? 1.15 : 1), ba = new Map(), bb = new Map(); P.filter(p => !p.weak).forEach(p => { if (!ba.has(p.i) || val(p) > val(ba.get(p.i))) ba.set(p.i, p); if (!bb.has(p.j) || val(p) > val(bb.get(p.j))) bb.set(p.j, p); });
   const use = new Set([...ba.values(), ...bb.values()]);
@@ -61,6 +64,16 @@ function align(A, B, cut) { cut = Object.assign({}, CUT, cut || {});
   /* 5. two sentences still unpaired, between the same two kept ones, need less in common. The best such pair goes first, one to one */
   const ti = new Set(), tj = new Set(); use.forEach(p => { ti.add(p.i); tj.add(p.j); }); P.filter(p => p.weak && !ti.has(p.i) && !tj.has(p.j)).sort((x, y) => val(y) - val(x)).forEach(p => { if (ti.has(p.i) || tj.has(p.j)) return; ti.add(p.i); tj.add(p.j); use.add(p); });
   use.forEach(p => { pa[p.i].push(p); pb[p.j].push(p); });
+  /* 6. a sentence still unpaired between two pairs, in a gap of at most two sentences in each edition: the best such pair goes first, one to one */
+  const A1 = i => kept[i] >= 0 ? [kept[i]] : pa[i].map(p => p.j), B1 = j => keptB[j] >= 0 ? [keptB[j]] : pb[j].map(p => p.i), Q = [];
+  for (let i = 1; i < A.length - 1; i++) { if (A1(i).length || !wa[i].length) continue; let p = i - 1, q = i + 1; while (p >= 0 && A[p].ch === A[i].ch && !A1(p).length) p--; while (q < A.length && A[q].ch === A[i].ch && !A1(q).length) q++; if (p < 0 || q >= A.length || A[p].ch !== A[i].ch || A[q].ch !== A[i].ch || q - p > 3) continue;
+    const u = Math.max(...A1(p)), v = Math.min(...A1(q)); if (!(v > u + 1 && v - u <= 3) || B[u].ch !== A[i].ch || B[v].ch !== A[i].ch) continue; for (let j = u + 1; j < v; j++) { if (B1(j).length || !wb[j].length) continue; const sh = shared(wa[i], wb[j], W), f = sh / Math.min(Wa[i], Wb[j]); if (sh >= cut.leastSmall && f >= cut.small) Q.push({ i, j, sh, f, n: true }); } }
+  Q.sort((x, y) => val(y) - val(x)).forEach(p => { if (!pa[p.i].length && !pb[p.j].length) { pa[p.i].push(p); pb[p.j].push(p); } });
+  /* 7. a sentence folded into the one its neighbour became, or split off it: compared with the words there that the neighbour does not account for */
+  const rest = (x, y) => { const c = new Map(); y.forEach(w => c.set(w, (c.get(w) || 0) + 1)); return x.filter(w => { const k = c.get(w); if (k) { c.set(w, k - 1); return false; } return true; }); };
+  const fold = (S, one, wx, Wx, other, wy, add) => { const found = []; for (let i = 0; i < S.length; i++) { if (one(i).length || !wx[i].length) continue; let best = null; for (const m of [i - 1, i + 1]) { if (m < 0 || m >= S.length || S[m].ch !== S[i].ch) continue; for (const j of one(m)) { const r = other(j).reduce((t, k) => rest(t, wx[k]), wy[j]), wr = sum(r), sh = shared(wx[i], r, W), f = sh / Math.min(Wx[i], wr || 1e9); if (sh >= cut.leastFold && f >= cut.fold && sh >= cut.own * Wx[i] && (!best || f > best.f)) best = { i, j, sh, f, n: true }; } } if (best) found.push(best); } found.forEach(add); };
+  fold(A, A1, wa, Wa, B1, wb, p => { if (keptB[p.j] < 0) { pa[p.i].push(p); pb[p.j].push(p); } });
+  fold(B, B1, wb, Wb, A1, wa, p => { if (kept[p.j] < 0) { const q = { i: p.j, j: p.i, sh: p.sh, f: p.f, n: true }; pa[q.i].push(q); pb[q.j].push(q); } });
   const row = (k, q, i, side) => (side ? B : A)[i].heading ? { group: 'heading', with: [], score: 0 } : k[i] >= 0 ? { group: 'kept', with: [k[i]], score: 1 } : q[i].length ? { group: 'rewritten', with: q[i].map(p => side ? p.i : p.j).sort((x, y) => x - y), score: Math.max(...q[i].map(p => p.f)) } : { group: side ? 'added' : 'dropped', with: [], score: 0 };
   return { a: A.map((_, i) => row(kept, pa, i, 0)), b: B.map((_, j) => row(keptB, pb, j, 1)) }; }
 
