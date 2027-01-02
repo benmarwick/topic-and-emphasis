@@ -161,10 +161,10 @@ test_that("te_example('origin') ships Darwin's 1859 and 1872 passages and matche
     expect_equal(round(1000 * sum(x$hedges) / sum(x$n_words), 2), og$chapters$hedges_per_1000[i], tolerance = 0.002)
     expect_equal(sum(x$aesthetic), og$chapters$aesthetic_count[i])
   }
-  expect_setequal(al$group[al$edition == 1859L], c("kept", "rewritten", "dropped"))
+  expect_setequal(al$group[al$edition == 1859L], c("kept", "rewritten", "unmatched"))
   expect_setequal(al$group[al$edition == 1872L], c("kept", "rewritten", "added"))
   expect_equal(sum(al$group == "kept" & al$edition == 1859L), sum(al$group == "kept" & al$edition == 1872L))
-  expect_equal(is.na(al$partners), al$group %in% c("dropped", "added"))
+  expect_equal(is.na(al$partners), al$group %in% c("unmatched", "added"))
 
   expect_true(all(nzchar(og$documents$text_sha256)))
 

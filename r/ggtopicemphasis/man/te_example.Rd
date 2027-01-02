@@ -58,7 +58,8 @@ holds counts and no text.
 \itemize{
 \item \emph{Which sentence}: \code{edition}, \code{passage}, \code{sentence_id} (its place in the chapter).
 \item \emph{Its group}: \code{group} is \code{"kept"} (the same words in the same order), \code{"rewritten"},
-\code{"dropped"} (1859 only) or \code{"added"} (1872 only). \code{group_lower} and \code{group_higher} give the group
+\code{"added"} (1872 only) or \code{"unmatched"} (1859 only: no counterpart was found, which does not mean that the
+sentence was cut). \code{group_lower} and \code{group_higher} give the group
 with the rule's cut-offs a third lower and a third higher. \code{partners} names the counterparts, as
 \code{passage:sentence_id}; a split or joined sentence has more than one. \code{n_words_unchanged} of its
 \code{n_words_compared} words stand in the same order in its counterparts.
@@ -70,8 +71,9 @@ to the figures in \code{chapters}.
 \code{"together"} (the two also follow each other in the other edition), \code{"unpaired"} (one or both have no
 counterpart there) or \code{"parted"}. \code{join_lower} and \code{join_higher} go with the other two sets of cut-offs.
 }
-The pairing is made by a fixed rule (\code{data-raw/origin_align.js}). It was tested on 120 sentences that a language model
-marked; no person has checked those marks.}
+The pairing is made by a fixed rule (\code{data-raw/origin_align.js}). In its test, by a language model's
+marks, it was right on 30 of 30 kept, 30 of 30 rewritten and 28 of 30 added sentences. Of 30 unmatched ones, only 17 had
+really been cut, so do not count them as cut.}
 }
 }
 \description{
